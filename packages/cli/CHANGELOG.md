@@ -4,7 +4,7 @@ All notable changes to the `kliping` CLI. Versions follow
 [semver](https://semver.org); while the major version is `0`, minor releases
 may contain breaking changes.
 
-## Unreleased
+## 0.6.0 — 2026-12-27
 
 ### Added
 
@@ -15,7 +15,8 @@ may contain breaking changes.
 ### Changed
 
 - New projects use `paper` and Plus Jakarta Sans by default (`init` and
-  `create`). Pass `--base-color neutral --font inter` for the previous look.
+  `create`). Pass `--base-color neutral --font inter` to `init` for the previous
+  look.
   A project that already has a `components.json` keeps its own choices.
 - `init` now applies the chosen font (`--font-sans` / `--font-mono` in the
   theme). It used to import the font without using it.
