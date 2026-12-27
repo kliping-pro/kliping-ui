@@ -19,7 +19,7 @@ export const fpsVariants = cva(
       },
       status: {
         good: 'text-primary',
-        warning: 'text-orange-500',
+        warning: 'text-warning',
         error: 'text-destructive',
       },
     },

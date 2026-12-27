@@ -39,7 +39,7 @@ const industries = [
 </script>
 
 <template>
-  <div id="industries" class="bg-primary/4">
+  <div id="industries" class="bg-muted">
     <div class="max-w-(--breakpoint-xl) mx-auto px-6 text-center py-24">
       <strong class="font-semibold text-muted-foreground">
         Best for You
@@ -56,7 +56,7 @@ const industries = [
           :key="industry.title"
           class="rounded-lg border bg-muted p-1"
         >
-          <div class="relative px-6 py-10 bg-card rounded-md border h-full overflow-hidden">
+          <div class="relative px-6 py-10 bg-card rounded-lg border h-full overflow-hidden">
             <div class="relative z-1 flex flex-col items-center">
               <component :is="industry.icon"
                 class="size-12 text-primary"

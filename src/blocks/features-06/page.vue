@@ -58,7 +58,7 @@ const features = [
              class="flex flex-col items-center gap-x-12 gap-y-6"
              :key="feature.category"
            >
-             <div class="relative aspect-video w-full rounded-xl bg-linear-to-r from-indigo-400 to-orange-300 p-2">
+             <div class="relative aspect-video w-full rounded-lg border bg-muted p-2">
                <div class="size-full rounded-lg bg-card" />
 
                <div

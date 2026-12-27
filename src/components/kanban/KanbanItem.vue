@@ -43,7 +43,7 @@ provideKanbanItemContext(computed(() => ({
     :as="props.as"
     :as-child="props.asChild"
     :class="cn(
-      'relative z-0 rounded-md border bg-card p-3 text-sm shadow-sm data-[dragging=true]:z-10 data-[dragging=true]:opacity-80',
+      'relative z-0 rounded-lg border bg-card p-3 text-sm shadow-xs data-[dragging=true]:z-10 data-[dragging=true]:opacity-80',
       props.class,
     )"
     :data-dragging="isDragging"

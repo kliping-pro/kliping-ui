@@ -46,7 +46,7 @@ const positionClasses: Record<ControlPosition, string> = {
   'bottom-right': 'bottom-4 right-4',
 }
 
-const buttonClass = 'flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background shadow-md transition-colors hover:bg-accent hover:text-accent-foreground'
+const buttonClass = 'flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground'
 
 function locate() {
   if (!navigator.geolocation) return
@@ -77,7 +77,7 @@ function toggleFullscreen() {
     :class="cn('absolute z-10 flex flex-col gap-2', positionClasses[props.position], props.class)"
     data-slot="map-controls"
   >
-    <div v-if="props.showZoom" class="flex flex-col overflow-hidden rounded-lg border border-border bg-background shadow-md">
+    <div v-if="props.showZoom" class="flex flex-col overflow-hidden rounded-lg border border-border bg-background shadow-xs">
       <button
         aria-label="Zoom in"
         class="flex h-8 w-8 items-center justify-center border-b transition-colors hover:bg-accent hover:text-accent-foreground"

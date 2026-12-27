@@ -32,7 +32,7 @@ function onSubmit(values: unknown) {
 <template>
   <Form v-slot="{ handleSubmit }" as="" :initial-values="initialValues" keep-values :validation-schema="schema">
        <div class="flex min-h-screen items-center justify-center bg-muted/70">
-         <div class="relative w-full max-w-sm overflow-hidden rounded-xl border bg-card px-8 py-8 shadow-lg/5 dark:shadow-xl">
+         <div class="relative w-full max-w-sm overflow-hidden rounded-lg border bg-card px-8 py-8 shadow-xs">
            <div
              class="absolute inset-0 -top-px -left-px z-0"
              :style="{

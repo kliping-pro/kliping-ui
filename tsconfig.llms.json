@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.llms.tsbuildinfo"
+  },
+  "include": [
+    "src/**/*.d.ts",
+    "docs/.vitepress/cache/llms-compile/**/*.ts",
+    "docs/.vitepress/cache/llms-compile/**/*.vue"
+  ]
+}

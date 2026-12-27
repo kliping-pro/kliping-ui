@@ -12,6 +12,9 @@ import { useFadeSlide } from './fade-slide'
  * plugin `isPackageCommand` di config mengganti setiap blok `bash` yang isinya
  * cuma perintah npm dengan komponen ini. Sumbernya tetap ditulis dalam bentuk
  * npm — bentuk yang paling dikenal, dan satu-satunya yang perlu dijaga.
+ *
+ * Di layar sentuh (`pointer: coarse`) tab dan tombol salin jadi ≥ 44 px —
+ * ukuran sasaran sentuh minimum (UI-10.2); di mouse tetap ringkas.
  */
 const props = defineProps<{ command: string }>()
 
@@ -28,7 +31,7 @@ const fade = useFadeSlide(line, converted)
 
 <template>
   <div class="kliping-command not-prose relative my-4 overflow-hidden rounded-lg bg-(--code) text-(--code-foreground)">
-    <div class="flex items-center gap-2 border-b border-border/50 px-3 py-1 pr-12">
+    <div class="flex items-center gap-2 border-b border-border/50 px-3 py-1 pr-12 pointer-coarse:pr-14">
       <div class="flex size-4 shrink-0 items-center justify-center rounded-[1px] bg-foreground opacity-70">
         <TerminalIcon class="size-3 text-(--code)" />
       </div>
@@ -39,7 +42,7 @@ const fade = useFadeSlide(line, converted)
           type="button"
           role="tab"
           :aria-selected="packageManager === p"
-          class="h-7 border px-2.5 pt-0.5 font-mono text-sm transition-colors"
+          class="h-7 border px-2.5 pt-0.5 font-mono text-sm transition-colors pointer-coarse:h-11 pointer-coarse:min-w-11 pointer-coarse:px-3"
           :class="packageManager === p ? 'border-input bg-accent text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'"
           @click="choosePackageManager(p)"
         >
@@ -54,7 +57,7 @@ const fade = useFadeSlide(line, converted)
 
     <button
       type="button"
-      class="absolute top-2 right-2 z-10 flex size-7 items-center justify-center rounded-full opacity-70 transition-opacity hover:bg-accent hover:opacity-100 focus-visible:opacity-100"
+      class="absolute top-2 right-2 z-10 flex size-7 pointer-coarse:top-1 pointer-coarse:right-1 pointer-coarse:size-11 items-center justify-center rounded-md opacity-70 transition-opacity hover:bg-accent hover:opacity-100 focus-visible:opacity-100"
       :aria-label="copied ? 'Copied' : 'Copy command'"
       @click="copy(converted)"
     >

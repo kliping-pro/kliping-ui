@@ -15,11 +15,11 @@ import { cn } from "@/lib/utils"
       A quick look at the impact and adoption of our UI components
     </p>
 
-    <div class="mt-14 rounded-2xl border bg-muted p-1">
+    <div class="mt-14 rounded-lg border bg-muted p-1">
       <div
         :class="cn(
-          'grid grid-cols-1 gap-1 overflow-hidden rounded-xl sm:grid-cols-2 md:grid-cols-3',
-          '*:rounded *:border *:first:rounded-t-xl *:last:rounded-b-xl sm:*:nth-2:rounded-tr-xl sm:*:first:rounded-tl-xl sm:*:first:rounded-tr md:*:nth-2:rounded-tr md:*:last:rounded-e-xl md:*:last:rounded-bl md:*:first:rounded-s-xl dark:*:border-foreground/20'
+          'grid grid-cols-1 gap-1 overflow-hidden rounded-lg sm:grid-cols-2 md:grid-cols-3',
+          '*:rounded *:border *:first:rounded-t-lg *:last:rounded-b-lg sm:*:nth-2:rounded-tr-lg sm:*:first:rounded-tl-lg sm:*:first:rounded-tr md:*:nth-2:rounded-tr md:*:last:rounded-e-lg md:*:last:rounded-bl md:*:first:rounded-s-lg dark:*:border-foreground/20'
         )"
       >
         <div class="bg-background p-10">

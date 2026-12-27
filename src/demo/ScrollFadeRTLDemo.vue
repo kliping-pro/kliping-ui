@@ -29,7 +29,7 @@ const rtlTags = [
 <template>
   <div class="mx-auto grid w-full max-w-lg gap-6 sm:grid-cols-2">
     <div class="flex flex-col gap-3">
-      <div dir="ltr" class="overflow-hidden rounded-2xl border">
+      <div dir="ltr" class="overflow-hidden rounded-lg border">
         <div class="scroll-fade-x scrollbar-none overflow-x-auto">
           <div class="flex w-max gap-1.5 p-1.5">
             <div
@@ -47,7 +47,7 @@ const rtlTags = [
       </p>
     </div>
     <div class="flex flex-col gap-3">
-      <div dir="rtl" class="overflow-hidden rounded-2xl border">
+      <div dir="rtl" class="overflow-hidden rounded-lg border">
         <div class="scroll-fade-x scrollbar-none overflow-x-auto">
           <div class="flex w-max gap-1.5 p-1.5">
             <div

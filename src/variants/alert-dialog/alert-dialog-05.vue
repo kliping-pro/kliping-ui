@@ -27,7 +27,7 @@ import { Button } from '@/components/ui/button'
       <div class="-mx-4 -mt-1 flex items-center justify-between border-b px-4 pb-3">
         <AlertDialogTitle>Delete Account</AlertDialogTitle>
         <AlertDialogCancel as-child>
-          <Button size="icon-sm" variant="ghost">
+          <Button aria-label="Close" size="icon-sm" variant="ghost">
             <X />
           </Button>
         </AlertDialogCancel>

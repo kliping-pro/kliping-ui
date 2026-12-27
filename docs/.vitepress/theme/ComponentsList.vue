@@ -28,7 +28,7 @@ const components = computed(
       class="inline-flex items-center gap-2 text-lg md:text-base"
     >
       {{ item.text }}
-      <span v-if="(item as any).isNew" class="flex size-2 rounded-full bg-green-500" title="New" />
+      <span v-if="(item as any).isNew" class="flex size-2 rounded-full bg-primary" title="New" />
     </a>
   </div>
 </template>

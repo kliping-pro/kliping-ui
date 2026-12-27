@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils"
       <div class="px-6">
         <div
           :class="cn(
-            'mt-16 grid max-w-5xl justify-center gap-y-8 border max-sm:divide-y sm:mt-24 sm:grid-cols-2 sm:gap-y-0 lg:grid-cols-3 lg:divide-x',
+            'mt-16 grid max-w-5xl justify-center gap-y-8 rounded-lg border max-sm:divide-y sm:mt-24 sm:grid-cols-2 sm:gap-y-0 lg:grid-cols-3 lg:divide-x',
             'sm:*:last:border-t sm:*:first:border-e lg:*:last:border-t-0'
           )"
         >

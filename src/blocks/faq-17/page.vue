@@ -64,10 +64,10 @@ const DATA = [
         <Card
           v-for="({ icon, title, desc }, key) in DATA"
           :key="key"
-          class="group hover:border-primary/50 transition-all hover:shadow-lg"
+          class="group hover:border-primary/50 transition-all hover:shadow-xs"
         >
           <CardHeader class="px-6">
-            <div class="bg-primary/10 mb-3 flex h-12 w-12 items-center justify-center rounded-full">
+            <div class="bg-muted mb-3 flex h-12 w-12 items-center justify-center rounded-full">
               <component :is="icon" class="text-primary h-6 w-6" />
             </div>
             <h3 class="text-xl leading-tight">{{ title }}</h3>

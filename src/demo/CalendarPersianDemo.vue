@@ -23,7 +23,7 @@ const formatter = useDateFormatter('fa')
       v-model:placeholder="placeholder"
       locale="fa-IR"
       layout="month-and-year"
-      class="rounded-md border shadow-sm"
+      class="rounded-lg border shadow-xs"
       dir="rtl"
     >
       <template #calendar-next-icon>

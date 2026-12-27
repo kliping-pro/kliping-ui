@@ -63,39 +63,22 @@ import {
   PaginationContent,
   PaginationEllipsis,
   PaginationItem,
-  PaginationLink,
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination'
 </script>
 
 <template>
-  <Pagination>
-    <PaginationContent>
-      <PaginationItem>
-        <PaginationPrevious href="#" />
-      </PaginationItem>
-      <PaginationItem>
-        <PaginationLink href="#">
-          1
-        </PaginationLink>
-      </PaginationItem>
-      <PaginationItem>
-        <PaginationLink href="#" is-active>
-          2
-        </PaginationLink>
-      </PaginationItem>
-      <PaginationItem>
-        <PaginationLink href="#">
-          3
-        </PaginationLink>
-      </PaginationItem>
-      <PaginationItem>
-        <PaginationEllipsis />
-      </PaginationItem>
-      <PaginationItem>
-        <PaginationNext href="#" />
-      </PaginationItem>
+  <Pagination v-slot="{ page }" :items-per-page="10" :total="100" :default-page="1">
+    <PaginationContent v-slot="{ items }">
+      <PaginationPrevious />
+      <template v-for="(item, index) in items" :key="index">
+        <PaginationItem v-if="item.type === 'page'" :value="item.value" :is-active="item.value === page">
+          {{ item.value }}
+        </PaginationItem>
+        <PaginationEllipsis v-else :index="index" />
+      </template>
+      <PaginationNext />
     </PaginationContent>
   </Pagination>
 </template>

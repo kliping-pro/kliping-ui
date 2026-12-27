@@ -10,7 +10,7 @@ import ButtonGradient from '@/variants/button/components/ButtonGradient.vue'
 <template>
   <div class="flex flex-wrap items-center gap-2">
     <ButtonGradient>Gradient</ButtonGradient>
-    <ButtonGradient size="icon">
+    <ButtonGradient aria-label="Star" size="icon">
       <StarIcon />
     </ButtonGradient>
     <ButtonGradient>

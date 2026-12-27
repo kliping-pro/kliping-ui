@@ -61,7 +61,7 @@ const testimonials = [
         class="mb-6 break-inside-avoid rounded-lg border bg-muted p-1"
         :key="index"
       >
-        <div class="relative flex flex-col rounded-md border bg-linear-to-bl from-muted/50 via-background to-background px-5 pt-10 pb-3 dark:border-muted-foreground/30 dark:bg-background">
+        <div class="relative flex flex-col rounded-lg border bg-card px-5 pt-10 pb-3">
           <!-- Quote -->
           <span class="absolute top-0 left-4 font-satoshi text-9xl text-foreground/30">
             &ldquo;

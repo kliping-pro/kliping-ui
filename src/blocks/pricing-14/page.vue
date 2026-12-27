@@ -56,7 +56,7 @@ const notes = [
         </p>
       </div>
 
-      <div class="mt-14 overflow-hidden rounded-lg border bg-card shadow-sm lg:grid lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div class="mt-14 overflow-hidden rounded-lg border bg-card shadow-xs lg:grid lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div class="p-6 sm:p-10">
           <div class="flex items-center gap-3">
             <span class="grid size-10 place-items-center rounded-lg bg-primary text-primary-foreground">
@@ -115,10 +115,6 @@ const notes = [
       </div>
 
       <div class="relative mt-16 overflow-hidden rounded-lg bg-primary px-6 py-8 text-primary-foreground sm:px-10">
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute -top-24 -right-16 size-64 rounded-full bg-primary-foreground/10 blur-2xl"
-        />
         <div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div class="flex items-start gap-4">
             <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-primary-foreground/15">

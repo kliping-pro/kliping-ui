@@ -61,8 +61,8 @@ const status = (m: Meter): Status => {
 
 const barClass: Record<Status, string> = {
   ok: '',
-  warning: '[&_[data-slot=progress-indicator]]:bg-warning bg-warning/20',
-  danger: '[&_[data-slot=progress-indicator]]:bg-destructive bg-destructive/20',
+  warning: '[&_[data-slot=progress-indicator]]:bg-warning bg-warning/10',
+  danger: '[&_[data-slot=progress-indicator]]:bg-destructive bg-destructive/10',
 }
 
 const attention = meters.filter(m => status(m) !== 'ok').length
@@ -84,7 +84,7 @@ const attention = meters.filter(m => status(m) !== 'ok').length
       <CardContent class="space-y-6">
         <div
           v-if="attention"
-          class="bg-destructive/10 text-red-700 dark:text-destructive flex items-start gap-3 rounded-lg px-4 py-3 text-sm"
+          class="bg-destructive/10 text-destructive dark:text-destructive flex items-start gap-3 rounded-lg px-4 py-3 text-sm"
         >
           <CircleAlertIcon class="mt-0.5 size-4 shrink-0" />
           <p>

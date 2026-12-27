@@ -92,7 +92,7 @@ provideActionBarContext(computed(() => ({
       :as="props.as"
       :as-child="props.asChild"
       :class="cn(
-        'fixed z-50 rounded-lg border bg-card shadow-lg outline-none',
+        'fixed z-50 rounded-lg border bg-card shadow-md outline-none',
         'fade-in-0 zoom-in-95 animate-in duration-250 [animation-timing-function:cubic-bezier(0.16,1,0.3,1)]',
         'data-[side=bottom]:slide-in-from-bottom-4 data-[side=top]:slide-in-from-top-4',
         'motion-reduce:animate-none motion-reduce:transition-none',

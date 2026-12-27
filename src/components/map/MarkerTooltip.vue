@@ -50,7 +50,7 @@ onUnmounted(() => {
   <Teleport v-if="container" :to="container">
     <div
       :class="cn(
-        'fade-in-0 zoom-in-95 animate-in rounded-md bg-foreground px-2 py-1 text-background text-xs shadow-md',
+        'fade-in-0 zoom-in-95 animate-in rounded-md bg-foreground px-2 py-1 text-background text-xs shadow-xs',
         props.class,
       )"
     >

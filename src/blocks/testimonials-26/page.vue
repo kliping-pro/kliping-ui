@@ -10,7 +10,7 @@ import { Card, CardContent } from '@/components/ui/card'
 <template>
   <section class="py-16">
     <div class="container mx-auto px-4">
-      <Card class="rounded-xl bg-black text-white">
+      <Card class="rounded-lg bg-primary text-primary-foreground">
         <CardContent class="grid w-full grid-cols-1 items-center gap-8 p-10 md:grid-cols-12">
           <div class="col-span-full text-center md:col-span-8 md:pl-4 md:text-left">
             <img
@@ -26,7 +26,7 @@ import { Card, CardContent } from '@/components/ui/card'
             </blockquote>
             <div>
               <p class="mb-1 text-xl font-semibold">Marcell Glock</p>
-              <p class="text-white/80">Chief Executive, Spotify</p>
+              <p class="text-primary-foreground/80">Chief Executive, Spotify</p>
             </div>
           </div>
           <div class="col-span-full grid justify-items-center md:col-span-4 md:justify-items-end">

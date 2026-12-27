@@ -77,7 +77,7 @@ onMounted(() => {
 // melihat 60–100% — juga currentColor saja.
 const waveStyle = {
   backgroundImage:
-    'linear-gradient(90deg, currentColor 0%, currentColor 45%, #ffaa40 47%, #9c40ff 50%, #ffaa40 53%, currentColor 55%, currentColor 100%)',
+    'linear-gradient(90deg, currentColor 0%, currentColor 45%, var(--muted-foreground) 47%, var(--border) 50%, var(--muted-foreground) 53%, currentColor 55%, currentColor 100%)',
   backgroundSize: '250% 100%',
   backgroundRepeat: 'no-repeat',
   backgroundClip: 'text',

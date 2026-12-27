@@ -36,7 +36,7 @@ const items = [
     type="single"
   >
     <AccordionItem v-for="({ title, content }, index) in items"
-      class="rounded-md border px-4 last:border-b"
+      class="rounded-lg border px-4 last:border-b"
       :key="index"
       :value="`item-${index}`"
     >

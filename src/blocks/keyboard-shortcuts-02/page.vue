@@ -96,7 +96,7 @@ const shortcuts = [
 
 <template>
   <div class="px-6 py-12">
-    <div class="mx-auto max-w-sm space-y-1 rounded-xl border bg-muted/40 p-1">
+    <div class="mx-auto max-w-sm space-y-1 rounded-lg border bg-muted/40 p-1">
       <Card class="shadow/5 dark:shadow/40 relative overflow-hidden rounded-lg bg-background py-5">
         <!-- Circuit Board - Light Pattern -->
         <CircuitBoardPattern />

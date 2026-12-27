@@ -76,8 +76,7 @@ const MODULES = [
     // Featured hanya block yang tidak punya kategori lain (dashboard-01).
     categories: (() => {
       const g = readJson('src/registry/block-gallery.json')
-      const elsewhere = new Set(g.filter(x => x.slug !== 'featured').flatMap(x => x.items))
-      return g.map(x => ({ slug: x.slug, name: x.name, items: x.slug === 'featured' ? x.items.filter(n => !elsewhere.has(n)) : x.items })).filter(x => x.items.length)
+      return g.map(x => ({ slug: x.slug, name: x.name, items: x.items })).filter(x => x.items.length)
     })(),
     label: n => n,
     description: n => blockDescriptions.get(n) ?? '',

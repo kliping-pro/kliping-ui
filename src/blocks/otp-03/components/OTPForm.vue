@@ -23,7 +23,7 @@ import {
 <template>
   <Card>
     <CardHeader class="text-center">
-      <CardTitle class="text-xl">
+      <CardTitle>
         Enter verification code
       </CardTitle>
       <CardDescription>We sent a 6-digit code to your email.</CardDescription>

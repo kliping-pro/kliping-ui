@@ -10,7 +10,7 @@ const ramExpansions = ["4GB", "6GB", "8GB"]
 
 <template>
   <div class="w-full max-w-sm">
-    <Slider :default-value="[1]" :max="2" :step="1" />
+    <Slider aria-label="Volume" :default-value="[1]" :max="2" :step="1" />
     <div class="-mx-1.5 mt-2 flex items-center justify-between text-muted-foreground text-xs">
       <span v-for="expansion in ramExpansions" :key="expansion">{{ expansion }}</span>
     </div>

@@ -24,7 +24,7 @@ const layout = ref<LayoutTypes>('month-and-year')
     <Calendar
       v-model="date"
       :default-placeholder="defaultPlaceholder"
-      class="rounded-md border shadow-sm"
+      class="rounded-lg border shadow-xs"
       :layout
       disable-days-outside-current-view
     />

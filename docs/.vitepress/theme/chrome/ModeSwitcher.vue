@@ -14,7 +14,7 @@ const { isDark, theme } = useData()
   <Button
     size="sm"
     variant="ghost"
-    class="group/toggle size-8 rounded-full shadow-none hover:bg-pill"
+    class="group/toggle size-8 rounded-md shadow-none hover:bg-pill"
     :title="isDark ? theme.lightModeSwitchTitle : theme.darkModeSwitchTitle"
     @click="isDark = !isDark"
   >

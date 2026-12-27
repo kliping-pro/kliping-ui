@@ -96,7 +96,7 @@ const TABLE_HEAD = ["Product", "Amount", "Status", "Date", "Details"]
                 <TableCell>
                   <Badge
                     variant="secondary"
-                    class="bg-green-100 text-green-700"
+                    class="bg-success/10 text-success"
                   >
                     Delivered
                   </Badge>

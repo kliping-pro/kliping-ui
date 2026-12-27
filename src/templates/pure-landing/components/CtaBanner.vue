@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils"
 
 <template>
   <div class="px-6">
-    <div class="dark:border relative overflow-hidden my-20 w-full dark bg-background text-foreground max-w-screen-lg mx-auto rounded-2xl py-10 md:py-16 px-6 md:px-14">
+    <div class="dark:border relative overflow-hidden my-20 w-full dark bg-background text-foreground max-w-screen-lg mx-auto rounded-lg py-10 md:py-16 px-6 md:px-14">
       <AnimatedGridPattern
         :num-squares="60"
         :max-opacity="0.1"

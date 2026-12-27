@@ -15,12 +15,14 @@ const priceRange = ref([MIN_PRICE, MAX_PRICE])
   <CollapsibleFilter :icon="CircleDollarSign" title="Price Range">
     <div class="flex justify-between space-x-4">
       <Input
+        aria-label="Minimum price"
         class="w-20"
         :model-value="priceRange[0]"
         type="number"
         @update:model-value="priceRange = [Number($event), priceRange[1]]"
       />
       <Input
+        aria-label="Maximum price"
         class="w-20"
         :model-value="priceRange[1]"
         type="number"
@@ -28,6 +30,7 @@ const priceRange = ref([MIN_PRICE, MAX_PRICE])
       />
     </div>
     <Slider
+      :thumb-labels="['Minimum price', 'Maximum price']"
       v-model="priceRange"
       class="mt-4 mb-3 w-full"
       :max="MAX_PRICE"

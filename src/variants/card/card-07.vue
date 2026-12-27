@@ -22,7 +22,7 @@ import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
         Explore a collection of UI blocks and components, ready to
         preview and copy.
       </p>
-      <div class="mt-5 aspect-video w-full rounded-xl bg-muted" />
+      <div class="mt-5 aspect-video w-full rounded-lg bg-muted" />
     </CardContent>
 
     <CardFooter class="mt-6">

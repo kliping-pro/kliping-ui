@@ -38,10 +38,10 @@ defineProps<{ users: { username: string, fullName: string }[] }>()
         </div>
       </div>
       <div class="flex shrink-0 items-center gap-1 sm:gap-2">
-        <Button class="size-7 sm:size-9" size="icon" variant="outline">
+        <Button :aria-label="`More options for ${fullName}`" class="size-7 sm:size-8" size="icon" variant="outline">
           <MoreHorizontalIcon class="h-5 w-5" />
         </Button>
-        <Button class="size-7 text-destructive sm:size-9" size="icon" variant="outline">
+        <Button :aria-label="`Block ${fullName}`" class="size-7 text-destructive sm:size-8" size="icon" variant="outline">
           <BanIcon class="h-5 w-5" />
         </Button>
       </div>

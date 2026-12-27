@@ -77,6 +77,15 @@ export const STYLES = [
 // (apps/v4/registry/fonts.ts, stripped of the "font-" prefix).
 export const FONTS = [
   {
+    name: "plus-jakarta-sans",
+    label: "Plus Jakarta Sans",
+    family: "Plus Jakarta Sans",
+    provider: "google" as const,
+    import: "@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');",
+    variable: "--font-sans",
+    weight: ["400", "500", "600", "700"],
+  },
+  {
     name: "inter",
     label: "Inter",
     family: "Inter",
@@ -325,12 +334,21 @@ export const ICON_LIBRARIES = [
 
 // Base colors published at `${REGISTRY_URL}/colors/<name>.json`.
 export const BASE_COLORS = [
+  { name: "paper", label: "Paper" },
   { name: "neutral", label: "Neutral" },
   { name: "gray", label: "Gray" },
   { name: "zinc", label: "Zinc" },
   { name: "stone", label: "Stone" },
   { name: "slate", label: "Slate" },
 ] as const
+
+// New projects get the style of kliping.pro: warm paper, black ink and
+// Plus Jakarta Sans. An existing components.json keeps its own choices.
+export const DEFAULT_BASE_COLOR = "paper"
+
+export function defaultFont(baseColor: string) {
+  return baseColor === "paper" ? "plus-jakarta-sans" : "inter"
+}
 
 // The Kliping registry namespace. Built in, and also written to
 // components.json by `kliping init`, so any shadcn-vue compatible CLI can

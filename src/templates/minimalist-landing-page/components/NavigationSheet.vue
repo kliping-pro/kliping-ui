@@ -26,7 +26,7 @@ import { VisuallyHidden } from 'reka-ui'
 <template>
   <Sheet>
     <SheetTrigger as-child>
-      <Button variant="outline" size="icon">
+      <Button aria-label="Open menu" variant="outline" size="icon">
         <Menu />
       </Button>
     </SheetTrigger>

@@ -31,7 +31,7 @@ const Child = defineComponent({
 
     <div
       class="flex h-20 items-center justify-center rounded-lg border border-dashed text-sm transition-colors"
-      :class="isMounted ? 'border-primary bg-primary/5' : 'text-muted-foreground'"
+      :class="isMounted ? 'border-primary bg-muted' : 'text-muted-foreground'"
     >
       <component :is="Child" v-if="isMounted" />
       <span v-if="isMounted" class="inline-flex items-center gap-2 font-medium">

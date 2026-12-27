@@ -64,12 +64,12 @@ const setupGuideSteps = [
       essential features.
     </p>
 
-    <div class="mt-6 flex flex-col divide-y overflow-hidden rounded border bg-card shadow-lg/[0.03]">
+    <div class="mt-6 flex flex-col divide-y overflow-hidden rounded-lg border bg-card shadow-xs">
       <div v-for="step in setupGuideSteps"
         :class="cn(
           'relative isolate flex items-center gap-5 px-6 py-5 sm:px-8',
           {
-            'bg-primary/8': step.status === 'completed',
+            'bg-muted': step.status === 'completed',
             'cursor-pointer transition-colors hover:bg-muted/50':
               step.status === 'pending',
           }

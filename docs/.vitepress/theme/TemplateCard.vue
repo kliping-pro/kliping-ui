@@ -70,7 +70,7 @@ onBeforeUnmount(() => observer?.disconnect())
           {{ props.template.name }}
         </h3>
         <div class="flex shrink-0 items-center gap-1">
-          <Button as-child class="size-7 rounded-full p-0" size="icon" title="Open Full" variant="ghost">
+          <Button as-child class="size-7 rounded-md p-0" size="icon" title="Open Full" variant="ghost">
             <a
               :href="withBase(`/templates/${props.template.slug}`)"
               rel="noreferrer"

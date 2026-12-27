@@ -84,7 +84,7 @@ const standaloneLink = computed(() => `${withBase('/typeset/preview')}${writeQue
   <div
     class="grid items-start gap-(--frame-gap) p-(--frame-gap) pt-1 md:grid-cols-[12rem_minmax(0,1fr)] xl:h-[calc(100svh-var(--header-height))] xl:grid-cols-[12rem_minmax(0,1fr)_22rem] 2xl:grid-cols-[14rem_minmax(0,1fr)_26rem]"
   >
-    <h1 class="sr-only">
+    <h1 id="page-title" class="sr-only">
       Typeset
     </h1>
 
@@ -103,7 +103,7 @@ const standaloneLink = computed(() => `${withBase('/typeset/preview')}${writeQue
       </div>
 
       <div class="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex justify-center gap-1.5 px-3">
-        <div role="tablist" aria-label="Sample content" class="kliping-segmented pointer-events-auto flex items-center gap-0.5 border bg-popover/90 p-1 shadow-lg backdrop-blur-xl">
+        <div role="tablist" aria-label="Sample content" class="kliping-segmented pointer-events-auto flex items-center gap-0.5 border bg-popover/90 p-1 shadow-md backdrop-blur-xl">
           <Tooltip v-for="(o, i) in ARTICLE_OPTIONS" :key="o.value">
             <TooltipTrigger as-child>
               <button
@@ -122,7 +122,7 @@ const standaloneLink = computed(() => `${withBase('/typeset/preview')}${writeQue
             </TooltipContent>
           </Tooltip>
         </div>
-        <div class="kliping-segmented pointer-events-auto flex items-center border bg-popover/90 p-1 shadow-lg backdrop-blur-xl">
+        <div class="kliping-segmented pointer-events-auto flex items-center border bg-popover/90 p-1 shadow-md backdrop-blur-xl">
           <a
             :href="standaloneLink"
             target="_blank"

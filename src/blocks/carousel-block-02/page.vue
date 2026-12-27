@@ -30,7 +30,7 @@ const images = [
         <CarouselPrevious class="static translate-y-0" />
         <CarouselNext class="static translate-y-0" />
       </div>
-      <div class="rounded-xl bg-card p-6 shadow-xl/3 ring ring-border/80">
+      <div class="rounded-lg bg-card p-6 shadow-xs ring ring-border/80">
         <div class="mb-5 flex items-end justify-between">
           <div>
             <h2 class="font-medium text-3xl tracking-tight">dddepth</h2>

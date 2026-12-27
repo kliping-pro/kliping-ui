@@ -1,0 +1,149 @@
+{
+  "description": "Block Builder slot metadata (hand-written): a short label, which slot sizes each item fits, and whether it may stretch to fill the slot. Sizes: S = 3, M = 4, L = 6, XL = 8, XXL = 12 grid columns. See KLIPING-BUILDER.md, section 5.",
+  "items": {
+    "chart-area-interactive": {
+      "label": "Area chart with range filter",
+      "sizes": ["XL", "XXL"]
+    },
+    "chart-bar-interactive": {
+      "label": "Bar chart with toggle",
+      "sizes": ["XL", "XXL"]
+    },
+    "chart-line-interactive": {
+      "label": "Line chart with toggle",
+      "sizes": ["XL", "XXL"]
+    },
+    "chart-area-axes": {
+      "label": "Area chart with axes",
+      "sizes": ["L", "XL"]
+    },
+    "chart-area-gradient": {
+      "label": "Gradient area chart",
+      "sizes": ["L", "XL"]
+    },
+    "chart-area-icons": {
+      "label": "Area chart with icons",
+      "sizes": ["L", "XL"]
+    },
+    "chart-bar-default": {
+      "label": "Bar chart",
+      "sizes": ["M", "L"]
+    },
+    "chart-bar-horizontal": {
+      "label": "Horizontal bar chart",
+      "sizes": ["M", "L"]
+    },
+    "chart-bar-multiple": {
+      "label": "Grouped bar chart",
+      "sizes": ["M", "L"]
+    },
+    "chart-line-default": {
+      "label": "Line chart",
+      "sizes": ["M", "L"]
+    },
+    "chart-line-linear": {
+      "label": "Straight line chart",
+      "sizes": ["M", "L"]
+    },
+    "chart-line-step": {
+      "label": "Step line chart",
+      "sizes": ["M", "L"]
+    },
+    "chart-pie-donut": {
+      "label": "Donut chart",
+      "sizes": ["S", "M"]
+    },
+    "chart-pie-donut-text": {
+      "label": "Donut chart with total",
+      "sizes": ["S", "M"]
+    },
+    "chart-pie-simple": {
+      "label": "Pie chart",
+      "sizes": ["S", "M"]
+    },
+    "chart-pie-stacked": {
+      "label": "Stacked pie chart",
+      "sizes": ["S", "M"]
+    },
+    "table-04": {
+      "label": "Striped table",
+      "sizes": ["L", "XL", "XXL"]
+    },
+    "table-05": {
+      "label": "Table with pagination",
+      "sizes": ["XL", "XXL"]
+    },
+    "table-06": {
+      "label": "Table with sticky header",
+      "sizes": ["L", "XL"]
+    },
+    "table-08": {
+      "label": "Scrolling table",
+      "sizes": ["L", "XL"]
+    },
+    "table-09": {
+      "label": "Data table",
+      "sizes": ["XL", "XXL"]
+    },
+    "table-10": {
+      "label": "Table with density toggle",
+      "sizes": ["XL", "XXL"]
+    },
+    "card-04": {
+      "label": "Call-to-action card",
+      "sizes": ["XL", "XXL"],
+      "stretch": true
+    },
+    "card-05": {
+      "label": "Pricing card",
+      "sizes": ["S", "M"],
+      "stretch": true
+    },
+    "card-06": {
+      "label": "Social post card",
+      "sizes": ["S", "M"],
+      "stretch": true
+    },
+    "card-07": {
+      "label": "Icon card",
+      "sizes": ["S", "M"],
+      "stretch": true
+    },
+    "card-09": {
+      "label": "Plain text card",
+      "sizes": ["M", "L"],
+      "stretch": true
+    },
+    "card-10": {
+      "label": "Card with action",
+      "sizes": ["M", "L"],
+      "stretch": true
+    },
+    "card-11": {
+      "label": "Blog post card",
+      "sizes": ["M", "L"],
+      "stretch": true
+    },
+    "card-12": {
+      "label": "Product card",
+      "sizes": ["S", "M"],
+      "stretch": true
+    },
+    "stat-01": {
+      "label": "KPI with trend",
+      "sizes": ["S", "M"]
+    },
+    "stat-02": {
+      "label": "KPI with icon",
+      "sizes": ["S", "M"]
+    },
+    "stat-03": {
+      "label": "KPI with goal",
+      "sizes": ["S", "M"]
+    },
+    "stat-04": {
+      "label": "KPI with sparkline",
+      "sizes": ["S", "M"]
+    }
+  }
+}

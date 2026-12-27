@@ -9,14 +9,14 @@ import { Button } from '@/components/ui/button'
 
 <template>
   <div class="px-0 py-20 sm:px-6">
-    <div class="relative mx-auto max-w-5xl overflow-hidden sm:rounded-xl sm:shadow-lg dark:border dark:border-border/80">
+    <div class="relative mx-auto max-w-5xl overflow-hidden sm:rounded-lg sm:shadow-xs dark:border dark:border-border/80">
       <img
         alt=""
         class="absolute inset-0 size-full object-cover"
         src="/images/ascii-art.png"
       />
 
-      <div class="relative isolate bg-linear-to-r from-black to-black/50 px-10 py-14">
+      <div class="relative isolate bg-black/75 px-10 py-14">
         <h2 class="font-medium text-4xl text-white tracking-[-0.04em] sm:text-[2.85rem]">
           Step Into Something Better
         </h2>

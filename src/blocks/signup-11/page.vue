@@ -11,8 +11,8 @@ import SignUpForm from '@/blocks/signup-11/components/SignUpForm.vue'
 </script>
 
 <template>
-  <div class="flex h-screen items-center justify-center sm:bg-foreground/5">
-    <div class="mx-auto w-full max-w-md px-10 py-14 sm:rounded-2xl sm:border sm:bg-card">
+  <div class="flex h-screen items-center justify-center sm:bg-muted">
+    <div class="mx-auto w-full max-w-md px-10 py-14 sm:rounded-lg sm:border sm:bg-card">
       <Logo class="mx-auto size-9" />
       <h1 class="mt-3 text-center font-medium text-2xl tracking-[-0.015em]">
         Sign up to Acme UI
@@ -35,7 +35,7 @@ import SignUpForm from '@/blocks/signup-11/components/SignUpForm.vue'
 
       <p class="mt-6 text-center text-muted-foreground text-sm">
         Already have an account? 
-        <a class="text-foreground" href="#">
+        <a class="text-foreground underline underline-offset-4" href="#">
           Login
         </a>
       </p>

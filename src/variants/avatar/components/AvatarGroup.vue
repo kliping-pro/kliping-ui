@@ -42,7 +42,7 @@ const remaining = computed(() =>
 <template>
   <div :class="cn('flex flex-row-reverse items-center', props.class)">
     <Avatar v-if="remaining > 0" class="relative -ml-2 ring-2 ring-background hover:z-10">
-      <AvatarFallback class="bg-muted-foreground text-white">
+      <AvatarFallback class="bg-muted-foreground text-background">
         +{{ remaining }}
       </AvatarFallback>
     </Avatar>

@@ -73,14 +73,14 @@ const { testimonial } = defineProps<{
 </script>
 
 <template>
-  <div class="mb-8 bg-accent rounded-xl py-8 px-6 sm:py-6">
+  <div class="mb-8 bg-accent rounded-lg py-8 px-6 sm:py-6">
     <div class="flex items-center justify-between gap-20">
-      <div class="hidden lg:block relative shrink-0 aspect-3/4 max-w-[18rem] w-full bg-muted-foreground/20 rounded-xl">
+      <div class="hidden lg:block relative shrink-0 aspect-3/4 max-w-[18rem] w-full bg-muted-foreground/20 rounded-lg">
         <img loading="lazy"
           src="/placeholder.svg"
           fill
           alt=""
-          class="object-cover rounded-xl"
+          class="object-cover rounded-lg"
         />
 
         <div class="absolute top-1/4 right-0 translate-x-1/2 h-12 w-12 bg-primary rounded-full flex items-center justify-center">
@@ -109,7 +109,7 @@ const { testimonial } = defineProps<{
             </Avatar>
             <div>
               <p class="text-lg font-semibold">{{ testimonial.name }}</p>
-              <p class="text-sm text-gray-500">{{ testimonial.designation }}</p>
+              <p class="text-sm text-muted-foreground">{{ testimonial.designation }}</p>
             </div>
           </div>
           <div class="flex items-center gap-1">
@@ -131,7 +131,7 @@ const { testimonial } = defineProps<{
           </Avatar>
           <div>
             <p class="text-lg font-semibold">{{ testimonial.name }}</p>
-            <p class="text-sm text-gray-500">{{ testimonial.designation }}</p>
+            <p class="text-sm text-muted-foreground">{{ testimonial.designation }}</p>
           </div>
         </div>
       </div>

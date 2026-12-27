@@ -35,7 +35,7 @@ const tabs = [
   <Tabs class="w-full max-w-68" :default-value="tabs[0].value">
     <TabsList class="w-full justify-start gap-2 rounded-none border-b bg-background p-0">
       <TabsTrigger v-for="tab in tabs"
-        class="h-full -skew-x-12 rounded-none border border-transparent border-b-[3px] bg-background data-[state=active]:border-primary data-[state=active]:shadow-none"
+        class="h-full -skew-x-12 rounded-none border-0 border-b-2 border-transparent bg-background data-[state=active]:border-primary data-[state=active]:shadow-none dark:data-[state=active]:border-primary dark:data-[state=active]:bg-transparent"
         :key="tab.value"
         :value="tab.value"
       >
@@ -44,12 +44,12 @@ const tabs = [
     </TabsList>
 
     <TabsContent v-for="tab in tabs" :key="tab.value" :value="tab.value">
-      <div class="-ml-2 flex h-10 -skew-x-12 items-center justify-between gap-2 border pr-1.5 pl-3">
+      <div class="-ml-2 flex h-10 -skew-x-12 items-center justify-between gap-2 rounded-md border pr-1.5 pl-3">
         <code class="max-w-[33ch] overflow-hidden text-ellipsis whitespace-nowrap text-[13px]">
           {{ tab.content }}
         </code>
-        <Button
-          class="h-7 w-7 shrink-0 rounded-none"
+        <Button aria-label="Copy"
+          class="h-7 w-7 shrink-0"
           size="icon"
           variant="secondary"
         >

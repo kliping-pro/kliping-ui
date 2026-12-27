@@ -17,7 +17,7 @@ const dateRange = ref({
 <template>
   <RangeCalendar
     v-model="dateRange"
-    class="rounded-md border shadow-sm"
+    class="rounded-lg border shadow-xs"
     :number-of-months="2"
     disable-days-outside-current-view
   />

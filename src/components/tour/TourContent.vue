@@ -121,7 +121,7 @@ function clampAxis(value: number, length: number, viewport: number, scroll: numb
       ref="card"
       :aria-label="state.current.title"
       :class="cn(
-        'fade-in-0 zoom-in-95 z-50 w-80 max-w-[calc(100vw-2rem)] animate-in rounded-lg border bg-card p-4 text-card-foreground shadow-xl outline-none duration-200',
+        'fade-in-0 zoom-in-95 z-50 w-80 max-w-[calc(100vw-2rem)] animate-in rounded-lg border bg-card p-4 text-card-foreground shadow-md outline-none duration-200',
         placement.fixed
           ? 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'
           : 'absolute transition-[top,left] duration-300 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',

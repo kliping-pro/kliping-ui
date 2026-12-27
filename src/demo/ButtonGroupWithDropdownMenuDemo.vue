@@ -16,7 +16,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
           <ChevronDownIcon />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" class="[--radius:1rem]">
+      <DropdownMenuContent align="end">
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <VolumeOffIcon />

@@ -93,7 +93,7 @@ const codeClass = 'rounded bg-muted px-1 py-0.5 font-mono text-[0.8125rem] text-
           </TabsTrigger>
         </TabsList>
         <Select v-model="framework">
-          <SelectTrigger size="sm" class="rounded-lg" aria-label="Framework">
+          <SelectTrigger size="sm" aria-label="Framework">
             <SelectValue />
           </SelectTrigger>
           <SelectContent align="end" class="rounded-lg">
@@ -119,7 +119,7 @@ const codeClass = 'rounded bg-muted px-1 py-0.5 font-mono text-[0.8125rem] text-
             <Button
               variant="outline"
               size="sm"
-              class="w-fit rounded-lg"
+              class="w-fit"
               :disabled="!stylesheet"
               @click="copyCss.copy(stylesheet)"
             >
@@ -196,7 +196,7 @@ const codeClass = 'rounded bg-muted px-1 py-0.5 font-mono text-[0.8125rem] text-
             One prompt with your picks baked in. Copy it and paste it into your coding agent.
           </p>
           <TypesetCode :code="prompt" wrap class="max-h-96 overflow-y-auto" />
-          <Button variant="outline" size="sm" class="w-fit rounded-lg" @click="copyPrompt.copy(prompt)">
+          <Button variant="outline" size="sm" class="w-fit" @click="copyPrompt.copy(prompt)">
             <CheckIcon v-if="copyPrompt.copied.value" />
             <CopyIcon v-else />
             {{ copyPrompt.copied.value ? 'Copied' : 'Copy Prompt' }}
@@ -208,7 +208,7 @@ const codeClass = 'rounded bg-muted px-1 py-0.5 font-mono text-[0.8125rem] text-
     <a
       href="#docs"
       @click.prevent="scrollToDocs"
-      class="text-muted-foreground hover:text-foreground rounded-lg px-2 py-1 text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+      class="text-muted-foreground hover:text-foreground rounded-md px-2 py-1 text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
     >
       Read the docs
     </a>

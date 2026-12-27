@@ -65,9 +65,9 @@ const plans = [
       <div v-for="plan in plans"
         :key="plan.name"
         :class="cn(
-          'relative bg-accent/50 border p-7 rounded-xl lg:rounded-none lg:first:rounded-l-xl lg:last:rounded-r-xl',
+          'relative bg-accent/50 border p-7 rounded-lg lg:rounded-none lg:first:rounded-l-lg lg:last:rounded-r-lg',
           {
-            'bg-background border-[2px] border-primary py-12 rounded-xl!':
+            'bg-background border-2 border-primary py-12':
               plan.isPopular,
           }
         )"
@@ -83,14 +83,14 @@ const plans = [
         <Separator class="my-6" />
         <ul class="space-y-2">
           <li v-for="feature in plan.features" :key="feature" class="flex items-start gap-2">
-            <CircleCheck class="h-4 w-4 mt-1 text-green-600" />
+            <CircleCheck class="h-4 w-4 mt-1 text-success" />
             {{ feature }}
           </li>
         </ul>
         <Button
           :variant="plan.isPopular ? 'default' : 'outline'"
           size="lg"
-          class="w-full mt-6 rounded-full"
+          class="w-full mt-6 rounded-md"
         >
           {{ plan.buttonText }}
         </Button>

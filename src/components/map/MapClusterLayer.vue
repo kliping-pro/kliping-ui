@@ -26,9 +26,9 @@ const props = withDefaults(defineProps<{
 }>(), {
   clusterRadius: 50,
   clusterMaxZoom: 14,
-  clusterColors: () => ['#51bbd6', '#f1f075', '#f28cb1'],
+  clusterColors: () => ['#2f74b8', '#8a5bb0', '#8a5207'],
   clusterThresholds: () => [100, 750],
-  pointColor: '#3b82f6',
+  pointColor: '#2f74b8',
 })
 
 const emit = defineEmits<{

@@ -90,7 +90,7 @@ const sections = [
     <Card
       v-for="section in sections"
       :key="section.label"
-      :class="cn('w-full overflow-hidden rounded-3xl py-0', section.className)"
+      :class="cn('w-full overflow-hidden rounded-lg py-0', section.className)"
     >
       <SidebarProvider class="min-h-0">
         <Sidebar collapsible="none" class="w-full bg-transparent">

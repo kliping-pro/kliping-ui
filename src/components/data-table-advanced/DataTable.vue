@@ -46,7 +46,7 @@ const columnCount = computed(() => props.table.getAllLeafColumns().length)
 
 <template>
   <div
-    :class="cn('overflow-hidden rounded-md border', props.class)"
+    :class="cn('overflow-hidden rounded-lg border', props.class)"
     data-slot="data-table"
   >
     <Table>

@@ -33,3 +33,10 @@
 /variants/docs/credits /credits              301
 /charts/docs/credits  /credits               301
 /templates/docs/credits /credits             301
+
+# UI-9.4: kategori Featured dibubarkan — tiap block tinggal di satu kategori
+# (dashboard-01 → Dashboard). Kategori "lainnya" berganti slug Inggris "other".
+/blocks/featured      /blocks            301
+/blocks/featured/*    /blocks            301
+/blocks/lainnya       /blocks/other      301
+/blocks/lainnya/*     /blocks/other/:splat  301

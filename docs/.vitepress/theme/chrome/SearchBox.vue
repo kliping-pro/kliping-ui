@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { SearchIcon } from '@lucide/vue'
 import { useData } from 'vitepress'
-import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
+import { toast } from 'vue-sonner'
+import { klipingAdd } from '../../kliping-command.mjs'
+import { useSaved } from '../saved'
+import { docsItemOf } from './agent-prompt'
+import { resultPath, searchAction } from './search-actions'
+import { searchOpen } from './search-state'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 
@@ -19,8 +25,8 @@ const LocalSearchBox = defineAsyncComponent(
   () => import('vitepress/dist/client/theme-default/components/VPLocalSearchBox.vue'),
 )
 
-const { theme } = useData()
-const open = ref(false)
+const { theme, site } = useData()
+const open = searchOpen
 const mac = ref(false)
 
 const label = computed(() => theme.value.search?.options?.translations?.button?.buttonText ?? 'Search')
@@ -31,29 +37,111 @@ function onShortcut(e: KeyboardEvent) {
   // bersamaan saling merebut fokus tanpa henti dan membekukan tab.
   if (e.defaultPrevented)
     return
+  // Panel split (iframe `?pane=1`) tidak membuka pencarian sendiri.
+  if (document.documentElement.hasAttribute('data-pane'))
+    return
   const target = e.target as HTMLElement | null
   const isTyping = target?.isContentEditable
     || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName ?? '')
 
-  if ((e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) || (!isTyping && e.key === '/')) {
+  // `/` hanya tanpa pengubah: Alt+/ milik bantuan pintasan workspace (UI-7.8).
+  const plainSlash = e.key === '/' && !e.altKey && !e.ctrlKey && !e.metaKey
+  if ((e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) || (!isTyping && plainSlash)) {
     e.preventDefault()
     open.value = true
   }
 }
+
+/**
+ * Aksi di dalam dialog (UI-10.6): ⌘/Ctrl+S menyimpan hasil terpilih ke Saved,
+ * ⌘/Ctrl+C menyalin perintah pasangnya — hanya bila hasil itu halaman sebuah
+ * item registry. Enter (buka) tetap milik VitePress. Petunjuknya ditambahkan ke
+ * baris pintasan di kaki dialog.
+ */
+const saved = useSaved()
+
+function selectedItem() {
+  const href = document.querySelector<HTMLAnchorElement>('.VPLocalSearchBox a.result.selected')?.getAttribute('href')
+  return href ? docsItemOf(resultPath(href, site.value.base), saved.pageOf) : null
+}
+
+function onAction(e: KeyboardEvent) {
+  const input = document.querySelector<HTMLInputElement>('.VPLocalSearchBox input')
+  const selecting = !!input && document.activeElement === input && input.selectionStart !== input.selectionEnd
+  const action = searchAction(e, selecting || !!window.getSelection()?.toString())
+  if (!action)
+    return
+  const item = selectedItem()
+  if (!item) {
+    // Ctrl+S tidak boleh membuka dialog "simpan halaman" peramban di sini.
+    if (action === 'save') {
+      e.preventDefault()
+      toast('Only components, blocks, variants, charts and hooks can be saved')
+    }
+    return
+  }
+  e.preventDefault()
+  e.stopPropagation()
+  if (action === 'save') {
+    const wasSaved = saved.has(item.name)
+    saved.toggle(item.name)
+    toast.success(wasSaved ? `Removed “${item.name}” from Saved` : `Saved “${item.name}”`)
+  }
+  else {
+    const command = klipingAdd(item.name)
+    navigator.clipboard.writeText(command).then(
+      () => toast.success('Command copied', { description: command }),
+      () => toast('Could not copy to the clipboard'),
+    )
+  }
+}
+
+/** Petunjuk ⌘S / ⌘C di kaki dialog, setelah modal (dimuat malas) tergambar. */
+function addHints(tries = 20) {
+  const footer = document.querySelector('.VPLocalSearchBox .search-keyboard-shortcuts')
+  if (!footer)
+    return tries > 0 && setTimeout(() => addHints(tries - 1), 50)
+  if (footer.querySelector('[data-kliping-hint]'))
+    return
+  const mod = mac.value ? '⌘' : 'Ctrl'
+  for (const [keys, text] of [[`${mod} S`, 'save'], [`${mod} C`, 'copy']]) {
+    const span = document.createElement('span')
+    span.dataset.klipingHint = ''
+    const kbd = document.createElement('kbd')
+    kbd.textContent = keys
+    span.append(kbd, ` ${text}`)
+    footer.append(span)
+  }
+}
+
+watch(open, (isOpen) => {
+  if (typeof window === 'undefined')
+    return
+  if (isOpen) {
+    window.addEventListener('keydown', onAction, true)
+    addHints()
+  }
+  else {
+    window.removeEventListener('keydown', onAction, true)
+  }
+})
 
 onMounted(() => {
   mac.value = /Mac|iPhone|iPod|iPad/i.test(navigator.platform)
   window.addEventListener('keydown', onShortcut)
 })
 
-onUnmounted(() => window.removeEventListener('keydown', onShortcut))
+onUnmounted(() => {
+  window.removeEventListener('keydown', onShortcut)
+  window.removeEventListener('keydown', onAction, true)
+})
 </script>
 
 <template>
   <Button
     variant="outline"
     size="sm"
-    class="@container text-muted-foreground h-8 w-full min-w-0 shrink justify-start gap-2 rounded-lg px-2.5 font-normal shadow-none md:w-52 lg:w-56 xl:w-64"
+    class="@container text-muted-foreground h-8 w-full min-w-0 shrink justify-start gap-2 rounded-full px-2.5 font-normal shadow-none md:w-52 lg:w-56 xl:w-64"
     @click="open = true"
   >
     <SearchIcon class="size-4 shrink-0" />

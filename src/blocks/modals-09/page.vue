@@ -42,7 +42,7 @@ const isOpen = ref(false)
           <span class="sr-only">Close</span>
         </button>
         <DialogHeader>
-          <DialogTitle class="mb-2 text-xl">
+          <DialogTitle class="mb-2">
             Transfer Showroom Ownership
           </DialogTitle>
         </DialogHeader>
@@ -75,10 +75,10 @@ const isOpen = ref(false)
             <Input id="handle" placeholder="resort-collection-2026" />
           </div>
 
-          <Card class="border-yellow-500/50 bg-yellow-500/5">
+          <Card class="border-warning/50 bg-warning/5">
             <CardContent class="p-4">
               <div class="flex items-start gap-3">
-                <TriangleAlertIcon class="mt-0.5 h-5 w-5 shrink-0 text-yellow-600" />
+                <TriangleAlertIcon class="mt-0.5 h-5 w-5 shrink-0 text-warning" />
                 <p class="text-muted-foreground text-sm">
                   Transferring ownership will revoke your access to draft
                   sets, unpublished campaigns, and internal analytics.

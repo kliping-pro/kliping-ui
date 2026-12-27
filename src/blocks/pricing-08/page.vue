@@ -70,7 +70,7 @@ const pricingPlans: PricingPlan[] = [
       Choose a plan that fits your needs with no hidden costs
     </p>
 
-    <div class="mt-12 grid grid-cols-1 gap-y-8 shadow-xs/2 sm:grid-cols-2 md:mt-16 md:grid-cols-3">
+    <div class="mt-12 grid grid-cols-1 gap-y-8 shadow-xs sm:grid-cols-2 md:mt-16 md:grid-cols-3">
       <PlanCard v-for="plan in pricingPlans" :key="plan.name" :plan="plan" />
     </div>
   </section>

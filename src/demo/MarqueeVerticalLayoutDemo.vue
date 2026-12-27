@@ -16,7 +16,7 @@ const testimonials = [
       <MarqueeItem
         v-for="testimonial in testimonials"
         :key="testimonial.name"
-        class="flex w-full flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground shadow-sm"
+        class="flex w-full flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground shadow-xs"
       >
         <div class="flex items-center gap-3">
           <div class="flex size-10 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">

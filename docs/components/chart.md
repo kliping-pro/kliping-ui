@@ -84,19 +84,19 @@ Tambahkan warna-warna berikut ke file CSS Anda
 ```css
 @layer base {
   :root {
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
+    --chart-1: #161615;
+    --chart-2: #2f74b8;
+    --chart-3: #c98316;
+    --chart-4: #8a5bb0;
+    --chart-5: #2e8f6a;
   }
 
   .dark {
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
+    --chart-1: #f3f1ea;
+    --chart-2: #5b9ad8;
+    --chart-3: #c98a2b;
+    --chart-4: #a27fd0;
+    --chart-5: #3f9e78;
   }
 }
 ```
@@ -393,13 +393,13 @@ Definisikan warna Anda di file CSS
   ```css:line-numbers
   @layer base {
     :root {
-      --chart-1: oklch(0.646 0.222 41.116);
-      --chart-2: oklch(0.6 0.118 184.704);
+      --chart-1: #161615;
+      --chart-2: #2f74b8;
     }
 
     .dark {
-      --chart-1: oklch(0.488 0.243 264.376);
-      --chart-2: oklch(0.696 0.17 162.48);
+      --chart-1: #f3f1ea;
+      --chart-2: #5b9ad8;
     }
   }
   ```
@@ -434,7 +434,7 @@ Warna juga bisa Anda definisikan langsung di config grafik, dengan format warna 
 const chartConfig = {
   desktop: {
     label: 'Desktop',
-    color: '#2563eb',
+    color: 'var(--chart-1)',
   },
 } satisfies ChartConfig
 ```
@@ -570,11 +570,11 @@ const chartData = [
 const chartConfig = {
   chrome: {
     label: 'Chrome',
-    color: 'hsl(var(--chart-1))',
+    color: 'var(--chart-1)',
   },
   safari: {
     label: 'Safari',
-    color: 'hsl(var(--chart-2))',
+    color: 'var(--chart-2)',
   },
 } satisfies ChartConfig
 ```

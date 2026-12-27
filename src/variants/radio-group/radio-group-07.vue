@@ -27,7 +27,7 @@ const options = [
     :default-value="options[0].value"
   >
     <RadioGroupItem v-for="option in options"
-      class="rounded-lg px-3 py-1 ring-[1px] ring-border data-[state=checked]:ring-2 data-[state=checked]:ring-blue-500"
+      class="rounded-lg px-3 py-1 ring-[1px] ring-border data-[state=checked]:ring-2 data-[state=checked]:ring-primary"
       :key="option.value"
       :value="option.value"
     >

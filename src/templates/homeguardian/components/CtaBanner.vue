@@ -27,8 +27,8 @@ import { Button } from '@/components/ui/button'
       class="absolute inset-0 -top-4 -left-px z-0"
       :style="{
         backgroundImage: `
-      linear-gradient(to right, oklch(from var(--foreground) l c h / 0.1) 1px, transparent 1px),
-      linear-gradient(to bottom, oklch(from var(--foreground) l c h / 0.1) 1px, transparent 1px)
+      linear-gradient(to right, color-mix(in srgb, var(--foreground) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 10%, transparent) 1px, transparent 1px)
     `,
         backgroundSize: '20px 20px',
         backgroundPosition: '0 0, 0 0',

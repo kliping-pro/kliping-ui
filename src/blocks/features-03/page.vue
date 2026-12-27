@@ -17,9 +17,9 @@ import { Button } from '@/components/ui/button'
     </h2>
     <div class="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-5 lg:grid-cols-3">
       <!-- Card 1 -->
-      <div class="col-span-1 rounded-xl bg-muted p-6 md:col-span-2 lg:col-span-1">
+      <div class="col-span-1 rounded-lg bg-muted p-6 md:col-span-2 lg:col-span-1">
         <!-- Media 1 Mobile -->
-        <div class="mb-6 aspect-video w-full rounded-xl bg-background md:hidden" />
+        <div class="mb-6 aspect-video w-full rounded-lg bg-background md:hidden" />
 
         <span class="font-medium text-xl tracking-[-0.01em]">
           Plan Smarter
@@ -50,15 +50,15 @@ import { Button } from '@/components/ui/button'
         </Button>
       </div>
       <!-- Media 1 Desktop -->
-      <div class="col-span-1 hidden rounded-xl bg-muted md:col-span-3 md:block lg:col-span-2" />
+      <div class="col-span-1 hidden rounded-lg bg-muted md:col-span-3 md:block lg:col-span-2" />
 
       <!-- Media 2 Desktop -->
-      <div class="col-span-1 hidden rounded-xl bg-muted md:col-span-3 md:block lg:col-span-2" />
+      <div class="col-span-1 hidden rounded-lg bg-muted md:col-span-3 md:block lg:col-span-2" />
 
       <!-- Card 2 -->
-      <div class="col-span-1 rounded-xl bg-muted p-6 md:col-span-2 lg:col-span-1">
+      <div class="col-span-1 rounded-lg bg-muted p-6 md:col-span-2 lg:col-span-1">
         <!-- Media 2 Mobile -->
-        <div class="mb-6 aspect-video w-full rounded-xl bg-background md:hidden" />
+        <div class="mb-6 aspect-video w-full rounded-lg bg-background md:hidden" />
 
         <span class="font-medium text-xl tracking-[-0.01em]">
           Plan Smarter

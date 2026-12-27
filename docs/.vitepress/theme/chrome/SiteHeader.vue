@@ -6,11 +6,18 @@ import MainNav from './MainNav.vue'
 import MobileNav from './MobileNav.vue'
 import ModeSwitcher from './ModeSwitcher.vue'
 import SearchBox from './SearchBox.vue'
-import SetupButton from './SetupButton.vue'
+import SavedButton from './SavedButton.vue'
+
+/**
+ * `workspace` (7.10): halaman docs = mode Workspace — tanpa deretan nav situs (fokus
+ * seperti Explore); nav penuh hanya di beranda dan halaman katalog, dibuka lewat tab
+ * Home di bilah tab. Menu HP (☰) tetap: di HP tidak ada bilah tab.
+ */
+defineProps<{ workspace?: boolean }>()
 </script>
 
 <template>
-  <header class="bg-background sticky top-0 z-50 w-full">
+  <header data-pane-hide class="bg-background sticky top-0 z-50 w-full">
     <!-- Latar header selebar layar, isinya di dalam kontainer situs — sama
          dengan panel mega menu di bawahnya. -->
     <div class="container">
@@ -31,7 +38,7 @@ import SetupButton from './SetupButton.vue'
           <span class="font-semibold text-[1.0625rem] tracking-tight">kliping.pro</span>
         </a>
 
-        <MainNav class="ml-4 hidden lg:flex" />
+        <MainNav v-if="!workspace" class="ml-4 hidden lg:flex" />
 
         <!-- Deret nav tidak bisa menyusut. Kalau ruangnya kurang — lg di
              sekitar 1024px, atau fon sistem yang lebih lebar — kotak cari yang
@@ -40,7 +47,7 @@ import SetupButton from './SetupButton.vue'
           <div class="hidden min-w-0 flex-1 justify-end md:flex">
             <SearchBox />
           </div>
-          <SetupButton />
+          <SavedButton />
           <Separator orientation="vertical" class="ml-2 hidden lg:block" />
           <GitHubLink />
           <Separator orientation="vertical" />

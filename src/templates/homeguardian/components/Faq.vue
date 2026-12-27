@@ -102,8 +102,8 @@ const faqs: FrequentlyAskedQuestion[] = [
             class="absolute inset-0 -ms-px -mt-0.5 z-0"
             :style="{
               backgroundImage: `
-    linear-gradient(to right, oklch(from var(--card-foreground) l c h / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(from var(--card-foreground) l c h / 0.07) 1px, transparent 1px)
+    linear-gradient(to right, color-mix(in srgb, var(--card-foreground) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--card-foreground) 7%, transparent) 1px, transparent 1px)
   `,
               backgroundSize: '20px 20px',
               backgroundPosition: '0 0, 0 0',

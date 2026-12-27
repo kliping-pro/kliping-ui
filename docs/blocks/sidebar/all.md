@@ -38,4 +38,6 @@ layout: "page"
 
 <BlockViewer name="sidebar-16" />
 
+<BlockViewer name="sidebar-demo" />
+
 </BlockPage>

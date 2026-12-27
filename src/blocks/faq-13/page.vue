@@ -69,8 +69,7 @@ const faqs = [
     <div class="mt-8 grid grid-cols-1 gap-1 rounded-lg border border-border/75 bg-muted p-0.75 md:grid-cols-2">
       <div v-for="(faq, index) in faqs"
         :class="cn(
-          'relative overflow-hidden border border-border/90 bg-background text-start',
-          'first:rounded-t-md last:rounded-b-md md:nth-[2]:rounded-tr-md md:nth-last-[2]:rounded-bl-md md:last:rounded-bl-none md:first:rounded-tr-none'
+          'relative overflow-hidden rounded-md border border-border/90 bg-background text-start'
         )"
         :key="index"
       >

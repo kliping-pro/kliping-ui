@@ -20,7 +20,7 @@ const { width, height } = useElementSize(box)
 
     <div
       ref="box"
-      class="flex h-32 min-h-16 w-full min-w-32 max-w-full resize items-center justify-center self-center overflow-hidden rounded-lg border border-dashed bg-muted/40 p-4 text-center text-muted-foreground text-sm transition-colors hover:border-primary hover:bg-primary/5"
+      class="flex h-32 min-h-16 w-full min-w-32 max-w-full resize items-center justify-center self-center overflow-hidden rounded-lg border border-dashed bg-muted/40 p-4 text-center text-muted-foreground text-sm transition-colors hover:border-primary hover:bg-accent"
     >
       <span class="inline-flex items-center gap-1.5">
         <MoveDiagonal2Icon class="size-4 shrink-0" />

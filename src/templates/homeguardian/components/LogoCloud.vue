@@ -26,10 +26,10 @@ const logos = [
 </script>
 
 <template>
-  <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-1 bg-primary/5 rounded-lg border border-dashed p-1">
+  <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-1 bg-muted rounded-lg border border-dashed p-1">
     <div v-for="(Logo, index) in logos"
       :key="index"
-      class="bg-background h-24 border rounded-md border-dashed flex items-center justify-center px-6"
+      class="bg-background h-24 border rounded-lg border-dashed flex items-center justify-center px-6"
     >
       <Logo class="aspect-video h-18 grayscale-100 text-foreground/70" />
     </div>

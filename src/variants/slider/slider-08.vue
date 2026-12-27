@@ -20,7 +20,7 @@ const formatDuration = (duration: number) => {
 
 <template>
   <div class="w-full max-w-sm">
-    <Slider
+    <Slider aria-label="Volume"
       v-model="playbackTime"
       :max="duration"
       :step="1"

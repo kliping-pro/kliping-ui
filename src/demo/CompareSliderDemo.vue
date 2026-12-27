@@ -6,10 +6,10 @@ import { CompareSlider, CompareSliderAfter, CompareSliderBefore, CompareSliderHa
   <div class="flex w-full max-w-lg flex-col gap-3">
     <CompareSlider class="aspect-video overflow-hidden rounded-lg border">
       <CompareSliderBefore label="Before">
-        <div class="size-full bg-gradient-to-br from-slate-700 to-slate-900" />
+        <div class="size-full bg-muted" />
       </CompareSliderBefore>
       <CompareSliderAfter label="After">
-        <div class="size-full bg-gradient-to-br from-sky-400 to-emerald-400" />
+        <div class="size-full bg-chart-2" />
       </CompareSliderAfter>
       <CompareSliderHandle />
     </CompareSlider>

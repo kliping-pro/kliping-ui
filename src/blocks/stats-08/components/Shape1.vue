@@ -30,19 +30,19 @@
       </mask>
       <g mask="url(#cs_mask_1_triangle-14)">
         <path d="M200 0H0v200h200V0z" fill="#fff" />
-        <path d="M200 0H0v200h200V0z" fill="#FF6C02" fill-opacity="0.13" />
+        <path d="M200 0H0v200h200V0z" fill="var(--chart-3)" fill-opacity="0.13" />
         <g filter="url(#filter0_f_748_4873)">
           <ellipse
             cx="30.742"
             cy="171.544"
-            fill="#FFC700"
+            fill="var(--chart-3)"
             rx="79.5"
             ry="64.116"
             transform="rotate(-33.875 30.742 171.544)"
           />
-          <ellipse cx="37" cy="55" fill="#07FFE1" rx="60" ry="45" />
-          <path d="M232-15H121v121h111V-15z" fill="#06F" />
-          <path d="M234 121H100v121h134V121z" fill="#FF37BB" />
+          <ellipse cx="37" cy="55" fill="var(--chart-2)" rx="60" ry="45" />
+          <path d="M232-15H121v121h111V-15z" fill="var(--chart-2)" />
+          <path d="M234 121H100v121h134V121z" fill="var(--chart-4)" />
         </g>
       </g>
     </g>

@@ -51,7 +51,7 @@ const items = [
         <div class="absolute top-0 bottom-3 left-3 w-px border-l border-dashed" />
 
         {{ content }}
-        <div class="mt-4 aspect-18/9 w-full rounded-xl bg-muted" />
+        <div class="mt-4 aspect-18/9 w-full rounded-lg bg-muted" />
       </AccordionContent>
     </AccordionItem>
   </Accordion>

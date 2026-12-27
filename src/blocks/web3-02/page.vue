@@ -33,7 +33,7 @@ const DATA = [
 
 <template>
   <section class="container mx-auto py-16">
-    <Card class="border shadow-sm">
+    <Card class="border shadow-xs">
       <CardHeader class="flex flex-row flex-wrap items-start justify-between gap-6 p-6">
         <div>
           <Avatar class="h-10 w-10">
@@ -47,7 +47,7 @@ const DATA = [
             Emma
             <Badge
               variant="outline"
-              class="border-blue-500 text-blue-500"
+              class="border-info text-info"
             >
               ✓
             </Badge>
@@ -65,7 +65,7 @@ const DATA = [
         </div>
       </CardHeader>
       <CardContent class="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3">
-        <Card v-for="({ img, name, tokenId, price }, key) in DATA" :key="key" class="py-4">
+        <Card v-for="({ img, name, tokenId, price }, key) in DATA" :key="key" class="shadow-none py-4">
           <CardHeader class="relative gap-0 px-4">
             <img
               :src="img"
@@ -75,7 +75,7 @@ const DATA = [
             <div class="absolute top-6 right-6 flex items-center gap-2">
               <Badge
                 variant="secondary"
-                class="border-white/50 bg-white/70 text-black backdrop-blur"
+                class="bg-background/80 text-foreground backdrop-blur"
               >
                 Auction ends in 23h:03m:33s
               </Badge>
@@ -83,7 +83,7 @@ const DATA = [
                 aria-label="Add to favorites"
                 size="icon"
                 variant="secondary"
-                class="h-7 w-7 bg-white text-black hover:bg-white"
+                class="h-7 w-7 bg-background text-foreground hover:bg-background"
               >
                 <HeartIcon class="h-3.5 w-3.5" />
               </Button>

@@ -8,13 +8,13 @@ import { Button } from '@/components/ui/button'
   <div class="flex flex-col gap-6">
     <div class="flex items-center gap-8">
       <Hitbox debug radius="full" size="lg">
-        <Button class="size-6 rounded-full p-0" size="icon" variant="outline" aria-label="Close">
+        <Button class="size-7 rounded-md p-0" size="icon" variant="outline" aria-label="Close">
           <X class="size-3" />
         </Button>
       </Hitbox>
 
       <Hitbox radius="full" size="lg">
-        <Button class="size-6 rounded-full p-0" size="icon" variant="outline" aria-label="Close">
+        <Button class="size-7 rounded-md p-0" size="icon" variant="outline" aria-label="Close">
           <X class="size-3" />
         </Button>
       </Hitbox>

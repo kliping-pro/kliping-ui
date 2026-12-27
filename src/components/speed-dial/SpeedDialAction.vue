@@ -25,7 +25,7 @@ function select() {
 <template>
   <Button
     :aria-labelledby="item.labelId"
-    :class="cn('size-11 shrink-0 rounded-full bg-accent shadow-md', props.class)"
+    :class="cn('size-10 shrink-0 rounded-md bg-accent shadow-xs', props.class)"
     data-slot="speed-dial-action"
     role="menuitem"
     size="icon"

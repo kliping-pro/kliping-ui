@@ -21,7 +21,7 @@ const progress = ref([13])
       :stroke-width="10"
       :value="progress[0]"
     />
-    <Slider
+    <Slider aria-label="Value"
       class="mt-6"
       v-model="progress"
       :max="100"

@@ -55,7 +55,7 @@ function onFileChange(event: Event) {
         </button>
         <img
           alt=""
-          class="h-full w-full rounded-md border border-border object-cover"
+          class="h-full w-full rounded-lg border border-border object-cover"
           loading="lazy"
           :src="profilePhoto"
         >
@@ -64,7 +64,7 @@ function onFileChange(event: Event) {
         v-else
         ref="dropZone"
         :class="cn(
-          'flex aspect-square cursor-pointer items-center justify-center rounded-md border border-dashed focus:border-primary focus:outline-hidden',
+          'flex aspect-square cursor-pointer items-center justify-center rounded-lg border border-dashed focus:border-primary focus:outline-hidden',
           isOverDropZone && 'border-primary bg-secondary',
         )"
         @click="fileInput?.click()"

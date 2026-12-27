@@ -23,7 +23,7 @@ import { Particles } from '@/components/ui/particles'
 
 <template>
   <div class="relative h-72 overflow-hidden">
-    <Particles class="absolute inset-0" color="#71717a" :quantity="120" />
+    <Particles class="absolute inset-0" :quantity="120" />
   </div>
 </template>
 ```

@@ -23,9 +23,9 @@ const now = new Date('2026-08-19T09:00:00Z')
     <div class="flex flex-col gap-2">
       <span class="text-sm text-muted-foreground">Custom styling</span>
       <div class="flex items-center gap-4">
-        <RelativeTimeCard :date="now" class="text-blue-700 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300" />
-        <RelativeTimeCard :date="now" class="font-semibold text-green-700 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300" />
-        <RelativeTimeCard :date="now" class="italic text-purple-700 hover:text-purple-900 dark:text-purple-400 dark:hover:text-purple-300" />
+        <RelativeTimeCard :date="now" class="text-info hover:text-info" />
+        <RelativeTimeCard :date="now" class="font-semibold text-success hover:text-success" />
+        <RelativeTimeCard :date="now" class="italic text-chart-4 hover:text-chart-4" />
       </div>
     </div>
 

@@ -47,7 +47,7 @@ const plusPoints = [
     <div class="mt-12 flex flex-wrap gap-4 justify-center">
       <div v-for="plusPoint in plusPoints"
         :key="plusPoint.title"
-        class="relative overflow-hidden border rounded-lg px-6 py-10 w-full sm:max-w-xs flex flex-col items-center gap-2 bg-gradient-to-b from-primary/3"
+        class="relative overflow-hidden border rounded-lg px-6 py-10 w-full sm:max-w-xs flex flex-col items-center gap-2 bg-card"
       >
         <BackgroundPattern />
 

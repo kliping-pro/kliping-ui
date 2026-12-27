@@ -33,13 +33,13 @@ const priority = ref("highest")
           <ChevronsUp class="mr-2 h-4 w-4 text-destructive" /> Highest
         </DropdownMenuRadioItem>
         <DropdownMenuRadioItem value="high">
-          <ChevronUp class="mr-2 h-4 w-4 text-orange-500" /> High
+          <ChevronUp class="mr-2 h-4 w-4 text-warning" /> High
         </DropdownMenuRadioItem>
         <DropdownMenuRadioItem value="medium">
-          <Equal class="mr-2 h-4 w-4 text-yellow-500" /> Medium
+          <Equal class="mr-2 h-4 w-4 text-warning" /> Medium
         </DropdownMenuRadioItem>
         <DropdownMenuRadioItem value="low">
-          <ChevronDown class="mr-2 h-4 w-4 text-green-600" /> Low
+          <ChevronDown class="mr-2 h-4 w-4 text-success" /> Low
         </DropdownMenuRadioItem>
       </DropdownMenuRadioGroup>
     </DropdownMenuContent>

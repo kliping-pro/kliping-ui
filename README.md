@@ -4,6 +4,42 @@
 
 Vite + Vue 3 + TypeScript + Tailwind v4. Tanpa Nuxt, tanpa server, tanpa database.
 
+Kliping berdiri di atas karya sumber terbuka — terutama
+[shadcn-vue](https://github.com/unovue/shadcn-vue) (turunan
+[shadcn/ui](https://ui.shadcn.com)) — dan menambahkan registry yang lebih luas,
+dokumentasi Bahasa Indonesia, CLI dengan `create`, Builder, dan server MCP untuk agen
+AI. Asal setiap bagian dicatat di [Asal-usul & kredit](#asal-usul--kredit) dan di
+halaman [/credits](https://kliping.pro/credits).
+
+## Pakai di project Anda
+
+```bash
+npx kliping@latest init            # siapkan project Vite + Vue yang sudah ada
+npx kliping@latest add button      # pasang item dari registry @kliping
+npx kliping@latest create my-app hero-01 pricing-01   # project baru, halaman pertama sudah berisi block
+```
+
+Panduan lengkap: [kliping.pro/cli](https://kliping.pro/cli).
+
+## Untuk agen AI — server MCP & `llms.txt`
+
+Server MCP ikut di dalam CLI. Gratis, tanpa akun dan tanpa kunci API: berjalan di
+komputer Anda dan hanya membaca berkas statis di `https://kliping.pro/r`.
+
+```bash
+npx kliping@latest mcp init --client claude    # juga: cursor, vscode, codex, opencode
+```
+
+Tool yang tersedia untuk agen: `list_items_in_registries`, `search_items_in_registries`,
+`view_items_in_registries`, `get_item_examples_from_registries`,
+`get_add_command_for_items`, `get_audit_checklist`, `get_project_registries`.
+Contoh permintaan: *"Carikan form login dari registry Kliping lalu pasang"*.
+
+Panduan per editor: [kliping.pro/mcp](https://kliping.pro/mcp). Ringkasan seluruh
+registry untuk model AI: [kliping.pro/llms.txt](https://kliping.pro/llms.txt).
+Server MCP-nya turunan server MCP CLI shadcn-vue (MIT), dengan registry `@kliping`
+tertanam.
+
 ## Isinya
 
 Tabel di bawah dihitung dari isi folder yang sesungguhnya oleh
@@ -15,14 +51,14 @@ membandingkannya dengan isi repo dan berhenti kalau berbeda.
 | | Jumlah |
 |---|---|
 | Komponen primitif (`src/components/ui/`) | 71 |
-| Block siap pakai (`src/blocks/`) | 379 |
-| Varian komponen (`src/variants/`) | 308 |
+| Block siap pakai (`src/blocks/`) | 383 |
+| Varian komponen (`src/variants/`) | 312 |
 | Template halaman utuh (`src/templates/`) | 4 |
 | Komponen berkategori (`src/components/`) | 60 |
 | Composable (`src/composables/`) | 37 |
 | Grafik (`src/charts/`) | 23 |
-| Contoh untuk dokumentasi (`src/demo/`) | 561 |
-| Halaman dokumentasi (`docs/`) | 2670 |
+| Contoh untuk dokumentasi (`src/demo/`) | 562 |
+| Halaman dokumentasi (`docs/`) | 2851 |
 
 <!-- angka:selesai -->
 
@@ -159,28 +195,31 @@ dalam layer berapa pun spesifisitasnya — selama utility ada di layer `utilitie
 reset VitePress untuk `h1`..`h6` menimpanya dan judul beranda keluar seukuran
 teks biasa.
 
-## Asal komponen
+## Asal-usul & kredit
 
-Komponen di `src/components/ui/`, `src/blocks/`, `src/charts/`, dan `src/demo/`
-diangkut dari [shadcn-vue](https://github.com/unovue/shadcn-vue) v2.8.2, lalu path
-impornya disesuaikan dengan struktur `src/` di sini. Isinya tidak ditulis ulang.
+Mencantumkan turunan itu bagian dari kualitas, bukan aib. Ringkasnya:
 
-Beberapa berkas perlu satu baris tambahan karena mengandalkan auto-import Nuxt di
-repo asalnya — semuanya sudah diberi impor eksplisit di tempatnya:
+| Bagian | Asal | Lisensi |
+|---|---|---|
+| Komponen primitif, sebagian block, chart, demo | diangkut dari [shadcn-vue](https://github.com/unovue/shadcn-vue) v2.8.2 (turunan [shadcn/ui](https://ui.shadcn.com)) | MIT |
+| CLI `kliping` dan server MCP-nya | fork CLI shadcn-vue — lihat [`packages/cli/LICENSE`](./packages/cli/LICENSE) | MIT |
+| Block & varian lain, komponen berperilaku, efek animasi, AI chat, composable, template | Shadcn UI Blocks, Creative Tim, Dice UI, Magic UI, assistant-ui, shadcn-hooks, dan lainnya — tabel lengkap di [/credits](https://kliping.pro/credits) | MIT (template tanpa lisensi ditandai) |
+| Gambar contoh (avatar, foto, produk, logo) | dibuat Kliping (SVG, `npm run generate:samples`) | MIT |
 
-- `src/blocks/dashboard-01/components/ChartAreaInteractive.vue` — `ref`, `computed`
-- `src/blocks/dashboard-01/components/DataTable.vue` — `h`, `ref`
-- `src/charts/ChartAreaInteractive.vue` — `ref`, `computed`
-- `src/charts/ChartBarInteractive.vue` — `ref`, `computed`
-- `src/charts/ChartLineInteractive.vue` — `ref`, `computed`
-- `src/blocks/sidebar-12/components/AppSidebar.vue` — `Plus`
-- `src/blocks/sidebar-15/components/SidebarRight.vue` — `Plus`
-- `src/components/ui/attachment/AttachmentTrigger.vue` — `Primitive` dari reka-ui
-- 10 demo MessageScroller — `MessageAnimated`, yang di repo asalnya tinggal di
-  folder auto-import Nuxt dan bukan di folder demo
+Yang dibangun Kliping sendiri di atasnya: dokumentasi Bahasa Indonesia (dengan
+Usage, API Reference, Keyboard Interactions, Requirements, dan Changelog per item yang
+disusun dari kode), Builder, Typeset, Colors, perintah `kliping create`, registry
+`@kliping` yang tertanam di CLI, `llms.txt`, serta pagar mutu (uji, aksesibilitas,
+regresi visual, uji lintas OS).
 
-Dokumentasinya sudah diterjemahkan ke Bahasa Indonesia dan sintaks Nuxt Content-nya
-dikonversi ke VitePress (skrip konversinya ada di riwayat git).
+Sejak diangkut, sebagian item sudah diubah — perbaikan bug, aksesibilitas, impor
+eksplisit pengganti auto-import Nuxt, dan gambar contoh milik sendiri pengganti host
+luar. Setiap perubahan per item dicatat di `src/registry/changes.json` dan tampil di
+bagian **Changelog** halaman item; asal langsung setiap item tampil di bagian
+**Credits**-nya.
+
+Dokumentasi asal shadcn-vue diterjemahkan ke Bahasa Indonesia dan sintaks Nuxt
+Content-nya dikonversi ke VitePress.
 
 ## Lisensi
 

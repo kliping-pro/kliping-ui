@@ -20,7 +20,7 @@ import {
 
 <template>
   <ContextMenu>
-    <ContextMenuTrigger class="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+    <ContextMenuTrigger class="flex h-[150px] w-[300px] items-center justify-center rounded-lg border border-dashed text-sm">
       Right click here
     </ContextMenuTrigger>
     <ContextMenuContent class="w-52">

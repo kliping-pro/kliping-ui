@@ -75,7 +75,9 @@ const TEXT = {
     unovis: v => `Dibangun dengan Unovis: ${v}. Opsi tiap komponennya ada di [dokumentasi Unovis](https://unovis.dev/docs).`,
     reqIntro: 'Semua dipasang otomatis oleh `kliping add`; tabel ini untuk Anda yang memasang manual atau memeriksa project.\n',
     project: '| Project | Vue 3.5+, Tailwind CSS v4, alias `@` — disiapkan `kliping init` |',
-    familyBlocks: c => `Block lain di kategori **${c}** — bentuk *section*-nya sama, jadi bisa saling ditukar di halaman Anda (atau di [Builder](/builder)):`,
+    familyBlocks: c => `Block lain di kategori **${c}** — bentuk *section*-nya sama, jadi bisa saling ditukar di halaman Anda (atau di [Template Builder](/builder)):`,
+    relatedCategories: 'Kategori yang sering dipakai bersamanya:',
+    relatedComponents: 'Komponen dasarnya:',
     familyVariants: c => `Variant lain dari **${c}** — pilih gaya lain tanpa mengubah cara pakainya:`,
   },
   en: {
@@ -107,6 +109,8 @@ const TEXT = {
     reqIntro: '',
     project: '| Project | Vue 3.5+, Tailwind CSS v4, `@` alias — set up by `kliping init` |',
     familyBlocks: c => `Other blocks in the **${c}** category — the same kind of section, so they can be swapped on your page:`,
+    relatedCategories: 'Categories often used with it:',
+    relatedComponents: 'Underlying components:',
     familyVariants: c => `Other variants of **${c}** — a different style, used the same way:`,
   },
 }
@@ -352,6 +356,42 @@ function family(module, name, siblings, intro, local) {
   return ['## In this family\n', `${intro}\n`, `${others.map(n => `[${code(n)}](${href(n)})`).join(' · ')}\n`]
 }
 
+/**
+ * "Related" (UI-10.8): kategori lain yang sering dipakai bersama kategori block
+ * ini, dan komponen dasarnya — dari `src/registry/related.json` (tulis tangan).
+ * Situs menautkan halaman kategori dan docs komponen; versi agen menautkan
+ * halaman kategori di kliping.pro dan berkas llms komponennya.
+ */
+const blockGallery = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/registry/block-gallery.json'), 'utf8'))
+const relatedMap = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/registry/related.json'), 'utf8')).blocks
+{
+  const slugs = new Set(blockGallery.map(g => g.slug))
+  for (const [key, v] of Object.entries(relatedMap)) {
+    for (const slug of [key, ...v.categories]) {
+      if (!slugs.has(slug))
+        throw new Error(`related.json: unknown block category "${slug}"`)
+    }
+    for (const c of v.components) {
+      if (!fs.existsSync(path.join(ROOT, 'docs/components', `${c}.md`)))
+        throw new Error(`related.json: "${c}" has no page in docs/components`)
+    }
+  }
+}
+function related(name, t, local) {
+  const gallery = blockGallery.find(g => g.items.includes(name))
+  const rel = gallery && relatedMap[gallery.slug]
+  if (!rel)
+    return []
+  const site = local ? '' : 'https://kliping.pro'
+  const nameOf = slug => blockGallery.find(g => g.slug === slug).name
+  const out = ['## Related\n']
+  if (rel.categories.length)
+    out.push(`${t.relatedCategories} ${rel.categories.map(c => `[${nameOf(c)}](${site}/blocks/${c})`).join(' · ')}\n`)
+  if (rel.components.length)
+    out.push(`${t.relatedComponents} ${rel.components.map(c => `[${code(c)}](${local ? `/components/${c}` : `${site}/llms/components/${c}.md`})`).join(' · ')}\n`)
+  return out
+}
+
 function renderBlock(name, a, item, t, local) {
   const site = local ? '' : 'https://kliping.pro'
   const content = contentNotes(t, a)
@@ -365,6 +405,7 @@ function renderBlock(name, a, item, t, local) {
     ...(content.length ? content : [`${t.inline}\n`]),
     ...requirements(t, item, site),
     ...family('blocks', name, blockFamilies.get(item?.categories?.[1]) ?? [], t.familyBlocks(titleCase(item?.categories?.[1] ?? '')), local),
+    ...related(name, t, local),
     ...changeLines(name, local ? 'id' : 'en'),
     ...creditLines('block', name, local ? 'id' : 'en', site),
   ]

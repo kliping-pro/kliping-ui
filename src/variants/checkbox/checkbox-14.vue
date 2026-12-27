@@ -47,7 +47,7 @@ const countries = [
             </span>
             <Checkbox
               class="bg-background"
-              :default-checked="index < 3"
+              :default-value="index < 3"
               :id="country.value"
               :value="country.value"
             />

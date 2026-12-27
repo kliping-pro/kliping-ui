@@ -16,7 +16,7 @@ const Grandchild = defineComponent({
     return () => h('div', {
       class: [
         'flex items-center justify-between gap-3 rounded-md border px-3 py-2 transition-colors',
-        theme?.value ? 'border-primary bg-primary/5' : 'bg-background',
+        theme?.value ? 'border-primary bg-muted' : 'bg-background',
       ],
     }, [
       h('span', { class: 'text-muted-foreground text-xs' }, 'Grandchild'),

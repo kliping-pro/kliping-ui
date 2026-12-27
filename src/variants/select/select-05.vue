@@ -20,7 +20,7 @@ import {
     <div class="w-28">
       <Label class="mb-2 block">Rectangular</Label>
       <Select defaultValue="apple">
-        <SelectTrigger class="rounded-none">
+        <SelectTrigger aria-label="Rectangular" class="rounded-none">
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>
@@ -38,7 +38,7 @@ import {
     <div class="w-28">
       <Label class="mb-2 block">Circular</Label>
       <Select defaultValue="apple">
-        <SelectTrigger class="rounded-full">
+        <SelectTrigger aria-label="Circular" class="rounded-full">
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>

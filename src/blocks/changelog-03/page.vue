@@ -90,7 +90,7 @@ const formatDate = (date: Date) => {
 
     <div class="mt-10 flex flex-col gap-6">
       <div v-for="changelog in changelogs"
-        class="rounded-xl bg-muted px-6 py-8 sm:px-8"
+        class="rounded-lg bg-muted px-6 py-8 sm:px-8"
         :key="changelog.version"
       >
         <div>

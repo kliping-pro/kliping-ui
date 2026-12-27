@@ -7,7 +7,7 @@ import Slider from '@/variants/slider/components/Slider.vue'
 </script>
 
 <template>
-  <Slider
+  <Slider aria-label="Volume"
     class="mx-auto h-40 w-fit"
     :default-value="[50]"
     :max="100"

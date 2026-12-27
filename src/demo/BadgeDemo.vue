@@ -20,7 +20,7 @@ import { Badge } from '@/components/ui/badge'
     <div class="flex w-full flex-wrap gap-2">
       <Badge
         variant="secondary"
-        class="bg-blue-500 text-white dark:bg-blue-600"
+        class="bg-info text-info-foreground"
       >
         <BadgeCheckIcon />
         Verified

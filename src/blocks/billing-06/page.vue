@@ -84,7 +84,7 @@ const STATUS = {
   paid: {
     label: "Paid",
     icon: CircleCheckIcon,
-    class: "border-transparent bg-primary/10 text-primary",
+    class: "border-transparent bg-muted text-primary",
   },
   open: {
     label: "Open",
@@ -94,7 +94,7 @@ const STATUS = {
   overdue: {
     label: "Overdue",
     icon: CircleAlertIcon,
-    class: "border-transparent bg-destructive/10 text-red-700 dark:text-destructive",
+    class: "border-transparent bg-destructive/10 text-destructive dark:text-destructive",
   },
 } satisfies Record<Status, { label: string, icon: unknown, class: string }>
 

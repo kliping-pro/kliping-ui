@@ -187,8 +187,8 @@ const props = defineProps<{
                 variant="secondary"
                 :class="
                   product.status === 'Low Stock'
-                    ? 'border-orange-500 bg-transparent text-orange-700 dark:border-orange-500 dark:bg-transparent dark:text-orange-500'
-                    : 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100'
+                    ? 'border-warning bg-transparent text-warning dark:bg-transparent'
+                    : 'bg-success/10 text-success'
                 "
               >
                 {{ product.status }}
@@ -204,7 +204,7 @@ const props = defineProps<{
             <TableCell>
               <DropdownMenu>
                 <DropdownMenuTrigger as-child>
-                  <Button aria-label="Actions" variant="ghost" size="icon" class="size-6">
+                  <Button aria-label="Actions" variant="ghost" size="icon" class="size-7">
                     <EllipsisVerticalIcon />
                   </Button>
                 </DropdownMenuTrigger>

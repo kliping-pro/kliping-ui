@@ -86,15 +86,15 @@ const selectedBillingPeriod = ref("monthly")
       class="mx-auto mt-8 max-w-max"
       v-model="selectedBillingPeriod"
     >
-      <TabsList class="h-11 rounded-full border bg-background">
+      <TabsList class="h-10 rounded-md border bg-background">
         <TabsTrigger
-          class="rounded-full px-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+          class="rounded-md px-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
           value="monthly"
         >
           Monthly
         </TabsTrigger>
         <TabsTrigger
-          class="rounded-full px-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+          class="rounded-md px-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
           value="yearly"
         >
           Yearly (Save {{ YEARLY_DISCOUNT }}%)
@@ -104,7 +104,7 @@ const selectedBillingPeriod = ref("monthly")
     <div class="mx-auto mt-12 grid max-w-(--breakpoint-lg) grid-cols-1 items-center gap-8 sm:mt-16 lg:grid-cols-3 lg:gap-0">
       <div v-for="plan in plans"
         :class="cn('relative rounded-lg border bg-card/50 p-6 px-8', {
-          'z-1 overflow-hidden bg-card px-10 py-14 shadow-[0px_1px_6px_0px_rgba(0,0,0,0.07)] lg:-mx-2':
+          'z-1 overflow-hidden bg-card px-10 py-14 shadow-xs lg:-mx-2':
             plan.isPopular,
         })"
         :key="plan.name"
@@ -130,7 +130,7 @@ const selectedBillingPeriod = ref("monthly")
         </p>
 
         <Button
-          class="mt-6 w-full rounded-full text-base"
+          class="mt-6 w-full rounded-md text-base"
           size="lg"
           :variant="plan.isPopular ? 'default' : 'outline'"
         >
@@ -139,12 +139,12 @@ const selectedBillingPeriod = ref("monthly")
         <Separator class="my-8" />
         <ul class="space-y-3">
           <li v-for="feature in plan.features" class="flex items-start gap-1.5" :key="feature.title">
-            <CircleCheck class="mt-1 h-4 w-4 text-green-600" />
+            <CircleCheck class="mt-1 h-4 w-4 text-success" />
             {{ feature.title }}
             <Tooltip v-if="feature.tooltip">
               <TooltipTrigger :aria-label="`About ${feature.title}`" class="cursor-help">
 
-                <CircleHelp class="mt-1 h-4 w-4 text-gray-500" />
+                <CircleHelp class="mt-1 h-4 w-4 text-muted-foreground" />
               </TooltipTrigger>
               <TooltipContent>{{ feature.tooltip }}</TooltipContent>
             </Tooltip>

@@ -200,7 +200,7 @@ berencana memakai CLI nantinya.
   "tailwind": {
     "config": "",
     "css": "src/styles/globals.css",
-    "baseColor": "neutral",
+    "baseColor": "paper",
     "cssVariables": true,
     "prefix": ""
   },

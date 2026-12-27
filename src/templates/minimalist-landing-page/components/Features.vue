@@ -53,7 +53,7 @@ const features = [
     <div class="mt-8 xs:mt-14 w-full mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
       <Card v-for="feature in features"
         :key="feature.title"
-        class="flex flex-col border rounded-xl overflow-hidden shadow-none"
+        class="flex flex-col border rounded-lg overflow-hidden shadow-none"
       >
         <CardHeader>
           <component :is="feature.icon" />
@@ -65,7 +65,7 @@ const features = [
           </p>
         </CardHeader>
         <CardContent class="mt-auto px-0 pb-0">
-          <div class="bg-muted h-52 ml-6 rounded-tl-xl" />
+          <div class="bg-muted h-52 ml-6 rounded-tl-lg" />
         </CardContent>
       </Card>
     </div>

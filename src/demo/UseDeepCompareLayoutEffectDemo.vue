@@ -43,7 +43,7 @@ const phases = ['sync', 'pre', 'post'] as const
           v-for="phase in phases"
           :key="phase"
           class="flex flex-col gap-1 rounded-lg border p-3 transition-colors"
-          :class="order.includes(phase) ? 'border-primary bg-primary/5' : 'bg-muted/40'"
+          :class="order.includes(phase) ? 'border-primary bg-muted' : 'bg-muted/40'"
         >
           <span class="font-mono text-muted-foreground text-xs">{{ phase }}</span>
           <span class="font-mono font-semibold text-2xl tabular-nums" :class="!order.includes(phase) && 'text-muted-foreground'">

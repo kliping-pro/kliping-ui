@@ -29,8 +29,8 @@ const options = [
 <template>
   <div class="grid w-full max-w-sm grid-cols-3 gap-3">
     <CheckboxRoot v-for="option in options"
-      class="relative rounded-lg border border-dashed px-4 py-3 text-start text-muted-foreground data-[state=checked]:border-primary data-[state=checked]:border-solid data-[state=checked]:bg-primary/4 data-[state=checked]:text-primary data-[state=checked]:ring dark:data-[state=checked]:ring-transparent"
-      :default-checked="option.defaultChecked"
+      class="relative rounded-lg border border-dashed px-4 py-3 text-start text-muted-foreground data-[state=checked]:border-primary data-[state=checked]:border-solid data-[state=checked]:bg-muted data-[state=checked]:text-primary data-[state=checked]:ring dark:data-[state=checked]:ring-transparent"
+      :default-value="option.defaultChecked"
       :key="option.value"
     >
       <component :is="option.icon" class="mb-3" />

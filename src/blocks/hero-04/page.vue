@@ -30,11 +30,11 @@ import { Button } from '@/components/ui/button'
           easy-to-implement examples.
         </p>
         <div class="mt-8 flex items-center gap-4 sm:mt-12">
-          <Button class="rounded-full" size="lg">
+          <Button class="rounded-md" size="lg">
             Get Started <ArrowUpRight class="h-5! w-5!" />
           </Button>
           <Button
-            class="rounded-full shadow-none"
+            class="rounded-md shadow-none"
             size="lg"
             variant="outline"
           >
@@ -42,7 +42,7 @@ import { Button } from '@/components/ui/button'
           </Button>
         </div>
       </div>
-      <div class="aspect-video w-full rounded-xl bg-accent lg:aspect-auto lg:h-[calc(100vh-4rem)] lg:w-[1000px]" />
+      <div class="aspect-video w-full rounded-lg bg-accent lg:aspect-auto lg:h-[calc(100vh-4rem)] lg:w-[1000px]" />
     </div>
   </div>
 </template>

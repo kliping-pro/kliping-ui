@@ -9,6 +9,8 @@ Server ini ikut di dalam CLI `kliping` (`npx kliping@latest mcp`). Contohnya, An
 
 Registry `@kliping` sudah tertanam di CLI. Registry lain diatur di berkas `components.json` project Anda.
 
+Server ini turunan server MCP CLI [shadcn-vue](https://github.com/unovue/shadcn-vue) (MIT) — lihat [Credits](/credits).
+
 ```json:line-numbers [components.json]
 {
   "registries": {
@@ -165,7 +167,7 @@ Yang perlu diketahui:
 - **Bahan kurasi, bukan UI acak.** Varian (gaya siap pakai satu komponen) → block (satu
   section halaman) → halaman (block yang ditumpuk). Agen menyusun dari tingkat yang sudah
   ada, jadi hasilnya konsisten dengan tema Anda.
-- **Susun manual juga bisa** — di [Builder](/builder) Anda menumpuk block dengan seret-lepas
+- **Susun manual juga bisa** — di [Template Builder](/builder) Anda menumpuk block dengan seret-lepas
   lalu menyalin satu perintah yang sama.
 
 ---

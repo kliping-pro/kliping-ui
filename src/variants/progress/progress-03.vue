@@ -20,8 +20,8 @@ onMounted(() => {
 
 <template>
   <div class="flex w-full flex-col items-center gap-6">
-    <Progress class="w-[60%] [&>div]:bg-green-500" :value="progress" />
-    <Progress class="w-[60%] [&>div]:bg-indigo-500" :value="progress" />
-    <Progress class="w-[60%] [&>div]:bg-rose-500" :value="progress" />
+    <Progress class="w-[60%] [&>div]:bg-success" :value="progress" />
+    <Progress class="w-[60%] [&>div]:bg-primary" :value="progress" />
+    <Progress class="w-[60%] [&>div]:bg-destructive" :value="progress" />
   </div>
 </template>

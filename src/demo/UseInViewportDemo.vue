@@ -52,7 +52,7 @@ const percent = computed(() => Math.round((ratio.value ?? 0) * 100))
       <div
         ref="target"
         class="mx-4 flex h-20 items-center justify-center gap-2 rounded-lg border border-dashed text-sm transition-colors duration-200"
-        :class="inViewport ? 'border-primary bg-primary/5 text-foreground' : 'bg-muted/40 text-muted-foreground'"
+        :class="inViewport ? 'border-primary bg-muted text-foreground' : 'bg-muted/40 text-muted-foreground'"
       >
         <EyeIcon v-if="inViewport" class="size-4" />
         <EyeOffIcon v-else class="size-4" />

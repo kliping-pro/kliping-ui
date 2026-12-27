@@ -56,9 +56,9 @@ const testimonials = [
       Real feedback from real users who trust our platform
     </p>
 
-    <div class="mx-auto mt-14 max-w-5xl columns-1 gap-1 rounded-xl border border-border/90 bg-muted/35 p-1 sm:columns-2 lg:columns-3">
+    <div class="mx-auto mt-14 max-w-5xl columns-1 gap-1 rounded-lg border border-border/90 bg-muted/35 p-1 sm:columns-2 lg:columns-3">
       <div v-for="({ name, avatar, role, testimonial }, index) in testimonials"
-        class="relative mb-1 flex break-inside-avoid flex-col rounded-lg border border-border/85 bg-background px-5 pt-10 pb-3 shadow-xs/3"
+        class="relative mb-1 flex break-inside-avoid flex-col rounded-lg border border-border/85 bg-background px-5 pt-10 pb-3 shadow-xs"
         :key="index"
       >
         <!-- Quote -->

@@ -81,7 +81,7 @@ function preview(e: PointerEvent | FocusEvent, v: string) {
       <DropdownMenuTrigger as-child>
         <button
           type="button"
-          class="relative flex w-full min-w-0 items-center gap-2 rounded-lg border bg-background/40 py-2 pr-9 pl-3 text-left outline-none transition-colors hover:bg-pill group-hover/row:bg-pill focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-pill md:group-hover/row:pr-14 md:group-focus-within/row:pr-14 md:group-data-[locked=true]/row:pr-14 pointer-coarse:pr-9!"
+          class="relative flex w-full min-w-0 items-center gap-2 rounded-md border bg-background/40 py-2 pr-9 pl-3 text-left outline-none transition-colors hover:bg-pill group-hover/row:bg-pill focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-pill md:group-hover/row:pr-14 md:group-focus-within/row:pr-14 md:group-data-[locked=true]/row:pr-14 pointer-coarse:pr-9!"
         >
           <span class="flex min-w-0 flex-col">
             <span class="text-muted-foreground text-xs">{{ label }}</span>

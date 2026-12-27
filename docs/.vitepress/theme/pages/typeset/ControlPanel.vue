@@ -66,7 +66,7 @@ const monoOptions = fontOptions('mono')
         <DropdownMenuTrigger as-child>
           <button
             type="button"
-            class="flex h-9 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-sm font-medium outline-none transition-colors hover:bg-pill focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-pill"
+            class="flex h-8 w-full items-center justify-between gap-2 rounded-md px-2.5 text-sm font-medium outline-none transition-colors hover:bg-pill focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-pill"
           >
             Menu
             <MenuIcon class="size-4" />
@@ -143,7 +143,7 @@ const monoOptions = fontOptions('mono')
     </div>
 
     <div class="shrink-0 border-t p-2">
-      <Button variant="outline" class="w-full rounded-lg" @click="shuffle">
+      <Button variant="outline" class="w-full" @click="shuffle">
         <ShuffleIcon /> Shuffle
       </Button>
     </div>

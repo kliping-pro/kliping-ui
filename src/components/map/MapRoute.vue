@@ -26,7 +26,7 @@ const props = withDefaults(defineProps<{
   /** Emits click and hover events and shows a pointer cursor over the line. */
   interactive?: boolean
 }>(), {
-  color: '#3b82f6',
+  color: '#2f74b8',
   width: 3,
   opacity: 1,
   interactive: true,

@@ -73,8 +73,8 @@
         y1="200.271"
         y2="696.271"
       >
-        <stop stop-color="#5E8778" />
-        <stop offset="1" stop-color="#78FF86" />
+        <stop stop-color="var(--chart-5)" />
+        <stop offset="1" stop-color="var(--chart-2)" />
       </linearGradient>
       <linearGradient
         gradientUnits="userSpaceOnUse"
@@ -84,8 +84,8 @@
         y1="288.346"
         y2="764.853"
       >
-        <stop stop-color="#575EFF" />
-        <stop offset="1" stop-color="#E478FF" />
+        <stop stop-color="var(--chart-2)" />
+        <stop offset="1" stop-color="var(--chart-4)" />
       </linearGradient>
     </defs>
   </svg>

@@ -15,7 +15,7 @@ onMounted(() => {
 <template>
   <div class="flex flex-col gap-3">
     <ClientOnly>
-      <div class="rounded-md border p-4 text-sm">
+      <div class="rounded-lg border p-4 text-sm">
         Current viewport width: <strong>{{ width }}px</strong>
       </div>
       <template #fallback>

@@ -26,7 +26,7 @@ const props = defineProps<{
   <div :class="cn('flex flex-col gap-6', props.class)">
     <Card>
       <CardHeader class="text-center">
-        <CardTitle class="text-xl">
+        <CardTitle>
           Create your account
         </CardTitle>
         <CardDescription>

@@ -33,7 +33,7 @@ const images = [
         <div class="aspect-video p-1">
           <img
             alt="dddepth-248"
-            class="size-full rounded-xl object-cover"
+            class="size-full rounded-lg object-cover"
             :src="image"
           />
         </div>

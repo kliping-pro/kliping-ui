@@ -4,7 +4,10 @@
 //   npm run check:visual -- --update            potret jadi baseline
 //   npm run check:visual                        bandingkan dengan baseline
 //   npm run check:visual -- --blocks            ditambah pratinjau seluruh block (/view/*)
-//   npm run check:visual -- --only button,dialog  hanya halaman yang namanya memuat salah satunya
+//   npm run check:visual -- --all               semuanya: contoh, block, variant, chart, template, halaman situs
+//                                               di mode terang & gelap, lebar 390 & 1440px (± 5.000 potret)
+//   npm run check:visual -- --all --only table  hanya yang namanya memuat salah satunya
+//   … --modes light,dark --widths 390,1440      pilih mode dan lebar sendiri
 //
 // Butuh `npm run docs:build` lebih dulu (membaca docs/.vitepress/dist).
 //
@@ -24,12 +27,12 @@
 // Hasil: docs/.vitepress/cache/visual/{baseline,current,diff}/ dan report.json.
 
 import fs from 'node:fs'
-import { createServer } from 'node:http'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { PNG } from 'pngjs'
+import { chromiumPath, serveDist } from './serve-dist.mjs'
 
 const ROOT = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..')
 // VISUAL_DIST: potret build lain (CI memotret build base branch dengan skrip
@@ -40,6 +43,12 @@ const argv = process.argv.slice(2)
 const args = new Set(argv)
 const only = argv.includes('--only') ? argv[argv.indexOf('--only') + 1].split(',') : null
 const update = args.has('--update')
+const all = args.has('--all')
+const listOf = (flag, fallback) => argv.includes(flag) ? argv[argv.indexOf(flag) + 1].split(',') : fallback
+const modes = listOf('--modes', all ? ['light', 'dark'] : ['light'])
+const widths = listOf('--widths', all ? ['390', '1440'] : ['1280']).map(Number)
+// Halaman dipotret beberapa sekaligus; tiap halaman punya tab sendiri.
+const CONCURRENCY = Number(process.env.VISUAL_CONCURRENCY ?? 6)
 
 // Selisih per kanal di bawah ini dianggap sama (anti-aliasing, pembulatan
 // warna). Halaman gagal bila piksel yang berbeda melebihi rasio ini.
@@ -57,47 +66,84 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) {
   process.exit(1)
 }
 
-/** { name, url, selector } — selector: bagian yang dipotret (null = viewport). */
-const targets = []
-for (const p of ['/', '/introduction', '/components', '/blocks', '/builder', '/cli', '/hooks/use-counter'])
-  targets.push({ name: `page${p === '/' ? '-home' : p.replaceAll('/', '-')}`, url: p, selector: null })
-targets.push({ name: 'page-home-dark', url: '/', selector: null, dark: true })
-targets.push({ name: 'page-components-button-dark', url: '/components/button', selector: null, dark: true })
-for (const f of fs.readdirSync(path.join(DIST, 'components')).filter(f => f.endsWith('.html')).sort()) {
-  const name = f.replace(/\.html$/, '')
-  targets.push({ name: `component-${name}`, url: `/components/${name}`, selector: '.preview:visible' })
-}
-if (args.has('--blocks')) {
-  for (const f of fs.readdirSync(path.join(DIST, 'view')).filter(f => f.endsWith('.html')).sort())
-    targets.push({ name: `block-${f.replace(/\.html$/, '')}`, url: `/view/${f.replace(/\.html$/, '')}`, selector: null })
-}
-const selected = (only ? targets.filter(t => only.some(o => t.name.includes(o))) : targets).filter(t => !VOLATILE[t.name])
-const volatile = targets.filter(t => VOLATILE[t.name] && (!only || only.some(o => t.name.includes(o))))
+const htmlIn = dir => fs.existsSync(path.join(DIST, dir))
+  ? fs.readdirSync(path.join(DIST, dir)).filter(f => f.endsWith('.html')).map(f => f.replace(/\.html$/, '')).sort()
+  : []
+const pageName = url => `page${url === '/' ? '-home' : url.replace(/\/$/, '').replaceAll('/', '-')}`
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' }
-const server = createServer((req, res) => {
-  const p = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname)
-  let file = path.join(DIST, p)
-  if (!file.startsWith(DIST))
-    return res.writeHead(403).end()
-  if (fs.existsSync(`${file}.html`))
-    file = `${file}.html`
-  else if (fs.existsSync(file) && fs.statSync(file).isDirectory())
-    file = path.join(file, 'index.html')
-  if (!fs.existsSync(file))
-    return res.writeHead(404).end()
-  res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream' })
-  fs.createReadStream(file).pipe(res)
-})
-await new Promise(r => server.listen(0, '127.0.0.1', r))
-const base = `http://127.0.0.1:${server.address().port}`
+/**
+ * { name, url, selector, every } — selector: bagian yang dipotret (null =
+ * viewport); every: potret semua yang cocok, bukan yang pertama saja.
+ */
+const subjects = []
+const SITE_PAGES = ['/', '/introduction', '/components', '/blocks', '/builder', '/cli', '/hooks/use-counter']
+const MORE_PAGES = [
+  '/components/button',
+  '/blocks/hero-01',
+  '/blocks/hero',
+  '/variants',
+  '/variants/table',
+  '/charts',
+  '/charts/bar',
+  '/templates',
+  '/templates/homeguardian',
+  '/examples',
+  '/hooks',
+  '/builder/dashboard',
+  '/builder/block',
+  '/colors',
+  '/typeset',
+  '/theming',
+  '/installation',
+  '/changelog',
+  '/saved',
+  '/explore',
+  '/directory',
+  '/registry',
+  '/learn/sql/',
+  '/learn/sql/join',
+  '/learn/sql/flashcards',
+  '/learn/sql/drill',
+  '/404',
+]
+for (const url of all ? [...SITE_PAGES, ...MORE_PAGES] : SITE_PAGES)
+  subjects.push({ name: pageName(url), url, selector: null })
+for (const name of htmlIn('components'))
+  subjects.push({ name: `component-${name}`, url: `/components/${name}`, selector: '.preview:visible', every: all })
+if (all || args.has('--blocks')) {
+  for (const name of htmlIn('view'))
+    subjects.push({ name: `block-${name}`, url: `/view/${name}`, selector: null })
+}
+if (all) {
+  for (const kind of ['variants', 'charts', 'components', 'hooks']) {
+    for (const name of htmlIn(`view/${kind}`))
+      subjects.push({ name: `${kind.replace(/s$/, '')}-view-${name}`, url: `/view/${kind}/${name}`, selector: null })
+  }
+  for (const name of htmlIn('templates').filter(n => fs.existsSync(path.join(DIST, 'templates', n, 'preview.html'))))
+    subjects.push({ name: `template-${name}`, url: `/templates/${name}/preview`, selector: null, fullPage: true })
+}
+const targets = widths.flatMap(width => modes.flatMap(mode => subjects.map(s => ({
+  ...s,
+  base: s.name,
+  name: `${s.name}${mode === 'dark' ? '-dark' : ''}${width === 1280 ? '' : `@${width}`}`,
+  mode,
+  width,
+}))))
+if (!all && !argv.includes('--modes')) {
+  for (const url of ['/', '/components/button'])
+    targets.push({ name: `${pageName(url)}-dark`, base: pageName(url), url, selector: null, mode: 'dark', width: widths[0] })
+}
+const selected = (only ? targets.filter(t => only.some(o => t.name.includes(o))) : targets).filter(t => !VOLATILE[t.base])
+const volatile = targets.filter(t => VOLATILE[t.base] && (!only || only.some(o => t.name.includes(o))))
 
-const executablePath = process.env.CHROMIUM_PATH ?? (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)
-const browser = await chromium.launch({ executablePath })
+const server = await serveDist(DIST)
+const base = server.url
+
+const browser = await chromium.launch({ executablePath: chromiumPath() })
 
 /** Konteks peramban yang deterministik: waktu beku, acak berbenih, tanpa gerak. */
-async function newContext(dark) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' })
+async function newContext(dark, width) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' })
   await context.route(url => !url.href.startsWith(base), route => route.abort())
   await context.addInitScript((isDark) => {
     const fixed = new Date('2026-01-15T10:00:00Z').getTime()
@@ -128,33 +174,49 @@ for (const dir of update ? (only ? [] : ['baseline']) : ['current', 'diff'])
 for (const dir of ['baseline', 'current', 'diff'])
   fs.mkdirSync(path.join(OUT, dir), { recursive: true })
 
-const contexts = { light: await newContext(false), dark: await newContext(true) }
+const contexts = {}
+for (const { mode, width } of selected)
+  contexts[`${mode}@${width}`] ??= await newContext(mode === 'dark', width)
 const report = []
 let done = 0
-for (const t of selected) {
-  const page = await contexts[t.dark ? 'dark' : 'light'].newPage()
-  const file = path.join(OUT, update ? 'baseline' : 'current', `${t.name}.png`)
+
+async function capture(t) {
+  const page = await contexts[`${t.mode}@${t.width}`].newPage()
+  const shot = name => path.join(OUT, update ? 'baseline' : 'current', `${name}.png`)
+  const status = update ? 'baseline' : 'captured'
   try {
     await page.goto(base + t.url, { waitUntil: 'load', timeout: 30000 })
     await page.addStyleTag({ content: FREEZE_CSS })
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(400)
-    const target = t.selector ? page.locator(t.selector).first() : page
-    if (t.selector && !(await page.locator(t.selector).count())) {
-      report.push({ name: t.name, status: 'skipped', reason: 'no preview' })
+    if (!t.selector) {
+      await page.screenshot({ path: shot(t.name), animations: 'disabled', caret: 'hide', fullPage: !!t.fullPage })
+      report.push({ name: t.name, status })
     }
     else {
-      await target.screenshot({ path: file, animations: 'disabled', caret: 'hide' })
-      report.push({ name: t.name, status: update ? 'baseline' : 'captured' })
+      const count = await page.locator(t.selector).count()
+      if (!count)
+        report.push({ name: t.name, status: 'skipped', reason: 'no preview' })
+      for (let i = 0; i < (t.every ? count : Math.min(count, 1)); i++) {
+        const name = i ? t.name.replace(t.base, `${t.base}-${i + 1}`) : t.name
+        await page.locator(t.selector).nth(i).screenshot({ path: shot(name), animations: 'disabled', caret: 'hide' })
+        report.push({ name, status })
+      }
     }
   }
   catch (error) {
     report.push({ name: t.name, status: 'error', reason: String(error).split('\n')[0] })
   }
   await page.close()
-  if (++done % 25 === 0)
+  if (++done % 100 === 0)
     console.log(`  ${done}/${selected.length}`)
 }
+const queue = [...selected]
+await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+  while (queue.length)
+    await capture(queue.shift())
+}))
+report.sort((a, b) => a.name < b.name ? -1 : 1)
 await browser.close()
 server.close()
 

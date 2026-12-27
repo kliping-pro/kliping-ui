@@ -25,7 +25,7 @@ const container = ref<HTMLElement | null>(null)
       Section in view: <strong>{{ activeSection }}</strong>
     </p>
 
-    <div ref="container" class="h-64 overflow-y-auto rounded-md border p-4">
+    <div ref="container" class="h-64 overflow-y-auto rounded-lg border p-4">
       <ScrollSpy v-model="activeSection" class="gap-6" :offset="16" :scroll-container="container ?? undefined">
         <ScrollSpyNav class="sticky top-0 h-fit shrink-0">
           <ScrollSpyLink v-for="section in sections" :key="section.value" :value="section.value">

@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { GalleryKind } from './gallery'
-import AddToSetup from './AddToSetup.vue'
+import SaveButton from './SaveButton.vue'
 import BlockCode from './BlockCode.vue'
 import { CATALOG, installCommand } from './gallery'
 import { chartSlug } from '@/lib/blocks'
@@ -225,7 +225,7 @@ const command = computed(() => installCommand(props.kind, props.name, props.uses
           </Button>
         </div>
 
-        <AddToSetup :name="kind === 'chart' ? chartSlug(name) : name" size="icon-sm" />
+        <SaveButton :name="kind === 'chart' ? chartSlug(name) : name" size="icon-sm" />
         <Button variant="outline" size="sm" class="w-fit gap-1 px-2.5 shadow-none" @click="copy(command)">
           <CheckIcon v-if="copied" />
           <TerminalIcon v-else />

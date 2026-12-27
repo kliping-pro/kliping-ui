@@ -1,7 +1,8 @@
 // Tema sorotan kode terang untuk seluruh situs: Primer `github-light-default`
-// dengan satu warna diganti — komentar #6E7781 hanya 4,28:1 di atas latar blok
-// kode (--code), di bawah WCAG AA 4,5:1. #59636E (fgColor-muted Primer yang
-// lebih baru) → 5,9:1. Warna lain tema ini sudah ≥ 4,5:1.
+// dengan dua warna diganti supaya lolos WCAG AA (4,5:1) di atas latar blok kode
+// (--code) maupun baris yang disorot (--code-highlight):
+//   komentar #6E7781 → #59636E (fgColor-muted Primer yang lebih baru)
+//   fungsi   #8250DF (4,3:1 di baris sorotan) → #7A47D4 (4,9:1)
 //
 // Dipakai tiga tempat yang harus sama: blok kode markdown (config.ts), kode
 // contoh yang disorot saat build (scripts/generate-code.mjs), dan penyorot di
@@ -9,10 +10,13 @@
 
 import base from '@shikijs/themes/github-light-default'
 
+const REPLACEMENTS = { '#6e7781': '#59636E', '#8250df': '#7A47D4' }
+
 export default {
   ...base,
   name: 'kliping-light',
-  tokenColors: base.tokenColors.map(rule => /^#6e7781$/i.test(rule.settings?.foreground ?? '')
-    ? { ...rule, settings: { ...rule.settings, foreground: '#59636E' } }
-    : rule),
+  tokenColors: base.tokenColors.map((rule) => {
+    const foreground = REPLACEMENTS[rule.settings?.foreground?.toLowerCase()]
+    return foreground ? { ...rule, settings: { ...rule.settings, foreground } } : rule
+  }),
 }

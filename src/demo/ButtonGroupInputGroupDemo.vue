@@ -10,7 +10,7 @@ const voiceEnabled = ref(false)
 </script>
 
 <template>
-  <ButtonGroup class="[--radius:9999rem]">
+  <ButtonGroup>
     <ButtonGroup>
       <Button variant="outline" size="icon" aria-label="Add">
         <PlusIcon />
@@ -28,7 +28,7 @@ const voiceEnabled = ref(false)
               <TooltipTrigger as-child>
                 <InputGroupButton
                   :data-active="voiceEnabled"
-                  class="data-[active=true]:bg-orange-100 data-[active=true]:text-orange-700 dark:data-[active=true]:bg-orange-800 dark:data-[active=true]:text-orange-100"
+                  class="data-[active=true]:bg-warning/10 data-[active=true]:text-warning"
                   :aria-pressed="voiceEnabled"
                   size="icon-xs"
                   aria-label="Voice Mode"

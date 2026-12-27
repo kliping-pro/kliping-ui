@@ -72,15 +72,14 @@ const teamMembers = [
         })"
         :key="index"
       >
-        <div class="aspect-square w-20 shrink-0 overflow-hidden rounded bg-foreground/10 dark:bg-muted/75">
-          {member.isPlaceholder ? null : (
-            <img
+        <div class="aspect-square w-20 shrink-0 overflow-hidden rounded bg-muted dark:bg-muted/75">
+          <img
+            v-if="!member.isPlaceholder"
               :alt="member.name"
               :height="80"
               :src="member.image"
               :width="80"
             />
-          )}
         </div>
         <div>
           <p class="font-medium text-lg">{{ member.name }}</p>

@@ -48,17 +48,17 @@ const cardImg = (type: "visa" | "mastercard") =>
       <Card
         v-for="{ type, number, isDefault } in methods"
         :key="number"
-        class="group hover:border-primary/50 relative flex flex-col gap-4 border p-6 transition-all hover:shadow-md"
+        class="group hover:border-primary/50 relative flex flex-col gap-4 border p-6 transition-all hover:shadow-xs"
       >
         <div v-if="isDefault" class="bg-primary absolute -top-px -right-px rounded-tr-lg rounded-bl-lg px-3 py-1">
-          <div class="flex items-center gap-1.5 text-xs font-semibold text-white">
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-primary-foreground">
             <CheckIcon class="h-3 w-3" />
             Default
           </div>
         </div>
 
         <div class="flex items-center gap-3">
-          <div class="flex h-12 w-16 items-center justify-center rounded-lg bg-gray-50 p-2">
+          <div class="flex h-12 w-16 items-center justify-center rounded-lg bg-muted p-2">
             <img
               :src="cardImg(type)"
               :alt="type"
@@ -80,7 +80,7 @@ const cardImg = (type: "visa" | "mastercard") =>
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger as-child>
-                <Button aria-label="Edit card" size="icon" variant="ghost" class="h-9 w-9">
+                <Button aria-label="Edit card" size="icon" variant="ghost" class="h-8 w-8">
                   <PencilIcon class="h-4 w-4" />
                 </Button>
               </TooltipTrigger>
@@ -97,7 +97,7 @@ const cardImg = (type: "visa" | "mastercard") =>
                   aria-label="Remove card"
                   size="icon"
                   variant="ghost"
-                  class="text-destructive hover:bg-destructive/10 hover:text-destructive h-9 w-9"
+                  class="text-destructive hover:bg-destructive/10 hover:text-destructive h-8 w-8"
 
                 >
                   <Trash2Icon class="h-4 w-4" />

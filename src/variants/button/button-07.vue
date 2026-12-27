@@ -23,14 +23,14 @@ import {
     </Button>
     <DropdownMenu>
       <DropdownMenuTrigger as-child>
-        <Button size="icon" variant="outline">
+        <Button aria-label="More options" size="icon" variant="outline">
           <ChevronDown />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent class="min-w-52">
         <DropdownMenuLabel class="flex items-center justify-between gap-2">
           Lists
-          <Button class="h-5 w-5" size="icon" variant="ghost">
+          <Button aria-label="Close" class="h-7 w-7" size="icon" variant="ghost">
             <X />
           </Button>
         </DropdownMenuLabel>

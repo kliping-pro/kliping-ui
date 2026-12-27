@@ -133,7 +133,7 @@ provideMentionContext({
     :as="props.as"
     :as-child="props.asChild"
     :class="cn(
-      'relative **:data-tag:rounded **:data-tag:bg-blue-200 **:data-tag:py-px **:data-tag:text-blue-950 dark:**:data-tag:bg-blue-800 dark:**:data-tag:text-blue-50',
+      'relative **:data-tag:rounded **:data-tag:bg-info/10 **:data-tag:py-px **:data-tag:text-info',
       props.class,
     )"
     data-slot="mention"

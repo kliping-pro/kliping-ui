@@ -11,7 +11,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
     <img
       alt="blog preview"
       src="/samples/photos/photo-19.svg"
-      class="h-full w-full rounded-lg object-cover object-center shadow-lg"
+      class="h-full w-full rounded-lg object-cover object-center shadow-xs"
     >
     <div>
       <p class="text-primary block font-semibold">Business</p>

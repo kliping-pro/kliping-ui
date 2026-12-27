@@ -11,7 +11,7 @@ const date = ref(fromDate(new Date(), getLocalTimeZone())) as Ref<DateValue>
 <template>
   <Calendar
     v-model="date"
-    class="rounded-md border shadow-sm"
+    class="rounded-lg border shadow-xs"
     layout="month-and-year"
     :min-value="new CalendarDate(1925, 1, 1)"
     :max-value="new CalendarDate(2035, 1, 1)"

@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 
 <template>
   <div class="px-0 py-16 sm:px-6">
-    <div class="relative mx-auto flex max-w-5xl flex-col justify-between gap-0 overflow-hidden bg-linear-to-r from-muted px-10 ring-2 ring-border/60 sm:rounded-xl sm:shadow-lg/4 md:flex-row md:gap-8">
+    <div class="relative mx-auto flex max-w-5xl flex-col justify-between gap-0 overflow-hidden bg-muted px-10 ring-2 ring-border/60 sm:rounded-lg sm:shadow-xs md:flex-row md:gap-8">
       <div class="pt-14 pb-0 md:pb-14">
         <h2 class="font-medium text-4xl tracking-[-0.04em] lg:text-[2.75rem]">
           Step Into Something Better

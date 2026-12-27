@@ -28,9 +28,9 @@ export const segmentedInputItemVariants = cva('', {
     size: {
       // Tanpa text-xs: ukuran teks ikut Input (text-base md:text-sm) supaya
       // Safari iOS tidak memperbesar halaman saat kolom kecil difokuskan.
-      sm: 'h-8 px-2',
-      default: 'h-9 px-3',
-      lg: 'h-11 px-4',
+      sm: 'h-7 px-2',
+      default: 'h-8 px-3',
+      lg: 'h-10 px-4',
     },
   },
   compoundVariants: [

@@ -13,7 +13,7 @@ import { ButtonGroup } from '@/components/ui/button-group'
     <Button class="gap-1 font-semibold" variant="outline">
       <ChevronUp class="size-5" /> 39
     </Button>
-    <Button size="icon" variant="outline">
+    <Button aria-label="Downvote" size="icon" variant="outline">
       <ChevronDown class="size-5" />
     </Button>
   </ButtonGroup>

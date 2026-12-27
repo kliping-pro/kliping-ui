@@ -48,7 +48,7 @@ const selectedUser = ref<(typeof users)[number]>()
           <template v-if="selectedUser">
             <div class="flex items-center gap-2">
               <Avatar class="size-5">
-                <AvatarImage :src="selectedUser.avatar" />
+                <AvatarImage :src="selectedUser.avatar" :alt="`@${selectedUser.username}`" />
                 <AvatarFallback>{{ selectedUser.username[0] }}</AvatarFallback>
               </Avatar>
               {{ selectedUser.username }}
@@ -72,7 +72,7 @@ const selectedUser = ref<(typeof users)[number]>()
           :value="user"
         >
           <Avatar class="size-5">
-            <AvatarImage :src="user.avatar" />
+            <AvatarImage :src="user.avatar" :alt="`@${user.username}`" />
             <AvatarFallback>{{ user.username[0] }}</AvatarFallback>
           </Avatar>
           {{ user.username }}

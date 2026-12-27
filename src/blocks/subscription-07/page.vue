@@ -114,7 +114,7 @@ function onTarget(value: unknown) {
               <ArrowRightIcon class="size-4" />
             </div>
           </div>
-          <div class="border-primary bg-primary/5 rounded-lg border p-4">
+          <div class="border-primary bg-muted rounded-lg border p-4">
             <div class="flex items-center justify-between gap-2">
               <p class="text-muted-foreground text-xs">
                 New

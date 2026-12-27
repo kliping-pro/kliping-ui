@@ -58,7 +58,9 @@ const SHAPES: Record<string, string> = {
   'cruds': '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17Z"/><path d="m14.5 7.5 3 3"/><path d="M13 20h7"/>',
   'modals': '<rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="1 2.5"/><rect x="6.5" y="7.5" width="11" height="9" rx="1.5"/><path d="M9 10.5h6M13 13.5h2"/>',
   'ecommerce': '<path d="M3 4h2.5l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 8H6.5"/><circle cx="9.5" cy="19.5" r="1.25"/><circle cx="17" cy="19.5" r="1.25"/>',
-  'lainnya': `${FRAME}<path d="M8 12h.01M12 12h.01M16 12h.01"/>`,
+  'other': `${FRAME}<path d="M8 12h.01M12 12h.01M16 12h.01"/>`,
+  // Kerangka panel admin: sidebar kiri, kartu angka, dan grafik di bawahnya.
+  'dashboard': `${FRAME}<path d="M9 3v18"/><rect x="11.5" y="6" width="3" height="3" rx=".5"/><rect x="16" y="6" width="3" height="3" rx=".5"/><path d="m11.5 17 2.5-3 2 1.5 3-3.5"/>`,
   // Kategori Template: halaman utuh, jadi sketsanya satu halaman bersusun.
   'landing-page': `${FRAME}<path d="M3 8h18"/><path d="M8.5 11h7"/><rect x="5.5" y="14" width="3.5" height="3.5" rx=".75"/><rect x="10.25" y="14" width="3.5" height="3.5" rx=".75"/><rect x="15" y="14" width="3.5" height="3.5" rx=".75"/>`,
   'portfolio': `${FRAME}<circle cx="8" cy="9" r="2"/><path d="M11.5 8.5h6M11.5 10.5h4"/><rect x="5.5" y="13.5" width="5.5" height="4" rx=".75"/><rect x="13" y="13.5" width="5.5" height="4" rx=".75"/>`,

@@ -42,10 +42,10 @@ const steps = [
     <BreadcrumbList>
       <template v-for="(step, index) in steps" :key="index">
         <BreadcrumbItem>
-          <BreadcrumbPage v-if="step.active">
+          <BreadcrumbPage v-if="step.active" :aria-label="step.label">
             <component :is="step.icon" class="h-5 w-5" />
           </BreadcrumbPage>
-          <BreadcrumbLink v-else :href="step.href">
+          <BreadcrumbLink v-else :aria-label="step.label" :href="step.href">
             <component :is="step.icon" class="h-5 w-5" />
           </BreadcrumbLink>
         </BreadcrumbItem>

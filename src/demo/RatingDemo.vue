@@ -20,7 +20,7 @@ const halfRating = ref(3.5)
     </div>
 
     <Rating :max="5" :model-value="4" readonly size="sm">
-      <RatingItem v-for="i in 5" :key="i" class="text-rose-500" :item="i">
+      <RatingItem v-for="i in 5" :key="i" class="text-destructive" :item="i">
         <Heart />
       </RatingItem>
     </Rating>

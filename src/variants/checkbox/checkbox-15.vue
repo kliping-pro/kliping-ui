@@ -26,10 +26,10 @@ const days = [
     <div class="mt-3.5 flex flex-wrap items-center gap-2 rounded-lg bg-muted/50 px-4 py-3">
       <CheckboxRoot v-for="day in days"
         :class="cn(
-          'size-9 cursor-pointer rounded-full border bg-background text-sm transition-colors',
+          'size-8 cursor-pointer rounded-full border bg-background text-sm transition-colors',
           'data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground'
         )"
-        :default-checked="day.value === 'monday' || day.value === 'tuesday'"
+        :default-value="day.value === 'monday' || day.value === 'tuesday'"
         :key="day.value"
       >
         {{ day.label }}

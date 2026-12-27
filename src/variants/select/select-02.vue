@@ -16,11 +16,11 @@ import {
 
 <template>
   <Select defaultValue="apple">
-    <SelectTrigger class="w-44 border-none bg-primary/25 text-primary shadow-none dark:text-white">
+    <SelectTrigger aria-label="Fruit" class="w-44 bg-secondary">
       <SelectValue placeholder="Select a fruit" />
     </SelectTrigger>
     <SelectContent>
-      <SelectGroup class="[&_div:focus]:bg-primary [&_div:focus_*]:text-white!">
+      <SelectGroup class="[&_div:focus]:bg-primary [&_div:focus_*]:text-primary-foreground!">
         <SelectLabel>Fruits</SelectLabel>
         <SelectItem value="apple">Apple</SelectItem>
         <SelectItem value="banana">Banana</SelectItem>

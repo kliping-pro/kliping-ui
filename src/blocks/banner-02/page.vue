@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button'
         Check it out <ArrowUpRight />
       </Button>
       <Button
-        class="absolute -top-2.5 -right-2.5 size-6"
+        class="absolute -top-2.5 -right-2.5 size-7"
         aria-label="Dismiss"
         size="icon"
         variant="outline"

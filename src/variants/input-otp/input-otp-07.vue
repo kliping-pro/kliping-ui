@@ -14,19 +14,19 @@ import {
   <InputOTP :maxlength="6">
     <InputOTPGroup class="space-x-2">
       <InputOTPSlot
-        class="rounded-md border-accent/90 border-l shadow-inner dark:shadow-primary/10"
+        class="rounded-md border-input border-l bg-muted"
         :index="0"
       />
       <InputOTPSlot
-        class="rounded-md border-accent/90 border-l shadow-inner dark:shadow-primary/10"
+        class="rounded-md border-input border-l bg-muted"
         :index="1"
       />
       <InputOTPSlot
-        class="rounded-md border-accent/90 border-l shadow-inner dark:shadow-primary/10"
+        class="rounded-md border-input border-l bg-muted"
         :index="2"
       />
       <InputOTPSlot
-        class="rounded-md border-accent/90 border-l shadow-inner dark:shadow-primary/10"
+        class="rounded-md border-input border-l bg-muted"
         :index="3"
       />
     </InputOTPGroup>

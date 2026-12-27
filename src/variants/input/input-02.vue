@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 
 <template>
   <Input
-    class="max-w-xs focus-visible:border-blue-500 focus-visible:ring-[3px] focus-visible:ring-blue-500/20"
+    class="max-w-xs focus-visible:border-info focus-visible:ring-[3px] focus-visible:ring-info/20"
     placeholder="Email"
     type="email"
   />

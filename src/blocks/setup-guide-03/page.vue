@@ -53,12 +53,12 @@ const setupGuideSteps = [
       essential features.
     </p>
 
-    <div class="mt-6 flex flex-col divide-y overflow-hidden rounded-xl border bg-card shadow-lg/[0.03]">
-      <div v-for="step in setupGuideSteps"
+    <div class="mt-6 flex flex-col divide-y overflow-hidden rounded-lg border bg-card shadow-xs">
+      <div v-for="(step, index) in setupGuideSteps"
         :class="cn(
           'relative isolate flex items-center gap-5 px-6 py-4 sm:px-8',
           {
-            'bg-primary/8': step.status === 'completed',
+            'bg-muted': step.status === 'completed',
             'cursor-pointer transition-colors hover:bg-muted/50':
               step.status === 'pending',
           }
@@ -77,11 +77,10 @@ const setupGuideSteps = [
             }
           )"
         >
-          {step.status === "completed" ? (
-            <CheckIcon class="size-4 text-primary-foreground" />
-          ) : (
-            index + 1
-          )}
+          <CheckIcon v-if="step.status === 'completed'" class="size-4 text-primary-foreground" />
+          <template v-else>
+            {{ index + 1 }}
+          </template>
         </div>
 
         <div class="flex grow flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-5">

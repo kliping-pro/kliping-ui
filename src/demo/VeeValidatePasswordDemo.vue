@@ -95,12 +95,12 @@ const strengthPercentage = computed(() =>
 // Determine strength level and color
 const getStrengthColor = computed(() => {
   if (strengthPercentage.value === 0)
-    return 'bg-neutral-200'
+    return 'bg-secondary'
   if (strengthPercentage.value <= 40)
-    return 'bg-red-500'
+    return 'bg-destructive'
   if (strengthPercentage.value <= 80)
-    return 'bg-yellow-500'
-  return 'bg-green-500'
+    return 'bg-warning'
+  return 'bg-success'
 })
 
 const allRequirementsMet = computed(() =>
@@ -113,7 +113,7 @@ const onSubmit = handleSubmit((data) => {
     position: 'bottom-right',
     class: 'flex flex-col gap-2',
     style: {
-      '--border-radius': 'calc(var(--radius)  + 4px)',
+      '--border-radius': 'var(--radius)',
     },
   })
 })
@@ -148,7 +148,7 @@ const onSubmit = handleSubmit((data) => {
                   <Check
                     :class="[
                       allRequirementsMet
-                        ? 'text-green-500'
+                        ? 'text-success'
                         : 'text-muted-foreground',
                     ]"
                   />
@@ -172,7 +172,7 @@ const onSubmit = handleSubmit((data) => {
                     <Check
                       class="size-4" :class="[
                         requirement.test(values.password || '')
-                          ? 'text-green-500'
+                          ? 'text-success'
                           : 'text-muted-foreground',
                       ]"
                     />

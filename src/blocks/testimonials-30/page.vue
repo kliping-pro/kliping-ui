@@ -39,7 +39,7 @@ function prevSlide() {
 <template>
   <section class="py-20">
     <div class="container mx-auto px-4">
-      <Card class="relative overflow-hidden rounded-2xl bg-[url('/samples/photos/photo-24.svg')] bg-cover bg-center p-6">
+      <Card class="relative overflow-hidden rounded-lg bg-[url('/samples/photos/photo-24.svg')] bg-cover bg-center p-6">
         <span class="absolute inset-0 h-full w-full bg-gradient-to-br from-black/80 to-black/60 backdrop-blur-sm" />
 
         <CardContent class="relative grid w-full grid-cols-1 items-center gap-8 px-6 py-12 md:grid-cols-12 md:px-12 md:py-16">
@@ -60,7 +60,7 @@ function prevSlide() {
           </div>
 
           <div class="col-span-full flex items-center justify-center md:col-span-4">
-            <div class="rounded-xl bg-white/10 p-8 backdrop-blur-sm">
+            <div class="rounded-lg bg-white/10 p-8 backdrop-blur-sm">
               <img
                 :src="slides[currentSlide]!.image"
                 alt="company logo"
@@ -77,7 +77,7 @@ function prevSlide() {
             :aria-label="`Go to slide ${index + 1}`"
             :class="`h-2 rounded-full transition-all ${
               index === currentSlide
-                ? 'w-8 bg-white'
+                ? 'w-8 bg-background'
                 : 'w-2 bg-white/50 hover:bg-white/75'
             }`"
             @click="currentSlide = index"

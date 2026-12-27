@@ -39,7 +39,7 @@ import {
           <ItemDescription class="text-xs">@shadcn</ItemDescription>
         </ItemContent>
         <ItemActions class="-me-1">
-          <Button size="icon" variant="ghost">
+          <Button aria-label="More options" size="icon" variant="ghost">
             <MoreHorizontalIcon />
           </Button>
         </ItemActions>
@@ -58,8 +58,8 @@ import {
         <p class="mt-1 text-muted-foreground text-sm">
           Had an amazing time discovering hidden gems! 🌄 Can't wait to
           share more from this journey. 
-          <span class="text-blue-500">#Wanderlust</span> 
-          <span class="text-blue-500">#NatureLovers</span>
+          <span class="text-info">#Wanderlust</span> 
+          <span class="text-info">#NatureLovers</span>
         </p>
       </div>
     </CardContent>

@@ -18,7 +18,7 @@ const actions = [
 </script>
 
 <template>
-  <div class="flex h-72 w-full items-end justify-end rounded-md border bg-muted/30 p-4">
+  <div class="flex h-72 w-full items-end justify-end rounded-lg border bg-muted/30 p-4">
     <SpeedDial side="top">
       <SpeedDialContent>
         <SpeedDialItem v-for="action in actions" :key="action.label">

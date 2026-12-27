@@ -22,7 +22,7 @@ const logos = [Logo01, Logo02, Logo03, Logo04, Logo05, Logo06, Logo07, Logo08]
     </p>
     <div class="mt-10 grid grid-cols-2 place-items-center gap-1 rounded-lg border border-dashed bg-muted p-1 grayscale-100 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4">
       <div v-for="(Logo, index) in logos"
-        class="flex w-full items-center justify-center rounded-md border border-dashed bg-background p-6 dark:border-foreground/15"
+        class="flex w-full items-center justify-center rounded-lg border border-dashed bg-background p-6 dark:border-foreground/15"
         :key="index"
       >
         <component :is="Logo" class="h-7 sm:h-8" />

@@ -17,7 +17,7 @@ const forwarded = useForwardProps(delegatedProps)
     v-slot="slotProps"
     v-bind="forwarded"
     :class="cn(
-      'inline-flex items-center justify-center rounded-full text-muted-foreground/50 w-8 h-8',
+      'inline-flex items-center justify-center rounded-full text-muted-foreground w-8 h-8',
       // Disabled
       'group-data-[disabled]:text-muted-foreground group-data-[disabled]:opacity-50',
       // Active

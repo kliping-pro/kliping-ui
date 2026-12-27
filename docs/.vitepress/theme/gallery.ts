@@ -1,4 +1,5 @@
 import type { Component } from 'vue'
+import { ComponentIcon } from '@lucide/vue'
 import { klipingAdd } from '../kliping-command.mjs'
 import {
   blockGalleries,
@@ -14,6 +15,7 @@ import {
 } from '@/lib/blocks'
 import { allTemplates, findTemplate, templateCategories, templatesIn } from '@/lib/templates'
 import { allVariants, findVariant, variantGalleries } from '@/lib/variants'
+import exploreComponents from '@/registry/explore-components.json'
 import hookGallery from '@/registry/hook-gallery.json'
 import HooksIcon from './HooksIcon.vue'
 import BlockIcon from './BlockIcon.vue'
@@ -32,7 +34,7 @@ import VariantIcon from './VariantIcon.vue'
  *
  * Blocks adalah acuannya: alamat dan perilakunya tidak berubah sedikit pun.
  */
-export type GalleryKind = 'block' | 'variant' | 'chart' | 'hook' | 'template'
+export type GalleryKind = 'block' | 'variant' | 'chart' | 'hook' | 'template' | 'component'
 
 /** Satu kategori galeri: alamatnya, namanya di layar, dan urutan isinya. */
 export interface GalleryCategory {
@@ -92,6 +94,13 @@ interface HookInfo {
 }
 
 const hookInfo: Record<string, HookInfo> = hookGallery.info
+
+/**
+ * Komponen untuk seksi Components di `/explore` (UI-10.10): kategori berbahasa
+ * Inggris dan demo utama tiap halaman, dari `scripts/generate-component-views.mjs`.
+ */
+const componentCategories: GalleryCategory[] = exploreComponents.categories
+const componentInfo: Record<string, { title: string, description: string }> = exploreComponents.info
 
 export const CATALOG: Record<GalleryKind, Catalog> = {
   block: {
@@ -192,6 +201,26 @@ export const CATALOG: Record<GalleryKind, Catalog> = {
     codeFolder: 'templates',
     docsPage: n => `/templates/docs/${n}`,
     height: () => '930px',
+  },
+  component: {
+    root: '/components',
+    singular: 'component',
+    plural: 'components',
+    title: 'Components',
+    categories: componentCategories,
+    count: componentCategories.reduce((n, c) => n + c.items.length, 0),
+    icon: ComponentIcon,
+    findCategory: slug => componentCategories.find(c => c.slug === slug),
+    categoryOf: n => componentCategories.find(c => c.items.includes(n)),
+    description: n => componentInfo[n]?.description ?? '',
+    label: n => componentInfo[n]?.title ?? n,
+    detailPage: n => `/components/${n}`,
+    canvas: n => `/view/components/${n}`,
+    // Belum ada potret komponen; galeri yang memakainya jatuh ke ikon.
+    thumbnail: () => '',
+    codeFolder: 'components',
+    docsPage: n => `/components/${n}`,
+    height: () => '560px',
   },
 }
 

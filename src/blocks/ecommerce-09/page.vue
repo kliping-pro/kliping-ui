@@ -25,7 +25,7 @@ const isFavorite = ref(false)
     <div class="container mx-auto text-center">
       <Badge
         variant="outline"
-        class="border-primary/30 bg-primary/10 text-primary mb-4"
+        class="border-primary/30 bg-muted text-primary mb-4"
       >
         Room Previewer
       </Badge>
@@ -44,23 +44,23 @@ const isFavorite = ref(false)
         <img
           src="/samples/photos/photo-10.svg"
           alt="Room preview"
-          class="h-[680px] w-full rounded-2xl object-cover object-center shadow-2xl"
+          class="h-[680px] w-full rounded-lg object-cover object-center shadow-xs"
         >
-        <div class="absolute inset-0 h-full w-full rounded-2xl bg-gradient-to-tr from-black/30 via-black/10 to-transparent" />
+        <div class="absolute inset-0 h-full w-full rounded-lg bg-gradient-to-tr from-black/30 via-black/10 to-transparent" />
 
-        <div class="absolute top-6 right-6 bottom-6 left-6 !ml-auto flex max-w-[26rem] flex-col justify-between rounded-2xl border border-white/30 bg-white/90 px-6 py-6 shadow-2xl backdrop-blur-xl dark:bg-gray-900/90">
+        <div class="absolute top-6 right-6 bottom-6 left-6 !ml-auto flex max-w-[26rem] flex-col justify-between rounded-lg border bg-card/95 px-6 py-6 shadow-xs backdrop-blur-xl">
           <div>
             <div class="mb-4 flex items-start justify-between">
-              <Badge class="bg-green-700 text-white">New Arrival</Badge>
+              <Badge class="bg-success text-success-foreground">New Arrival</Badge>
               <Button
                 variant="ghost"
                 size="icon"
                 :aria-label="isFavorite ? 'Remove from favorites' : 'Add to favorites'"
                 :aria-pressed="isFavorite"
-                :class="`h-9 w-9 transition-colors ${
+                :class="`h-8 w-8 transition-colors ${
                   isFavorite
-                    ? 'text-red-500 hover:text-red-600'
-                    : 'text-muted-foreground hover:text-red-500'
+                    ? 'text-destructive hover:text-destructive'
+                    : 'text-muted-foreground hover:text-destructive'
                 }`"
                 @click="isFavorite = !isFavorite"
               >
@@ -71,7 +71,7 @@ const isFavorite = ref(false)
             </div>
 
             <div class="mx-auto mb-6 grid place-items-center">
-              <div class="bg-muted/50 mb-4 rounded-xl p-6">
+              <div class="bg-muted/50 mb-4 rounded-lg p-6">
                 <img
                   src="/samples/products/product-04.svg"
                   alt="Vase"
@@ -85,7 +85,7 @@ const isFavorite = ref(false)
                   <StarIcon
                     v-for="star in [1, 2, 3, 4, 5]"
                     :key="star"
-                    class="h-4 w-4 fill-yellow-400 text-yellow-400"
+                    class="h-4 w-4 fill-foreground text-foreground"
                   />
                 </div>
                 <span class="text-muted-foreground text-sm">
@@ -107,7 +107,7 @@ const isFavorite = ref(false)
             </p>
 
             <div class="bg-muted/50 mb-2 flex items-center justify-center gap-2 rounded-lg py-3">
-              <TruckIcon class="h-4 w-4 text-green-600 dark:text-green-400" />
+              <TruckIcon class="h-4 w-4 text-success" />
               <span class="text-sm font-medium">
                 Free shipping on orders over $100
               </span>
@@ -154,21 +154,21 @@ const isFavorite = ref(false)
         </div>
 
         <div class="absolute hidden lg:flex">
-          <div class="group relative grid h-12 w-12 translate-x-[17rem] -translate-y-[30rem] cursor-pointer place-content-center rounded-full border-2 border-white bg-white shadow-xl transition-all hover:scale-110">
+          <div class="group relative grid h-12 w-12 translate-x-[17rem] -translate-y-[30rem] cursor-pointer place-content-center rounded-full border-2 border-background bg-background shadow-xs transition-all hover:scale-110">
             <div class="bg-primary h-4 w-4 animate-pulse rounded-full" />
-            <div class="absolute -top-12 left-1/2 hidden -translate-x-1/2 rounded-lg bg-white px-3 py-1.5 text-sm font-medium whitespace-nowrap shadow-lg group-hover:block dark:bg-gray-900">
+            <div class="absolute -top-12 left-1/2 hidden -translate-x-1/2 rounded-lg bg-background px-3 py-1.5 text-sm font-medium whitespace-nowrap shadow-xs group-hover:block">
               Ceramic Vase
             </div>
           </div>
-          <div class="group relative grid h-12 w-12 translate-x-[26rem] -translate-y-[26rem] cursor-pointer place-content-center rounded-full border-2 border-white bg-white shadow-xl transition-all hover:scale-110">
+          <div class="group relative grid h-12 w-12 translate-x-[26rem] -translate-y-[26rem] cursor-pointer place-content-center rounded-full border-2 border-background bg-background shadow-xs transition-all hover:scale-110">
             <div class="bg-primary h-4 w-4 animate-pulse rounded-full" />
-            <div class="absolute -top-12 left-1/2 hidden -translate-x-1/2 rounded-lg bg-white px-3 py-1.5 text-sm font-medium whitespace-nowrap shadow-lg group-hover:block dark:bg-gray-900">
+            <div class="absolute -top-12 left-1/2 hidden -translate-x-1/2 rounded-lg bg-background px-3 py-1.5 text-sm font-medium whitespace-nowrap shadow-xs group-hover:block">
               Wall Art
             </div>
           </div>
-          <div class="group relative grid h-12 w-12 translate-x-[5rem] -translate-y-[21rem] cursor-pointer place-content-center rounded-full border-2 border-white bg-white shadow-xl transition-all hover:scale-110">
+          <div class="group relative grid h-12 w-12 translate-x-[5rem] -translate-y-[21rem] cursor-pointer place-content-center rounded-full border-2 border-background bg-background shadow-xs transition-all hover:scale-110">
             <div class="bg-primary h-4 w-4 animate-pulse rounded-full" />
-            <div class="absolute -top-12 left-1/2 hidden -translate-x-1/2 rounded-lg bg-white px-3 py-1.5 text-sm font-medium whitespace-nowrap shadow-lg group-hover:block dark:bg-gray-900">
+            <div class="absolute -top-12 left-1/2 hidden -translate-x-1/2 rounded-lg bg-background px-3 py-1.5 text-sm font-medium whitespace-nowrap shadow-xs group-hover:block">
               Table Lamp
             </div>
           </div>

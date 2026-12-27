@@ -22,7 +22,7 @@ const isHovering = useHover(box, { onEnter: () => enterCount.value++ })
     <div
       ref="box"
       class="flex h-32 flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-sm transition-colors duration-200"
-      :class="isHovering ? 'border-primary bg-primary/5 text-foreground' : 'bg-muted/40 text-muted-foreground'"
+      :class="isHovering ? 'border-primary bg-muted text-foreground' : 'bg-muted/40 text-muted-foreground'"
     >
       <MousePointer2Icon class="size-5 transition-transform duration-200" :class="isHovering ? 'scale-110 text-primary' : ''" />
       {{ isHovering ? 'Pointer is here' : 'Move your pointer here' }}

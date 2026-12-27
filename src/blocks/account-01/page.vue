@@ -54,7 +54,7 @@ const TwoFactorMethods = [
     <Card class="bg-card border p-8">
       <div class="flex flex-wrap items-start justify-between gap-4 border-b pb-6">
         <div class="flex items-center gap-3">
-          <div class="bg-primary/10 flex h-12 w-12 items-center justify-center rounded-lg">
+          <div class="bg-muted flex h-12 w-12 items-center justify-center rounded-lg">
             <ShieldIcon class="text-primary h-6 w-6" />
           </div>
           <div>
@@ -68,7 +68,7 @@ const TwoFactorMethods = [
         </div>
         <Badge
           variant="outline"
-          class="border-green-500 bg-green-50 text-green-700"
+          class="border-success bg-success/10 text-success"
         >
           <CircleCheckIcon class="mr-1 h-3 w-3" />
           Enabled
@@ -87,7 +87,7 @@ const TwoFactorMethods = [
         >
           <div class="flex items-start gap-4">
             <div
-              :class="`bg-muted flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${method.isConfigured ? 'bg-primary/10' : ''}`"
+              :class="`bg-muted flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${method.isConfigured ? 'bg-secondary text-secondary-foreground' : ''}`"
             >
               <component
                 :is="method.icon"
@@ -99,7 +99,7 @@ const TwoFactorMethods = [
                 <p class="font-semibold">{{ method.title }}</p>
                 <span
                   v-if="method.recommended"
-                  class="text-primary border-primary bg-primary/10 rounded-full border px-2 py-0.5 text-xs font-medium"
+                  class="text-primary border-primary bg-muted rounded-full border px-2 py-0.5 text-xs font-medium"
                 >
                   Recommended
                 </span>
@@ -114,7 +114,7 @@ const TwoFactorMethods = [
                     : 'text-muted-foreground'
                 }`"
               >
-                <CircleCheckIcon v-if="method.isConfigured" class="mr-1 inline h-4 w-4 text-green-500" />
+                <CircleCheckIcon v-if="method.isConfigured" class="mr-1 inline h-4 w-4 text-success" />
                 {{ method.value }}
               </p>
             </div>
@@ -130,7 +130,7 @@ const TwoFactorMethods = [
 
       <div class="mt-8 space-y-4">
         <div class="bg-muted/50 flex items-start gap-3 rounded-lg border p-4">
-          <CircleAlertIcon class="mt-0.5 h-5 w-5 text-blue-500" />
+          <CircleAlertIcon class="mt-0.5 h-5 w-5 text-info" />
           <div>
             <h4 class="mb-1 text-sm font-medium">Recovery Codes</h4>
             <p class="text-muted-foreground text-sm">

@@ -57,7 +57,7 @@ const members = [
 
 <template>
   <div class="px-6 py-12">
-    <div class="mx-auto max-w-3xl border">
+    <div class="mx-auto max-w-3xl overflow-hidden rounded-lg border">
       <!-- Tombol undang turun ke bawah judul di layar terkecil. -->
       <div class="flex flex-wrap items-center justify-between gap-4 border-b bg-muted/70 px-6 py-5">
         <div>

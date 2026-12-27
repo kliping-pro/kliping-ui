@@ -82,7 +82,7 @@ const columns = [0, 2, 4].map(start => testimonials.slice(start, start + 2))
           :key="index"
           class="bg-muted flex flex-col rounded-lg border p-1.5 last:grow"
         >
-          <div class="from-muted/50 to-background via-background dark:bg-background dark:border-muted-foreground/30 relative flex grow flex-col rounded-md border bg-gradient-to-bl px-5 pt-10 pb-3">
+          <div class="relative flex grow flex-col rounded-lg border bg-card px-5 pt-10 pb-3">
             <!-- Quote -->
             <span class="text-muted-foreground absolute top-5 left-3 font-mono text-7xl">
               &#8220;

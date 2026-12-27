@@ -22,9 +22,9 @@ const props = defineProps<{
 // Semua warna berasal dari token tema, jadi kartu ikut berganti saat tema
 // atau mode gelap berubah.
 const TONES = {
-  primary: "bg-linear-135 from-primary via-primary/85 to-primary/60 text-primary-foreground",
-  ink: "bg-linear-135 from-foreground via-foreground/90 to-foreground/70 text-background",
-  soft: "bg-linear-135 from-secondary via-muted to-accent text-foreground ring-1 ring-border ring-inset",
+  primary: "bg-primary text-primary-foreground",
+  ink: "bg-foreground text-background",
+  soft: "bg-secondary text-foreground ring-1 ring-border ring-inset",
 }
 
 // Pita magnetik selalu kontras terhadap permukaan kartunya.
@@ -44,7 +44,7 @@ const STRIPES = {
       <!-- Depan -->
       <div
         :class="cn(
-          'absolute inset-0 flex flex-col justify-between overflow-hidden rounded-xl p-5 shadow-md backface-hidden',
+          'absolute inset-0 flex flex-col justify-between overflow-hidden rounded-lg p-5 shadow-xs backface-hidden',
           TONES[card.tone],
         )"
         :aria-hidden="props.flipped"
@@ -80,7 +80,7 @@ const STRIPES = {
       <!-- Belakang -->
       <div
         :class="cn(
-          'absolute inset-0 flex rotate-y-180 flex-col overflow-hidden rounded-xl py-5 shadow-md backface-hidden',
+          'absolute inset-0 flex rotate-y-180 flex-col overflow-hidden rounded-lg py-5 shadow-xs backface-hidden',
           TONES[card.tone],
         )"
         :aria-hidden="!props.flipped"
@@ -88,7 +88,7 @@ const STRIPES = {
         <div :class="cn('mt-2 h-10 w-full', STRIPES[card.tone])" />
         <div class="mt-5 flex items-center gap-3 px-5">
           <div class="bg-background/90 flex h-9 flex-1 items-center rounded-sm px-3">
-            <span class="text-muted-foreground/60 truncate font-serif text-sm italic">
+            <span class="text-muted-foreground truncate text-sm italic">
               {{ card.holder }}
             </span>
           </div>

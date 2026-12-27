@@ -63,7 +63,7 @@ const teamMembers = [
     </p>
 
     <div class="mt-12 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-      <div v-for="(member, index) in teamMembers" class="border bg-muted py-8" :key="index">
+      <div v-for="(member, index) in teamMembers" class="rounded-lg border bg-muted py-8" :key="index">
         <div class="mx-auto aspect-square max-w-48 overflow-hidden rounded-full bg-muted">
           <img :alt="member.name" :src="member.image" />
         </div>

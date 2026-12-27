@@ -25,7 +25,7 @@ const toggleDark = useToggle(isDark)
 </script>
 
 <template>
-  <Button class="rounded-full" size="icon" @click="toggleDark()">
+  <Button aria-label="Toggle dark mode" class="rounded-full" size="icon" @click="toggleDark()">
     <ClientOnly>
       <SunIcon v-if="isDark" />
       <MoonIcon v-else />

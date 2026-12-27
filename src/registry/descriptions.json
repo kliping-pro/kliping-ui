@@ -693,6 +693,10 @@
   "spinner-11": "Spinner with two opposing arcs on a white ring.",
   "stack": "A stack of cards that sits compact at rest and spreads out on hover, like a Sonner toast stack.",
   "stat": "A headline number with a label, description, and trend indicator.",
+  "stat-01": "KPI card: a large number, the change from last month with an up or down icon, and one short note.",
+  "stat-02": "KPI card with a token-coloured icon tile beside the label, a large number, and a small note.",
+  "stat-03": "Goal KPI card: the current amount, a progress bar toward this month's goal, the percent, and what is left.",
+  "stat-04": "KPI card with a small trend line: a large number and an SVG sparkline of the last 12 points, no chart library.",
   "stats-01": "A stats section with three large centered numbers and no borders.",
   "stats-02": "A stats section with four tightly packed numbers in one row and no heading.",
   "stats-03": "A stats section with three numbers in separate bordered cards.",
@@ -882,5 +886,9 @@
   "web3-03": "A grid of top crypto auctions with a Select filter, BTC bids, and time remaining.",
   "web3-04": "A trending NFT collection with a full-bleed image background and a dark gradient overlay.",
   "web3-05": "A top NFT creators section with time filter buttons and three collection thumbnails.",
+  "widget-01": "Focus timer with short breaks, a long break every four sessions, and a soft chime you can mute.",
+  "widget-02": "A light one-to-three-minute movement routine with no equipment and a countdown for each move.",
+  "widget-03": "Daily water tracker with your own goal, an hourly chart, and an optional gentle reminder.",
+  "widget-04": "Morning and evening routine checklist that resets every day, for skincare, stretching, or screen breaks.",
   "with-label-vertical": "Vertical separator with a label inside a card."
 }

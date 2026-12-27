@@ -22,16 +22,12 @@ const FEATURES = [
 
 <template>
   <Card class="relative overflow-hidden">
-    <div
-      class="from-primary/10 pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b to-transparent"
-      aria-hidden="true"
-    />
     <CardHeader class="relative">
       <CardDescription class="flex items-center gap-2">
         <SparklesIcon class="text-primary size-4" />
         Current plan
       </CardDescription>
-      <CardTitle class="flex flex-wrap items-center gap-2 text-2xl">
+      <CardTitle class="flex flex-wrap items-center gap-2">
         Pro
         <Badge variant="secondary">Monthly</Badge>
       </CardTitle>

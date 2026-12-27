@@ -37,7 +37,7 @@ useClickAway(() => {
         <div
           v-if="isOpen"
           ref="panel"
-          class="flex w-full flex-col items-center gap-1 rounded-lg border border-primary bg-primary/5 px-4 py-5 text-center shadow-sm"
+          class="flex w-full flex-col items-center gap-1 rounded-lg border border-primary bg-muted px-4 py-5 text-center shadow-xs"
         >
           <p class="font-medium text-sm">
             Panel is open

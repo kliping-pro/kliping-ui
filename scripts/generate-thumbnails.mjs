@@ -16,7 +16,7 @@
 // thumbnail — potret ulang dari mesin yang terhubung untuk memperbaikinya.
 //
 // Jalankan: npm run docs:build && npm run generate:thumbnails
-//   --kind blocks|variants|charts  galeri yang dipotret (bawaan: blocks)
+//   --kind blocks|variants|charts|templates  galeri yang dipotret (bawaan: blocks)
 //   --only hero-01,hero-02        cuma isi ini
 //   --missing                     lewati isi yang thumbnail-nya sudah ada
 //   --origin http://localhost:5173  potret dari server yang sudah jalan (server
@@ -25,6 +25,10 @@
 // Varian dan grafik dipotret dari kanvasnya sendiri, `/view/variants/<nama>` dan
 // `/view/charts/<nama>`. Varian dibingkai dengan caranya sendiri
 // (`frameComponent()`): isinya diukur, lalu dipotong pas di sekelilingnya.
+//
+// Template dipotret dari halamannya sendiri, `/templates/<slug>` (kanvasnya,
+// tanpa kerangka situs) — layar pertamanya saja, untuk kartu Templates di Home.
+// Daftarnya dari `src/registry/templates.json`.
 
 import fs from 'node:fs'
 import http from 'node:http'
@@ -67,6 +71,15 @@ const GALLERY_KINDS = {
   blocks: { canvas: '', outDir: 'blocks', viewportSize: [WIDTH, HEIGHT], minFrame: WIDTH / 2, wait: 700 },
   variants: { canvas: 'variants', outDir: 'variants', viewportSize: [640, 400], scale: 2, component: true, wait: 700 },
   charts: { canvas: 'charts', outDir: 'charts', viewportSize: [WIDTH, HEIGHT], minFrame: WIDTH / 2, wait: 1800 },
+  templates: {
+    outDir: 'templates',
+    viewportSize: [WIDTH, HEIGHT],
+    minFrame: WIDTH / 2,
+    wait: 1500,
+    built: path.join(DIST_DIR, 'templates'),
+    route: name => `/templates/${name}`,
+    items: () => JSON.parse(fs.readFileSync(path.join(ROOT, 'src/registry/templates.json'), 'utf-8')).map(t => t.slug),
+  },
 }
 const kind = GALLERY_KINDS[flagValue('--kind') ?? 'blocks']
 if (!kind) {
@@ -75,16 +88,20 @@ if (!kind) {
 }
 const OUTPUT_DIR = path.join(ROOT, 'docs/public/thumbs', kind.outDir)
 
-if (!externalOrigin && !fs.existsSync(path.join(DIST_DIR, 'view', kind.canvas))) {
-  console.error('✘ No build output with /view pages yet. Run `npm run docs:build` first, or pass --origin.')
+// Halaman yang dipotret: kanvas `/view/<canvas>/<nama>`, kecuali galeri yang
+// menyebut jalurnya sendiri (template).
+const routeOf = name => kind.route?.(name) ?? `/view/${kind.canvas ? `${kind.canvas}/` : ''}${name}`
+
+if (!externalOrigin && !fs.existsSync(kind.built ?? path.join(DIST_DIR, 'view', kind.canvas))) {
+  console.error('✘ No build output with these pages yet. Run `npm run docs:build` first, or pass --origin.')
   process.exit(1)
 }
 
 // Daftar isinya dibaca dari halaman kanvas yang ditulis skrip penyusun
 // halaman, bukan dari hasil build — supaya sama saja dipotret dari mana pun.
-const allItems = fs.readdirSync(path.join(ROOT, 'docs/view', kind.canvas))
+const allItems = (kind.items?.() ?? fs.readdirSync(path.join(ROOT, 'docs/view', kind.canvas))
   .filter(f => f.endsWith('.md'))
-  .map(f => f.replace(/\.md$/, ''))
+  .map(f => f.replace(/\.md$/, '')))
   .sort()
 const targets = allItems
   .filter(n => !only || only.includes(n))
@@ -232,7 +249,7 @@ async function capture(name, theme) {
   await context.addInitScript(t => localStorage.setItem('vitepress-theme-appearance', t), theme)
   const page = await context.newPage()
   try {
-    await page.goto(`${origin}/view/${kind.canvas ? `${kind.canvas}/` : ''}${name}`, { waitUntil: 'load', timeout: 60000 })
+    await page.goto(`${origin}${routeOf(name)}`, { waitUntil: 'load', timeout: 60000 })
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
     // Modal tertutup cuma menampilkan satu tombol. Yang mewakili block-nya adalah
     // dialognya, jadi dibuka dulu sebelum dipotret.

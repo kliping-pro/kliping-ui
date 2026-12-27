@@ -36,7 +36,7 @@ const theme = computed({
 
 <template>
   <Select v-model="theme">
-    <SelectTrigger class="w-[180px]">
+    <SelectTrigger aria-label="Theme" class="w-[180px]">
       <SelectValue placeholder="Select a theme" />
     </SelectTrigger>
     <SelectContent>

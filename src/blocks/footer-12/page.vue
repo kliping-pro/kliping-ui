@@ -80,7 +80,7 @@ const YEAR = new Date().getFullYear()
             Language & Currency
           </p>
           <Select>
-            <SelectTrigger aria-label="Language" class="mb-4 border-white/20 bg-white/5 text-white data-[placeholder]:text-white lg:w-72">
+            <SelectTrigger aria-label="Language" class="mb-4 border-primary-foreground/50 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground lg:w-72">
               <SelectValue placeholder="Select Language" />
             </SelectTrigger>
             <SelectContent>
@@ -90,7 +90,7 @@ const YEAR = new Date().getFullYear()
             </SelectContent>
           </Select>
           <Select>
-            <SelectTrigger aria-label="Currency" class="border-white/20 bg-white/5 text-white data-[placeholder]:text-white lg:w-72">
+            <SelectTrigger aria-label="Currency" class="border-primary-foreground/50 bg-primary-foreground/10 text-primary-foreground data-[placeholder]:text-primary-foreground lg:w-72">
               <SelectValue placeholder="Select Currency" />
             </SelectTrigger>
             <SelectContent>
@@ -122,7 +122,7 @@ const YEAR = new Date().getFullYear()
               id="email"
               type="email"
               placeholder="someone@example.com"
-              class="border-white/20 bg-white/10 text-white placeholder:text-white/60"
+              class="border-primary-foreground/50 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/70"
             />
           </div>
           <Button variant="secondary" class="shrink-0">

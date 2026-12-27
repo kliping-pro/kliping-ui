@@ -122,7 +122,7 @@ function submit() {
             <div
               :class="cn(
                 'rounded-lg border transition-colors',
-                choice === 'pause' ? 'border-primary bg-primary/5' : 'hover:bg-muted/50',
+                choice === 'pause' ? 'border-primary bg-muted' : 'hover:bg-muted/50',
               )"
             >
               <Label for="opt-pause" class="flex cursor-pointer items-start gap-3 p-4 font-normal">

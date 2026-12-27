@@ -23,7 +23,7 @@ const props = defineProps<{ kind: GalleryKind, name: string }>()
 const catalog = computed(() => CATALOG[props.kind])
 
 /** Lebar jendela maya: block dan template selebar desktop, isi kecil lebih sempit supaya tidak menciut. */
-const WIDTHS: Record<GalleryKind, number> = { block: 1280, template: 1440, variant: 900, chart: 1024, hook: 900 }
+const WIDTHS: Record<GalleryKind, number> = { block: 1280, template: 1440, variant: 900, chart: 1024, hook: 900, component: 900 }
 const width = computed(() => WIDTHS[props.kind])
 const height = computed(() => Number.parseInt(catalog.value.height(props.name)) || 720)
 

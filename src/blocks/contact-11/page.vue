@@ -47,31 +47,31 @@ const selectedOption = ref("")
           Any questions or remarks? Just write us a message!
         </p>
       </div>
-      <Card class="grid grid-cols-1 gap-10 rounded-2xl p-4 lg:grid-cols-2 lg:p-6">
-        <div class="grid rounded-lg bg-black p-8 lg:place-items-center lg:p-16">
+      <Card class="grid grid-cols-1 gap-10 rounded-lg p-4 lg:grid-cols-2 lg:p-6">
+        <div class="grid rounded-lg bg-primary p-8 lg:place-items-center lg:p-16">
           <div>
-            <h2 class="mb-4 text-2xl font-bold text-white">
+            <h2 class="mb-4 text-2xl font-bold text-primary-foreground">
               Contact Information
             </h2>
-            <p class="mb-16 max-w-lg text-gray-400">
+            <p class="mb-16 max-w-lg text-primary-foreground/70">
               Fill up the form and our Team will get back to you within 24
               hours.
             </p>
             <div v-for="({ icon, info }, key) in DATA" :key="key" class="mb-4 flex items-center gap-4">
-              <component :is="icon" class="h-5 w-5 text-gray-400" />
-              <span class="text-gray-400">{{ info }}</span>
+              <component :is="icon" class="h-5 w-5 text-primary-foreground/70" />
+              <span class="text-primary-foreground/70">{{ info }}</span>
             </div>
             <div class="mt-12 flex items-center gap-6">
-              <a aria-label="Twitter" href="#" class="text-gray-400 hover:text-white">
+              <a aria-label="Twitter" href="#" class="text-primary-foreground/70 hover:text-primary-foreground">
                 <IconBrandTwitter class="h-6 w-6" />
               </a>
-              <a aria-label="LinkedIn" href="#" class="text-gray-400 hover:text-white">
+              <a aria-label="LinkedIn" href="#" class="text-primary-foreground/70 hover:text-primary-foreground">
                 <IconBrandLinkedin class="h-6 w-6" />
               </a>
-              <a aria-label="Dribbble" href="#" class="text-gray-400 hover:text-white">
+              <a aria-label="Dribbble" href="#" class="text-primary-foreground/70 hover:text-primary-foreground">
                 <IconBrandDribbble class="h-6 w-6" />
               </a>
-              <a aria-label="Facebook" href="#" class="text-gray-400 hover:text-white">
+              <a aria-label="Facebook" href="#" class="text-primary-foreground/70 hover:text-primary-foreground">
                 <IconBrandFacebook class="h-6 w-6" />
               </a>
             </div>

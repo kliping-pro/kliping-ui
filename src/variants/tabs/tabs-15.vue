@@ -46,7 +46,7 @@ const tabs = [
       </TabsTrigger>
     </TabsList>
 
-    <div class="flex h-40 w-full max-w-xs items-center justify-center rounded-md border font-medium text-muted-foreground">
+    <div class="flex h-40 w-full max-w-xs items-center justify-center rounded-lg border font-medium text-muted-foreground">
       <TabsContent v-for="tab in tabs"
         class="flex h-full items-center justify-center"
         :key="tab.value"

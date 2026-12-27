@@ -7,7 +7,7 @@ const { value } = defineProps<{ value: boolean | string }>()
 
 <template>
   <TableCell class="text-center">
-    <CheckIcon v-if="value" class="text-green-600 mx-auto" />
-    <XIcon v-else class="text-red-600 mx-auto" />
+    <CheckIcon v-if="value" class="text-success mx-auto" />
+    <XIcon v-else class="text-destructive mx-auto" />
   </TableCell>
 </template>

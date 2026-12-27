@@ -25,6 +25,8 @@ import {
   BASE_COLORS,
   BASES,
   BUILTIN_REGISTRIES,
+  DEFAULT_BASE_COLOR,
+  defaultFont,
   FONTS,
   ICON_LIBRARIES,
   INIT_ITEM,
@@ -234,12 +236,12 @@ export const init = new Command()
   )
   .option(
     '--font <font>',
-    'the font to use. (inter, figtree, jetbrains-mono, geist, geist-mono)',
+    'the font to use. (plus-jakarta-sans, inter, figtree, geist-sans, jetbrains-mono, geist-mono)',
     undefined,
   )
   .option(
     '-b, --base-color <base-color>',
-    'the base color to use. (neutral, gray, zinc, stone, slate)',
+    'the base color to use. (paper, neutral, gray, zinc, stone, slate)',
     undefined,
   )
   .option('-y, --yes', 'skip confirmation prompt.', true)
@@ -688,9 +690,9 @@ async function promptForConfig(defaultConfig: Config | null = null, opts?: z.inf
   // Kliping items come in one style. `style` only picks the variant of
   // `@shadcn/*` items, so it is not asked; `--style` still sets it.
   const style = opts?.style
-  let font = opts?.font ?? 'inter'
   let iconLibrary = opts?.iconLibrary ?? 'lucide'
-  let baseColor = opts?.baseColor ?? 'neutral'
+  let baseColor = opts?.baseColor ?? DEFAULT_BASE_COLOR
+  let font = opts?.font ?? defaultFont(baseColor)
   let typescript = defaultConfig?.typescript ?? true
   let tailwindCss = defaultConfig?.tailwind.css ?? DEFAULT_TAILWIND_CSS
   let tailwindCssVariables = opts?.cssVariables ?? defaultConfig?.tailwind.cssVariables ?? true
@@ -850,8 +852,8 @@ async function promptForMinimalConfig(
   // See promptForConfig: `style` only affects `@shadcn/*` items.
   const style = opts.style
   let iconLibrary = opts.iconLibrary ?? defaultConfig.iconLibrary ?? 'lucide'
-  let font = opts.font ?? defaultConfig.font ?? 'inter'
   let baseColor = opts.baseColor ?? defaultConfig.tailwind.baseColor
+  let font = opts.font ?? defaultConfig.font ?? defaultFont(baseColor)
   // Preserve the project's existing cssVariables unless the user explicitly
   // overrode it on the command line. Since `--css-variables` defaults to
   // `true` in Commander, pulling from `opts` unconditionally would flip an

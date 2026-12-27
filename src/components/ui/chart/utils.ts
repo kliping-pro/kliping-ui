@@ -21,11 +21,12 @@ interface Constructor<P = any> {
 }
 
 export function componentToString<P>(config: ChartConfig, component: Constructor<P>, props?: P) {
+  // Diambil sebelum pengecekan isClient: render server dan hidrasi harus memakai
+  // jumlah id yang sama, kalau tidak semua id sesudah grafik bergeser satu
+  // (aria-controls tab menunjuk id yang tidak ada — UI-10.4).
+  const id = useId()
   if (!isClient)
     return
-
-  // This function will be called once during mount lifecycle
-  const id = useId()
 
   // https://unovis.dev/docs/auxiliary/Crosshair#component-props
   return (_data: any, x: number | Date) => {

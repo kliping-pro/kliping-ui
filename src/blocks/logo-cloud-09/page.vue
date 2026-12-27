@@ -21,28 +21,28 @@ import {
       Trusted by teams and companies around the world
     </p>
     <div class="mx-auto mt-10 grid max-w-5xl grid-cols-2 place-items-center gap-x-4 gap-y-4 grayscale-100 sm:grid-cols-3 md:grid-cols-4">
-      <div class="flex w-full items-center justify-center rounded-xl bg-muted px-3 py-7">
+      <div class="flex w-full items-center justify-center rounded-lg bg-muted px-3 py-7">
         <Logo01 class="h-7 sm:h-8" />
       </div>
-      <div class="flex w-full items-center justify-center rounded-xl bg-muted px-3 py-7">
+      <div class="flex w-full items-center justify-center rounded-lg bg-muted px-3 py-7">
         <Logo02 class="h-7 sm:h-8" />
       </div>
-      <div class="flex w-full items-center justify-center rounded-xl bg-muted px-3 py-7">
+      <div class="flex w-full items-center justify-center rounded-lg bg-muted px-3 py-7">
         <Logo03 class="h-7 sm:h-8" />
       </div>
-      <div class="flex w-full items-center justify-center rounded-xl bg-muted px-3 py-7">
+      <div class="flex w-full items-center justify-center rounded-lg bg-muted px-3 py-7">
         <Logo04 class="h-7 sm:h-8" />
       </div>
-      <div class="flex w-full items-center justify-center rounded-xl bg-muted px-3 py-7">
+      <div class="flex w-full items-center justify-center rounded-lg bg-muted px-3 py-7">
         <Logo05 class="h-7 sm:h-8" />
       </div>
-      <div class="flex w-full items-center justify-center rounded-xl bg-muted px-3 py-7">
+      <div class="flex w-full items-center justify-center rounded-lg bg-muted px-3 py-7">
         <Logo06 class="h-7 sm:h-8" />
       </div>
-      <div class="flex w-full items-center justify-center rounded-xl bg-muted px-3 py-7">
+      <div class="flex w-full items-center justify-center rounded-lg bg-muted px-3 py-7">
         <Logo07 class="h-7 sm:h-8" />
       </div>
-      <div class="flex w-full items-center justify-center rounded-xl bg-muted px-3 py-7">
+      <div class="flex w-full items-center justify-center rounded-lg bg-muted px-3 py-7">
         <Logo08 class="h-7 sm:h-8" />
       </div>
     </div>

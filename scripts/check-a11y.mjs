@@ -2,6 +2,9 @@
 //
 //   npm run check:a11y                 halaman inti + semua halaman komponen
 //   npm run check:a11y -- --blocks     ditambah pratinjau seluruh block (/view/*)
+//   npm run check:a11y -- --all        ditambah block, variant, chart, dan template
+//   npm run check:a11y -- --dark       cakupan yang sama di mode gelap (dicatat terpisah)
+//   npm run check:a11y -- --only a,b   hanya halaman yang jalurnya memuat salah satu kata itu
 //   npm run check:a11y -- --update     tulis ulang baseline dari hasil sekarang
 //
 // Butuh `npm run docs:build` lebih dulu (membaca docs/.vitepress/dist).
@@ -13,21 +16,22 @@
 // lama tidak memblokir — baseline-nya diturunkan setiap kali ada yang
 // dibereskan (`--update`), jadi angkanya hanya boleh turun (pola "ratchet").
 // Baseline dicatat per cakupan: `pages` (kerangka situs + halaman komponen)
-// dan `blocks` (pratinjau /view/*, hanya dengan --blocks). `--update` menulis
-// ulang cakupan yang diaudit saja.
+// `blocks` (pratinjau /view/*, --blocks), serta `variants`, `charts`, dan
+// `templates` (--all). Mode gelap dicatat sebagai `<cakupan>-dark`. `--update`
+// menulis ulang cakupan yang diaudit saja.
 
 import fs from 'node:fs'
-import { createServer } from 'node:http'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import AxeBuilder from '@axe-core/playwright'
 import { chromium } from 'playwright'
+import { chromiumPath, serveDist } from './serve-dist.mjs'
 
 const ROOT = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..')
 const DIST = path.join(ROOT, 'docs/.vitepress/dist')
 const BASELINE = path.join(ROOT, 'scripts/a11y-baseline.json')
-const REPORT = path.join(ROOT, 'docs/.vitepress/cache/a11y-report.json')
+const REPORT = path.join(ROOT, `docs/.vitepress/cache/a11y-report${process.argv.includes('--dark') ? '-dark' : ''}.json`)
 const args = new Set(process.argv.slice(2))
 const BLOCKING = new Set(['serious', 'critical'])
 
@@ -38,76 +42,95 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) {
 
 // Halaman yang diaudit: kerangka situs, setiap halaman komponen, dan (opsional)
 // pratinjau tiap block — isi yang benar-benar dipasang orang.
-const pages = ['/', '/introduction', '/installation', '/components', '/blocks', '/builder', '/mcp', '/cli']
+const pages = ['/', '/examples', '/introduction', '/installation', '/components', '/blocks', '/builder', '/builder/dashboard', '/builder/block', '/mcp', '/cli', '/saved', '/explore', '/explore/pop', '/explore?section=components', '/learn/sql/', '/learn/sql/join', '/learn/sql/flashcards', '/learn/sql/drill']
 for (const f of fs.readdirSync(path.join(DIST, 'components')).filter(f => f.endsWith('.html')).sort())
   pages.push(`/components/${f.replace(/\.html$/, '')}`)
-if (args.has('--blocks')) {
-  for (const f of fs.readdirSync(path.join(DIST, 'view')).filter(f => f.endsWith('.html')).sort())
-    pages.push(`/view/${f.replace(/\.html$/, '')}`)
+const htmlIn = dir => fs.readdirSync(path.join(DIST, dir)).filter(f => f.endsWith('.html')).map(f => f.replace(/\.html$/, '')).sort()
+if (args.has('--all') || args.has('--blocks'))
+  pages.push(...htmlIn('view').map(n => `/view/${n}`))
+if (args.has('--all')) {
+  for (const kind of ['variants', 'charts'])
+    pages.push(...htmlIn(`view/${kind}`).map(n => `/view/${kind}/${n}`))
+  pages.push(...htmlIn('templates').filter(n => fs.existsSync(path.join(DIST, 'templates', n, 'preview.html'))).map(n => `/templates/${n}/preview`))
 }
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' }
-const server = createServer((req, res) => {
-  let p = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname)
-  let file = path.join(DIST, p)
-  if (!file.startsWith(DIST))
-    return res.writeHead(403).end()
-  // Sama dengan Cloudflare Pages: `/components` → components.html dulu, baru
-  // components/index.html.
-  if (fs.existsSync(`${file}.html`))
-    file = `${file}.html`
-  else if (fs.existsSync(file) && fs.statSync(file).isDirectory())
-    file = path.join(file, 'index.html')
-  if (!fs.existsSync(file))
-    return res.writeHead(404).end()
-  res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream' })
-  fs.createReadStream(file).pipe(res)
-})
-await new Promise(r => server.listen(0, '127.0.0.1', r))
-const base = `http://127.0.0.1:${server.address().port}`
+const onlyIndex = process.argv.indexOf('--only')
+if (onlyIndex > 0) {
+  // Untuk mengulang yang gagal saja; hasil sebagian tidak boleh menulis baseline.
+  if (args.has('--update')) {
+    console.error('✘ --only cannot be combined with --update.')
+    process.exit(1)
+  }
+  const words = (process.argv[onlyIndex + 1] ?? '').split(',').filter(Boolean)
+  pages.splice(0, pages.length, ...pages.filter(p => words.some(w => p.includes(w))))
+}
 
-const executablePath = process.env.CHROMIUM_PATH ?? (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)
-const browser = await chromium.launch({ executablePath })
-const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+const server = await serveDist(DIST)
+const base = server.url
+
+const browser = await chromium.launch({ executablePath: chromiumPath() })
+const dark = args.has('--dark')
+const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: dark ? 'dark' : 'light' })
+await context.addInitScript((mode) => {
+  try { localStorage.setItem('vitepress-theme-appearance', mode) } catch {}
+}, dark ? 'dark' : 'light')
 // Gambar luar (unsplash, randomuser) tidak dibutuhkan untuk audit — dan di
 // sandbox tidak terjangkau. Diblokir supaya halaman tidak menunggu.
 await context.route(url => !url.href.startsWith(base), route => route.abort())
 
-const SCOPES = ['pages', 'blocks']
-const scopeOf = p => p.startsWith('/view/') ? 'blocks' : 'pages'
+const suffix = dark ? '-dark' : ''
+function scopeOf(p) {
+  const kind = p.match(/^\/view\/(variants|charts)\//)?.[1]
+    ?? (p.startsWith('/view/') ? 'blocks' : /^\/templates\/[^/]+\/preview$/.test(p) ? 'templates' : 'pages')
+  return kind + suffix
+}
 const byRule = new Map()
 const report = []
 let done = 0
-for (const p of pages) {
+async function audit(p) {
   const page = await context.newPage()
   try {
     await page.goto(base + p, { waitUntil: 'load', timeout: 30000 })
     await page.waitForTimeout(300)
+    // Animasi masuk dilompati ke keadaan akhir: teks yang masih memudar terbaca
+    // sebagai kontras rendah, dan hasilnya berubah-ubah tiap kali dijalankan.
+    await page.evaluate(() => document.getAnimations()
+      .filter(a => Number.isFinite(a.effect?.getComputedTiming().endTime))
+      .forEach(a => a.finish()))
+    // Kanvas block (`/view/…`) yang tertanam di halaman — pratinjau interaktif di
+    // /explore — diaudit di cakupan `blocks`, tidak dihitung dua kali di `pages`.
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .exclude('iframe[src*="/view/"]')
       .analyze()
     for (const v of violations) {
       const entry = byRule.get(v.id) ?? { impact: v.impact, help: v.help, nodes: 0, pages: [] }
       entry.nodes += v.nodes.length
       entry.pages.push(p)
       byRule.set(v.id, entry)
-      report.push({ page: p, rule: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => n.target.join(' ')) })
+      report.push({ page: p, rule: v.id, impact: v.impact, nodes: v.nodes.slice(0, 5).map(n => ({ target: n.target.join(' '), html: n.html.slice(0, 240), reason: n.any[0]?.message ?? n.all[0]?.message ?? '' })) })
     }
   }
   catch (error) {
     report.push({ page: p, error: String(error).split('\n')[0] })
   }
   await page.close()
-  if (++done % 25 === 0)
+  if (++done % 50 === 0)
     console.log(`  ${done}/${pages.length} pages`)
 }
+// Beberapa halaman sekaligus; tiap halaman punya tab sendiri.
+const queue = [...pages]
+await Promise.all(Array.from({ length: 4 }, async () => {
+  while (queue.length)
+    await audit(queue.shift())
+}))
 await browser.close()
 server.close()
 
 fs.mkdirSync(path.dirname(REPORT), { recursive: true })
 fs.writeFileSync(REPORT, `${JSON.stringify(report, null, 2)}\n`)
 
-const audited = SCOPES.filter(scope => scope === 'pages' || args.has('--blocks'))
+const audited = [...new Set(pages.map(scopeOf))]
 /** Jumlah halaman per aturan serious/critical, satu cakupan. */
 const countsOf = scope => Object.fromEntries([...byRule]
   .filter(([, v]) => BLOCKING.has(v.impact))
@@ -120,11 +143,14 @@ console.log(`\naxe: ${pages.length} pages, ${byRule.size} rules violated`)
 for (const [id, v] of [...byRule].sort((a, b) => b[1].pages.length - a[1].pages.length))
   console.log(`  ${(v.impact ?? '').padEnd(8)} ${id.padEnd(28)} ${String(v.pages.length).padStart(4)} pages  ${v.help}`)
 const errors = report.filter(r => r.error)
-if (errors.length)
-  console.log(`  ${errors.length} pages failed to load (see ${path.relative(ROOT, REPORT)})`)
+// Halaman yang gagal dibuka berarti tidak diperiksa — bukan berarti lolos.
+if (errors.length) {
+  console.error(`✘ ${errors.length} pages failed to load, so they were not audited (see ${path.relative(ROOT, REPORT)}).`)
+  process.exit(1)
+}
 
 const stored = fs.existsSync(BASELINE) ? JSON.parse(fs.readFileSync(BASELINE, 'utf-8')) : {}
-const baseline = Object.fromEntries(SCOPES.map(scope => [scope, stored[scope] ?? {}]))
+const baseline = Object.fromEntries([...new Set([...Object.keys(stored), ...audited])].map(scope => [scope, stored[scope] ?? {}]))
 
 if (args.has('--update')) {
   fs.writeFileSync(BASELINE, `${JSON.stringify({ ...baseline, ...current }, null, 2)}\n`)

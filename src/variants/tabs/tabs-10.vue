@@ -35,7 +35,7 @@ const tabs = [
   <Tabs class="w-full max-w-xs" :default-value="tabs[0].value">
     <TabsList class="w-full justify-start rounded-none border-b bg-background p-0">
       <TabsTrigger v-for="tab in tabs"
-        class="h-full rounded-none border border-transparent border-b-[3px] bg-background data-[state=active]:border-primary data-[state=active]:shadow-none"
+        class="h-full rounded-none border-0 border-b-2 border-transparent bg-background data-[state=active]:border-primary data-[state=active]:shadow-none dark:data-[state=active]:border-primary dark:data-[state=active]:bg-transparent"
         :key="tab.value"
         :value="tab.value"
       >
@@ -44,10 +44,10 @@ const tabs = [
     </TabsList>
 
     <TabsContent v-for="tab in tabs" :key="tab.value" :value="tab.value">
-      <div class="flex min-h-10 items-center justify-between gap-2 border py-1 pr-1.5 pl-3">
+      <div class="flex min-h-10 items-center justify-between gap-2 rounded-md border py-1 pr-1.5 pl-3">
         <code class="text-[13px]">{{ tab.content }}</code>
-        <Button
-          class="h-7 w-7 rounded-none"
+        <Button aria-label="Copy"
+          class="h-7 w-7"
           size="icon"
           variant="secondary"
         >

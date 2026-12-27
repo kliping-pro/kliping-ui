@@ -42,7 +42,7 @@ const isOpen = ref(false)
           <span class="sr-only">Close</span>
         </button>
         <DialogHeader>
-          <DialogTitle class="mb-1 text-xl">
+          <DialogTitle class="mb-1">
             Update Product Modal
           </DialogTitle>
           <p class="text-muted-foreground text-sm">

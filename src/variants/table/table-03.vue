@@ -52,24 +52,26 @@ const products = [
 </script>
 
 <template>
-  <Table class="border">
-    <TableHeader>
-      <TableRow>
-        <TableHead class="pl-4">ID</TableHead>
-        <TableHead>Product Name</TableHead>
-        <TableHead>Category</TableHead>
-        <TableHead>Price (USD)</TableHead>
-        <TableHead>Rating</TableHead>
-      </TableRow>
-    </TableHeader>
-    <TableBody>
-      <TableRow v-for="product in products" class="odd:bg-muted/50" :key="product.id">
-        <TableCell class="pl-4">{{ product.id }}</TableCell>
-        <TableCell class="font-medium">{{ product.name }}</TableCell>
-        <TableCell>{{ product.category }}</TableCell>
-        <TableCell>{{ product.price }}</TableCell>
-        <TableCell>{{ product.rating }}</TableCell>
-      </TableRow>
-    </TableBody>
-  </Table>
+  <div class="[&>div]:rounded-lg [&>div]:border">
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead class="pl-4">ID</TableHead>
+          <TableHead>Product Name</TableHead>
+          <TableHead>Category</TableHead>
+          <TableHead>Price (USD)</TableHead>
+          <TableHead>Rating</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow v-for="product in products" class="odd:bg-muted/50" :key="product.id">
+          <TableCell class="pl-4">{{ product.id }}</TableCell>
+          <TableCell class="font-medium">{{ product.name }}</TableCell>
+          <TableCell>{{ product.category }}</TableCell>
+          <TableCell>{{ product.price }}</TableCell>
+          <TableCell>{{ product.rating }}</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  </div>
 </template>

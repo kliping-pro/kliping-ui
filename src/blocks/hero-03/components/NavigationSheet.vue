@@ -23,7 +23,7 @@ import {
 <template>
   <Sheet>
     <SheetTrigger as-child>
-      <Button class="rounded-full" size="icon" variant="outline">
+      <Button class="rounded-md" size="icon" variant="outline">
         <MenuIcon />
         <span class="sr-only">Open menu</span>
       </Button>

@@ -42,7 +42,7 @@ dist-ssr
 `
 
 const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="8" fill="#18181b" />
+  <rect width="32" height="32" rx="8" fill="#161615" />
   <path d="M11 8v16M21 8l-7 8 7 8" fill="none" stroke="#fafafa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
 `

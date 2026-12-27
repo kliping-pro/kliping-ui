@@ -74,14 +74,14 @@ const initials = (name: string) => name.split(" ").map(n => n[0]).join("")
         <Card
           v-for="testimonial in testimonials"
           :key="testimonial.name"
-          class="border-border/50 hover:border-border transition-all hover:shadow-lg"
+          class="border-border/50 hover:border-border transition-all hover:shadow-xs"
         >
           <CardContent class="px-6">
             <div class="mb-4 flex items-center gap-1">
               <StarIcon
                 v-for="i in testimonial.rating"
                 :key="i"
-                class="h-4 w-4 fill-yellow-400 text-yellow-400"
+                class="h-4 w-4 fill-foreground text-foreground"
               />
             </div>
 

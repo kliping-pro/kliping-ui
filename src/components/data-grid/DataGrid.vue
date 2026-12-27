@@ -303,7 +303,7 @@ defineExpose({ select, edit })
     :aria-readonly="props.readonly || undefined"
     :aria-rowcount="rowCount"
     :class="cn(
-      'w-full overflow-auto rounded-md border outline-none focus-visible:ring-2 focus-visible:ring-ring',
+      'w-full overflow-auto rounded-lg border outline-none focus-visible:ring-2 focus-visible:ring-ring',
       props.class,
     )"
     data-slot="data-grid"

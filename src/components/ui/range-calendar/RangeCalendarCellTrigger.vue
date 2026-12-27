@@ -41,7 +41,7 @@ const forwardedProps = useForwardProps(delegatedProps)
       // Disabled
       'data-[disabled]:text-muted-foreground data-[disabled]:opacity-50',
       // Unavailable
-      'data-[unavailable]:text-destructive-foreground data-[unavailable]:line-through',
+      'data-[unavailable]:text-muted-foreground data-[unavailable]:line-through',
       props.class,
     )"
     v-bind="forwardedProps"

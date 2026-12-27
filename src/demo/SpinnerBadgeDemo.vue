@@ -4,7 +4,7 @@ import { Spinner } from '@/components/ui/spinner'
 </script>
 
 <template>
-  <div class="flex items-center gap-4 [--radius:1.2rem]">
+  <div class="flex items-center gap-4">
     <Badge>
       <Spinner />
       Syncing

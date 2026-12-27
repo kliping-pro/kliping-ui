@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 </script>
 
 <template>
-  <div class="flex items-start gap-10 rounded-lg border p-4 shadow-sm/3">
+  <div class="flex items-start gap-10 rounded-lg border p-4 shadow-xs">
     <div class="flex gap-3">
       <Avatar class="size-10">
         <AvatarImage alt="@shadcn" src="/samples/avatars/avatar-02.svg" />

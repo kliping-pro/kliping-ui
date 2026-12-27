@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 </script>
 
 <template>
-  <Badge class="rounded-full border-none bg-linear-to-r from-sky-500 to-indigo-600 text-white">
+  <Badge class="rounded-full border-none bg-linear-to-r from-info to-chart-4 text-background">
     Gradient
   </Badge>
 </template>

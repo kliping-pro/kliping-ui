@@ -35,7 +35,7 @@ const props = withDefaults(defineProps<{
   /** Goes back and forth instead of restarting each pass. */
   yoyo?: boolean
 }>(), {
-  colors: () => ['#5227FF', '#FF9FFC', '#B497CF'],
+  colors: () => ['var(--chart-4)', 'var(--chart-2)', 'var(--chart-5)'],
   animationSpeed: 8,
   showBorder: false,
   direction: 'horizontal',
@@ -85,11 +85,11 @@ const gradientStyle = computed<CSSProperties>(() => ({
   >
     <span
       v-if="showBorder"
-      class="pointer-events-none absolute inset-0 z-0 rounded-[1.25rem]"
+      class="pointer-events-none absolute inset-0 z-0 rounded-md"
       :style="gradientStyle"
       aria-hidden="true"
     >
-      <span class="absolute left-1/2 top-1/2 z-[-1] h-[calc(100%-2px)] w-[calc(100%-2px)] -translate-x-1/2 -translate-y-1/2 rounded-[1.25rem] bg-background" />
+      <span class="absolute left-1/2 top-1/2 z-[-1] h-[calc(100%-2px)] w-[calc(100%-2px)] -translate-x-1/2 -translate-y-1/2 rounded-md bg-background" />
     </span>
     <span
       class="relative z-[2] inline-block bg-clip-text text-transparent"

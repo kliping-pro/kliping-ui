@@ -89,15 +89,15 @@ const selectedBillingPeriod = ref("monthly")
       class="mx-auto mt-8 max-w-max"
       v-model="selectedBillingPeriod"
     >
-      <TabsList class="h-11 rounded-full">
+      <TabsList class="h-10 rounded-md">
         <TabsTrigger
-          class="rounded-full px-4 data-[state=active]:shadow-none"
+          class="rounded-md px-4 data-[state=active]:shadow-none"
           value="monthly"
         >
           Monthly
         </TabsTrigger>
         <TabsTrigger
-          class="rounded-full px-4 data-[state=active]:shadow-none"
+          class="rounded-md px-4 data-[state=active]:shadow-none"
           value="yearly"
         >
           Yearly (Save {{ YEARLY_DISCOUNT }}%)
@@ -106,7 +106,7 @@ const selectedBillingPeriod = ref("monthly")
     </Tabs>
     <div class="mx-auto mt-12 grid max-w-(--breakpoint-lg) grid-cols-1 items-center gap-8 lg:grid-cols-3">
       <div v-for="plan in plans"
-        :class="cn('relative rounded-xl border p-6', {
+        :class="cn('relative rounded-lg border p-6', {
           'border-2 border-primary py-10': plan.isPopular,
         })"
         :key="plan.name"
@@ -141,12 +141,12 @@ const selectedBillingPeriod = ref("monthly")
         <Separator class="my-8" />
         <ul class="space-y-2">
           <li v-for="feature in plan.features" class="flex items-start gap-1.5" :key="feature.title">
-            <CircleCheck class="mt-1 h-4 w-4 text-green-600" />
+            <CircleCheck class="mt-1 h-4 w-4 text-success" />
             {{ feature.title }}
             <Tooltip v-if="feature.tooltip">
               <TooltipTrigger :aria-label="`About ${feature.title}`" class="cursor-help">
 
-                <CircleHelp class="mt-1 h-4 w-4 text-gray-500" />
+                <CircleHelp class="mt-1 h-4 w-4 text-muted-foreground" />
               </TooltipTrigger>
               <TooltipContent>{{ feature.tooltip }}</TooltipContent>
             </Tooltip>

@@ -69,16 +69,18 @@ const notificationTypes: NotificationType[] = [
               <td class="p-3 text-center">
                 <Checkbox
                   class="bg-background"
-                  :default-checked="index < 3"
+                  :default-value="index < 3"
                   :id="`${notificationType.value}-in-app`"
+                  :aria-label="`${notificationType.label}, in-app`"
                   :value="`${notificationType.value}-in-app`"
                 />
               </td>
               <td class="p-3 text-center">
                 <Checkbox
                   class="bg-background"
-                  :default-checked="index < 3"
+                  :default-value="index < 3"
                   :id="`${notificationType.value}-email`"
+                  :aria-label="`${notificationType.label}, email`"
                   :value="`${notificationType.value}-email`"
                 />
               </td>

@@ -46,7 +46,7 @@ const onSubmit = form.handleSubmit((values) => {
 </script>
 
 <template>
-  <form class="flex w-full max-w-md flex-col gap-4 rounded-md border p-6 shadow-sm" @submit="onSubmit">
+  <form class="flex w-full max-w-md flex-col gap-4 rounded-lg border p-6 shadow-xs" @submit="onSubmit">
     <div class="flex flex-col gap-1">
       <h3 class="text-lg font-semibold">
         Theme Colors

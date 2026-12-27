@@ -22,25 +22,25 @@ import { ArrowUpRight, CirclePlay } from '@lucide/vue'
         <div class="mt-12 flex flex-col sm:flex-row items-center gap-4">
           <Button
             size="lg"
-            class="w-full sm:w-auto rounded-full text-base"
+            class="w-full sm:w-auto rounded-md text-base"
           >
             Get Started <ArrowUpRight class="h-5! w-5!" />
           </Button>
           <Button
             variant="outline"
             size="lg"
-            class="w-full sm:w-auto rounded-full text-base shadow-none"
+            class="w-full sm:w-auto rounded-md text-base shadow-none"
           >
             <CirclePlay class="h-5! w-5!" /> Watch Demo
           </Button>
         </div>
       </div>
-      <div class="relative lg:max-w-lg xl:max-w-xl w-full bg-accent rounded-xl aspect-square">
+      <div class="relative lg:max-w-lg xl:max-w-xl w-full bg-accent rounded-lg aspect-square">
         <img loading="lazy"
           src="/placeholder.svg"
           fill
           alt=""
-          class="object-cover rounded-xl"
+          class="object-cover rounded-lg"
         />
       </div>
     </div>

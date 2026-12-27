@@ -52,7 +52,7 @@ const projects = [
 
 <template>
   <div class="min-h-dvh bg-muted/50 px-6 py-10">
-    <div class="mx-auto w-full max-w-2xl border bg-background">
+    <div class="mx-auto w-full max-w-2xl overflow-hidden rounded-lg border bg-background">
       <div class="relative border-b border-dashed p-3">
         <div class="overflow-hidden p-3">
           <div

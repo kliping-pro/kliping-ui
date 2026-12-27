@@ -19,8 +19,8 @@ import { MailIcon, MapPinIcon, MessageCircle, PhoneIcon } from '@lucide/vue'
         Our friendly team is always here to chat.
       </p>
       <div class="mt-14 grid gap-8 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        <div class="rounded-xl border border-dashed bg-muted/20 p-6 pb-8">
-          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-foreground/5 text-foreground dark:bg-muted">
+        <div class="rounded-lg border border-dashed bg-muted/20 p-6 pb-8">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-foreground dark:bg-muted">
             <MailIcon />
           </div>
           <h3 class="mt-8 font-medium text-xl">Email</h3>
@@ -38,8 +38,8 @@ import { MailIcon, MapPinIcon, MessageCircle, PhoneIcon } from '@lucide/vue'
             akashmoradiya3444@<wbr class="sm:hidden">gmail.com
           </a>
         </div>
-        <div class="rounded-xl border border-dashed bg-muted/20 p-6 pb-8">
-          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-foreground/5 text-foreground dark:bg-muted">
+        <div class="rounded-lg border border-dashed bg-muted/20 p-6 pb-8">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-foreground dark:bg-muted">
             <MessageCircle />
           </div>
           <h3 class="mt-8 font-medium text-xl">Live chat</h3>
@@ -50,8 +50,8 @@ import { MailIcon, MapPinIcon, MessageCircle, PhoneIcon } from '@lucide/vue'
             Start new chat
           </a>
         </div>
-        <div class="rounded-xl border border-dashed bg-muted/20 p-6 pb-8">
-          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-foreground/5 text-foreground dark:bg-muted">
+        <div class="rounded-lg border border-dashed bg-muted/20 p-6 pb-8">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-foreground dark:bg-muted">
             <MapPinIcon />
           </div>
           <h3 class="mt-8 font-medium text-xl">Office</h3>
@@ -66,8 +66,8 @@ import { MailIcon, MapPinIcon, MessageCircle, PhoneIcon } from '@lucide/vue'
             100 Smith Street Collingwood <br /> VIC 3066 AU
           </a>
         </div>
-        <div class="rounded-xl border border-dashed bg-muted/20 p-6 pb-8">
-          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-foreground/5 text-foreground dark:bg-muted">
+        <div class="rounded-lg border border-dashed bg-muted/20 p-6 pb-8">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-foreground dark:bg-muted">
             <PhoneIcon />
           </div>
           <h3 class="mt-8 font-medium text-xl">Phone</h3>

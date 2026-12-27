@@ -8,7 +8,7 @@ const tags = Array.from({ length: 50 }).map(
 </script>
 
 <template>
-  <ScrollArea class="h-72 w-48 rounded-md border">
+  <ScrollArea class="h-72 w-48 rounded-lg border">
     <div class="p-4">
       <h4 class="mb-4 text-sm leading-none font-medium">
         Tags

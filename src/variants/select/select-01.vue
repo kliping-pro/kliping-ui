@@ -16,7 +16,7 @@ import {
 
 <template>
   <Select>
-    <SelectTrigger class="w-[180px]">
+    <SelectTrigger aria-label="Fruit" class="w-[180px]">
       <SelectValue placeholder="Select a fruit" />
     </SelectTrigger>
     <SelectContent>

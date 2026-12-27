@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useMediaQuery } from '@vueuse/core'
-import { ref } from 'vue'
+import { useMediaQuery, useMounted } from '@vueuse/core'
+import { computed, ref } from 'vue'
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -39,7 +39,10 @@ const items = [
 const ITEMS_TO_DISPLAY = 3
 
 const open = ref(false)
-const isDesktop = useMediaQuery('(min-width: 768px)')
+// Lebar layar baru dipakai setelah terpasang — render pertama sama dengan HTML server.
+const mounted = useMounted()
+const desktopQuery = useMediaQuery('(min-width: 768px)')
+const isDesktop = computed(() => mounted.value && desktopQuery.value)
 </script>
 
 <template>
@@ -110,12 +113,12 @@ const isDesktop = useMediaQuery('(min-width: 768px)')
         </BreadcrumbItem>
         <BreadcrumbSeparator />
       </template>
-      <BreadcrumbItem
-        v-for="(item, index) in items.slice(-ITEMS_TO_DISPLAY + 1)"
-        :key="index"
-      >
-        <template v-if="item.href">
+      <!-- Pemisah di LUAR BreadcrumbItem: keduanya <li>, dan <li> di dalam <li>
+           ditutup otomatis oleh parser peramban → hydration mismatch. -->
+      <template v-for="(item, index) in items.slice(-ITEMS_TO_DISPLAY + 1)" :key="index">
+        <BreadcrumbItem>
           <BreadcrumbLink
+            v-if="item.href"
             as-child
             class="max-w-20 truncate md:max-w-none"
           >
@@ -123,14 +126,12 @@ const isDesktop = useMediaQuery('(min-width: 768px)')
               {{ item.label }}
             </a>
           </BreadcrumbLink>
-          <BreadcrumbSeparator />
-        </template>
-        <template v-else>
-          <BreadcrumbPage class="max-w-20 truncate md:max-w-none">
+          <BreadcrumbPage v-else class="max-w-20 truncate md:max-w-none">
             {{ item.label }}
           </BreadcrumbPage>
-        </template>
-      </BreadcrumbItem>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator v-if="item.href" />
+      </template>
     </BreadcrumbList>
   </Breadcrumb>
 </template>

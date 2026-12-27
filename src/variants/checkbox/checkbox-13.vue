@@ -73,7 +73,7 @@ const roles = [
         </div>
       </div>
       <Checkbox
-        :default-checked="role.defaultChecked"
+        :default-value="role.defaultChecked"
         :id="role.value"
         :value="role.value"
       />

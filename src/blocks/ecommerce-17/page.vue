@@ -42,7 +42,7 @@ const isFavorite = ref(false)
     <div class="container mx-auto">
       <!-- Main Product Section -->
       <div class="mb-16 grid grid-cols-1 items-start gap-x-8 gap-y-10 md:grid-cols-2">
-        <div class="bg-muted/30 h-full max-h-[32rem] w-full overflow-hidden rounded-xl border">
+        <div class="bg-muted/30 h-full max-h-[32rem] w-full overflow-hidden rounded-lg border">
           <img
             alt="Pink Blouse"
             src="/samples/photos/photo-13.svg"
@@ -63,12 +63,12 @@ const isFavorite = ref(false)
               <svg
                 v-for="star in [1, 2, 3, 4]"
                 :key="star"
-                class="h-5 w-5 fill-yellow-400"
+                class="h-5 w-5 fill-foreground"
                 viewBox="0 0 20 20"
               >
                 <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
               </svg>
-              <svg class="h-5 w-5 fill-gray-300" viewBox="0 0 20 20">
+              <svg class="h-5 w-5 fill-border" viewBox="0 0 20 20">
                 <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
               </svg>
             </div>
@@ -94,9 +94,9 @@ const isFavorite = ref(false)
           <div class="mb-6">
             <h4 class="mb-3 text-lg font-semibold">Color</h4>
             <div class="flex gap-2">
-              <div class="h-8 w-8 cursor-pointer rounded-full border-2 border-gray-300 bg-black transition-transform hover:scale-110" />
-              <div class="h-8 w-8 cursor-pointer rounded-full border-2 border-gray-300 bg-white transition-transform hover:scale-110" />
-              <div class="h-8 w-8 cursor-pointer rounded-full border-2 border-gray-300 bg-gray-200 transition-transform hover:scale-110" />
+              <div class="h-8 w-8 cursor-pointer rounded-full border-2 border-border bg-black transition-transform hover:scale-110" />
+              <div class="h-8 w-8 cursor-pointer rounded-full border-2 border-border bg-background transition-transform hover:scale-110" />
+              <div class="h-8 w-8 cursor-pointer rounded-full border-2 border-border bg-secondary transition-transform hover:scale-110" />
             </div>
           </div>
 
@@ -109,11 +109,11 @@ const isFavorite = ref(false)
               size="icon"
               :aria-label="isFavorite ? 'Remove from favorites' : 'Add to favorites'"
               :aria-pressed="isFavorite"
-              :class="`h-11 w-11 ${
+              :class="`h-10 w-11 ${
 
                 isFavorite
-                  ? 'text-red-500 hover:text-red-600'
-                  : 'text-muted-foreground hover:text-red-500'
+                  ? 'text-destructive hover:text-destructive'
+                  : 'text-muted-foreground hover:text-destructive'
               }`"
               @click="isFavorite = !isFavorite"
             >
@@ -209,7 +209,7 @@ const isFavorite = ref(false)
             <Card
               v-for="(item, index) in SIMILAR_ITEMS"
               :key="index"
-              class="group cursor-pointer overflow-hidden py-0 transition-shadow hover:shadow-lg"
+              class="group cursor-pointer overflow-hidden py-0 transition-shadow hover:shadow-xs"
             >
               <CardContent class="p-0">
                 <div class="bg-muted aspect-[4/5] overflow-hidden">

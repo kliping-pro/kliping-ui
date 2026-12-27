@@ -164,7 +164,7 @@ const beforeMeasured = computed(() =>
       <slot :item="item" :label="label(item)" name="badge" />
     </template>
     <slot :count="99" name="overflow">
-      <div class="inline-flex h-5 shrink-0 items-center rounded-md border px-1.5 font-semibold text-xs">
+      <div class="inline-flex h-5 shrink-0 items-center rounded-full border px-1.5 font-semibold text-xs">
         +99
       </div>
     </slot>
@@ -184,7 +184,7 @@ const beforeMeasured = computed(() =>
         <slot :item="item" :label="label(item)" name="badge" />
       </template>
       <slot v-if="layout.hidden > 0" :count="layout.hidden" name="overflow">
-        <div class="inline-flex h-5 shrink-0 items-center rounded-md border px-1.5 font-semibold text-xs">
+        <div class="inline-flex h-5 shrink-0 items-center rounded-full border px-1.5 font-semibold text-xs">
           +{{ layout.hidden }}
         </div>
       </slot>

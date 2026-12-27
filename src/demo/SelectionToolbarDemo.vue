@@ -13,7 +13,7 @@ const lastCopied = ref<string | null>(null)
 
 <template>
   <div class="flex w-full max-w-lg flex-col gap-3">
-    <p ref="container" class="rounded-md border p-4 text-sm leading-relaxed">
+    <p ref="container" class="rounded-lg border p-4 text-sm leading-relaxed">
       Select part of this sentence with the mouse, and a toolbar will appear
       right above it. Its position is computed from the selection's bounding
       box, so it stays attached even when the selection spans several lines.

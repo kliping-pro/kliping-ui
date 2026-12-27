@@ -4,12 +4,12 @@ import { Bell, Heart, MessageCircle, Settings, Star, User } from '@lucide/vue'
 import { AvatarGroup } from '@/components/avatar-group'
 
 const icons = [
-  { icon: User, color: 'bg-blue-600' },
-  { icon: Heart, color: 'bg-red-600' },
-  { icon: Star, color: 'bg-yellow-600' },
-  { icon: MessageCircle, color: 'bg-green-600' },
-  { icon: Settings, color: 'bg-purple-600' },
-  { icon: Bell, color: 'bg-orange-600' },
+  { icon: User, color: 'bg-info' },
+  { icon: Heart, color: 'bg-destructive' },
+  { icon: Star, color: 'bg-warning' },
+  { icon: MessageCircle, color: 'bg-success' },
+  { icon: Settings, color: 'bg-chart-4' },
+  { icon: Bell, color: 'bg-warning' },
 ]
 const groups = [
   { title: 'Icon Group', items: icons.slice(0, 4), reverse: false },
@@ -29,7 +29,7 @@ const groups = [
         <div
           v-for="(item, i) in group.items"
           :key="i"
-          :class="['flex size-10 items-center justify-center rounded-full text-white', item.color]"
+          :class="['flex size-10 items-center justify-center rounded-full text-background', item.color]"
         >
           <component :is="item.icon" :size="16" />
         </div>

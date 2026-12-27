@@ -4,6 +4,50 @@ All notable changes to the `kliping` CLI. Versions follow
 [semver](https://semver.org); while the major version is `0`, minor releases
 may contain breaking changes.
 
+## Unreleased
+
+### Added
+
+- Base color `paper`: warm paper and black ink, the style of kliping.pro. It
+  also brings the corner sizes, 13px small text and soft shadows of the site.
+- Font `plus-jakarta-sans`.
+
+### Changed
+
+- New projects use `paper` and Plus Jakarta Sans by default (`init` and
+  `create`). Pass `--base-color neutral --font inter` for the previous look.
+  A project that already has a `components.json` keeps its own choices.
+- `init` now applies the chosen font (`--font-sans` / `--font-mono` in the
+  theme). It used to import the font without using it.
+- The icon of a new project uses the ink color `#161615`.
+
+## 0.5.0 — 2026-10-26
+
+### Added
+
+- `kliping create --from <link>` also takes a
+  https://kliping.pro/builder/dashboard link (Template Builder, Dashboard
+  mode): besides the block it installs the frame's items and writes `App.vue`
+  as a fixed dashboard shell — `f=sidebar` (collapsible sidebar + header),
+  `f=header` (top links, a sheet menu on phones) or `f=panel` (sidebar + a
+  details panel on wide screens). Only the content area scrolls.
+- In a dashboard the block's breakpoints are container queries (`@2xl`,
+  `@3xl`, `@5xl`), so it follows the width left beside the navigation, not the
+  window — the same as the builder preview.
+
+## 0.4.0 — 2026-10-24
+
+### Added
+
+- `kliping create --from <link>` also takes a https://kliping.pro/builder/block
+  link (Block Builder): it installs the block's items, writes the block to the
+  components folder (`src/components/SalesOverview.vue`, named after the
+  block) — one 12-column grid per row, with the sizes, tones and gaps of the
+  link — and makes the first page render it.
+- `kliping add --block <link>` does the same in an existing project: installs
+  the items of a Block Builder link and writes its block file (`--overwrite`
+  replaces an existing one).
+
 ## 0.3.0 — 2026-10-19
 
 ### Added

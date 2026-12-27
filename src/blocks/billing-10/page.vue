@@ -105,7 +105,7 @@ const ordered = computed(() =>
           type="button"
           tabindex="-1"
           aria-hidden="true"
-          class="block w-full rounded-xl text-left outline-none"
+          class="block w-full rounded-lg text-left outline-none"
           @click="toggleFlip(card.id)"
         >
           <PaymentCard :card="card" :flipped="isFlipped(card.id)" />

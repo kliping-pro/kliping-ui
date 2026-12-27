@@ -27,7 +27,7 @@ const LINKS = [
     <div class="container mx-auto">
       <div class="mb-16 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-8">
         <div>
-          <h6 class="text-2xl font-semibold text-white">Acme Inc.</h6>
+          <h6 class="text-2xl font-semibold text-primary-foreground">Acme Inc.</h6>
           <p class="text-secondary mt-3 max-w-md">
             The reward for getting on the stage is fame.
           </p>
@@ -35,7 +35,7 @@ const LINKS = [
             <li v-for="({ title, href }, key) in LINKS" :key="key">
               <a
                 :href="href"
-                class="text-secondary transition-colors hover:text-white"
+                class="text-secondary transition-colors hover:text-primary-foreground"
               >
                 {{ title }}
               </a>
@@ -43,11 +43,11 @@ const LINKS = [
           </ul>
         </div>
         <div class="lg:ml-auto">
-          <p class="mb-6 text-lg font-semibold text-white">Get the App</p>
+          <p class="mb-6 text-lg font-semibold text-primary-foreground">Get the App</p>
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <Button
               variant="outline"
-              class="h-auto gap-4 rounded-xl border-0 bg-black px-6 py-4 text-start text-white transition-all hover:bg-white/10"
+              class="h-auto gap-4 rounded-md border-0 bg-primary-foreground/10 px-6 py-4 text-start text-primary-foreground transition-all hover:bg-primary-foreground/10"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -83,13 +83,13 @@ const LINKS = [
             </Button>
             <Button
               variant="outline"
-              class="h-auto gap-4 rounded-xl border-0 bg-black px-6 py-4 text-start text-white transition-all hover:bg-white/10"
+              class="h-auto gap-4 rounded-md border-0 bg-primary-foreground/10 px-6 py-4 text-start text-primary-foreground transition-all hover:bg-primary-foreground/10"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 enable-background="new 0 0 22.185 27"
                 viewBox="0 0 22.185 27"
-                class="h-14 w-14 shrink-0 fill-white"
+                class="h-14 w-14 shrink-0 fill-primary-foreground"
               >
                 <path d="M18.436 14.271c0-2.225 1.216-4.166 3.02-5.194-.942-1.156-2.359-2.192-3.921-2.496-2.13-.415-3.345.276-4.131.553-.786.277-1.83.526-1.83.526s-1.043-.249-1.83-.526C8.959 6.857 7.744 6.165 5.614 6.58s-3.99 2.192-4.746 3.776c-1.458 3.057-.858 6.903.172 9.669 1.029 2.767 3.75 6.633 5.86 6.944 1.501.221 2.43-.816 4.674-1.079 2.244.263 3.173 1.3 4.674 1.079 2.11-.311 4.831-4.177 5.86-6.944.025-.068.051-.138.076-.208C19.987 18.935 18.436 16.784 18.436 14.271zM11.041 6.075c0 0 2.087.277 3.982-1.875s1.356-4.188 1.356-4.188-2.087-.277-3.982 1.875S11.041 6.075 11.041 6.075z" />
               </svg>
@@ -114,7 +114,7 @@ const LINKS = [
             as-child
             variant="ghost"
             size="sm"
-            class="text-white hover:text-white"
+            class="text-primary-foreground hover:text-primary-foreground"
           >
             <a href="#" aria-label="Twitter">
               <IconBrandTwitter class="h-5 w-5" />
@@ -124,7 +124,7 @@ const LINKS = [
             as-child
             variant="ghost"
             size="sm"
-            class="text-white hover:text-white"
+            class="text-primary-foreground hover:text-primary-foreground"
           >
             <a href="#" aria-label="YouTube">
               <IconBrandYoutube class="h-5 w-5" />
@@ -134,7 +134,7 @@ const LINKS = [
             as-child
             variant="ghost"
             size="sm"
-            class="text-white hover:text-white"
+            class="text-primary-foreground hover:text-primary-foreground"
           >
             <a href="#" aria-label="Instagram">
               <IconBrandInstagram class="h-5 w-5" />
@@ -144,7 +144,7 @@ const LINKS = [
             as-child
             variant="ghost"
             size="sm"
-            class="text-white hover:text-white"
+            class="text-primary-foreground hover:text-primary-foreground"
           >
             <a href="#" aria-label="GitHub">
               <IconBrandGithub class="h-5 w-5" />

@@ -22,7 +22,7 @@ import { Textarea } from '@/components/ui/textarea'
           <ChevronDownIcon />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" class="p-0 text-sm rounded-xl">
+      <PopoverContent align="end" class="p-0 text-sm rounded-lg">
         <div class="px-4 py-3">
           <div class="text-sm font-medium">
             Agent Tasks

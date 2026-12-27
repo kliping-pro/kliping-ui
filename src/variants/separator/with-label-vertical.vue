@@ -35,7 +35,7 @@ import { Separator } from '@/components/ui/separator'
         </div>
         <div class="relative my-4 flex items-center justify-center overflow-hidden">
           <Separator />
-          <div class="border bg-white p-2 text-center text-sm">OR</div>
+          <div class="rounded-lg border bg-background p-2 text-center text-sm">OR</div>
           <Separator />
         </div>
         <div class="grid w-full gap-2">

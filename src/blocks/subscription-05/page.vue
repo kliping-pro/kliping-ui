@@ -200,7 +200,7 @@ function applyChange() {
             :for="`manage-${p.id}`"
             :class="cn(
               'flex cursor-pointer items-center gap-3 rounded-lg border p-3 font-normal transition-colors',
-              draftPlan === p.id ? 'border-primary bg-primary/5' : 'hover:bg-muted/50',
+              draftPlan === p.id ? 'border-primary bg-muted' : 'hover:bg-muted/50',
             )"
           >
             <RadioGroupItem :id="`manage-${p.id}`" :value="p.id" />
@@ -234,7 +234,7 @@ function applyChange() {
         <AlertDialogFooter>
           <AlertDialogCancel>Keep plan</AlertDialogCancel>
           <AlertDialogAction
-            class="bg-destructive hover:bg-destructive/90 text-white"
+            class="bg-destructive hover:bg-destructive/90 text-destructive-foreground"
             @click="status = 'cancelling'"
           >
             Cancel plan

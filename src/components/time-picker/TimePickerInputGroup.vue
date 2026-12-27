@@ -18,7 +18,7 @@ const { state } = injectTimePickerContext('TimePickerInputGroup')
     :as="props.as"
     :as-child="props.asChild"
     :class="cn(
-      'flex h-9 select-none items-center gap-0.5 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50',
+      'flex h-8 select-none items-center gap-0.5 rounded-md border border-input bg-transparent px-3 py-1 text-sm transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50',
       state.disabled && 'pointer-events-none opacity-50',
       props.class,
     )"

@@ -25,14 +25,14 @@ import {
   <Breadcrumb>
     <BreadcrumbList>
       <BreadcrumbItem>
-        <BreadcrumbLink href="#">
+        <BreadcrumbLink aria-label="Home" href="#">
           <Home class="h-4 w-4" />
         </BreadcrumbLink>
       </BreadcrumbItem>
       <BreadcrumbSeparator />
       <BreadcrumbItem>
         <DropdownMenu>
-          <DropdownMenuTrigger class="flex items-center gap-1">
+          <DropdownMenuTrigger aria-label="More pages" class="flex items-center gap-1">
             <BreadcrumbEllipsis class="h-4 w-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">

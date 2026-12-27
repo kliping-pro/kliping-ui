@@ -31,11 +31,11 @@ import DreamyBackground from '@/blocks/hero-01/components/DreamyBackground.vue'
         blocks that give you a solid foundation for any UI.
       </p>
       <div class="mt-12 flex items-center justify-center gap-4">
-        <Button class="rounded-full" size="lg">
+        <Button class="rounded-md" size="lg">
           Get Started <ArrowUpRight class="size-5" />
         </Button>
         <Button
-          class="rounded-full shadow-none"
+          class="rounded-md shadow-none"
           size="lg"
           variant="outline"
         >

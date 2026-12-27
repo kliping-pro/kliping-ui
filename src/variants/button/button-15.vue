@@ -17,8 +17,10 @@ function setIsLiked(value: typeof isLiked['value']) {
 
 <template>
   <Button
-    :class="cn('h-10 w-10 rounded-full', {
-      'bg-rose-100 hover:bg-rose-100 focus:bg-rose-100': isLiked,
+    aria-label="Like"
+    :aria-pressed="isLiked"
+    :class="cn('h-10 w-10 rounded-md', {
+      'bg-destructive/10 hover:bg-destructive/10 focus:bg-destructive/10': isLiked,
     })"
     @click="setIsLiked(!isLiked)"
     size="icon"
@@ -26,7 +28,7 @@ function setIsLiked(value: typeof isLiked['value']) {
   >
     <Heart
       :class="cn('h-5! w-5!', {
-        'fill-rose-600 stroke-rose-600': isLiked,
+        'fill-destructive stroke-destructive': isLiked,
       })"
     />
   </Button>

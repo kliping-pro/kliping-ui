@@ -65,7 +65,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
-const iconButton = 'flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-pill hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring'
+const iconButton = 'flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-pill hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring'
 </script>
 
 <template>
@@ -82,7 +82,7 @@ const iconButton = 'flex size-8 shrink-0 items-center justify-center rounded-lg 
           <a
             v-if="!collapsed"
             :href="withBase(props.homeHref)"
-            class="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-1.5 font-semibold text-sm no-underline outline-none hover:bg-pill focus-visible:ring-2 focus-visible:ring-ring"
+            class="flex min-w-0 flex-1 items-center gap-2.5 rounded-md px-2 py-1.5 font-semibold text-sm no-underline outline-none hover:bg-pill focus-visible:ring-2 focus-visible:ring-ring"
           >
             <component :is="titleIcon" class="size-4 shrink-0" />
             <span class="truncate">{{ title }}</span>
@@ -124,7 +124,7 @@ const iconButton = 'flex size-8 shrink-0 items-center justify-center rounded-lg 
           <SheetTrigger as-child>
             <button
               type="button"
-              class="flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm font-medium shadow-xs outline-none hover:bg-pill focus-visible:ring-2 focus-visible:ring-ring"
+              class="flex h-8 items-center gap-2 rounded-md border bg-background px-3 text-sm font-medium shadow-xs outline-none hover:bg-pill focus-visible:ring-2 focus-visible:ring-ring"
             >
               <PanelLeftIcon class="size-4" />
               {{ title }} categories
@@ -133,7 +133,7 @@ const iconButton = 'flex size-8 shrink-0 items-center justify-center rounded-lg 
           <SheetContent side="left" class="w-72 gap-0 bg-sidebar p-0">
             <SheetHeader class="flex-row items-center gap-2 border-b p-2 pr-12">
               <SheetTitle as-child>
-                <a :href="withBase(props.homeHref)" class="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-1.5 font-semibold text-sm no-underline">
+                <a :href="withBase(props.homeHref)" class="flex min-w-0 flex-1 items-center gap-2.5 rounded-md px-2 py-1.5 font-semibold text-sm no-underline">
                   <component :is="titleIcon" class="size-4 shrink-0" />
                   <span class="truncate">{{ title }}</span>
                 </a>

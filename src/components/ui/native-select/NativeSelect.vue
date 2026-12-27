@@ -33,10 +33,9 @@ const delegatedProps = reactiveOmit(props, "class")
       v-model="modelValue"
       data-slot="native-select"
       :class="cn(
-        // Di bawah md teksnya 16px (mencegah zoom otomatis Safari iOS) dengan
-        // line-height 24px; py-1 memberi ruang isi 26px di h-9 agar teks tidak
-        // terpotong. md:py-2 mengembalikan tampilan desktop.
-        'border-input placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 dark:hover:bg-input/50 h-9 w-full min-w-0 appearance-none rounded-md border bg-transparent px-3 py-1 pr-9 text-base shadow-xs transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:cursor-not-allowed md:py-2 md:text-sm',
+        // Di layar sentuh teksnya 16px (mencegah zoom otomatis Safari iOS) dengan
+        // line-height 24px; py-1 menjaga teksnya tidak terpotong di h-8.
+        'border-input placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/15 dark:hover:bg-input/25 h-8 pointer-coarse:min-h-11 w-full min-w-0 appearance-none rounded-md border bg-transparent px-3 py-0.5 pr-9 text-base transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:cursor-not-allowed md:text-sm pointer-coarse:text-base',
         'focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3',
         'aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive',
         props.class,

@@ -39,10 +39,11 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Urutan fon sistem yang sama dengan Doras UI: San Francisco di Apple,
-     Segoe UI di Windows, Roboto di Android, lalu fon desktop Linux. */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  /* Plus Jakarta Sans; berkasnya (lisensi OFL) di docs/public/fonts,
+     dipasang lewat @font-face di kliping.css. Fon sistem jadi cadangannya. */
+  --font-sans: 'Plus Jakarta Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   --color-pill: var(--pill);
+  --color-folder: var(--folder);
   /* Petak kartu di beranda menambah kolom di layar sangat lebar; Tailwind tidak
      punya breakpoint sebesar ini secara bawaan. */
   --breakpoint-3xl: 1600px;
@@ -62,6 +63,10 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-border: var(--border);
@@ -89,144 +94,144 @@
   --color-code-number: var(--code-number);
   --color-selection: var(--selection);
   --color-selection-foreground: var(--selection-foreground);
-  /* Skala Doras UI: selisih tetap dari --radius, bukan perkalian. Dengan
-     --radius 1rem, tombol dan input (md) jadi 14px — nyaris pill pada tinggi
-     32–36px — dan pill sidebar (lg) 16px. */
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Selisih tetap dari --radius: 6, 8, 12, 16, 20, 24, 28px. */
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Isi 13px, keterangan 12px (bawaan text-xs). */
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+
+  /* Bayangan tipis bernada hangat: xs kartu, md menu, lg dialog. */
+  --shadow-xs: 0 1px 2px rgb(20 20 19 / 0.05), 0 2px 8px rgb(20 20 19 / 0.04);
+  --shadow-sm: 0 1px 3px rgb(20 20 19 / 0.07), 0 6px 18px rgb(20 20 19 / 0.08);
+  --shadow-md: 0 2px 6px rgb(20 20 19 / 0.06), 0 14px 36px rgb(20 20 19 / 0.13);
+  --shadow-lg: 0 2px 6px rgb(20 20 19 / 0.08), 0 18px 48px rgb(20 20 19 / 0.18);
 }
 
 :root {
-  /* Satu token untuk seluruh bentuk situs — pola Doras UI. Seluruh skala
-     rounded-* di atas diturunkan dari sini, jadi mengubah angka ini mengubah
-     tombol, input, kotak cari, tab, kartu, dan pill sidebar sekaligus. */
-  --radius: 1rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0% 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0% 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0% 0 0);
-  /* emerald-700, bukan emerald-600: teks putih di atas tombol primer dan
-     tautan hijau di atas latar putih butuh kontras ≥ 4,5:1 (WCAG AA).
-     emerald-600 hanya 3,5:1, emerald-700 → 5,1:1. */
-  --primary: oklch(0.508 0.118 165.612);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  /* 0.52, bukan 0.556 bawaan shadcn: teks redup juga duduk di atas --muted
-     dan --accent (kbd, tab, pill aktif, badge) dan butuh kontras ≥ 4,5:1
-     (WCAG AA). Di atas --accent: 0.556 → 3,9:1, 0.54 → 4,1:1, 0.52 → 4,7:1. */
-  --muted-foreground: oklch(0.52 0 0);
-  /* Sorotan saat disorot dan saat aktif — pill sidebar dan nav, item menu,
-     item command, tombol ghost dan outline — semuanya satu warna ini. Lebih
-     tegas dari 0.97 bawaan shadcn: di atas --sidebar (0.985), 0.97 nyaris tak
-     terbedakan. */
-  --accent: oklch(0.935 0 0);
-  /* Nama lain `--accent` untuk chrome situs, bukan warna kedua. */
-  --pill: var(--accent);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.97 0.01 17);
-  /* Peringatan (mendekati batas, perlu perhatian) — di antara primary dan
-     destructive. Untuk isian, indikator, dan garis (kontras grafis ≥ 3:1 di
-     atas latar); teks di atas latar warning memakai --warning-foreground. */
-  --warning: oklch(0.666 0.179 58.318);
-  --warning-foreground: oklch(0.279 0.077 45.635);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: var(--color-emerald-300);
-  --chart-2: var(--color-emerald-500);
-  --chart-3: var(--color-emerald-600);
-  --chart-4: var(--color-emerald-700);
-  --chart-5: var(--color-emerald-800);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0% 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --surface: oklch(0.98 0 0);
+  /* Gaya Kliping (27 Des 2026): kertas hangat, tinta hitam. Aturan
+     lengkapnya di DESIGN.md.
+     Seluruh skala rounded-* diturunkan dari --radius: tombol dan isian (md)
+     8px, kartu dan panel (lg) 12px, dialog (xl) 16px. */
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #161615;
+  --card: #ffffff;
+  --card-foreground: #161615;
+  --popover: #ffffff;
+  --popover-foreground: #161615;
+  /* Tombol utama memakai tinta. Warna hanya untuk status dan grafik. */
+  --primary: #161615;
+  --primary-foreground: #ffffff;
+  --secondary: #ebe8de;
+  --secondary-foreground: #161615;
+  --muted: #f2f1ea;
+  /* Kontras 6,2:1 di atas --muted, 5,7:1 di atas --secondary (WCAG AA 4,5:1). */
+  --muted-foreground: #5a5955;
+  /* Sorotan item menu, item command, tombol ghost dan outline. */
+  --accent: #f2f1ea;
+  /* Sorotan chrome situs. Setingkat lebih tegas dari --accent, supaya tetap
+     terlihat di atas --sidebar yang krem. */
+  --pill: #e9e6dc;
+  /* Ikon folder di pohon docs. Kontras grafis ≥ 3:1 di atas --sidebar. */
+  --folder: #85837b;
+  --accent-foreground: #161615;
+  --destructive: #c22f2f;
+  --destructive-foreground: #ffffff;
+  /* Status. Keempatnya ≥ 4,5:1 sebagai teks di atas kertas, --muted, dan latar
+     lembutnya sendiri (`bg-success/10`); teks di atas warna penuhnya memakai
+     pasangan -foreground. Selalu bersama kata atau ikon, tidak pernah warna saja. */
+  --success: #2c6e3f;
+  --success-foreground: #ffffff;
+  --info: #2a5db0;
+  --info-foreground: #ffffff;
+  --warning: #8a5207;
+  --warning-foreground: #ffffff;
+  --border: rgb(31 30 29 / 0.16);
+  /* Tepi isian: ≥ 3:1 di atas kertas supaya kotaknya terlihat. */
+  --input: #85837b;
+  --ring: #161615;
+  /* Satu deret memakai tinta; deret berikutnya empat warna yang tetap
+     terbedakan oleh mata buta warna (diuji merah-hijau dan biru-kuning). */
+  --chart-1: #161615;
+  --chart-2: #2f74b8;
+  --chart-3: #c98316;
+  --chart-4: #8a5bb0;
+  --chart-5: #2e8f6a;
+  --sidebar: #f5f4ee;
+  --sidebar-foreground: #161615;
+  --sidebar-primary: #161615;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9e6dc;
+  --sidebar-accent-foreground: #161615;
+  --sidebar-border: rgb(31 30 29 / 0.15);
+  --sidebar-ring: #161615;
+  --surface: #faf9f5;
   --surface-foreground: var(--foreground);
   --code: var(--surface);
   --code-foreground: var(--surface-foreground);
-  --code-highlight: oklch(0.96 0 0);
-  /* 0.53: nomor baris di atas --code butuh ≥ 4,5:1 (0.56 hanya 4,4:1). */
-  --code-number: oklch(0.53 0 0);
-  --selection: oklch(0% 0 0);
-  --selection-foreground: oklch(1 0 0);
+  --code-highlight: #f0eee6;
+  /* Nomor baris di atas --code butuh ≥ 4,5:1. */
+  --code-number: #6b6963;
+  --selection: #161615;
+  --selection-foreground: #ffffff;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.696 0.17 162.48);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.58 0.22 27);
-  --warning: oklch(0.828 0.189 84.429);
-  --warning-foreground: oklch(0.279 0.077 45.635);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: var(--color-emerald-300);
-  --chart-2: var(--color-emerald-500);
-  --chart-3: var(--color-emerald-600);
-  --chart-4: var(--color-emerald-700);
-  --chart-5: var(--color-emerald-800);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.696 0.17 162.48);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.439 0 0);
-  --surface: oklch(0.2 0 0);
-  --surface-foreground: oklch(0.708 0 0);
+  --background: #1f1e1c;
+  --foreground: #f3f1ea;
+  --card: #1f1e1c;
+  --card-foreground: #f3f1ea;
+  --popover: #262522;
+  --popover-foreground: #f3f1ea;
+  --primary: #f3f1ea;
+  --primary-foreground: #1b1a18;
+  --secondary: #36332d;
+  --secondary-foreground: #f3f1ea;
+  --muted: #2a2926;
+  --muted-foreground: #b8b5ab;
+  --pill: #322f2a;
+  --folder: #a19d91;
+  --accent: #322f2a;
+  --accent-foreground: #f3f1ea;
+  --destructive: #f08080;
+  --destructive-foreground: #1b1a18;
+  --success: #86cc9b;
+  --success-foreground: #1b1a18;
+  --info: #93b8f0;
+  --info-foreground: #1b1a18;
+  --warning: #eebc62;
+  --warning-foreground: #1b1a18;
+  --border: rgb(243 241 234 / 0.14);
+  --input: #858278;
+  --ring: #f3f1ea;
+  --chart-1: #f3f1ea;
+  --chart-2: #5b9ad8;
+  --chart-3: #c98a2b;
+  --chart-4: #a27fd0;
+  --chart-5: #3f9e78;
+  --sidebar: #151412;
+  --sidebar-foreground: #f3f1ea;
+  --sidebar-primary: #f3f1ea;
+  --sidebar-primary-foreground: #1b1a18;
+  --sidebar-accent: #25231f;
+  --sidebar-accent-foreground: #f3f1ea;
+  --sidebar-border: rgb(243 241 234 / 0.13);
+  --sidebar-ring: #f3f1ea;
+  --surface: #191816;
+  --surface-foreground: #b8b5ab;
   --code: var(--surface);
   --code-foreground: var(--surface-foreground);
-  --code-highlight: oklch(0.27 0 0);
-  --code-number: oklch(0.72 0 0);
-  --selection: oklch(0.922 0 0);
-  --selection-foreground: oklch(0.205 0 0);
-}
-
-/* Aksen hijau untuk membingkai sebagian demo. Token primer ditimpa pada
-   dirinya sendiri, jadi seluruh isinya ikut memakai aksen itu. */
-
-.theme-green {
-  --primary: oklch(0.723 0.219 149.579);
-  --primary-foreground: oklch(0.982 0.018 155.826);
-  --ring: oklch(0.723 0.219 149.579);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-ring: var(--ring);
-}
-
-.dark .theme-green {
-  --primary: oklch(0.696 0.17 162.48);
-  --primary-foreground: oklch(0.393 0.095 152.535);
-  --ring: oklch(0.527 0.154 150.069);
+  --code-highlight: #2a2926;
+  --code-number: #9a968b;
+  --selection: #f3f1ea;
+  --selection-foreground: #1b1a18;
 }
 
 @layer base {

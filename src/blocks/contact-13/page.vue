@@ -76,7 +76,7 @@ const OPTIONS = [
           </div>
           <div class="space-y-6">
             <div v-for="({ icon, info }, key) in OPTIONS" :key="key" class="flex items-start gap-4">
-              <div class="bg-primary/10 grid h-10 w-10 shrink-0 place-items-center rounded-lg">
+              <div class="bg-muted grid h-10 w-10 shrink-0 place-items-center rounded-lg">
                 <component :is="icon" class="text-primary h-5 w-5" />
               </div>
               <div class="pt-2">

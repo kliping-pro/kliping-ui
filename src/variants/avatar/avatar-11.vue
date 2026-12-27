@@ -14,7 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
         <AvatarImage alt="@shadcn" src="/samples/avatars/avatar-22.svg" />
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
-      <div class="absolute right-0 bottom-0 size-2 rounded-full bg-green-500 ring-2 ring-background" />
+      <div class="absolute right-0 bottom-0 size-2 rounded-full bg-success ring-2 ring-background" />
     </div>
 
     <!-- DND -->
@@ -23,7 +23,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
         <AvatarImage alt="@shadcn" src="/samples/avatars/avatar-22.svg" />
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
-      <div class="absolute right-0 bottom-0 size-2 rounded-full bg-red-500 ring-2 ring-background" />
+      <div class="absolute right-0 bottom-0 size-2 rounded-full bg-destructive ring-2 ring-background" />
     </div>
 
     <!-- Busy -->
@@ -32,7 +32,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
         <AvatarImage alt="@shadcn" src="/samples/avatars/avatar-22.svg" />
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
-      <div class="absolute right-0 bottom-0 size-2 rounded-full bg-yellow-500 ring-2 ring-background" />
+      <div class="absolute right-0 bottom-0 size-2 rounded-full bg-warning ring-2 ring-background" />
     </div>
 
     <!-- Offline -->

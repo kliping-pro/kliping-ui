@@ -27,7 +27,7 @@ const style = computed(() => {
   <div
     v-if="state.open"
     :class="cn(
-      'fade-in-0 zoom-in-95 absolute z-50 min-w-32 animate-in overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md',
+      'fade-in-0 zoom-in-95 absolute z-50 min-w-32 animate-in overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md',
       props.class,
     )"
     data-slot="mention-content"

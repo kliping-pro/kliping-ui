@@ -33,11 +33,11 @@ import { Button } from '@/components/ui/button'
         <!-- Dua tombol besar tidak muat sebaris di bawah ±350px; yang kedua
              turun baris alih-alih melebarkan kolom grid. -->
         <div class="mt-8 flex flex-wrap items-center gap-4 sm:mt-12">
-          <Button class="rounded-full" size="lg">
+          <Button class="rounded-md" size="lg">
             Get Started <ArrowUpRight class="h-5! w-5!" />
           </Button>
           <Button
-            class="rounded-full shadow-none"
+            class="rounded-md shadow-none"
             size="lg"
             variant="outline"
           >
@@ -45,7 +45,7 @@ import { Button } from '@/components/ui/button'
           </Button>
         </div>
       </div>
-      <div class="mt-auto aspect-video w-full rounded-xl bg-accent" />
+      <div class="mt-auto aspect-video w-full rounded-lg bg-accent" />
     </div>
   </div>
 </template>

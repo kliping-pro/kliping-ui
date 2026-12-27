@@ -146,7 +146,7 @@ function onOpenChange(value: boolean) {
               :for="`plan-${plan.id}`"
               :class="cn(
                 'flex cursor-pointer items-start gap-3 rounded-lg border p-4 font-normal transition-colors',
-                selectedId === plan.id ? 'border-primary bg-primary/5 ring-primary/20 ring-1' : 'hover:bg-muted/50',
+                selectedId === plan.id ? 'border-primary bg-muted ring-primary/20 ring-1' : 'hover:bg-muted/50',
               )"
             >
               <RadioGroupItem :id="`plan-${plan.id}`" :value="plan.id" class="mt-0.5" />
@@ -256,7 +256,7 @@ function onOpenChange(value: boolean) {
         </template>
 
         <div v-else class="flex flex-col items-center gap-4 p-8 text-center">
-          <div class="bg-primary/10 text-primary grid size-12 place-items-center rounded-full">
+          <div class="bg-muted text-primary grid size-12 place-items-center rounded-full">
             <CircleCheckIcon class="size-6" />
           </div>
           <DialogHeader class="items-center text-center">

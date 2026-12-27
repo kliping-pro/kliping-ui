@@ -19,7 +19,7 @@ import NavMenu from '@/blocks/navbar-04/components/NavMenu.vue'
     </VisuallyHidden>
 
     <SheetTrigger as-child>
-      <Button class="rounded-full" size="icon" variant="outline">
+      <Button class="rounded-md" size="icon" variant="outline">
         <Menu />
       </Button>
     </SheetTrigger>

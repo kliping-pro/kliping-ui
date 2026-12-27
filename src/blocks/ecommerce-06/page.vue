@@ -46,7 +46,7 @@ const features = [
 </script>
 
 <template>
-  <div class="min-h-screen bg-neutral-50 p-4 sm:p-8">
+  <div class="min-h-screen bg-muted p-4 sm:p-8">
     <div class="mx-auto max-w-7xl">
       <div class="grid gap-8 lg:grid-cols-[auto_1fr_1fr] lg:gap-12">
         <div class="hidden lg:flex lg:flex-col lg:gap-3">
@@ -55,8 +55,8 @@ const features = [
             :key="index"
             :class="`h-20 w-20 overflow-hidden rounded-lg border-2 transition-all ${
               selectedImage === index
-                ? 'border-neutral-900'
-                : 'border-neutral-200 hover:border-neutral-400'
+                ? 'border-border'
+                : 'border-border hover:border-input'
             }`"
             @click="selectedImage = index"
           >
@@ -70,7 +70,7 @@ const features = [
 
         <div class="flex items-start justify-center">
           <div class="w-full max-w-lg">
-            <div class="aspect-square overflow-hidden rounded-2xl bg-white">
+            <div class="aspect-square overflow-hidden rounded-lg bg-background">
               <img
                 :src="thumbnails[selectedImage]"
                 alt="Product main view"
@@ -81,10 +81,10 @@ const features = [
               <button
                 v-for="(thumb, index) in thumbnails.slice(0, 4)"
                 :key="index"
-                :class="`h-16 w-16 overflow-hidden rounded-lg border-2 ${
+                :class="`h-10 w-16 overflow-hidden rounded-md border-2 ${
                   selectedImage === index
-                    ? 'border-neutral-900'
-                    : 'border-neutral-200'
+                    ? 'border-primary'
+                    : 'border-border'
                 }`"
                 @click="selectedImage = index"
               >
@@ -101,17 +101,17 @@ const features = [
         <div class="flex flex-col">
           <Badge
             variant="outline"
-            class="mb-4 w-fit border-neutral-300 text-xs font-medium text-neutral-600"
+            class="mb-4 w-fit border-border text-xs font-medium text-muted-foreground"
           >
             Trending Now
           </Badge>
 
-          <h1 class="mb-2 text-3xl font-light tracking-tight text-neutral-900 sm:text-4xl">
+          <h1 class="mb-2 text-3xl font-light tracking-tight text-foreground sm:text-4xl">
             Artisan Leather Crossbody
           </h1>
 
           <div class="mb-6 flex items-center gap-4">
-            <span class="text-2xl font-normal text-neutral-900">
+            <span class="text-2xl font-normal text-foreground">
               $385.00
             </span>
             <div class="flex items-center gap-1">
@@ -119,15 +119,15 @@ const features = [
                 <StarIcon
                   v-for="i in 5"
                   :key="i"
-                  class="h-4 w-4 fill-neutral-900 text-neutral-900"
+                  class="h-4 w-4 fill-muted-foreground text-foreground"
                 />
               </div>
-              <span class="text-sm text-neutral-500">(4.7)</span>
+              <span class="text-sm text-muted-foreground">(4.7)</span>
             </div>
           </div>
 
           <div class="mb-6">
-            <p class="mb-3 text-sm font-medium text-neutral-900">
+            <p class="mb-3 text-sm font-medium text-foreground">
               Color:
               <span class="font-normal">
                 {{ colors[selectedColor]!.name }}
@@ -139,8 +139,8 @@ const features = [
                 :key="index"
                 :class="`h-10 w-10 rounded-md border-2 transition-all ${
                   selectedColor === index
-                    ? 'border-neutral-900 ring-2 ring-neutral-900 ring-offset-2'
-                    : 'border-neutral-200 hover:border-neutral-400'
+                    ? 'border-border ring-2 ring-border ring-offset-2'
+                    : 'border-border hover:border-input'
                 }`"
                 :style="{ backgroundColor: color.hex }"
                 :title="color.name"
@@ -149,18 +149,18 @@ const features = [
             </div>
           </div>
 
-          <p class="mb-4 text-sm leading-relaxed text-neutral-600">
+          <p class="mb-4 text-sm leading-relaxed text-muted-foreground">
             Elegant crossbody bag crafted from premium vegetable-tanned
             leather with a minimalist silhouette. Features a secure magnetic
             clasp closure, interior zip compartment, and an adjustable
             shoulder strap for versatile wear.
           </p>
 
-          <p class="mb-6 text-sm text-neutral-600">
+          <p class="mb-6 text-sm text-muted-foreground">
             This is a demo store. To buy this product, visit
             <a
               href="#"
-              class="font-medium text-neutral-900 underline underline-offset-2 hover:text-neutral-700"
+              class="font-medium text-foreground underline underline-offset-2 hover:text-muted-foreground"
             >
               Maison Atelier
             </a>
@@ -171,13 +171,13 @@ const features = [
             <Button
               variant="outline"
               size="lg"
-              class="flex-1 border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white"
+              class="flex-1 border-border text-foreground hover:bg-primary hover:text-primary-foreground"
             >
               Add to Cart
             </Button>
             <Button
               size="lg"
-              class="flex-1 bg-neutral-900 text-white hover:bg-neutral-800"
+              class="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
             >
               Buy it Now
             </Button>
@@ -187,16 +187,16 @@ const features = [
             <div
               v-for="(feature, index) in features"
               :key="index"
-              class="flex items-center gap-2 text-sm text-neutral-600"
+              class="flex items-center gap-2 text-sm text-muted-foreground"
             >
               <component :is="feature.icon" class="h-4 w-4" />
               <span>{{ feature.text }}</span>
             </div>
           </div>
 
-          <div class="border-t border-neutral-200">
+          <div class="border-t border-border">
             <button
-              class="flex w-full items-center justify-between py-4 text-sm font-medium text-neutral-900 hover:text-neutral-600"
+              class="flex w-full items-center justify-between py-4 text-sm font-medium text-foreground hover:text-muted-foreground"
               @click="isInfoOpen = !isInfoOpen"
             >
               More Information
@@ -206,7 +206,7 @@ const features = [
                 }`"
               />
             </button>
-            <div v-if="isInfoOpen" class="pb-4 text-sm leading-relaxed text-neutral-600">
+            <div v-if="isInfoOpen" class="pb-4 text-sm leading-relaxed text-muted-foreground">
               <p class="mb-3">
                 <strong>Materials &amp; Care:</strong> This bag is made from
                 100% full-grain vegetable-tanned leather that develops a

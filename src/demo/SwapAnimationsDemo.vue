@@ -14,7 +14,7 @@ const swaps = [
 <template>
   <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
     <div v-for="swap in swaps" :key="swap.animation" class="flex flex-col items-center gap-3">
-      <Swap :animation="swap.animation" :aria-label="`${swap.label} animation`" class="size-12 rounded-lg border bg-muted/50">
+      <Swap :animation="swap.animation" :aria-label="`${swap.label} animation`" class="size-10 rounded-md border bg-muted/50">
         <SwapOn>
           <component :is="swap.on" class="size-5" />
         </SwapOn>

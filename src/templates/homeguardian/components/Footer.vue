@@ -85,13 +85,13 @@ const sections = [
           &copy; {{ new Date().getFullYear() }} Bloxxee. All rights reserved.
         </p>
         <div class="flex items-center gap-4">
-          <a href="/">
+          <a aria-label="Dribbble" href="/">
             <IconBrandDribbble class="text-muted-foreground h-5 w-5" />
           </a>
-          <a href="/">
+          <a aria-label="Twitter" href="/">
             <IconBrandTwitter class="text-muted-foreground h-5 w-5" />
           </a>
-          <a href="/">
+          <a aria-label="Github" href="/">
             <IconBrandGithub class="text-muted-foreground h-5 w-5" />
           </a>
         </div>

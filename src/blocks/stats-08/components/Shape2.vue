@@ -30,13 +30,13 @@
       </mask>
       <g mask="url(#cs_mask_1_wheel-1)">
         <path d="M200.001 0h-200v200h200V0z" fill="#fff" />
-        <path d="M200.001 0h-200v200h200V0z" fill="#0E6FFF" />
+        <path d="M200.001 0h-200v200h200V0z" fill="var(--chart-2)" />
         <g filter="url(#filter0_f_748_4854)">
-          <path d="M231 114H9v116h222V114z" fill="#8F5BFF" />
+          <path d="M231 114H9v116h222V114z" fill="var(--chart-4)" />
           <ellipse
             cx="53.016"
             cy="0.222"
-            fill="#00F0FF"
+            fill="var(--chart-2)"
             rx="111.935"
             ry="76.871"
             transform="rotate(-15 53.016 .222)"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AddToSetup from '../AddToSetup.vue'
+import SaveButton from '../SaveButton.vue'
 import { chartSlug } from '@/lib/blocks'
 import { ChevronLeftIcon, ChevronRightIcon, PlayIcon } from '@lucide/vue'
 import { withBase } from 'vitepress'
@@ -141,7 +141,7 @@ const rangeEnd = computed(() => Math.min(page.value * PAGE_SIZE, entries.value.l
       </a>
       <!-- Di luar tautan kartu: tombol di dalam <a> tidak sah, dan klik
            "Add to setup" tidak boleh membuka halaman detailnya. -->
-      <AddToSetup
+      <SaveButton
         :name="props.kind === 'chart' ? chartSlug(b.name) : b.name"
         size="icon-sm"
         class="absolute top-2 right-2 bg-background/90 backdrop-blur-sm"

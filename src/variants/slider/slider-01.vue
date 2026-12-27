@@ -8,7 +8,7 @@ import { Slider } from '@/components/ui/slider'
 </script>
 
 <template>
-  <Slider
+  <Slider aria-label="Volume"
     :class="cn('max-w-sm')"
     :default-value="[50]"
     :max="100"

@@ -14,7 +14,7 @@ const progress = ref([13])
 <template>
   <div class="mx-auto flex w-full max-w-xs flex-col items-center">
     <CircularProgress :size="120" :stroke-width="10" :value="progress[0]" />
-    <Slider
+    <Slider aria-label="Value"
       class="mt-6"
       v-model="progress"
       :max="100"

@@ -3,6 +3,25 @@ title: Changelog
 description: Pembaruan dan pengumuman terbaru dari Kliping.
 ---
 
+## 27 Desember 2026 — Gaya baru: kertas hangat dan tinta hitam
+
+Semua komponen, block, varian, grafik, template, dan halaman situs kini memakai satu gaya.
+
+- **Warna.** Latar putih dan krem, teks dan tombol berwarna tinta hitam. Warna lain hanya untuk
+  grafik dan status, lewat token baru `success`, `info`, dan `warning` di samping `destructive`.
+- **Bentuk.** Tombol dan isian bersudut 8px, kartu dan menu 12px, dialog 16px. Tinggi kontrol 32px,
+  dan 44px di layar sentuh. Bayangannya tipis, tanpa gradien hias.
+- **Huruf.** Plus Jakarta Sans.
+- **CLI.** Mulai versi berikutnya, `init` dan `create` memasang tema `paper` dan Plus Jakarta Sans
+  di project baru. Project yang sudah ada tidak berubah.
+
+Item yang sudah terpasang di project Anda tetap seperti semula. Untuk mengambil gaya baru, pasang
+ulang itemnya dengan `npx kliping@latest add <nama> --overwrite`. Lihat dulu bedanya dengan
+`npx kliping@latest diff <nama>`.
+
+**Lebih suka tampilan lama?** Buka [Colors](/colors), lalu di kartu My theme pilih aksen `emerald`
+dan radius **Large**. Pilihan itu berlaku untuk semua pratinjau, dan CSS-nya bisa disalin ke project Anda.
+
 ## 18 Oktober 2026 — CLI kliping 0.1.0 terbit
 
 Kliping kini punya CLI sendiri, terbit di npm sebagai [`kliping`](https://www.npmjs.com/package/kliping).

@@ -234,7 +234,7 @@ const table = useTable({
 </script>
 
 <template>
-  <div class="border rounded-md">
+  <div class="border rounded-lg">
     <Table>
       <TableHeader>
         <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">
@@ -451,7 +451,7 @@ import { Button } from '@/components/ui/button'
 
 <template>
   <div>
-    <div class="border rounded-md">
+    <div class="border rounded-lg">
       <Table>
         { // .... }
       </Table>
@@ -571,7 +571,7 @@ import { Input } from '@/components/ui/input'
         @update:model-value="table.getColumn('email')?.setFilterValue($event)"
       />
     </div>
-    <div class="border rounded-md">
+    <div class="border rounded-lg">
       <Table>{ ... }</Table>
     </div>
   </div>
@@ -633,7 +633,7 @@ import {
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
-    <div class="border rounded-md">
+    <div class="border rounded-lg">
       <Table>{ ... }</Table>
     </div>
   </div>
@@ -716,7 +716,7 @@ Jumlah baris yang terpilih bisa Anda tampilkan lewat API `table.getFilteredSelec
 ```vue:line-numbers{8-11}
 <template>
   <div>
-    <div class="border rounded-md">
+    <div class="border rounded-lg">
         <Table />
     </div>
 

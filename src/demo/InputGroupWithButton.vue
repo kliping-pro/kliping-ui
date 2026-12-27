@@ -13,7 +13,7 @@ const { text, copy, copied, isSupported } = useClipboard({ source })
 <template>
   <div class="grid w-full max-w-sm gap-6">
     <InputGroup>
-      <InputGroupInput placeholder="https://x.com/shadcn" read-only />
+      <InputGroupInput placeholder="https://x.com/shadcn" readonly />
       <InputGroupAddon align="inline-end">
         <InputGroupButton
           aria-label="Copy"
@@ -26,7 +26,7 @@ const { text, copy, copied, isSupported } = useClipboard({ source })
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>
-    <InputGroup class="[--radius:9999px]">
+    <InputGroup>
       <Popover>
         <PopoverTrigger as-child>
           <InputGroupAddon>
@@ -37,7 +37,7 @@ const { text, copy, copied, isSupported } = useClipboard({ source })
         </PopoverTrigger>
         <PopoverContent
           align="start"
-          class="flex flex-col gap-1 text-sm rounded-xl"
+          class="flex flex-col gap-1 text-sm rounded-lg"
         >
           <p class="font-medium">
             Your connection is not secure.
@@ -58,7 +58,7 @@ const { text, copy, copied, isSupported } = useClipboard({ source })
         >
           <StarIcon
             :data-favorite="isFavorite"
-            class="data-[favorite=true]:fill-blue-600 data-[favorite=true]:stroke-blue-600"
+            class="data-[favorite=true]:fill-info data-[favorite=true]:stroke-info"
           />
         </InputGroupButton>
       </InputGroupAddon>

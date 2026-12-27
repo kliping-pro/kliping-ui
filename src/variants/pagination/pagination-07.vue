@@ -18,7 +18,7 @@ const pages = [1, 2, 3]
 
 <template>
   <Pagination :items-per-page="1" :total="pages.length">
-    <PaginationContent class="gap-0 divide-x overflow-hidden rounded-lg border">
+    <PaginationContent class="gap-0 divide-x overflow-hidden rounded-md border">
       <PaginationPrevious class="rounded-none" />
         <PaginationItem v-for="page in pages" :key="page"
             :class="cn(

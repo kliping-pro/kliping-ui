@@ -36,7 +36,7 @@ import AiMessage from './AiMessage.vue'
                 <ThreadPrimitiveSuggestions>
                   <SuggestionPrimitiveTrigger
                     send
-                    class="text-foreground hover:bg-muted border-border/60 flex h-auto flex-col items-start gap-0.5 rounded-2xl border px-3.5 py-2 text-sm transition-colors"
+                    class="text-foreground hover:bg-muted border-border/60 flex h-auto flex-col items-start gap-0.5 rounded-md border px-3.5 py-2 text-sm transition-colors"
                   >
                     <span class="font-medium"><SuggestionPrimitiveTitle /></span>
                     <span class="text-muted-foreground text-xs">
@@ -53,7 +53,7 @@ import AiMessage from './AiMessage.vue'
             </ThreadPrimitiveMessages>
           </ol>
           <ThreadPrimitiveScrollToBottom
-            class="border-border/60 bg-background sticky bottom-2 z-10 mx-auto rounded-full border p-2 shadow-sm transition-[opacity,visibility] disabled:invisible disabled:opacity-0"
+            class="border-border/60 bg-background sticky bottom-2 z-10 mx-auto rounded-full border p-2 shadow-xs transition-[opacity,visibility] disabled:invisible disabled:opacity-0"
             aria-label="Scroll to bottom"
           >
             <ArrowDownIcon class="size-4" />
@@ -62,7 +62,7 @@ import AiMessage from './AiMessage.vue'
       </ThreadPrimitiveViewport>
       <div class="mx-auto w-full max-w-2xl px-4 pb-4">
         <ComposerPrimitiveAttachmentDropzone
-          class="border-border/60 focus-within:border-border data-[dragging=true]:border-primary data-[dragging=true]:bg-primary/5 flex w-full flex-col gap-2 rounded-2xl border p-2.5 shadow-sm transition-[border-color,box-shadow] focus-within:shadow-md"
+          class="border-border/60 focus-within:border-border data-[dragging=true]:border-primary data-[dragging=true]:bg-muted flex w-full flex-col gap-2 rounded-lg border p-2.5 shadow-xs transition-[border-color,box-shadow] focus-within:shadow-xs"
         >
           <div class="flex flex-wrap gap-2 empty:hidden">
             <ComposerPrimitiveAttachments>

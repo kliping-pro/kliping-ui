@@ -58,7 +58,7 @@ const faq = [
         type="single"
       >
         <AccordionItem v-for="({ question, answer }, index) in faq"
-          class="rounded-xl border-none bg-muted px-4"
+          class="rounded-lg border-none bg-muted px-4"
           :key="question"
           :value="`question-${index}`"
         >

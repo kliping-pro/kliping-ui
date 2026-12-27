@@ -74,7 +74,7 @@ function send() {
           </p>
         </div>
         <form
-          class="flex w-full flex-col gap-2.5 rounded-md border border-input px-3 py-2 focus-within:ring-1 focus-within:ring-ring/50"
+          class="flex w-full flex-col gap-2.5 rounded-lg border border-input px-3 py-2 focus-within:ring-1 focus-within:ring-ring/50"
           @click.stop
           @submit.prevent="send"
         >

@@ -56,7 +56,7 @@ const open = ref(false)
           <Button
             id="date-picker"
             variant="ghost"
-            class="absolute top-1/2 right-2 size-6 -translate-y-1/2"
+            class="absolute top-1/2 right-2 size-7 -translate-y-1/2"
           >
             <CalendarIcon class="size-3.5" />
             <span class="sr-only">Select date</span>

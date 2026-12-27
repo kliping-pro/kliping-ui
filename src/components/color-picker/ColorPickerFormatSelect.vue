@@ -45,7 +45,7 @@ function onChange(event: Event) {
   <select
     aria-label="Color format"
     :class="cn(
-      'h-8 shrink-0 rounded-md border bg-transparent px-2 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+      'h-8 shrink-0 rounded-md border border-input bg-transparent px-2 text-base transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
       props.class,
     )"
     data-slot="color-picker-format-select"

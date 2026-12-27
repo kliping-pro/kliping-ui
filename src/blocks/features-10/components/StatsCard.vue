@@ -50,12 +50,12 @@ const chartConfig = {
 <template>
   <Card
     :class="cn(
-      'overflow-hidden rounded-none rounded-tl-xl border-b-0 border-r-0 border-border/60 pb-0 shadow-none lg:hidden xl:flex',
+      'overflow-hidden rounded-none rounded-tl-lg border-b-0 border-r-0 border-border/60 pb-0 shadow-none lg:hidden xl:flex',
       props.class,
     )"
   >
     <CardHeader>
-      <CardTitle class="text-3xl">
+      <CardTitle>
         +2,350
       </CardTitle>
       <CardDescription>+180.1% from last month</CardDescription>

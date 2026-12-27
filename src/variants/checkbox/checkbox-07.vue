@@ -8,18 +8,18 @@ import { Checkbox } from '@/components/ui/checkbox'
 
 <template>
   <div class="flex items-center space-x-2">
-    <Checkbox defaultChecked />
-    <Checkbox
-      class="data-[state=checked]:border-destructive data-[state=checked]:bg-destructive dark:text-foreground"
-      defaultChecked
+    <Checkbox aria-label="Primary" :default-value="true" />
+    <Checkbox aria-label="Destructive"
+      class="data-[state=checked]:border-destructive data-[state=checked]:bg-destructive data-[state=checked]:text-destructive-foreground"
+      :default-value="true"
     />
-    <Checkbox
-      class="data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 dark:text-foreground"
-      defaultChecked
+    <Checkbox aria-label="Info"
+      class="data-[state=checked]:border-info data-[state=checked]:bg-info data-[state=checked]:text-info-foreground"
+      :default-value="true"
     />
-    <Checkbox
-      class="data-[state=checked]:border-emerald-600 data-[state=checked]:bg-emerald-600 dark:text-foreground"
-      defaultChecked
+    <Checkbox aria-label="Success"
+      class="data-[state=checked]:border-success data-[state=checked]:bg-success data-[state=checked]:text-success-foreground"
+      :default-value="true"
     />
   </div>
 </template>

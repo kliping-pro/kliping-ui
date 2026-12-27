@@ -46,7 +46,7 @@ function removeTag(value: string) {
       <h3 class="text-sm font-medium">
         Tags with Overflow
       </h3>
-      <div class="w-full max-w-80 resize-x overflow-hidden rounded-md border p-3">
+      <div class="w-full max-w-80 resize-x overflow-hidden rounded-lg border p-3">
         <BadgeOverflow class="gap-1.5" :items="tags" :get-badge-label="tag => tag.label" :line-count="2">
           <template #badge="{ item, label }">
             <Badge as="button" type="button" variant="secondary" class="cursor-pointer" :aria-label="`Remove ${label}`" @click="removeTag(item.value)">

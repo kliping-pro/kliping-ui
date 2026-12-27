@@ -39,7 +39,7 @@ import {
       </header>
       <div class="flex flex-1 flex-col gap-4 p-4">
         <div class="grid auto-rows-min gap-4 md:grid-cols-5">
-          <div v-for="i in 20" :key="i" class="aspect-square rounded-xl bg-muted/50" />
+          <div v-for="i in 20" :key="i" class="aspect-square rounded-lg bg-muted/50" />
         </div>
       </div>
     </SidebarInset>

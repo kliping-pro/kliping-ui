@@ -43,7 +43,7 @@ const error = useAuiState((s) => {
 
 <template>
   <li :data-role="role" class="group flex flex-col gap-1" :class="role === 'user' ? 'items-end' : 'items-start'">
-    <div v-if="editing" class="border-border/60 flex w-full max-w-[80%] flex-col gap-2 rounded-xl border p-2">
+    <div v-if="editing" class="border-border/60 flex w-full max-w-[80%] flex-col gap-2 rounded-lg border p-2">
       <ComposerPrimitiveInput class="w-full resize-none bg-transparent px-1 py-0.5 outline-none" rows="2" />
       <div class="flex justify-end gap-2 text-sm">
         <ComposerPrimitiveCancel class="text-muted-foreground rounded-lg px-2 py-1"> Discard </ComposerPrimitiveCancel>
@@ -57,7 +57,7 @@ const error = useAuiState((s) => {
       class="px-2 wrap-break-word"
       :class="
         role === 'user'
-          ? 'bg-muted text-foreground max-w-[80%] rounded-xl px-4 py-2'
+          ? 'bg-muted text-foreground max-w-[80%] rounded-lg px-4 py-2'
           : 'text-foreground w-full leading-relaxed'
       "
     >

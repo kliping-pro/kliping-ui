@@ -41,7 +41,7 @@ const rowsPerPage = ref(10)
         :model-value="rowsPerPage.toString()"
         @update:model-value="rowsPerPage = Number($event)"
       >
-        <SelectTrigger>
+        <SelectTrigger aria-label="Rows per page">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

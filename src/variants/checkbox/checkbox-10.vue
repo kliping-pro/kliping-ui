@@ -14,17 +14,18 @@ const colors = ["indigo", "rose", "sky", "green", "orange"]
   <div class="flex flex-wrap items-center gap-2">
     <CheckboxRoot v-for="color in colors"
       :class="cn('h-8 w-8 rounded-full', {
-        'bg-indigo-500 text-indigo-500': color === 'indigo',
-        'bg-rose-500 text-rose-500': color === 'rose',
-        'bg-sky-500 text-sky-500': color === 'sky',
-        'bg-green-500 text-green-500': color === 'green',
-        'bg-orange-500 text-orange-500': color === 'orange',
+        'bg-primary text-primary': color === 'indigo',
+        'bg-destructive text-destructive': color === 'rose',
+        'bg-info text-info': color === 'sky',
+        'bg-success text-success': color === 'green',
+        'bg-warning text-warning': color === 'orange',
       })"
-      :default-checked="color === 'indigo'"
+      :default-value="color === 'indigo'"
       :key="color"
+      :aria-label="color"
     >
       <CheckboxIndicator class="flex h-full w-full items-center justify-center">
-        <CircleCheck class="h-5 w-5 fill-white stroke-current" />
+        <CircleCheck class="h-5 w-5 fill-background stroke-current" />
       </CheckboxIndicator>
     </CheckboxRoot>
   </div>

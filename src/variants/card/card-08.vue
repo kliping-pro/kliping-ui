@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card'
     <CardHeader class="py-5">
       <div class="flex items-center gap-3">
         <Avatar class="h-12 w-12">
-          <AvatarImage src="/samples/avatars/avatar-22.svg" />
+          <AvatarImage alt="" src="/samples/avatars/avatar-22.svg" />
           <AvatarFallback>CN</AvatarFallback>
         </Avatar>
         <div class="flex flex-col gap-1">

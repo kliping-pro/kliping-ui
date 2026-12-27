@@ -27,7 +27,7 @@ Untuk memakai CSS variable, isi `tailwind.cssVariables` dengan `true` di file `c
   "tailwind": {
     "config": "",
     "css": "assets/css/tailwind.css",
-    "baseColor": "neutral",
+    "baseColor": "paper",
     "cssVariables": true
   }
 }
@@ -48,8 +48,8 @@ Akhiran `background` sengaja tidak ditulis pada token permukaan. Contohnya, `pri
 Misalkan Anda punya CSS variable berikut:
 
 ```css
---primary: oklch(0.205 0 0);
---primary-foreground: oklch(0.985 0 0);
+--primary: #161615;
+--primary-foreground: #ffffff;
 ```
 
 Maka warna `background` komponen di bawah ini adalah `var(--primary)`, dan warna `foreground`-nya `var(--primary-foreground)`.
@@ -72,7 +72,10 @@ Token-token ini tinggal di file CSS Anda, di dalam `:root` dan `.dark`.
 | `muted` / `muted-foreground`                     | Permukaan lembut dan konten yang tidak ditonjolkan.    | Deskripsi, placeholder, empty state, teks bantuan, dan permukaan redup.      |
 | `accent` / `accent-foreground`                   | Permukaan saat hover, focus, dan aktif.                | Tombol ghost, sorotan menu, baris yang di-hover, dan item terpilih.          |
 | `destructive`                                    | Aksi merusak dan penekanan error.                      | Tombol hapus, state tidak valid, dan item menu yang merusak.                 |
-| `warning` / `warning-foreground`                 | Peringatan: mendekati batas, perlu perhatian. Token Kliping — ikut terpasang bersama item yang memakainya. | Meter pemakaian 80%+, indikator dan isian (bukan teks kecil di atas latar). |
+| `destructive-foreground`                         | Teks di atas `destructive`. Token Kliping, ikut terpasang bersama item yang memakainya. | Tombol hapus dan badge bahaya.                                               |
+| `success` / `success-foreground`                 | Berhasil, selesai, atau naik. Token Kliping, ikut terpasang bersama item yang memakainya. | Pesan berhasil, status aktif, dan angka yang naik.                           |
+| `info` / `info-foreground`                       | Keterangan atau proses yang berjalan. Token Kliping, ikut terpasang bersama item yang memakainya. | Pemberitahuan dan status dalam proses.                                       |
+| `warning` / `warning-foreground`                 | Peringatan: mendekati batas, perlu perhatian. Token Kliping, ikut terpasang bersama item yang memakainya. | Meter pemakaian 80%+, pemberitahuan, dan status menunggu.                    |
 | `border`                                         | Border dan pemisah bawaan.                             | Card, menu, tabel, separator, dan pembatas layout.                           |
 | `input`                                          | Border dan permukaan kontrol form.                     | `Input`, `Textarea`, `Select`, dan kontrol bergaya outline.                  |
 | `ring`                                           | Cincin focus dan outline.                              | Tombol, input, checkbox, menu, dan kontrol lain yang bisa di-focus.          |
@@ -119,40 +122,41 @@ Untuk menambah token baru, deklarasikan di `:root` dan `.dark`, lalu perkenalkan
 
 ```css:line-numbers [assets/css/tailwind.css]
 :root {
-  --warning: oklch(0.84 0.16 84);
-  --warning-foreground: oklch(0.28 0.07 46);
+  --brand: oklch(0.84 0.16 84);
+  --brand-foreground: oklch(0.28 0.07 46);
 }
 
 .dark {
-  --warning: oklch(0.41 0.11 46);
-  --warning-foreground: oklch(0.99 0.02 95);
+  --brand: oklch(0.41 0.11 46);
+  --brand-foreground: oklch(0.99 0.02 95);
 }
 
 @theme inline {
-  --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
 }
 ```
 
-Sekarang Anda bisa memakai `bg-warning` dan `text-warning-foreground` di komponen Anda.
+Sekarang Anda bisa memakai `bg-brand` dan `text-brand-foreground` di komponen Anda.
 
 ```vue
-<div class="bg-warning text-warning-foreground" />
+<div class="bg-brand text-brand-foreground" />
 ```
 
 ## Warna Dasar
 
 `tailwind.baseColor` menentukan nilai token bawaan yang dihasilkan untuk project Anda saat menjalankan `init` atau memakai sebuah preset.
 
-Pilihan warna dasarnya: **Neutral**, **Gray**, **Zinc**, **Stone**, dan **Slate**.
+Pilihan warna dasarnya: **Paper** (bawaan project baru: kertas hangat dan tinta hitam, tema kliping.pro), **Neutral**, **Gray**, **Zinc**, **Stone**, dan **Slate**. Project yang sudah punya `components.json` tetap memakai pilihannya sendiri.
 
 ## CSS Tema Bawaan
 
-Berikut kerangka lengkap tema `neutral` bawaan. Salin ke file CSS global Anda, lalu sesuaikan token-tokennya sesuai kebutuhan.
+Berikut kerangka lengkap tema `paper` bawaan. Salin ke file CSS global Anda, lalu sesuaikan token-tokennya sesuai kebutuhan.
 
 ::: details Lihat kode lengkap
 
 ```css:line-numbers [assets/css/tailwind.css]
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
@@ -189,82 +193,82 @@ Berikut kerangka lengkap tema `neutral` bawaan. Salin ke file CSS global Anda, l
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #ffffff;
+  --foreground: #161615;
+  --card: #ffffff;
+  --card-foreground: #161615;
+  --popover: #ffffff;
+  --popover-foreground: #161615;
+  --primary: #161615;
+  --primary-foreground: #ffffff;
+  --secondary: #ebe8de;
+  --secondary-foreground: #161615;
+  --muted: #f2f1ea;
+  --muted-foreground: #5a5955;
+  --accent: #f2f1ea;
+  --accent-foreground: #161615;
+  --destructive: #c22f2f;
+  --border: rgb(31 30 29 / 0.16);
+  --input: #85837b;
+  --ring: #161615;
+  --chart-1: #161615;
+  --chart-2: #2f74b8;
+  --chart-3: #c98316;
+  --chart-4: #8a5bb0;
+  --chart-5: #2e8f6a;
+  --radius: 0.75rem;
+  --sidebar: #f5f4ee;
+  --sidebar-foreground: #161615;
+  --sidebar-primary: #161615;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9e6dc;
+  --sidebar-accent-foreground: #161615;
+  --sidebar-border: rgb(31 30 29 / 0.15);
+  --sidebar-ring: #161615;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #1f1e1c;
+  --foreground: #f3f1ea;
+  --card: #1f1e1c;
+  --card-foreground: #f3f1ea;
+  --popover: #262522;
+  --popover-foreground: #f3f1ea;
+  --primary: #f3f1ea;
+  --primary-foreground: #1b1a18;
+  --secondary: #36332d;
+  --secondary-foreground: #f3f1ea;
+  --muted: #2a2926;
+  --muted-foreground: #b8b5ab;
+  --accent: #322f2a;
+  --accent-foreground: #f3f1ea;
+  --destructive: #f08080;
+  --border: rgb(243 241 234 / 0.14);
+  --input: #858278;
+  --ring: #f3f1ea;
+  --chart-1: #f3f1ea;
+  --chart-2: #5b9ad8;
+  --chart-3: #c98a2b;
+  --chart-4: #a27fd0;
+  --chart-5: #3f9e78;
+  --sidebar: #151412;
+  --sidebar-foreground: #f3f1ea;
+  --sidebar-primary: #f3f1ea;
+  --sidebar-primary-foreground: #1b1a18;
+  --sidebar-accent: #25231f;
+  --sidebar-accent-foreground: #f3f1ea;
+  --sidebar-border: rgb(243 241 234 / 0.13);
+  --sidebar-ring: #f3f1ea;
 }
 
 @layer base {

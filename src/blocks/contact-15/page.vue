@@ -28,7 +28,7 @@ import { Textarea } from '@/components/ui/textarea'
         </div>
         <form
           action="#"
-          class="bg-card space-y-6 rounded-2xl p-8 shadow-xl"
+          class="bg-card space-y-6 rounded-lg p-8 shadow-xs"
         >
           <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div class="space-y-2">

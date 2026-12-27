@@ -62,7 +62,7 @@ const testimonials = [
 
     <div class="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       <div v-for="({ name, avatar, role, testimonial }, index) in testimonials"
-        class="relative flex flex-col rounded-lg border border-border/85 bg-card pb-1 shadow-xs/3"
+        class="relative flex flex-col rounded-lg border border-border/85 bg-card pb-1 shadow-xs"
         :key="index"
       >
         <p class="grow rounded-t-lg px-5 py-6 font-medium text-lg">

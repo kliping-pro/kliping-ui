@@ -37,11 +37,11 @@ const items = [
     type="single"
   >
     <AccordionItem v-for="({ title, content }, index) in items"
-      class="data-[state=open]:border-indigo-600 data-[state=open]:border-b-2 dark:data-[state=open]:border-indigo-500"
+      class="data-[state=open]:border-primary data-[state=open]:border-b-2"
       :key="index"
       :value="`item-${index}`"
     >
-      <AccordionTrigger class="data-[state=open]:text-indigo-600 dark:data-[state=open]:text-indigo-500">
+      <AccordionTrigger class="data-[state=open]:text-primary">
         {{ title }}
       </AccordionTrigger>
       <AccordionContent>{{ content }}</AccordionContent>

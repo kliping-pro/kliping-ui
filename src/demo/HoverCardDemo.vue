@@ -23,7 +23,7 @@ import {
     <HoverCardContent class="w-80">
       <div class="flex justify-between space-x-4">
         <Avatar>
-          <AvatarImage src="/samples/avatars/avatar-14.svg" />
+          <AvatarImage src="/samples/avatars/avatar-14.svg" alt="@nuxt" />
           <AvatarFallback>VC</AvatarFallback>
         </Avatar>
         <div class="space-y-1">

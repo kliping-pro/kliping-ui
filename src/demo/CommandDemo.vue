@@ -31,7 +31,7 @@ whenever(meta_j!, () => {
 </script>
 
 <template>
-  <Command class="rounded-lg border shadow-md md:min-w-[450px]">
+  <Command class="rounded-lg border shadow-xs md:min-w-[450px]">
     <CommandInput placeholder="Type a command..." />
     <CommandList>
       <CommandEmpty>No results found.</CommandEmpty>

@@ -61,32 +61,34 @@ const invoices = [
 </script>
 
 <template>
-  <Table class="border">
-    <TableCaption>A list of your recent invoices.</TableCaption>
-    <TableHeader>
-      <TableRow class="last:border-r-0 [&>th]:border-r">
-        <TableHead class="w-[100px]">Invoice</TableHead>
-        <TableHead>Status</TableHead>
-        <TableHead>Method</TableHead>
-        <TableHead class="text-right">Amount</TableHead>
-      </TableRow>
-    </TableHeader>
-    <TableBody>
-      <TableRow v-for="invoice in invoices"
-        class="last:border-r-0 [&>td]:border-r"
-        :key="invoice.invoice"
-      >
-        <TableCell class="font-medium">{{ invoice.invoice }}</TableCell>
-        <TableCell>{{ invoice.paymentStatus }}</TableCell>
-        <TableCell>{{ invoice.paymentMethod }}</TableCell>
-        <TableCell class="text-right">{{ invoice.totalAmount }}</TableCell>
-      </TableRow>
-    </TableBody>
-    <TableFooter>
-      <TableRow class="*:border-r last:border-r-0">
-        <TableCell :colspan="3">Total</TableCell>
-        <TableCell class="text-right">$2,500.00</TableCell>
-      </TableRow>
-    </TableFooter>
-  </Table>
+  <div class="[&>div]:rounded-lg [&>div]:border">
+    <Table>
+      <TableCaption>A list of your recent invoices.</TableCaption>
+      <TableHeader>
+        <TableRow class="last:border-r-0 [&>th]:border-r">
+          <TableHead class="w-[100px]">Invoice</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead>Method</TableHead>
+          <TableHead class="text-right">Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow v-for="invoice in invoices"
+          class="last:border-r-0 [&>td]:border-r"
+          :key="invoice.invoice"
+        >
+          <TableCell class="font-medium">{{ invoice.invoice }}</TableCell>
+          <TableCell>{{ invoice.paymentStatus }}</TableCell>
+          <TableCell>{{ invoice.paymentMethod }}</TableCell>
+          <TableCell class="text-right">{{ invoice.totalAmount }}</TableCell>
+        </TableRow>
+      </TableBody>
+      <TableFooter>
+        <TableRow class="*:border-r last:border-r-0">
+          <TableCell :colspan="3">Total</TableCell>
+          <TableCell class="text-right">$2,500.00</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
+  </div>
 </template>

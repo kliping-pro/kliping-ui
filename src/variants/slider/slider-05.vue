@@ -8,28 +8,28 @@ import Slider from '@/variants/slider/components/Slider.vue'
 
 <template>
   <div class="mx-auto grid w-full max-w-sm gap-6">
-    <Slider
+    <Slider aria-label="Volume"
       :default-value="[50]"
       :max="100"
-      range-class="bg-green-500"
+      range-class="bg-success"
       :step="1"
-      thumb-class="rounded-none bg-white"
+      thumb-class="rounded-none bg-background"
       track-class="h-2 rounded-none"
     />
-    <Slider
+    <Slider aria-label="Volume"
       :default-value="[50]"
       :max="100"
-      range-class="bg-indigo-500"
+      range-class="bg-primary"
       :step="1"
-      thumb-class="rounded-[2px] bg-white"
+      thumb-class="rounded-[2px] bg-background"
       track-class="h-2 rounded-[2px]"
     />
-    <Slider
+    <Slider aria-label="Volume"
       :default-value="[50]"
       :max="100"
-      range-class="bg-rose-500"
+      range-class="bg-destructive"
       :step="1"
-      thumb-class="bg-white"
+      thumb-class="bg-background"
       track-class="h-2"
     />
   </div>

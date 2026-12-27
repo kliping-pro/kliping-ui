@@ -17,7 +17,7 @@ import {
     <Item variant="outline">
       <ItemMedia>
         <Avatar class="size-10">
-          <AvatarImage src="/samples/avatars/avatar-18.svg" />
+          <AvatarImage src="/samples/avatars/avatar-18.svg" alt="Evil Rabbit" />
           <AvatarFallback>ER</AvatarFallback>
         </Avatar>
       </ItemMedia>
@@ -29,7 +29,7 @@ import {
         <Button
           size="icon-sm"
           variant="outline"
-          class="rounded-full"
+          class="rounded-md"
           aria-label="Invite"
         >
           <Plus />

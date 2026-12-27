@@ -186,7 +186,7 @@ function reset() {
             v-if="state === 'done'"
             class="flex h-full flex-col items-center justify-center gap-4 py-10 text-center"
           >
-            <div class="bg-primary/10 text-primary grid size-14 place-items-center rounded-full">
+            <div class="bg-muted text-primary grid size-14 place-items-center rounded-full">
               <CircleCheckIcon class="size-7" />
             </div>
             <div>
@@ -222,7 +222,7 @@ function reset() {
                   <FieldSet class="gap-3">
                     <FieldLegend variant="label">Card information</FieldLegend>
                     <div
-                      class="divide-input dark:bg-input/30 grid grid-cols-2 divide-y overflow-hidden rounded-md border shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50"
+                      class="divide-input dark:bg-input/30 grid grid-cols-2 divide-y overflow-hidden rounded-lg border shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50"
                       :class="submitted && cardError ? 'border-destructive' : 'border-input'"
                     >
                       <div class="relative col-span-2">

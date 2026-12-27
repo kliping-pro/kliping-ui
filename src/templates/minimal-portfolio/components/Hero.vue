@@ -47,7 +47,7 @@ import { CircleArrowDown, Zap } from '@lucide/vue'
         together! 🚀
       </p>
       <div class="mt-12 flex items-center justify-center gap-4">
-        <Button size="lg" class="rounded-full text-base">
+        <Button size="lg" class="rounded-md text-base">
           See What I Do <CircleArrowDown class="ml-2 !h-5.5 !w-5.5" />
         </Button>
       </div>

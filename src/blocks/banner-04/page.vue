@@ -9,10 +9,10 @@ import { Button } from '@/components/ui/button'
 
 <template>
   <div class="px-6 py-10">
-    <div class="mx-auto max-w-xl rounded-xl border bg-muted/70 p-0.75">
+    <div class="mx-auto max-w-xl rounded-lg border bg-muted/70 p-0.75">
       <div class="shadow/5 flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-background px-5 py-3.5">
         <div class="flex items-center gap-3">
-          <div class="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <div class="flex size-10 items-center justify-center rounded-full bg-muted text-primary">
             <UserPlusIcon class="size-5 shrink-0" />
           </div>
           <div>

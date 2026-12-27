@@ -125,6 +125,9 @@ watch(api, (currentApi) => {
       <div class="flex items-center justify-center gap-2">
         <button v-for="(_, index) in Array.from({ length: count })"
           :key="index"
+          type="button"
+          :aria-current="current === index + 1"
+          :aria-label="`Go to review ${index + 1}`"
           @click="api?.scrollTo(index)"
           :class="cn('h-3.5 w-3.5 rounded-full border-2', {
             'bg-primary border-primary': current === index + 1,

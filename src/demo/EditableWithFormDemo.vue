@@ -41,7 +41,7 @@ const fields = [
 </script>
 
 <template>
-  <form class="flex w-full max-w-md flex-col gap-4 rounded-md border p-4 shadow-sm" @submit="onSubmit">
+  <form class="flex w-full max-w-md flex-col gap-4 rounded-lg border p-4 shadow-xs" @submit="onSubmit">
     <FormField v-for="field in fields" :key="field.name" v-slot="{ componentField }" :name="field.name">
       <FormItem>
         <FormLabel>{{ field.label }}</FormLabel>

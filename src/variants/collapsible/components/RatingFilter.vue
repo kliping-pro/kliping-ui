@@ -20,7 +20,7 @@ function isLit(star: number) {
         v-for="star in 5"
         :key="star"
         class="h-6 w-6 cursor-pointer"
-        :class="isLit(star) ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'"
+        :class="isLit(star) ? 'fill-foreground text-foreground' : 'text-muted-foreground'"
         @click="rating = star === rating ? null : star"
         @mouseenter="hovered = star"
         @mouseleave="hovered = null"

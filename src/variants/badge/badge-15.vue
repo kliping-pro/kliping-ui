@@ -33,13 +33,13 @@ const features = [
       <CheckIcon class="size-4" />
       {{ feature.title }}
       <Badge v-if="feature.isExperimental"
-        class="ms-1 border-amber-600/30 bg-amber-600/10 text-amber-600 dark:bg-amber-600/15"
+        class="ms-1 border-warning/30 bg-warning/10 text-warning"
         variant="outline"
       >
         <FlaskConicalIcon /> Experimental
       </Badge>
       <Badge v-if="feature.isNew"
-        class="ms-1 border-blue-600/30 bg-blue-600/10 text-blue-600 dark:bg-blue-600/20 dark:text-blue-400"
+        class="ms-1 border-info/30 bg-info/10 text-info"
         variant="outline"
       >
         <SparklesIcon /> New

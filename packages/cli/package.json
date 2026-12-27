@@ -1,7 +1,7 @@
 {
   "name": "kliping",
   "type": "module",
-  "version": "0.3.0",
+  "version": "0.5.0",
   "description": "Add Kliping components, blocks, variants, charts and hooks to your Vue project.",
   "publishConfig": {
     "access": "public"

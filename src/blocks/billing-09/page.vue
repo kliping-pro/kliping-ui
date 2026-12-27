@@ -270,7 +270,7 @@ function discard() {
             Invoice preview
           </div>
           <div class="flex items-start gap-3">
-            <div class="bg-primary/10 text-primary grid size-10 shrink-0 place-items-center rounded-md">
+            <div class="bg-muted text-primary grid size-10 shrink-0 place-items-center rounded-md">
               <Building2Icon class="size-5" />
             </div>
             <div class="min-w-0 text-sm">

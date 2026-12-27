@@ -57,7 +57,7 @@ Anda:
 
 1. **Manual** — `npx kliping@latest add navbar-01 hero-01 footer-01`, lalu impor
    ketiganya di halaman Anda.
-2. **[Builder](/builder)** — seret block ke kanvas, urutkan, lalu salin satu perintah
+2. **[Template Builder](/builder)** — seret block ke kanvas, urutkan, lalu salin satu perintah
    `add … --page src/LandingPage.vue` yang sekaligus menulis halamannya.
 3. **Agen AI** — sambungkan [server MCP](/mcp) Kliping ke editor Anda, lalu minta
    "buatkan dashboard dari komponen Kliping". Agen mencari di katalog, membaca

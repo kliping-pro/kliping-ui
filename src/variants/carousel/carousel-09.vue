@@ -52,7 +52,7 @@ function scrollToThumb(index: number) {
         <CarouselItem v-for="image in images" :key="image">
           <img
             alt="dddepth-248"
-            class="size-full rounded-xl object-cover"
+            class="size-full rounded-lg object-cover"
             loading="lazy"
             :src="image"
           >
@@ -73,7 +73,7 @@ function scrollToThumb(index: number) {
           >
             <img
               alt="dddepth-248"
-              class="size-full rounded-xl object-cover"
+              class="size-full rounded-lg object-cover"
               loading="lazy"
               :src="image"
             >

@@ -117,7 +117,7 @@ const products = [
 </script>
 
 <template>
-  <div class="grid w-full [&>div]:max-h-[300px] [&>div]:rounded [&>div]:border">
+  <div class="grid w-full [&>div]:max-h-[300px] [&>div]:rounded-lg [&>div]:border">
     <Table>
       <TableHeader>
         <TableRow class="*:whitespace-nowrap">

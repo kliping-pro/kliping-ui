@@ -1,0 +1,10 @@
+---
+title: "widget-02"
+layout: false
+---
+
+<script setup>
+import Block from '@/blocks/widget-02/page.vue'
+</script>
+
+<BlockCanvas><Block /></BlockCanvas>

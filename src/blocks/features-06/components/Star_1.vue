@@ -31,20 +31,20 @@
         <path d="M200 0H0v200h200V0z" fill="#fff" />
         <path
           d="M200 0H0v200h200V0z"
-          fill="var(--color-orange-400)"
+          fill="var(--chart-3)"
           fill-opacity="0.44"
         />
         <g filter="url(#filter0_f_748_4325)">
           <path
             d="M158 22H15v108h143V22z"
-            fill="var(--color-orange-500)"
+            fill="var(--chart-3)"
             fill-opacity="0.85"
           />
-          <path d="M209 101H52v116h157V101z" fill="var(--color-indigo-400)" />
+          <path d="M209 101H52v116h157V101z" fill="var(--chart-2)" />
           <ellipse
             cx="156"
             cy="80"
-            fill="var(--color-indigo-300)"
+            fill="var(--chart-2)"
             fill-opacity="0.79"
             rx="83"
             ry="57"

@@ -99,7 +99,7 @@ function onKeydown(event: KeyboardEvent) {
     :aria-selected="isCursor || selected"
     :class="cn(
       'relative border-r border-b p-0 last:border-r-0',
-      selected && !isCursor && 'bg-primary/10',
+      selected && !isCursor && 'bg-muted',
       isCursor && 'z-10 outline-2 -outline-offset-2 outline-primary',
       props.class,
     )"

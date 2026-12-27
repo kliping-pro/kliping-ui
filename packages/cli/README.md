@@ -33,8 +33,8 @@ npx kliping@latest init
 
 | Option | Description |
 | --- | --- |
-| `-b, --base-color <color>` | `neutral`, `gray`, `zinc`, `stone`, `slate` |
-| `--font <font>` | `inter`, `geist-sans`, `figtree`, `jetbrains-mono`, … |
+| `-b, --base-color <color>` | `paper` (default for new projects), `neutral`, `gray`, `zinc`, `stone`, `slate` |
+| `--font <font>` | `plus-jakarta-sans` (default with `paper`), `inter`, `geist-sans`, `figtree`, `jetbrains-mono`, … |
 | `--icon-library <lib>` | `lucide`, `tabler`, `hugeicons`, `phosphor`, `remixicon` |
 | `-d, --defaults` | use the default configuration, no prompts |
 | `-y, --yes` | skip the confirmation prompt |

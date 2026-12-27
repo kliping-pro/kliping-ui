@@ -7,7 +7,7 @@ import { Slider } from '@/components/ui/slider'
 </script>
 
 <template>
-  <Slider
+  <Slider aria-label="Volume"
     class="max-w-sm data-disabled:cursor-not-allowed data-disabled:opacity-50"
     :default-value="[50]"
     disabled

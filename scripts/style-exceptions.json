@@ -1,0 +1,835 @@
+{
+  "items": {
+    "alert-dialog": {
+      "codes": "WRB",
+      "reason": "16px dan lapisan hitam 50% memang aturan dialog"
+    },
+    "avatar-group": {
+      "codes": "G",
+      "reason": "masker, bukan warna"
+    },
+    "blog-07": {
+      "codes": "J",
+      "reason": "judul 20px di block landing page, yang boleh memakai ukurannya sendiri"
+    },
+    "blog-10": {
+      "codes": "WJ",
+      "reason": "teks putih di atas foto yang digelapkan"
+    },
+    "blog-12": {
+      "codes": "J",
+      "reason": "judul 20px di block landing page, yang boleh memakai ukurannya sendiri"
+    },
+    "bubble": {
+      "codes": "HL",
+      "reason": "gelembung obrolan 12px, warnanya diturunkan dari --primary"
+    },
+    "chart": {
+      "codes": "HBCF",
+      "reason": "warna hanya di pemilih elemen Unovis, tooltip memakai bentuk tooltip"
+    },
+    "chart-bar-default": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "chart-bar-horizontal": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "chart-bar-interactive": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "chart-bar-multiple": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "chart-tooltip-default": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "chart-tooltip-icons": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "chart-tooltip-indicator-line": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "chart-tooltip-indicator-none": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "chart-tooltip-label-custom": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "chart-tooltip-label-formatter": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "chart-tooltip-label-none": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "code-block-02": {
+      "codes": "H",
+      "reason": "warna logo Vue"
+    },
+    "collapsible-01": {
+      "codes": "C",
+      "reason": "baris daftar 8px, seperti item"
+    },
+    "dialog": {
+      "codes": "WRB",
+      "reason": "16px dan lapisan hitam 50% memang aturan dialog"
+    },
+    "drawer": {
+      "codes": "WR",
+      "reason": "16px dan lapisan hitam 50% memang aturan laci"
+    },
+    "avatar-16": {
+      "codes": "K",
+      "reason": "pembungkus foto profil"
+    },
+    "dropdown-menu-02": {
+      "codes": "K",
+      "reason": "pembungkus foto profil"
+    },
+    "faq-12": {
+      "codes": "HG",
+      "reason": "pola atau masker dari token"
+    },
+    "features-18": {
+      "codes": "CA",
+      "reason": "pola dan masker dari token, garis kisi yang menyatu, isi ikon"
+    },
+    "hitbox": {
+      "codes": "W",
+      "reason": "merah hanya muncul di mode debug"
+    },
+    "input-otp": {
+      "codes": "T",
+      "reason": "kotak kode 36px, 44px di layar sentuh"
+    },
+    "login-08": {
+      "codes": "H",
+      "reason": "warna logo Google"
+    },
+    "logo-cloud-08": {
+      "codes": "H",
+      "reason": "warna merek logo"
+    },
+    "logo-cloud-10": {
+      "codes": "C",
+      "reason": "kisi garis yang menyatu, sudutnya sengaja siku"
+    },
+    "logo-cloud-12": {
+      "codes": "H",
+      "reason": "warna merek logo"
+    },
+    "logo-cloud-13": {
+      "codes": "H",
+      "reason": "warna merek logo"
+    },
+    "marquee": {
+      "codes": "G",
+      "reason": "gradien ke --background"
+    },
+    "media-player": {
+      "codes": "WGB",
+      "reason": "kendali di atas video"
+    },
+    "message": {
+      "codes": "K",
+      "reason": "wadah foto profil"
+    },
+    "navigation-menu-03": {
+      "codes": "GB",
+      "reason": "sorotan kecil di dalam menu, bayangannya aturan menu"
+    },
+    "pin-input": {
+      "codes": "T",
+      "reason": "kotak kode 36px, 44px di layar sentuh"
+    },
+    "profile-04": {
+      "codes": "HCA",
+      "reason": "warna logo merek, pola dari token, isi ikon"
+    },
+    "qr-code": {
+      "codes": "H",
+      "reason": "hitam putih supaya terbaca kamera"
+    },
+    "signup-08": {
+      "codes": "H",
+      "reason": "warna logo Google"
+    },
+    "tabs-17": {
+      "codes": "L",
+      "reason": "rel tab yang menyatu, sudut luarnya mengikuti rel"
+    },
+    "border-beam": {
+      "codes": "G",
+      "reason": "berkas cahaya memang gradien, warnanya dari token chart"
+    },
+    "sheet": {
+      "codes": "BRW",
+      "reason": "16px, shadow-lg, dan lapisan hitam 50% memang aturan panel samping"
+    },
+    "sidebar": {
+      "codes": "T",
+      "reason": "menu pengalih akun 48px berisi dua baris teks"
+    },
+    "action-bar": {
+      "codes": "BL",
+      "reason": "bilah melayang memakai bentuk menu; wadahnya bukan tombol"
+    },
+    "ai-chat": {
+      "codes": "G",
+      "reason": "pudar ke warna latar di tepi gulungan"
+    },
+    "ai-thread-list": {
+      "codes": "E",
+      "reason": "isian ringkas di sidebar, hurufnya diuji di HP"
+    },
+    "color-picker": {
+      "codes": "HGWB",
+      "reason": "papan catur transparansi, warna awal, dan pegangan putih di atas warna"
+    },
+    "color-swatch": {
+      "codes": "GH",
+      "reason": "papan catur transparansi dan garis tanpa warna"
+    },
+    "cropper": {
+      "codes": "WHB",
+      "reason": "bingkai putih dan lapisan gelap di atas foto"
+    },
+    "map": {
+      "codes": "H",
+      "reason": "MapLibre tidak bisa membaca variabel CSS; warnanya sama dengan --chart-2, --chart-4, dan --warning"
+    },
+    "mention": {
+      "codes": "F",
+      "reason": "nama properti CSS yang disalin untuk mengukur kursor"
+    },
+    "selection-toolbar": {
+      "codes": "B",
+      "reason": "bilah melayang memakai bayangan menu"
+    },
+    "speed-dial": {
+      "codes": "N",
+      "reason": "label tombol, bukan menu"
+    },
+    "tour": {
+      "codes": "BHW",
+      "reason": "kartu melayang memakai bayangan menu; lapisan gelap berlubang"
+    },
+    "ai-agents-03": {
+      "codes": "W",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "contact-07": {
+      "codes": "W",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "cta-02": {
+      "codes": "W",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "cta-04": {
+      "codes": "G",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "cta-05": {
+      "codes": "G",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "cta-07": {
+      "codes": "H",
+      "reason": "putih di masker SVG; warnanya dari token chart"
+    },
+    "ecommerce-02": {
+      "codes": "H",
+      "reason": "warna pilihan produk"
+    },
+    "ecommerce-03": {
+      "codes": "L",
+      "reason": "tab bergaris bawah, memang tanpa sudut"
+    },
+    "ecommerce-05": {
+      "codes": "WG",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "ecommerce-06": {
+      "codes": "H",
+      "reason": "warna pilihan produk"
+    },
+    "ecommerce-08": {
+      "codes": "WG",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "ecommerce-09": {
+      "codes": "WG",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "ecommerce-12": {
+      "codes": "H",
+      "reason": "warna pilihan produk"
+    },
+    "ecommerce-13": {
+      "codes": "W",
+      "reason": "warna pilihan produk"
+    },
+    "ecommerce-15": {
+      "codes": "W",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "ecommerce-17": {
+      "codes": "W",
+      "reason": "warna pilihan produk"
+    },
+    "faq-13": {
+      "codes": "C",
+      "reason": "kotak kecil di dalam kotak 12px"
+    },
+    "faq-14": {
+      "codes": "G",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "features-06": {
+      "codes": "GH",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "features-12": {
+      "codes": "G",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "features-13": {
+      "codes": "GH",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "features-14": {
+      "codes": "GH",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "features-17": {
+      "codes": "C",
+      "reason": "kotak kecil di dalam kotak 12px"
+    },
+    "footer-21": {
+      "codes": "H",
+      "reason": "warna logo merek"
+    },
+    "hero-03": {
+      "codes": "GH",
+      "reason": "judul bergradien dari token chart"
+    },
+    "integrations-05": {
+      "codes": "C",
+      "reason": "kotak kecil di dalam kotak 12px"
+    },
+    "keyboard-shortcuts-02": {
+      "codes": "G",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "keyboard-shortcuts-03": {
+      "codes": "C",
+      "reason": "kotak kecil di dalam kotak 12px"
+    },
+    "keyboard-shortcuts-04": {
+      "codes": "GC",
+      "reason": "pola garis dari token; sel di dalam kotak 12px"
+    },
+    "login-06": {
+      "codes": "GH",
+      "reason": "pola garis dari token, masker, dan warna logo merek"
+    },
+    "login-07": {
+      "codes": "GH",
+      "reason": "pola garis dari token, masker, dan warna logo merek"
+    },
+    "login-09": {
+      "codes": "H",
+      "reason": "warna logo merek"
+    },
+    "login-12": {
+      "codes": "W",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "login-13": {
+      "codes": "GH",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "logo-cloud-04": {
+      "codes": "H",
+      "reason": "warna logo merek"
+    },
+    "logo-cloud-05": {
+      "codes": "H",
+      "reason": "warna logo merek"
+    },
+    "logo-cloud-11": {
+      "codes": "H",
+      "reason": "warna logo merek"
+    },
+    "logo-cloud-14": {
+      "codes": "H",
+      "reason": "warna logo merek"
+    },
+    "logo-cloud-15": {
+      "codes": "G",
+      "reason": "kilau tulisan dari token"
+    },
+    "members-01": {
+      "codes": "G",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "not-found-03": {
+      "codes": "H",
+      "reason": "putih di masker SVG; warnanya dari token chart"
+    },
+    "pricing-09": {
+      "codes": "G",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "profile-01": {
+      "codes": "H",
+      "reason": "warna logo merek"
+    },
+    "profile-02": {
+      "codes": "GH",
+      "reason": "pola garis dari token, masker, dan warna logo merek"
+    },
+    "profile-03": {
+      "codes": "GH",
+      "reason": "pola garis dari token, masker, dan warna logo merek"
+    },
+    "signup-06": {
+      "codes": "GH",
+      "reason": "pola garis dari token, masker, dan warna logo merek"
+    },
+    "signup-07": {
+      "codes": "GH",
+      "reason": "pola garis dari token, masker, dan warna logo merek"
+    },
+    "signup-09": {
+      "codes": "H",
+      "reason": "warna logo merek"
+    },
+    "signup-12": {
+      "codes": "W",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "signup-13": {
+      "codes": "GH",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "stats-06": {
+      "codes": "H",
+      "reason": "warna kulit di ilustrasi; sisanya token"
+    },
+    "stats-08": {
+      "codes": "H",
+      "reason": "putih di masker SVG; warnanya dari token chart"
+    },
+    "team-12": {
+      "codes": "G",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "team-13": {
+      "codes": "G",
+      "reason": "pudar gelap di bawah teks foto"
+    },
+    "testimonials-13": {
+      "codes": "G",
+      "reason": "garis putus dari token dan masker"
+    },
+    "testimonials-30": {
+      "codes": "WG",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "verification-01": {
+      "codes": "G",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "web3-04": {
+      "codes": "WG",
+      "reason": "putih dan lapisan gelap di atas foto atau video"
+    },
+    "avatar-10": {
+      "codes": "G",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "badge-06": {
+      "codes": "G",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "badge-07": {
+      "codes": "G",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "badge-17": {
+      "codes": "K",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "button-09": {
+      "codes": "G",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "button-11": {
+      "codes": "K",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "button-14": {
+      "codes": "K",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "button-16": {
+      "codes": "K",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "card-11": {
+      "codes": "G",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "card-12": {
+      "codes": "G",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "checkbox-10": {
+      "codes": "K",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "checkbox-15": {
+      "codes": "K",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "pagination-04": {
+      "codes": "K",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "progress-05": {
+      "codes": "G",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "progress-06": {
+      "codes": "G",
+      "reason": "kilau batang dari --primary"
+    },
+    "select-05": {
+      "codes": "K",
+      "reason": "gaya yang sengaja ditampilkan varian ini (keputusan pemilik 27 Des 2026)"
+    },
+    "tabs-02": {
+      "codes": "L",
+      "reason": "tab bergaris bawah, memang tanpa sudut"
+    },
+    "tabs-06": {
+      "codes": "L",
+      "reason": "tab berbentuk map: sudut atas 8px, sisi bawah menempel garis"
+    },
+    "tabs-08": {
+      "codes": "L",
+      "reason": "tab bergaris bawah, memang tanpa sudut"
+    },
+    "tabs-09": {
+      "codes": "L",
+      "reason": "tab bergaris bawah, memang tanpa sudut"
+    },
+    "tabs-10": {
+      "codes": "L",
+      "reason": "tab bergaris bawah, memang tanpa sudut"
+    },
+    "tabs-12": {
+      "codes": "L",
+      "reason": "tab bergaris bawah, memang tanpa sudut"
+    },
+    "tabs-14": {
+      "codes": "L",
+      "reason": "tab bergaris bawah, memang tanpa sudut"
+    },
+    "tabs-16": {
+      "codes": "L",
+      "reason": "tab bergaris bawah, memang tanpa sudut"
+    }
+  },
+  "files": {
+    "src/demo/CollapsibleDemo.vue": {
+      "codes": "C",
+      "reason": "baris daftar 8px"
+    },
+    "src/demo/SortableDemo.vue": {
+      "codes": "C",
+      "reason": "baris daftar 8px"
+    },
+    "src/demo/MarqueeDemo.vue": {
+      "codes": "C",
+      "reason": "pita teks kecil 8px"
+    },
+    "src/demo/ChartDemo.vue": {
+      "codes": "H",
+      "reason": "warna hanya di pemilih elemen Unovis"
+    },
+    "src/demo/ColorPickerControlledStateDemo.vue": {
+      "codes": "H",
+      "reason": "warna yang dipilih pengguna"
+    },
+    "src/demo/ColorPickerDemo.vue": {
+      "codes": "HC",
+      "reason": "warna yang dipilih pengguna"
+    },
+    "src/demo/ColorPickerInlineColorPickerDemo.vue": {
+      "codes": "H",
+      "reason": "warna yang dipilih pengguna"
+    },
+    "src/demo/ColorSwatchDemo.vue": {
+      "codes": "H",
+      "reason": "warna yang dipilih pengguna"
+    },
+    "src/demo/ColorSwatchDifferentSizesDemo.vue": {
+      "codes": "H",
+      "reason": "warna yang dipilih pengguna"
+    },
+    "src/demo/ColorSwatchTransparencySupportDemo.vue": {
+      "codes": "H",
+      "reason": "warna yang dipilih pengguna"
+    },
+    "src/demo/EmptyBackgroundDemo.vue": {
+      "codes": "G",
+      "reason": "masker atau pola dari token"
+    },
+    "src/demo/MediaPlayerAudioPlayerDemo.vue": {
+      "codes": "W",
+      "reason": "kendali atau latar video"
+    },
+    "src/demo/MediaPlayerDemo.vue": {
+      "codes": "W",
+      "reason": "kendali atau latar video"
+    },
+    "src/demo/MediaPlayerWithErrorHandlingDemo.vue": {
+      "codes": "W",
+      "reason": "kendali atau latar video"
+    },
+    "src/demo/NavigationMenuDemo.vue": {
+      "codes": "GB",
+      "reason": "bayangan menu"
+    },
+    "src/demo/QrCodeCustomizationDemo.vue": {
+      "codes": "H",
+      "reason": "warna yang dipilih pengguna"
+    },
+    "src/demo/QrCodeOverlayDemo.vue": {
+      "codes": "G",
+      "reason": "warna yang dipilih pengguna"
+    },
+    "src/demo/SegmentedInputRgbDemo.vue": {
+      "codes": "H",
+      "reason": "warna yang dipilih pengguna"
+    },
+    "src/demo/StepperHorizental.vue": {
+      "codes": "K",
+      "reason": "tanda langkah yang bulat"
+    },
+    "src/demo/StepperVertical.vue": {
+      "codes": "K",
+      "reason": "tanda langkah yang bulat"
+    },
+    "docs/.vitepress/theme/BlockViewer.vue": {
+      "codes": "GT",
+      "reason": "pola titik dari token"
+    },
+    "docs/.vitepress/theme/InstallCLI.vue": {
+      "codes": "ST",
+      "reason": "ikon mungil"
+    },
+    "docs/.vitepress/theme/PackageCommand.vue": {
+      "codes": "S",
+      "reason": "ikon mungil"
+    },
+    "docs/.vitepress/theme/Layout.vue": {
+      "codes": "G",
+      "reason": "garis pemuatan dari --primary"
+    },
+    "docs/.vitepress/theme/Steps.vue": {
+      "codes": "F",
+      "reason": "huruf dari token"
+    },
+    "docs/.vitepress/theme/VariantIcon.vue": {
+      "codes": "H",
+      "reason": "cadangan token"
+    },
+    "docs/.vitepress/theme/my-theme.ts": {
+      "codes": "F",
+      "reason": "huruf pilihan pengguna"
+    },
+    "docs/.vitepress/theme/effects/GlowBento.vue": {
+      "codes": "G",
+      "reason": "masker"
+    },
+    "docs/.vitepress/theme/effects/SpotlightGrid.vue": {
+      "codes": "G",
+      "reason": "masker"
+    },
+    "docs/.vitepress/theme/pages/BuilderTheme.vue": {
+      "codes": "WK",
+      "reason": "lingkaran pilihan warna"
+    },
+    "docs/.vitepress/theme/pages/typeset/PreviewContent.vue": {
+      "codes": "F",
+      "reason": "huruf pilihan pengguna"
+    },
+    "docs/.vitepress/theme/pages/SavedPage.vue": {
+      "codes": "T",
+      "reason": "44px di HP memang aturannya"
+    },
+    "docs/.vitepress/theme/pages/BuilderNav.vue": {
+      "codes": "T",
+      "reason": "bilah halaman 48px"
+    },
+    "docs/.vitepress/theme/chrome/ReadingMenu.vue": {
+      "codes": "T",
+      "reason": "44px di HP memang aturannya"
+    },
+    "docs/.vitepress/theme/pages/typeset/data.ts": {
+      "codes": "F",
+      "reason": "daftar huruf pilihan pengguna"
+    },
+    "docs/.vitepress/theme/ExamplesPage.vue": {
+      "codes": "G",
+      "reason": "pudar ke warna latar"
+    },
+    "docs/.vitepress/theme/HooksList.vue": {
+      "codes": "HW",
+      "reason": "gambar jendela terminal, gelap di kedua mode"
+    },
+    "docs/.vitepress/theme/PopOutWidgets.vue": {
+      "codes": "T",
+      "reason": "sasaran sentuh 44px di HP dan tombol tutup kecil di tab"
+    },
+    "docs/.vitepress/theme/chrome/DocsBreadcrumb.vue": {
+      "codes": "T",
+      "reason": "sasaran sentuh 44px di HP dan tombol tutup kecil di tab"
+    },
+    "docs/.vitepress/theme/chrome/SplitPane.vue": {
+      "codes": "T",
+      "reason": "sasaran sentuh 44px di HP dan tombol tutup kecil di tab"
+    },
+    "docs/.vitepress/theme/chrome/WorkspaceTabs.vue": {
+      "codes": "T",
+      "reason": "sasaran sentuh 44px di HP dan tombol tutup kecil di tab"
+    },
+    "docs/.vitepress/theme/chrome/MainNav.vue": {
+      "codes": "B",
+      "reason": "panel menu memakai bayangan menu"
+    },
+    "docs/.vitepress/theme/chrome/SearchBox.vue": {
+      "codes": "K",
+      "reason": "kotak cari situs memang pil"
+    },
+    "docs/.vitepress/theme/chrome/SplitDown.vue": {
+      "codes": "B",
+      "reason": "panel yang menutupi isi halaman"
+    },
+    "docs/.vitepress/theme/chrome/TabSwitcher.vue": {
+      "codes": "KTB",
+      "reason": "tombol bulat melayang di HP dan sasaran sentuh 44px"
+    },
+    "docs/.vitepress/theme/kliping.css": {
+      "codes": "FHGB",
+      "reason": "pemasangan huruf, bayangan bertingkat, mode baca krem, dan gambar halaman depan"
+    },
+    "docs/.vitepress/theme/pages/BlockBuilder.vue": {
+      "codes": "TK",
+      "reason": "sasaran sentuh 44px di HP dan lingkaran pilihan nada"
+    },
+    "docs/.vitepress/theme/pages/BlockDetail.vue": {
+      "codes": "W",
+      "reason": "lapisan gelap di belakang panel"
+    },
+    "docs/.vitepress/theme/pages/ExplorePage.vue": {
+      "codes": "KBT",
+      "reason": "tombol pulau di tepi atas, panel melayang, sasaran sentuh 44px di HP"
+    },
+    "docs/.vitepress/theme/pages/MyThemeCard.vue": {
+      "codes": "TKW",
+      "reason": "sasaran sentuh 44px di HP; lingkaran pilihan warna"
+    },
+    "docs/.vitepress/theme/pages/PageBuilder.vue": {
+      "codes": "GEB",
+      "reason": "arsiran tempat menaruh; pilihan kecil di bilah alat gelap; tombol melayang di HP"
+    },
+    "docs/.vitepress/theme/pages/typeset/ControlPanel.vue": {
+      "codes": "F",
+      "reason": "contoh huruf pilihan pengguna"
+    },
+    "docs/.vitepress/theme/pages/typeset/ControlRow.vue": {
+      "codes": "FT",
+      "reason": "contoh huruf pilihan pengguna; tombol kunci kecil"
+    },
+    "docs/public/typeset.css": {
+      "codes": "FSH",
+      "reason": "typeset berdiri sendiri: huruf dari variabelnya, sudut ikut ukuran teks, warna cadangan"
+    },
+    "docs/components/chart.md": {
+      "codes": "H",
+      "reason": "contoh kode warna chart"
+    },
+    "docs/components/empty.md": {
+      "codes": "G",
+      "reason": "menyebut nama utility"
+    },
+    "src/demo/ButtonRounded.vue": {
+      "codes": "K",
+      "reason": "contoh tombol bulat"
+    },
+    "src/demo/ColorPickerWithFormDemo.vue": {
+      "codes": "H",
+      "reason": "nilai warna awal"
+    },
+    "src/demo/ShimmerColorDemo.vue": {
+      "codes": "H",
+      "reason": "contoh warna bebas"
+    },
+    "src/examples/cards/QrConnect.vue": {
+      "codes": "W",
+      "reason": "kode QR hitam di atas putih supaya terbaca kamera"
+    },
+    "src/templates/homeguardian/components/BackgroundPattern.vue": {
+      "codes": "GH",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "src/templates/homeguardian/components/CtaBanner.vue": {
+      "codes": "G",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "src/templates/homeguardian/components/Faq.vue": {
+      "codes": "GH",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "src/templates/homeguardian/components/Hero.vue": {
+      "codes": "GH",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "src/templates/homeguardian/components/PatternDashedTop.vue": {
+      "codes": "GH",
+      "reason": "pola garis dari token, dengan masker hitam"
+    },
+    "src/templates/homeguardian/components/FeaturesComparison.vue": {
+      "codes": "G",
+      "reason": "pola garis dari token"
+    },
+    "src/templates/homeguardian/components/Firebase.vue": {
+      "codes": "H",
+      "reason": "warna logo merek"
+    },
+    "src/templates/homeguardian/components/Shopify.vue": {
+      "codes": "H",
+      "reason": "warna logo merek"
+    },
+    "src/templates/pure-landing/components/Testimonials.vue": {
+      "codes": "G",
+      "reason": "pudar ke warna latar"
+    }
+  },
+  "manual": {}
+}

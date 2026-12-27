@@ -191,7 +191,7 @@ const shortcuts = [
 
 <template>
   <div class="px-6 py-8 sm:py-12">
-    <div class="mx-auto max-w-184 border">
+    <div class="mx-auto max-w-184 overflow-hidden rounded-lg border">
       <div class="relative overflow-hidden border-b p-6">
         <h2 class="font-medium text-2xl tracking-tight">
           Keyboard Shortcuts
@@ -205,10 +205,10 @@ const shortcuts = [
           class="pointer-events-none absolute inset-0 -top-0.5 z-0 not-dark:opacity-70"
           :style="{
             backgroundImage: `
-      repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
-      repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
-      radial-gradient(circle at 20px 20px, rgba(55, 65, 81, 0.12) 2px, transparent 2px),
-      radial-gradient(circle at 40px 40px, rgba(55, 65, 81, 0.12) 2px, transparent 2px)
+      repeating-linear-gradient(0deg, transparent, transparent 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 20px, transparent 20px, transparent 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 20px, transparent 20px, transparent 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 40px),
+      radial-gradient(circle at 20px 20px, color-mix(in srgb, var(--foreground) 12%, transparent) 2px, transparent 2px),
+      radial-gradient(circle at 40px 40px, color-mix(in srgb, var(--foreground) 12%, transparent) 2px, transparent 2px)
     `,
             backgroundSize: '40px 40px, 40px 40px, 40px 40px, 40px 40px',
           }"
@@ -219,7 +219,7 @@ const shortcuts = [
 
       <ul class="grid grid-cols-1 gap-1 bg-muted/50 pb-1 sm:grid-cols-2">
         <li v-for="shortcut in shortcuts"
-          class="flex break-inside-avoid flex-col border bg-background p-5 max-sm:border-x-0 sm:even:border-e-0 sm:odd:border-s-0"
+          class="flex break-inside-avoid flex-col rounded-none border bg-background p-5 max-sm:border-x-0 sm:even:border-e-0 sm:odd:border-s-0"
           :key="shortcut.category"
         >
           <span class="font-medium text-muted-foreground text-xs uppercase tracking-wide">
@@ -231,7 +231,7 @@ const shortcuts = [
               :key="subShortcut.shortcut"
             >
               <span>{{ subShortcut.description }}</span>
-              <Kbd class="shrink-0 whitespace-nowrap border border-border/70 bg-foreground/5 px-1.5 font-mono">
+              <Kbd class="shrink-0 whitespace-nowrap rounded-sm border border-border/70 bg-muted px-1.5 font-mono">
                 {{ subShortcut.shortcut }}
               </Kbd>
             </li>

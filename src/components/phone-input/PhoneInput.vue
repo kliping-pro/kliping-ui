@@ -96,7 +96,7 @@ providePhoneInputContext({
     :as="props.as"
     :as-child="props.asChild"
     :class="cn(
-      'flex h-9 w-full items-center rounded-md border border-input bg-transparent shadow-xs transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50',
+      'flex h-8 w-full items-center rounded-md border border-input bg-transparent transition-[color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50',
       props.invalid && 'border-destructive ring-destructive/20 dark:ring-destructive/40',
       props.disabled && 'pointer-events-none opacity-50',
       props.class,

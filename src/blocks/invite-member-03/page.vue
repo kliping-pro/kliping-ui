@@ -308,7 +308,7 @@ const people = [
           <Item v-for="person in people" class="px-0" :key="person.username">
             <ItemMedia class="my-auto">
               <Avatar class="size-9">
-                <AvatarImage class="grayscale" :src="person.avatar" />
+                <AvatarImage alt="" class="grayscale" :src="person.avatar" />
                 <AvatarFallback>{{ person.username.charAt(0) }}</AvatarFallback>
               </Avatar>
             </ItemMedia>
@@ -321,7 +321,7 @@ const people = [
                 <TooltipTrigger as-child>
                   <Button
                     :aria-label="`Send invite to ${person.username}`"
-                    class="rounded-full"
+                    class="rounded-md"
                     size="icon"
                     variant="secondary"
                   >

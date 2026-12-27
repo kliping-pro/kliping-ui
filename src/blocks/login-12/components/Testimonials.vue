@@ -135,7 +135,7 @@ watch(api, (newApi) => {
         <div v-for="(_, index) in Array.from({ length: count })"
           :class="cn(
             'h-2 w-2 rounded-full',
-            current === index + 1 ? 'bg-primary' : 'bg-primary/20'
+            current === index + 1 ? 'bg-primary' : 'bg-secondary'
           )"
           :key="index"
         />

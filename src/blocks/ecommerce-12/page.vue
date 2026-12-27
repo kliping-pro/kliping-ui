@@ -52,27 +52,27 @@ const isFavorite = ref(false)
 </script>
 
 <template>
-  <section class="min-h-screen bg-neutral-50 py-12">
+  <section class="min-h-screen bg-muted py-12">
     <div class="container mx-auto px-4">
-      <nav class="mb-8 flex items-center gap-2 text-sm text-neutral-500">
-        <a href="#" class="hover:text-neutral-900">
+      <nav class="mb-8 flex items-center gap-2 text-sm text-muted-foreground">
+        <a href="#" class="hover:text-foreground">
           Home
         </a>
         <ChevronRightIcon class="h-4 w-4" />
-        <a href="#" class="hover:text-neutral-900">
+        <a href="#" class="hover:text-foreground">
           Women
         </a>
         <ChevronRightIcon class="h-4 w-4" />
-        <a href="#" class="hover:text-neutral-900">
+        <a href="#" class="hover:text-foreground">
           Outerwear
         </a>
         <ChevronRightIcon class="h-4 w-4" />
-        <span class="text-neutral-900">Premium Winter Coat</span>
+        <span class="text-foreground">Premium Winter Coat</span>
       </nav>
 
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
         <div>
-          <div class="overflow-hidden rounded-2xl bg-white">
+          <div class="overflow-hidden rounded-lg bg-background">
             <img
               :src="active"
               alt="Product"
@@ -85,8 +85,8 @@ const isFavorite = ref(false)
               :key="index"
               :class="`h-20 w-20 overflow-hidden rounded-lg border-2 transition-all ${
                 active === imgelink
-                  ? 'border-neutral-900'
-                  : 'border-neutral-200 hover:border-neutral-400'
+                  ? 'border-border'
+                  : 'border-border hover:border-input'
               }`"
               @click="active = imgelink"
             >
@@ -100,10 +100,10 @@ const isFavorite = ref(false)
 
           <div class="mt-8 space-y-6">
             <div>
-              <h3 class="mb-3 text-lg font-medium text-neutral-900">
+              <h3 class="mb-3 text-lg font-medium text-foreground">
                 Product Description
               </h3>
-              <p class="leading-relaxed text-neutral-600">
+              <p class="leading-relaxed text-muted-foreground">
                 Experience luxury and comfort with this premium winter coat.
                 Crafted from high-quality materials with meticulous attention
                 to detail, this coat features a modern silhouette that
@@ -113,28 +113,28 @@ const isFavorite = ref(false)
               </p>
             </div>
             <div>
-              <h3 class="mb-3 text-lg font-medium text-neutral-900">
+              <h3 class="mb-3 text-lg font-medium text-foreground">
                 Key Features
               </h3>
-              <ul class="space-y-2 text-neutral-600">
+              <ul class="space-y-2 text-muted-foreground">
                 <li class="flex items-start gap-2">
-                  <span class="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-neutral-900" />
+                  <span class="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
                   <span>
                     Water-resistant fabric with breathable membrane technology
                   </span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <span class="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-neutral-900" />
+                  <span class="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
                   <span>
                     Premium insulation for optimal warmth in cold weather
                   </span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <span class="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-neutral-900" />
+                  <span class="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
                   <span>Adjustable cuffs and hem for personalized fit</span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <span class="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-neutral-900" />
+                  <span class="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary" />
                   <span>
                     Multiple interior and exterior pockets for storage
                   </span>
@@ -147,17 +147,17 @@ const isFavorite = ref(false)
         <div class="flex flex-col">
           <Badge
             variant="outline"
-            class="mb-4 w-fit border-neutral-300 text-xs font-medium text-neutral-600"
+            class="mb-4 w-fit border-border text-xs font-medium text-muted-foreground"
           >
             Limited Edition
           </Badge>
 
-          <h1 class="mb-2 text-3xl font-light tracking-tight text-neutral-900 sm:text-4xl">
+          <h1 class="mb-2 text-3xl font-light tracking-tight text-foreground sm:text-4xl">
             Premium Winter Coat
           </h1>
 
           <div class="mb-6 flex items-center gap-4">
-            <span class="text-2xl font-normal text-neutral-900">
+            <span class="text-2xl font-normal text-foreground">
               $1,290.00
             </span>
             <div class="flex items-center gap-1">
@@ -167,16 +167,16 @@ const isFavorite = ref(false)
                   :key="i"
                   :class="`h-4 w-4 ${
                     i - 1 < 4
-                      ? 'fill-neutral-900 text-neutral-900'
-                      : 'fill-neutral-300 text-neutral-300'
+                      ? 'fill-muted-foreground text-foreground'
+                      : 'fill-border text-muted-foreground'
                   }`"
                 />
               </div>
-              <span class="text-sm text-neutral-500">(100 reviews)</span>
+              <span class="text-sm text-muted-foreground">(100 reviews)</span>
             </div>
           </div>
 
-          <p class="mb-6 text-sm leading-relaxed text-neutral-600">
+          <p class="mb-6 text-sm leading-relaxed text-muted-foreground">
             Elevate your winter wardrobe with this sophisticated coat that
             seamlessly blends style and functionality. Perfect for both
             professional settings and casual outings.
@@ -184,18 +184,18 @@ const isFavorite = ref(false)
 
           <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <p class="mb-3 text-sm font-medium text-neutral-900">
+              <p class="mb-3 text-sm font-medium text-foreground">
                 Color
               </p>
               <Select v-model="selectedColor">
-                <SelectTrigger aria-label="Color" class="w-full border-neutral-200">
+                <SelectTrigger aria-label="Color" class="w-full border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem v-for="color in COLORS" :key="color.name" :value="color.name">
                     <div class="flex items-center gap-2">
                       <div
-                        class="h-4 w-4 rounded-full border border-neutral-200"
+                        class="h-4 w-4 rounded-full border border-border"
                         :style="{ backgroundColor: color.hex }"
                       />
                       <span>{{ color.name }}</span>
@@ -206,11 +206,11 @@ const isFavorite = ref(false)
             </div>
 
             <div>
-              <p class="mb-3 text-sm font-medium text-neutral-900">
+              <p class="mb-3 text-sm font-medium text-foreground">
                 Size
               </p>
               <Select v-model="selectedSize">
-                <SelectTrigger aria-label="Size" class="w-full border-neutral-200">
+                <SelectTrigger aria-label="Size" class="w-full border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -226,10 +226,10 @@ const isFavorite = ref(false)
             <div
               v-for="(feature, index) in FEATURES"
               :key="index"
-              class="flex flex-col items-center gap-2 rounded-lg border border-neutral-200 bg-white p-4 text-center"
+              class="flex flex-col items-center gap-2 rounded-lg border border-border bg-background p-4 text-center"
             >
-              <component :is="feature.icon" class="h-5 w-5 flex-shrink-0 text-neutral-900" />
-              <span class="text-xs text-neutral-600">
+              <component :is="feature.icon" class="h-5 w-5 flex-shrink-0 text-foreground" />
+              <span class="text-xs text-muted-foreground">
                 {{ feature.text }}
               </span>
             </div>
@@ -238,7 +238,7 @@ const isFavorite = ref(false)
           <div class="flex flex-col gap-3 sm:flex-row">
             <Button
               size="lg"
-              class="flex-1 bg-neutral-900 text-white hover:bg-neutral-800"
+              class="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
             >
               Add to Cart
             </Button>
@@ -248,10 +248,10 @@ const isFavorite = ref(false)
               size="lg"
               variant="outline"
 
-              :class="`border-neutral-900 transition-colors ${
+              :class="`border-primary transition-colors ${
                 isFavorite
-                  ? 'bg-neutral-900 text-white hover:bg-neutral-800'
-                  : 'text-neutral-900 hover:bg-neutral-900 hover:text-white'
+                  ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                  : 'text-foreground hover:bg-primary hover:text-primary-foreground'
               }`"
               @click="isFavorite = !isFavorite"
             >

@@ -15,7 +15,7 @@ const entry = injectKeyValueItemContext('KeyValueRemove')
 <template>
   <Button
     aria-label="Remove row"
-    :class="cn('size-9 shrink-0', props.class)"
+    :class="cn('size-8 shrink-0', props.class)"
     data-slot="key-value-remove"
     :disabled="state.disabled || state.readonly"
     size="icon"

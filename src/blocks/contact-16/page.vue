@@ -46,7 +46,7 @@ const CONTACT_INFO = [
       </div>
       <div class="mb-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <Card v-for="({ icon, title, info }, key) in CONTACT_INFO" :key="key" class="p-6 text-center">
-          <div class="bg-primary/10 mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full">
+          <div class="bg-muted mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full">
             <component :is="icon" class="text-primary h-6 w-6" />
           </div>
           <h3 class="mb-2 font-semibold">{{ title }}</h3>

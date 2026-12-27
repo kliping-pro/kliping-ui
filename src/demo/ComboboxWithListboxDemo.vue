@@ -69,7 +69,7 @@ function selectFramework(selectedValue: string) {
     </PopoverTrigger>
     <PopoverContent class="w-[200px] p-0">
       <Command>
-        <CommandInput class="h-9" placeholder="Search framework..." />
+        <CommandInput class="h-8" placeholder="Search framework..." />
         <CommandList>
           <CommandEmpty>No framework found.</CommandEmpty>
           <CommandGroup>

@@ -8,6 +8,7 @@ import { coerce } from 'semver'
 import { glob } from 'tinyglobby'
 import { z } from 'zod'
 import { getShadcnRegistryIndex } from '@/src/registry/api'
+import { DEFAULT_BASE_COLOR } from '@/src/registry/constants'
 import { FRAMEWORKS } from '@/src/utils/frameworks'
 import { getConfig, resolveConfigPaths } from '@/src/utils/get-config'
 import { getPackageInfo } from '@/src/utils/get-package-info'
@@ -341,7 +342,7 @@ export async function getProjectConfig(
     style: 'new-york',
     tailwind: {
       config: projectInfo.tailwindConfigFile ?? '',
-      baseColor: 'neutral',
+      baseColor: DEFAULT_BASE_COLOR,
       css: projectInfo.tailwindCssFile,
       cssVariables: true,
       prefix: '',

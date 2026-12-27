@@ -114,7 +114,7 @@ const usd = { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maxi
               <TableRow
                 v-for="(tier, i) in breakdown"
                 :key="tier.label"
-                :class="cn(i === activeIndex && requests > 0 && 'bg-primary/5 hover:bg-primary/10')"
+                :class="cn(i === activeIndex && requests > 0 && 'bg-muted hover:bg-accent')"
               >
                 <TableCell class="font-medium">
                   <span class="flex items-center gap-2">
@@ -157,7 +157,7 @@ const usd = { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maxi
             inputmode="numeric"
             min="0"
             step="1000"
-            class="mt-2 h-11 bg-background text-base tabular-nums"
+            class="mt-2 h-10 bg-background text-base tabular-nums"
           />
           <div class="mt-3 flex flex-wrap gap-2">
             <Button
@@ -165,7 +165,7 @@ const usd = { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maxi
               :key="preset.label"
               size="sm"
               :variant="requests === preset.value ? 'default' : 'outline'"
-              class="h-7 rounded-full px-3 text-xs"
+              class="h-7 rounded-md px-3 text-xs"
               @click="volume = preset.value"
             >
               {{ preset.label }}

@@ -1,12 +1,12 @@
 import type { Theme } from 'vitepress'
-import DefaultTheme from 'vitepress/theme'
+import DefaultTheme from 'vitepress/theme-without-fonts'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
-import HomePage from './HomePage.vue'
+import ExamplesPage from './ExamplesPage.vue'
 import BlockViewer from './BlockViewer.vue'
 import VariantItem from './VariantItem.vue'
 import TemplateCard from './TemplateCard.vue'
@@ -33,9 +33,13 @@ import VariantPage from './pages/VariantPage.vue'
 import TemplatePage from './pages/TemplatePage.vue'
 import HooksPage from './pages/HooksPage.vue'
 import ChartPage from './pages/ChartPage.vue'
+import ExplorePage from './pages/ExplorePage.vue'
+import SavedPage from './pages/SavedPage.vue'
 import TypesetPage from './pages/TypesetPage.vue'
 import TypesetStandalone from './pages/typeset/TypesetStandalone.vue'
 import ColorsPage from './pages/ColorsPage.vue'
+import HomePage from './pages/HomePage.vue'
+import BlockBuilder from './pages/BlockBuilder.vue'
 import PageBuilder from './pages/PageBuilder.vue'
 import Steps from './Steps.vue'
 import TabItem from './TabItem.vue'
@@ -67,6 +71,9 @@ export default {
     app.component('ComponentPreview', ComponentPreview)
     app.component('Steps', Steps)
     app.component('PageBuilder', PageBuilder)
+    app.component('BlockBuilder', BlockBuilder)
+    app.component('ExplorePage', ExplorePage)
+    app.component('SavedPage', SavedPage)
     app.component('BlockCanvas', BlockCanvas)
     app.component('BlockGallery', BlockGallery)
     app.component('HomePage', HomePage)
@@ -96,6 +103,7 @@ export default {
     app.component('TemplateCard', TemplateCard)
     app.component('ChartPage', ChartPage)
     app.component('ColorsPage', ColorsPage)
+    app.component('ExamplesPage', ExamplesPage)
     app.component('TypesetPage', TypesetPage)
     app.component('TypesetStandalone', TypesetStandalone)
     app.component('HooksPage', HooksPage)

@@ -175,7 +175,7 @@ const activeFaqs = computed(() => categorizedFaqs.find( ({ category }) => catego
       <div class="hidden gap-8 sm:flex">
         <div class="flex flex-col gap-4">
           <Button v-for="{ category, icon: Icon } in categorizedFaqs"
-            :class="cn('h-11 justify-start gap-1 font-semibold', {
+            :class="cn('h-10 justify-start gap-1 font-semibold', {
               'text-foreground/70 hover:text-foreground':
                 activeCategory !== category,
             })"

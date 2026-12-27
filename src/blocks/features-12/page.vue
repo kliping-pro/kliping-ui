@@ -74,7 +74,7 @@ const features = [
         :key="index"
       >
         <div class="flex items-center gap-3">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/7 text-primary dark:bg-primary/10">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-muted text-primary">
             <component :is="feature.icon" class="h-5 w-5" />
           </div>
           <h3 class="font-medium text-lg tracking-[-0.005em]">

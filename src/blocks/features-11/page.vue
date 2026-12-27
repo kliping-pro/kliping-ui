@@ -65,12 +65,12 @@ const features = [
 
     <div class="mt-20 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
       <div v-for="(feature, index) in features"
-        class="rounded-xl border border-border/45 bg-muted/75 p-1 shadow-xs/3 dark:border-border/65"
+        class="rounded-lg border border-border/45 bg-muted/75 p-1 shadow-xs dark:border-border/65"
         :key="index"
       >
-        <div class="flex h-full flex-col rounded-lg border border-border/75 bg-card px-6 py-7 shadow-xs/1 dark:border-foreground/13">
+        <div class="flex h-full flex-col rounded-lg border border-border/75 bg-card px-6 py-7 shadow-xs dark:border-foreground/13">
           <div class="flex items-center gap-3">
-            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/7 text-primary dark:bg-primary/10">
+            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-muted text-primary">
               <component :is="feature.icon" class="h-5 w-5" />
             </div>
             <h3 class="font-medium text-lg tracking-[-0.005em]">

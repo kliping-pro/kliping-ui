@@ -18,7 +18,7 @@ import {
   <Breadcrumb>
     <BreadcrumbList>
       <BreadcrumbItem>
-        <BreadcrumbLink href="#">
+        <BreadcrumbLink aria-label="Home" href="#">
           <Home class="h-4 w-4" />
         </BreadcrumbLink>
       </BreadcrumbItem>

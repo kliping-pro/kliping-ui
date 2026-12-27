@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils"
     <div class="relative mx-auto mt-10 max-w-4xl">
       <div
         :class="cn(
-          'grid grid-cols-2 place-items-center border shadow-xs/1 sm:grid-cols-3',
+          'grid grid-cols-2 place-items-center border shadow-xs sm:grid-cols-3',
           '*:border-e *:border-b *:nth-last-[2]:border-b-0 *:last:border-b-0 *:odd:bg-muted/60 max-sm:*:nth-[2n]:border-e-0 sm:*:nth-[3n]:border-e-0 sm:*:nth-last-[3]:border-b-0'
         )"
       >

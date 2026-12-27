@@ -19,7 +19,7 @@ import {
 <template>
   <Card class="w-full max-w-sm overflow-hidden">
     <div class="relative">
-      <div class="aspect-video w-full bg-gradient-to-br from-amber-400 to-orange-500" />
+      <div class="aspect-video w-full bg-gradient-to-br from-warning to-chart-3" />
       <Badge class="absolute top-2 right-2">
         New
       </Badge>
@@ -33,7 +33,7 @@ import {
     <CardContent>
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-1">
-          <StarIcon v-for="i in 4" :key="i" class="h-4 w-4 fill-yellow-400 text-yellow-400" />
+          <StarIcon v-for="i in 4" :key="i" class="h-4 w-4 fill-foreground text-foreground" />
           <StarIcon class="h-4 w-4" />
           <span class="text-muted-foreground text-sm">(128)</span>
         </div>

@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge'
 <template>
   <div class="flex items-center gap-2">
     <Badge class="rounded-none">Rectangular</Badge>
-    <Badge class="rounded">Rounded</Badge>
+    <Badge class="rounded-md">Rounded</Badge>
     <Badge>Default</Badge>
   </div>
 </template>

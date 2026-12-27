@@ -17,19 +17,19 @@ export default {}
     </p>
 
     <div class="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-      <div class="rounded-xl border px-8 py-10">
+      <div class="rounded-lg border px-8 py-10">
         <span class="font-medium text-5xl">70%</span>
         <p class="mt-4 text-foreground/80 text-xl">
           Faster UI development
         </p>
       </div>
-      <div class="rounded-xl border px-8 py-10">
+      <div class="rounded-lg border px-8 py-10">
         <span class="font-medium text-5xl">5x</span>
         <p class="mt-4 text-foreground/80 text-xl">
           Increase in productivity
         </p>
       </div>
-      <div class="rounded-xl border px-8 py-10">
+      <div class="rounded-lg border px-8 py-10">
         <span class="font-medium text-5xl">98%</span>
         <p class="mt-4 text-foreground/80 text-xl">
           Customer satisfaction

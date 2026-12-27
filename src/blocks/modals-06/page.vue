@@ -36,7 +36,7 @@ const isOpen = ref(false)
           <div class="flex-1">
             <LockOpenIcon class="text-primary mb-6 h-12 w-12" />
             <DialogHeader>
-              <DialogTitle class="mb-2 text-xl">
+              <DialogTitle class="mb-2">
                 Publish Capsule Collection
               </DialogTitle>
             </DialogHeader>

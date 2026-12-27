@@ -27,7 +27,7 @@ const people = ['CN', 'EN', 'GR', 'LR', 'ER', 'TN', 'JK', 'SM']
           <AvatarFallback>{{ initials }}</AvatarFallback>
         </Avatar>
         <template #overflow="{ count }">
-          <div class="border-primary bg-primary/10 text-primary flex size-full items-center justify-center rounded-full border-2 border-dashed text-xs font-semibold">
+          <div class="border-primary bg-muted text-primary flex size-full items-center justify-center rounded-full border-2 border-dashed text-xs font-semibold">
             {{ count }}+
           </div>
         </template>

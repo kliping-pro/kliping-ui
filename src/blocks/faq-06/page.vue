@@ -51,7 +51,7 @@ const faq = [
         Quick answers to common questions about our products and services.
       </p>
 
-      <div class="mt-8 rounded-xl border border-border/65 bg-muted p-1 sm:mt-10">
+      <div class="mt-8 rounded-lg border border-border/65 bg-muted p-1 sm:mt-10">
         <Accordion
           class="space-y-px rounded-lg border border-border/65 bg-border/20"
           collapsible

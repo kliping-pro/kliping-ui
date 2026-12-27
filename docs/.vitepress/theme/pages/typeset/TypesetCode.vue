@@ -42,7 +42,7 @@ const { copy, copied } = useClipboard({ copiedDuring: 1600, legacy: true })
     ><code v-if="html" class="vp-code" v-html="html" /><code v-else>{{ code }}</code></pre>
     <button
       type="button"
-      class="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full opacity-70 transition-opacity hover:bg-pill hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring"
+      class="absolute top-2 right-2 flex size-7 items-center justify-center rounded-md opacity-70 transition-opacity hover:bg-pill hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring"
       :aria-label="copied ? 'Copied' : 'Copy code'"
       @click="copy(code)"
     >

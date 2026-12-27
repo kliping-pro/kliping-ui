@@ -21,7 +21,7 @@ onScopeDispose(() => clearTimeout(timer))
 
 <template>
   <div class="w-[60%]">
-    <ProgressRoot class="relative h-1 w-full overflow-hidden rounded-full bg-primary/20">
+    <ProgressRoot aria-label="Progress" :model-value="progress" class="relative h-1 w-full overflow-hidden rounded-full bg-secondary">
       <ProgressIndicator
         class="gradient-flow relative h-full w-full flex-1 transition-all"
         :style="{ transform: `translateX(-${100 - progress}%)` }"

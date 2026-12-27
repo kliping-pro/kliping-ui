@@ -16,7 +16,7 @@ import WhyChooseUs from '@/templates/homeguardian/components/WhyChooseUs.vue'
 
 <template>
   <div>
-    <div class="relative bg-primary/4">
+    <div class="relative bg-muted">
       <Navbar />
       <Hero />
       <BackgroundPattern />

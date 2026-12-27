@@ -9,9 +9,9 @@ import { Button } from '@/components/ui/button'
 
 <template>
   <div class="flex min-h-screen items-center justify-center px-6">
-    <div class="mx-auto flex w-full max-w-sm flex-col items-center rounded-xl border bg-card px-6 pt-8 pb-10 text-center">
-      <div class="flex size-12 items-center justify-center rounded-full border border-green-500/12 bg-green-500/10">
-        <Check class="size-6 text-green-500" />
+    <div class="mx-auto flex w-full max-w-sm flex-col items-center rounded-lg border bg-card px-6 pt-8 pb-10 text-center">
+      <div class="flex size-12 items-center justify-center rounded-full border border-success/12 bg-success/10">
+        <Check class="size-6 text-success" />
       </div>
       <p class="mt-5 font-medium text-2xl">Order Confirmed!</p>
       <p class="mt-2 text-muted-foreground text-sm sm:text-base">

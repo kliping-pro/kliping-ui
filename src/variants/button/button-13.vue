@@ -10,7 +10,7 @@ import ButtonNeon from '@/variants/button/components/ButtonNeon.vue'
 <template>
   <div class="flex flex-wrap items-center gap-2">
     <ButtonNeon>Neon</ButtonNeon>
-    <ButtonNeon size="icon">
+    <ButtonNeon aria-label="Star" size="icon">
       <StarIcon />
     </ButtonNeon>
     <ButtonNeon>

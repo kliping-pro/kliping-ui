@@ -28,7 +28,7 @@ import {
 <template>
   <DropdownMenu>
     <DropdownMenuTrigger as-child>
-      <Button size="icon" variant="outline">
+      <Button aria-label="More options" size="icon" variant="outline">
         <Ellipsis />
       </Button>
     </DropdownMenuTrigger>

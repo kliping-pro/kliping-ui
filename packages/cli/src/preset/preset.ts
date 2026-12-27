@@ -100,6 +100,7 @@ export const PRESET_FONTS = [
   'roboto-slab',
   'merriweather',
   'lora',
+  'plus-jakarta-sans',
 ] as const
 
 export const PRESET_FONT_HEADINGS = ['inherit', ...PRESET_FONTS] as const

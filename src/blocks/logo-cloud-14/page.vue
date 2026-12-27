@@ -30,7 +30,7 @@ const logos = [
 <template>
   <div class="px-6 py-12">
     <div class="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-      <div class="flex flex-col rounded-xl bg-muted p-5 max-sm:col-span-full sm:row-span-3">
+      <div class="flex flex-col rounded-lg bg-muted p-5 max-sm:col-span-full sm:row-span-3">
         <p class="mb-8 max-w-[20ch] text-balance font-medium text-2xl tracking-tight sm:text-xl lg:text-2xl">
           Trusted by teams and companies around the world
         </p>
@@ -40,7 +40,7 @@ const logos = [
         </Button>
       </div>
       <div v-for="(Logo, index) in logos"
-        class="flex w-full items-center justify-center rounded-xl bg-muted px-3 py-7"
+        class="flex w-full items-center justify-center rounded-lg bg-muted px-3 py-7"
         :key="index"
       >
         <component :is="Logo" class="h-7 sm:h-8" />

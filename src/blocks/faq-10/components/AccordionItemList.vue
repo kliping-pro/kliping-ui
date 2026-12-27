@@ -19,7 +19,7 @@ defineProps<{
 
 <template>
   <AccordionItem v-for="(faq, index) in faqs"
-    class="rounded-lg border border-primary/20 bg-primary/10 px-5 last:border-b dark:border-primary/30 dark:bg-primary/15"
+    class="rounded-lg border border-primary/20 bg-muted px-5 last:border-b dark:border-primary/30"
     :key="index"
     :value="faq.question"
   >

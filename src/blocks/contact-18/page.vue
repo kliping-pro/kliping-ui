@@ -49,7 +49,7 @@ const CONTACT_OPTIONS = [
               :key="key"
               class="flex items-start gap-4"
             >
-              <div class="bg-primary/10 grid h-12 w-12 shrink-0 place-items-center rounded-lg">
+              <div class="bg-muted grid h-12 w-12 shrink-0 place-items-center rounded-lg">
                 <component :is="icon" class="text-primary h-6 w-6" />
               </div>
               <div class="flex-1">

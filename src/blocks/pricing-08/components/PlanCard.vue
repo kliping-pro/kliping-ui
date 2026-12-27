@@ -21,17 +21,17 @@ defineProps<{
 
 <template>
   <div
-    :class="cn('border bg-card', {
+    :class="cn('rounded-lg border bg-card', {
       'relative border border-primary bg-card ring ring-primary ring-inset':
         plan.isRecommended,
     })"
   >
-    <Badge v-if="plan.isRecommended" class="absolute top-0 right-0 rounded-none">
+    <Badge v-if="plan.isRecommended" class="absolute top-3 right-3">
       Most Popular
     </Badge>
     <div
       :class="cn('p-6', {
-        'bg-linear-to-bl from-primary/15': plan.isRecommended,
+        'rounded-t-lg bg-muted': plan.isRecommended,
       })"
     >
       <component :is="plan.icon" class="mb-5 text-primary" />

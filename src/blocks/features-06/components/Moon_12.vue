@@ -53,8 +53,8 @@
         id="paint0_radial_748_4454"
         r="1"
       >
-        <stop stop-color="var(--color-indigo-400)" />
-        <stop offset="0.423" stop-color="var(--color-indigo-400)" />
+        <stop stop-color="var(--chart-2)" />
+        <stop offset="0.423" stop-color="var(--chart-2)" />
         <stop offset="1" stop-color="#fff" stop-opacity="0" />
       </radialGradient>
       <radialGradient
@@ -65,10 +65,10 @@
         id="paint1_radial_748_4454"
         r="1"
       >
-        <stop stop-color="var(--color-indigo-400)" />
+        <stop stop-color="var(--chart-2)" />
         <stop
           offset="1"
-          stop-color="var(--color-indigo-400)"
+          stop-color="var(--chart-2)"
           stop-opacity="0"
         />
       </radialGradient>
@@ -80,10 +80,10 @@
         id="paint2_radial_748_4454"
         r="1"
       >
-        <stop offset="0.276" stop-color="var(--color-orange-400)" />
+        <stop offset="0.276" stop-color="var(--chart-3)" />
         <stop
           offset="1"
-          stop-color="var(--color-orange-400)"
+          stop-color="var(--chart-3)"
           stop-opacity="0"
         />
       </radialGradient>

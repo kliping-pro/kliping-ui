@@ -35,7 +35,7 @@ const value = ref("apple")
 
 <template>
   <Select v-model="value">
-    <SelectTrigger class="w-[180px]">
+    <SelectTrigger aria-label="Fruit" class="w-[180px]">
       <div class="flex items-center gap-2 [&_svg]:h-4 [&_svg]:w-4">
         <SelectValue placeholder="Select a fruit" />
       </div>

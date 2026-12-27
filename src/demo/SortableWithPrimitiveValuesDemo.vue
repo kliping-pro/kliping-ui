@@ -21,7 +21,7 @@ const tricks = ref([
         v-for="trick in tricks"
         :key="trick"
         :value="trick"
-        class="flex size-full cursor-grab flex-col items-center justify-center rounded-md border bg-muted p-6 text-center shadow-xs active:cursor-grabbing"
+        class="flex size-full cursor-grab flex-col items-center justify-center rounded-lg border bg-muted p-6 text-center shadow-xs active:cursor-grabbing"
       >
         <div class="font-medium text-sm leading-tight sm:text-base">
           {{ trick }}

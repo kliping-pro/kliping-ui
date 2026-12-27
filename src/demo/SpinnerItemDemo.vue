@@ -14,7 +14,7 @@ import { Spinner } from '@/components/ui/spinner'
 </script>
 
 <template>
-  <div class="flex w-full max-w-md flex-col gap-4 [--radius:1rem]">
+  <div class="flex w-full max-w-md flex-col gap-4">
     <Item variant="outline">
       <ItemMedia variant="icon">
         <Spinner />

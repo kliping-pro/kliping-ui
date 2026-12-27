@@ -37,7 +37,7 @@ onBeforeUnmount(() => clearInterval(timer))
     <CircularProgress :size="72" :thickness="8" :value="41">
       <CircularProgressIndicator>
         <CircularProgressTrack class="text-primary/10" />
-        <CircularProgressRange class="text-emerald-500" />
+        <CircularProgressRange class="text-success" />
       </CircularProgressIndicator>
       <CircularProgressValueText class="font-semibold text-xs" />
     </CircularProgress>

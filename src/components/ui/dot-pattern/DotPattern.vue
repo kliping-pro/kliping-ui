@@ -98,7 +98,7 @@ const dots = computed(() => {
       :cx="t.x"
       :cy="t.y"
       :r="cr"
-      class="text-neutral-400/80"
+      class="text-muted-foreground"
       :class="glow && 'dot-glow-animate'"
       :fill="glow ? `url(#${id}-gradient)` : 'currentColor'"
       :style="glow ? ({ '--dot-delay': t.delay, '--dot-duration': t.duration } as CSSProperties) : undefined"

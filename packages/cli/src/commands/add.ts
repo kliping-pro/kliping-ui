@@ -5,6 +5,8 @@ import path from 'pathe'
 import prompts from 'prompts'
 import { z } from 'zod'
 import { runInit } from '@/src/commands/init'
+import { blockItems, parseBlockLink } from '@/src/utils/block-link'
+import { writeBlock } from '@/src/utils/write-block'
 import { writePage } from '@/src/utils/write-page'
 import { preFlightAdd } from '@/src/preflights/preflight-add'
 import { getRegistryItems, getShadcnRegistryIndex } from '@/src/registry/api'
@@ -31,6 +33,7 @@ export const addOptionsSchema = z.object({
   all: z.boolean(),
   path: z.string().optional(),
   page: z.string().optional(),
+  block: z.string().optional(),
   silent: z.boolean(),
   srcDir: z.boolean().optional(),
   cssVariables: z.boolean(),
@@ -53,6 +56,7 @@ export const add = new Command()
   .option('-a, --all', 'add all available components', false)
   .option('-p, --path <path>', 'the path to add the component to.')
   .option('--page <file>', 'also write a page (.vue) that renders the added blocks in order, e.g. src/LandingPage.vue.')
+  .option('--block <link>', 'add the items of a kliping.pro/builder/block link and write its block file, e.g. src/components/SalesOverview.vue.')
   .option('-s, --silent', 'mute output.', false)
   // .option(
   //   '--src-dir',
@@ -72,6 +76,10 @@ export const add = new Command()
   .addOption(new Option('--view [path]', 'show file contents.').hideHelp())
   .action(async (components, opts) => {
     try {
+      // `--block <link>`: item dari tautan Block Builder ikut dipasang, berkas block ditulis sesudahnya.
+      const block = opts.block ? parseBlockLink(opts.block) : null
+      if (block)
+        components = [...new Set([...blockItems(block.nodes), ...components])]
       const options = addOptionsSchema.parse({
         components,
         cwd: path.resolve(opts.cwd),
@@ -282,6 +290,8 @@ export const add = new Command()
 
       if (options.page && options.components?.length)
         await writePage(options.components, options.page, config, { overwrite: options.overwrite, silent: options.silent })
+      if (block)
+        await writeBlock(block, config, { overwrite: options.overwrite, silent: options.silent })
 
       // If we're adding a single component and it's from the v0 registry,
       // let's update the app/page.tsx file to import the component.

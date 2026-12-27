@@ -43,12 +43,12 @@ const people = [
           Select <ChevronDownIcon />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent class="w-72 [--radius:0.65rem]" align="end">
+      <DropdownMenuContent class="w-72" align="end">
         <DropdownMenuItem v-for="person in people" :key="person.username" class="p-0">
           <Item size="sm" class="w-full p-2">
             <ItemMedia>
               <Avatar class="size-8">
-                <AvatarImage :src="person.avatar" class="grayscale" />
+                <AvatarImage :src="person.avatar" :alt="`@${person.username}`" class="grayscale" />
                 <AvatarFallback>{{ person.username.charAt(0) }}</AvatarFallback>
               </Avatar>
             </ItemMedia>

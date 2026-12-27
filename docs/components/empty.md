@@ -45,7 +45,7 @@ Sesuaikan path import dengan struktur project Anda.
 ```vue:line-numbers
 <script setup lang="ts">
 import { FolderOpen } from '@lucide/vue'
-import { Button } from '@/registry/default/ui/button'
+import { Button } from '@/components/ui/button'
 import {
   Empty,
   EmptyContent,
@@ -53,7 +53,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from '@/registry/default/ui/empty'
+} from '@/components/ui/empty'
 </script>
 
 <template>

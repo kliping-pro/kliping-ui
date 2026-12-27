@@ -12,7 +12,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
     <RadioGroup class="flex items-center gap-3" defaultValue="indigo">
       <div class="flex items-center space-x-2">
         <RadioGroupItem
-          class="border-green-500 data-checked:border-green-500 data-checked:bg-green-500 dark:data-checked:border-green-500 dark:data-checked:bg-green-500"
+          class="border-success data-checked:border-success data-checked:bg-success"
           id="color-green"
           value="green"
         />
@@ -20,7 +20,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
       </div>
       <div class="flex items-center space-x-2">
         <RadioGroupItem
-          class="border-indigo-500 data-checked:border-indigo-500 data-checked:bg-indigo-500 dark:data-checked:border-indigo-500 dark:data-checked:bg-indigo-500"
+          class="border-primary data-checked:border-primary data-checked:bg-primary"
           id="color-indigo"
           value="indigo"
         />
@@ -28,7 +28,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
       </div>
       <div class="flex items-center space-x-2">
         <RadioGroupItem
-          class="border-rose-500 data-checked:border-rose-500 data-checked:bg-rose-500 dark:data-checked:border-rose-500 dark:data-checked:bg-rose-500"
+          class="border-destructive data-checked:border-destructive data-checked:bg-destructive"
           id="color-rose"
           value="rose"
         />

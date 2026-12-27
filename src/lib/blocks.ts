@@ -40,8 +40,8 @@ export function findBlock(name: string) {
  *
  * Satu sumber untuk nav, halaman grid, halaman "all", pencarian, dan
  * Previous/Next di halaman detail — supaya angka di kartu, isi grid, dan
- * posisi "3 of 18" selalu sama. Featured adalah pilihan kurasi: isinya juga
- * tercantum di kategori aslinya.
+ * posisi "3 of 18" selalu sama. Setiap block tinggal di tepat satu kategori
+ * (Featured dibubarkan di UI-9.4).
  */
 export interface Gallery {
   slug: string
@@ -62,13 +62,9 @@ export function findBlockGallery(slug: string) {
   return blockGalleries.find(g => g.slug === slug)
 }
 
-/**
- * Galeri tempat sebuah block "tinggal": kategori aslinya, bukan Featured.
- * Block yang hanya ada di Featured (`dashboard-01`) tinggal di Featured.
- */
+/** The gallery a block belongs to. */
 export function blockGalleryOf(name: string) {
-  return blockGalleries.find(g => g.slug !== 'featured' && g.items.includes(name))
-    ?? blockGalleries.find(g => g.items.includes(name))
+  return blockGalleries.find(g => g.items.includes(name))
 }
 
 /** Halaman kategori sebuah block, dari galerinya. */

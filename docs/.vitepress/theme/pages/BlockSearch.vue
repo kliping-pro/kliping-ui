@@ -21,7 +21,7 @@ import { blocks, blockCount, blockCategories } from '@/lib/blocks'
  * ingat "login dengan gambar di samping" daripada `login-04`. Memilih block
  * membuka halaman detailnya.
  */
-const categories = blockCategories.filter(k => k.href !== '/blocks/featured')
+const categories = blockCategories
 const count = blockCount
 const blockList = blocks
 
@@ -58,7 +58,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown, { capture
   <button
     ref="trigger"
     type="button"
-    class="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-pill hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+    class="flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-pill hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
     aria-label="Search blocks"
     title="Search blocks ( / )"
     @click="open = true"

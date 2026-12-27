@@ -23,14 +23,14 @@ import LogoCloud from '@/templates/pure-landing/components/LogoCloud.vue'
         <div class="mt-12 flex flex-col sm:flex-row items-center sm:justify-center gap-4">
           <Button
             size="lg"
-            class="w-full sm:w-auto rounded-full text-base"
+            class="w-full sm:w-auto rounded-md text-base"
           >
             Get Started <ArrowUpRight class="!h-5 !w-5" />
           </Button>
           <Button
             variant="outline"
             size="lg"
-            class="w-full sm:w-auto rounded-full text-base shadow-none"
+            class="w-full sm:w-auto rounded-md text-base shadow-none"
           >
             <CirclePlay class="!h-5 !w-5" /> Watch Demo
           </Button>

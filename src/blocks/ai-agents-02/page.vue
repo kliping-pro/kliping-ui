@@ -201,7 +201,7 @@ const imageStyle = computed(() => ({
             </Button>
 
             <div v-if="generatedImage" class="space-y-4">
-              <div class="relative aspect-square w-full overflow-hidden rounded-lg border bg-gray-100">
+              <div class="relative aspect-square w-full overflow-hidden rounded-lg border bg-muted">
                 <img
                   :src="generatedImage"
                   alt="Generated"
@@ -252,7 +252,7 @@ const imageStyle = computed(() => ({
               </div>
 
               <div v-if="uploadedImage || generatedImage" class="space-y-4">
-                <div class="relative aspect-square w-full overflow-hidden rounded-lg border bg-gray-100">
+                <div class="relative aspect-square w-full overflow-hidden rounded-lg border bg-muted">
                   <img
                     :src="uploadedImage || generatedImage || ''"
                     alt="Editing"
@@ -261,7 +261,7 @@ const imageStyle = computed(() => ({
                   >
                 </div>
 
-                <Card>
+                <Card class="shadow-none">
                   <CardHeader>
                     <CardTitle class="text-sm">Image Editor</CardTitle>
                   </CardHeader>

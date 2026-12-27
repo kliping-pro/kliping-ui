@@ -44,7 +44,7 @@ useEventListener('click', () => {
     <div
       ref="box"
       class="flex h-36 cursor-crosshair select-none items-center justify-center rounded-lg border border-dashed text-sm transition-colors"
-      :class="isHovered ? 'border-primary bg-primary/5 text-foreground' : 'bg-muted/40 text-muted-foreground'"
+      :class="isHovered ? 'border-primary bg-muted text-foreground' : 'bg-muted/40 text-muted-foreground'"
     >
       {{ isHovered ? 'Now click inside' : 'Move your pointer here' }}
     </div>

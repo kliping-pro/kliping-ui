@@ -9,17 +9,17 @@ import { Button } from '@/components/ui/button'
 
 <template>
   <div class="px-0 py-16 sm:px-6">
-    <div class="mx-auto max-w-5xl border-y bg-muted/50 p-1 sm:rounded-xl sm:border-x">
+    <div class="mx-auto max-w-5xl border-y bg-muted/50 p-1 sm:rounded-lg sm:border-x">
       <div class="sm:shadow/5 relative flex flex-col justify-between gap-0 overflow-hidden border bg-background px-10 sm:rounded-lg md:flex-row md:gap-8">
         <!-- Circuit Board - Light Pattern -->
         <div
           class="max-sm:mask-b-from-75% pointer-events-none absolute inset-0 -top-0.5 -left-1 z-0 not-dark:opacity-60"
           :style="{
             backgroundImage: `
-      repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
-      repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px),
-      radial-gradient(circle at 20px 20px, rgba(55, 65, 81, 0.12) 2px, transparent 2px),
-      radial-gradient(circle at 40px 40px, rgba(55, 65, 81, 0.12) 2px, transparent 2px)
+      repeating-linear-gradient(0deg, transparent, transparent 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 20px, transparent 20px, transparent 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 20px, transparent 20px, transparent 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 40px),
+      radial-gradient(circle at 20px 20px, color-mix(in srgb, var(--foreground) 12%, transparent) 2px, transparent 2px),
+      radial-gradient(circle at 40px 40px, color-mix(in srgb, var(--foreground) 12%, transparent) 2px, transparent 2px)
     `,
             backgroundSize: '40px 40px, 40px 40px, 40px 40px, 40px 40px',
           }"

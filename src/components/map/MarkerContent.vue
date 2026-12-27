@@ -13,7 +13,7 @@ const { markerElement } = injectMapMarkerContext('MarkerContent')
   <Teleport v-if="markerElement" :to="markerElement">
     <div :class="cn(props.class)" data-slot="marker-content">
       <slot>
-        <div class="size-4 rounded-full border-2 border-white bg-primary shadow-lg" />
+        <div class="size-4 rounded-full border-2 border-background bg-primary shadow-xs" />
       </slot>
     </div>
   </Teleport>
