@@ -24,3 +24,16 @@ export function klipingAdd(names) {
 export function klipingAddPage(names, file) {
   return names.length ? klipingCommand(`add ${names.join(' ')} --page ${file}`) : ''
 }
+
+/**
+ * `npx kliping@latest create --from "<link>"` — a new project built from a Builder
+ * or Block Builder link (quoted: links carry `&` and `;`).
+ */
+export function klipingCreateFrom(link) {
+  return klipingCommand(`create --from "${link}"`)
+}
+
+/** `npx kliping@latest add --block "<link>"` — a Block Builder block in an existing project. */
+export function klipingAddBlock(link) {
+  return klipingCommand(`add --block "${link}"`)
+}

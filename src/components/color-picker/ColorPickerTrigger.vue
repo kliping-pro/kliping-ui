@@ -21,7 +21,7 @@ const { state } = injectColorPickerContext('ColorPickerTrigger')
   <PopoverTrigger
     :aria-label="`Choose color, currently ${state.value}`"
     :class="cn(
-      'flex h-9 w-full items-center gap-2 rounded-md border bg-transparent px-2 text-sm shadow-xs transition-[color,box-shadow] outline-none hover:bg-accent/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50',
+      'flex h-8 w-full items-center gap-2 rounded-md border bg-transparent px-2 text-sm shadow-xs transition-[color,box-shadow] outline-none hover:bg-accent/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50',
       props.class,
     )"
     data-slot="color-picker-trigger"

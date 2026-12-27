@@ -41,6 +41,6 @@ function onUpdate(value: number[] | undefined) {
       <SliderRange class="absolute h-full bg-primary" />
     </SliderTrack>
     <!-- Nama di gagang (role="slider"), bukan di akar `<span>` tanpa peran. -->
-    <SliderThumb aria-label="Rotation" class="block size-4 rounded-full border border-primary/50 bg-background shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
+    <SliderThumb aria-label="Rotation" class="block size-4 rounded-full border border-primary/50 bg-background shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
   </SliderRoot>
 </template>

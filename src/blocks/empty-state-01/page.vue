@@ -25,7 +25,7 @@ import {
 <template>
   <div class="px-6 py-10">
     <Card class="mx-auto max-w-sm pt-0">
-      <CardHeader class="rounded-t-xl border-b bg-muted py-5!">
+      <CardHeader class="rounded-t-lg border-b bg-muted py-5!">
         <CardTitle>Projects</CardTitle>
         <CardDescription>Your projects across all platforms.</CardDescription>
       </CardHeader>

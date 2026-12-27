@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AddToSetup from './AddToSetup.vue'
+import SaveButton from './SaveButton.vue'
 import { CheckIcon, CopyIcon, ExpandIcon } from '@lucide/vue'
 import { useClipboard } from '@vueuse/core'
 import { withBase } from 'vitepress'
@@ -76,7 +76,7 @@ const heading = computed(() => props.description?.replace(/\.$/, '') ?? props.na
       </a>
 
       <div class="flex items-center gap-2">
-        <AddToSetup :name="name" size="icon-sm" />
+        <SaveButton :name="name" size="icon-sm" />
         <Button as-child variant="outline" size="icon-sm" class="shadow-none" title="Open variant page">
           <a :href="withBase(`/variants/${name}`)">
             <ExpandIcon />

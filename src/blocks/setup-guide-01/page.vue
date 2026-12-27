@@ -66,12 +66,12 @@ const setupGuideSteps = [
       essential features.
     </p>
 
-    <div class="mt-6 flex flex-col divide-y overflow-hidden rounded-xl border bg-card shadow-lg/[0.03]">
+    <div class="mt-6 flex flex-col divide-y overflow-hidden rounded-lg border bg-card shadow-xs">
       <div v-for="step in setupGuideSteps"
         :class="cn(
           'relative isolate flex items-center gap-5 px-6 py-4 sm:px-8',
           {
-            'bg-primary/8': step.status === 'completed',
+            'bg-muted': step.status === 'completed',
             'cursor-pointer transition-colors hover:bg-muted/50':
               step.status === 'pending',
           }
@@ -109,7 +109,7 @@ const setupGuideSteps = [
 
           <div class="leading-none">
             <Badge v-if="step.status === 'completed'">Completed</Badge>
-            <Button v-if="step.status === 'pending'" class="h-6 sm:ml-0" size="sm" variant="secondary">
+            <Button v-if="step.status === 'pending'" class="h-7 sm:ml-0" size="sm" variant="secondary">
               Start <ChevronRightIcon />
             </Button>
           </div>

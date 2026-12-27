@@ -197,12 +197,12 @@ const filterRange = computed(() => {
       </div>
       <Select v-model="timeRange">
         <SelectTrigger
-          class="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
+          class="hidden w-[160px] rounded-md sm:ml-auto sm:flex"
           aria-label="Select a value"
         >
           <SelectValue placeholder="Last 3 months" />
         </SelectTrigger>
-        <SelectContent class="rounded-xl">
+        <SelectContent class="rounded-lg">
           <SelectItem value="90d" class="rounded-lg">
             Last 3 months
           </SelectItem>

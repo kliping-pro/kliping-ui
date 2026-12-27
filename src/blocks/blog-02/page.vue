@@ -132,7 +132,7 @@ const blogPosts = [
         </CardHeader>
         <CardContent class="p-4">
           <div class="flex items-center gap-3">
-            <Badge class="bg-primary/5 text-primary shadow-none hover:bg-primary/5">
+            <Badge class="bg-muted text-primary shadow-none hover:bg-accent">
               {{ post.category }}
             </Badge>
             <span class="font-medium text-muted-foreground text-xs">

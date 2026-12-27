@@ -57,7 +57,7 @@ const ACTIVE_SESSIONS = [
     <Card class="bg-card border p-8">
       <div class="border-b pb-6">
         <div class="flex items-center gap-3">
-          <div class="bg-primary/10 flex h-12 w-12 items-center justify-center rounded-lg">
+          <div class="bg-muted flex h-12 w-12 items-center justify-center rounded-lg">
             <ShieldCheckIcon class="text-primary h-6 w-6" />
           </div>
           <div>
@@ -95,7 +95,7 @@ const ACTIVE_SESSIONS = [
                 <Badge
                   v-if="session.isCurrent"
                   variant="outline"
-                  class="border-green-500 bg-green-50 text-green-700"
+                  class="border-success bg-success/10 text-success"
                 >
                   Current Session
                 </Badge>
@@ -128,7 +128,7 @@ const ACTIVE_SESSIONS = [
 
       <div class="bg-muted/50 mt-6 rounded-lg border p-4">
         <div class="flex items-start gap-3">
-          <ShieldCheckIcon class="mt-0.5 h-5 w-5 text-blue-500" />
+          <ShieldCheckIcon class="mt-0.5 h-5 w-5 text-info" />
           <div>
             <h4 class="mb-1 text-sm font-medium">Security Tip</h4>
             <p class="text-muted-foreground text-sm">

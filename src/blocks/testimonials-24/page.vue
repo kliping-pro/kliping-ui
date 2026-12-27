@@ -91,10 +91,10 @@ const initials = (name: string) => name.split(" ").map(n => n[0]).join("")
                 :key="i"
                 :class="`h-5 w-5 ${
                   i - 1 < rating
-                    ? 'fill-yellow-500 text-yellow-500'
+                    ? 'fill-current text-current'
                     : isHighlighted
-                      ? 'fill-white/30 text-white/30'
-                      : 'fill-gray-300 text-gray-300'
+                      ? 'fill-primary-foreground/30 text-primary-foreground/30'
+                      : 'fill-border text-muted-foreground'
                 }`"
               />
             </div>

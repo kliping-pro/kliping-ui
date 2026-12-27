@@ -59,7 +59,7 @@ const peak = Math.max(...DAILY)
           <Progress
             :model-value="meter.percent"
             :aria-label="`${meter.label} usage`"
-            :class="cn(meter.percent >= 85 && '[&>[data-slot=progress-indicator]]:bg-destructive bg-destructive/20')"
+            :class="cn(meter.percent >= 85 && '[&>[data-slot=progress-indicator]]:bg-destructive bg-destructive/10')"
           />
         </li>
       </ul>
@@ -71,7 +71,7 @@ const peak = Math.max(...DAILY)
           <span
             v-for="(value, index) in DAILY"
             :key="index"
-            :class="cn('flex-1 rounded-sm', index === DAILY.length - 1 ? 'bg-primary' : 'bg-primary/30')"
+            :class="cn('flex-1 rounded-sm', index === DAILY.length - 1 ? 'bg-primary' : 'bg-secondary')"
             :style="{ height: `${(value / peak) * 100}%` }"
           />
         </div>

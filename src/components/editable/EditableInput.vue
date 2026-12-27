@@ -15,7 +15,7 @@ const props = defineProps<PrimitiveProps & {
     :as="props.as"
     :as-child="props.asChild"
     :class="cn(
-      'flex w-full rounded-sm border border-input bg-transparent py-1 text-base shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+      'flex w-full rounded-sm border border-input bg-transparent py-1 text-base transition-colors placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
       props.class,
     )"
     data-slot="editable-input"

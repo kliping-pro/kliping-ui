@@ -139,7 +139,7 @@ function onOpenChange(value: boolean) {
               :for="`reason-${r.value}`"
               :class="cn(
                 'hover:bg-muted/50 flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 text-sm font-normal transition-colors',
-                reason === r.value && 'border-primary bg-primary/5 hover:bg-primary/5',
+                reason === r.value && 'border-primary bg-muted hover:bg-accent',
               )"
             >
               <RadioGroupItem :id="`reason-${r.value}`" :value="r.value" />
@@ -182,7 +182,7 @@ function onOpenChange(value: boolean) {
             </DialogDescription>
           </DialogHeader>
 
-          <div class="bg-primary/5 border-primary/30 relative overflow-hidden rounded-lg border p-5">
+          <div class="bg-muted border-primary/30 relative overflow-hidden rounded-lg border p-5">
             <div class="flex items-start justify-between gap-4">
               <div class="bg-primary text-primary-foreground grid size-10 shrink-0 place-items-center rounded-lg">
                 <GiftIcon class="size-5" />
@@ -271,7 +271,7 @@ function onOpenChange(value: boolean) {
 
         <!-- Done: retained -->
         <div v-else-if="step === 'retained'" class="flex flex-col items-center gap-4 p-8 text-center">
-          <div class="bg-primary/10 text-primary grid size-12 place-items-center rounded-full">
+          <div class="bg-muted text-primary grid size-12 place-items-center rounded-full">
             <PartyPopperIcon class="size-6" />
           </div>
           <DialogHeader class="items-center text-center">

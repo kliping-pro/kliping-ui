@@ -45,7 +45,7 @@ const POSTS = [
     </div>
     <div class="container mx-auto grid grid-cols-1 items-start gap-16 md:grid-cols-2 lg:grid-cols-3">
       <div v-for="{ img, category, title, desc, tags } in POSTS" :key="title" class="space-y-6">
-        <div class="relative h-56 w-full overflow-hidden rounded-lg shadow-lg">
+        <div class="relative h-56 w-full overflow-hidden rounded-lg shadow-xs">
           <img
             :src="img"
             :alt="title"

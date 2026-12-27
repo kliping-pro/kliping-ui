@@ -68,7 +68,7 @@ function onSelect(value: unknown) {
   <div class="mx-auto grid max-w-5xl grid-cols-1 gap-6 p-6 lg:grid-cols-[1.1fr_1fr]">
     <div class="space-y-6">
       <!-- Saldo -->
-      <Card class="from-primary/10 bg-gradient-to-br to-transparent">
+      <Card>
         <CardHeader>
           <CardDescription class="flex items-center gap-2">
             <CoinsIcon class="size-4" /> Credit balance
@@ -107,7 +107,7 @@ function onSelect(value: unknown) {
               v-for="p in packs"
               :key="p.amount"
               :value="String(p.amount)"
-              class="data-[state=on]:border-primary data-[state=on]:bg-primary/10 h-auto min-w-0 flex-col gap-0.5 rounded-lg py-3"
+              class="data-[state=on]:border-primary data-[state=on]:bg-muted h-auto min-w-0 flex-col gap-0.5 rounded-lg py-3"
             >
               <span class="text-base font-semibold">{{ usd.format(p.amount) }}</span>
               <span class="text-muted-foreground text-[11px] font-normal">
@@ -172,7 +172,7 @@ function onSelect(value: unknown) {
           <li v-for="t in transactions" :key="t.id" class="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
             <div
               class="grid size-9 shrink-0 place-items-center rounded-lg"
-              :class="t.amount > 0 ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'"
+              :class="t.amount > 0 ? 'bg-muted text-primary' : 'bg-muted text-muted-foreground'"
             >
               <ArrowDownLeftIcon v-if="t.amount > 0" class="size-4" />
               <ArrowUpRightIcon v-else class="size-4" />

@@ -49,7 +49,7 @@ function prevSlide() {
 </script>
 
 <template>
-  <section class="grid min-h-screen place-items-center bg-black py-16">
+  <section class="grid min-h-screen place-items-center bg-primary py-16">
     <div class="relative container mx-auto px-4">
       <div class="pb-16">
         <img
@@ -57,13 +57,13 @@ function prevSlide() {
           alt="company logo"
           class="mx-auto mb-8 h-24"
         >
-        <blockquote class="mx-auto mb-16 max-w-2xl text-center text-xl font-medium text-white">
+        <blockquote class="mx-auto mb-16 max-w-2xl text-center text-xl font-medium text-primary-foreground">
           "{{ slides[currentSlide]!.quote }}"
         </blockquote>
-        <p class="text-center font-medium text-white">
+        <p class="text-center font-medium text-primary-foreground">
           {{ slides[currentSlide]!.name }}
         </p>
-        <p class="text-center text-sm text-white/80">
+        <p class="text-center text-sm text-primary-foreground/80">
           {{ slides[currentSlide]!.role }}
         </p>
       </div>
@@ -88,7 +88,7 @@ function prevSlide() {
       <Button
         size="icon"
         variant="ghost"
-        class="!absolute top-1/2 left-2 z-10 hidden -translate-y-1/2 text-white sm:inline-flex"
+        class="!absolute top-1/2 left-2 z-10 hidden -translate-y-1/2 text-primary-foreground sm:inline-flex"
         aria-label="Previous testimonial"
         @click="prevSlide"
       >
@@ -97,7 +97,7 @@ function prevSlide() {
       <Button
         size="icon"
         variant="ghost"
-        class="!absolute top-1/2 right-2 z-10 hidden -translate-y-1/2 text-white sm:inline-flex"
+        class="!absolute top-1/2 right-2 z-10 hidden -translate-y-1/2 text-primary-foreground sm:inline-flex"
         aria-label="Next testimonial"
         @click="nextSlide"
 

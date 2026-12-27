@@ -88,7 +88,7 @@ const initials = (name: string) => name.split(" ").map(n => n[0]).join("")
             <div class="flex-1">
               <div class="flex items-center gap-1.5">
                 <p class="font-semibold">{{ name }}</p>
-                <BadgeCheckIcon class="h-4 w-4 text-blue-500" />
+                <BadgeCheckIcon class="h-4 w-4 text-info" />
               </div>
               <p class="text-muted-foreground text-sm">{{ username }}</p>
             </div>

@@ -139,17 +139,17 @@ function setFilter(id: string, value: unknown) {
         <div
           v-for="product in PRODUCTS"
           :key="product.id"
-          class="group bg-card relative overflow-hidden rounded-lg border transition-all hover:shadow-lg"
+          class="group bg-card relative overflow-hidden rounded-lg border transition-all hover:shadow-xs"
         >
           <Badge
             v-if="product.badge"
             variant="secondary"
-            class="absolute top-3 left-3 z-10 bg-white dark:bg-gray-900"
+            class="absolute top-3 left-3 z-10 bg-background"
           >
             {{ product.badge }}
           </Badge>
           <button
-            class="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm transition-colors hover:bg-white dark:bg-gray-900/90 dark:hover:bg-gray-900"
+            class="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-md bg-background/90 backdrop-blur-sm transition-colors hover:bg-background"
             :aria-label="`Add ${product.name} to favorites`"
             :aria-pressed="favorites.includes(product.id)"
             @click="toggleFavorite(product.id)"
@@ -158,8 +158,8 @@ function setFilter(id: string, value: unknown) {
             <HeartIcon
               :class="`h-4 w-4 transition-colors ${
                 favorites.includes(product.id)
-                  ? 'fill-red-500 text-red-500'
-                  : 'text-gray-600 dark:text-gray-400'
+                  ? 'fill-destructive text-destructive'
+                  : 'text-muted-foreground'
               }`"
             />
           </button>

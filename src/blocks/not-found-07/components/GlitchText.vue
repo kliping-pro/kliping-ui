@@ -44,8 +44,8 @@ const glitchStyle = computed<CSSProperties>(() => ({
 const baseClass = 'relative mx-auto cursor-pointer select-none text-[clamp(2rem,10vw,8rem)] font-black text-foreground'
 
 const hoverClass = [
-  "after:absolute after:left-[10px] after:top-0 after:overflow-hidden after:bg-muted/5 after:text-white after:opacity-0 after:content-[''] after:[clip-path:inset(0_0_0_0)]",
-  "before:absolute before:left-[-10px] before:top-0 before:overflow-hidden before:bg-muted/5 before:text-white before:opacity-0 before:content-[''] before:[clip-path:inset(0_0_0_0)]",
+  "after:absolute after:left-[10px] after:top-0 after:overflow-hidden after:bg-muted/5 after:text-foreground after:opacity-0 after:content-[''] after:[clip-path:inset(0_0_0_0)]",
+  "before:absolute before:left-[-10px] before:top-0 before:overflow-hidden before:bg-muted/5 before:text-foreground before:opacity-0 before:content-[''] before:[clip-path:inset(0_0_0_0)]",
   'hover:after:animate-glitch-after hover:after:opacity-100 hover:after:content-[attr(data-text)] hover:after:[text-shadow:var(--after-shadow)]',
   'hover:before:animate-glitch-before hover:before:opacity-100 hover:before:content-[attr(data-text)] hover:before:[text-shadow:var(--before-shadow)]',
 ].join(' ')

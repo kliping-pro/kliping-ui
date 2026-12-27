@@ -32,7 +32,7 @@ const props = withDefaults(defineProps<{
   ease?: number
   /** The base size of each particle. */
   size?: number
-  /** The particle color, in hex. */
+  /** Any CSS color. Defaults to the text color of the theme. */
   color?: string
   /** A constant horizontal drift. */
   vx?: number
@@ -43,7 +43,6 @@ const props = withDefaults(defineProps<{
   staticity: 50,
   ease: 50,
   size: 0.4,
-  color: '#ffffff',
   vx: 0,
   vy: 0,
 })
@@ -70,16 +69,8 @@ let frameId = 0
 let dpr = 1
 const canvasSize = { w: 0, h: 0 }
 const mouse = { x: 0, y: 0 }
-let rgb: [number, number, number] = [255, 255, 255]
-
-function hexToRgb(hex: string): [number, number, number] {
-  let clean = hex.replace('#', '')
-  if (clean.length === 3)
-    clean = clean.split('').map(c => c + c).join('')
-
-  const value = Number.parseInt(clean, 16)
-  return [(value >> 16) & 255, (value >> 8) & 255, value & 255]
-}
+// Tanpa prop `color`: ikut warna teks wadahnya (tinta tema).
+let fill = ''
 
 function createCircle(): Circle {
   return {
@@ -107,7 +98,8 @@ function drawCircle(b: Circle, update = false) {
   ctx.translate(b.translateX, b.translateY)
   ctx.beginPath()
   ctx.arc(b.x, b.y, b.size, 0, 2 * Math.PI)
-  ctx.fillStyle = `rgba(${rgb.join(', ')}, ${b.alpha})`
+  ctx.globalAlpha = b.alpha
+  ctx.fillStyle = fill
   ctx.fill()
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
@@ -129,7 +121,12 @@ function resizeCanvas() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 }
 
+function updateFill() {
+  fill = props.color ?? (container.value ? getComputedStyle(container.value).color : '')
+}
+
 function initCanvas() {
+  updateFill()
   resizeCanvas()
   clearCanvas()
   for (let i = 0; i < props.quantity; i++)
@@ -144,6 +141,7 @@ function remapValue(value: number, start1: number, end1: number, start2: number,
 
 function animate() {
   clearCanvas()
+  updateFill()
 
   // Dari belakang, supaya penghapusan tidak membuat yang berikutnya terlewat.
   for (let i = circles.length - 1; i >= 0; i--) {
@@ -206,7 +204,6 @@ onMounted(() => {
 
   dpr = window.devicePixelRatio || 1
   ctx = canvas.value.getContext('2d')
-  rgb = hexToRgb(props.color)
   initCanvas()
 
   frameId = requestAnimationFrame(animate)
@@ -220,10 +217,6 @@ onMounted(() => {
     window.removeEventListener('mousemove', onMouseMove)
     observer.disconnect()
   })
-})
-
-watch(() => props.color, (next) => {
-  rgb = hexToRgb(next)
 })
 
 watch(() => props.quantity, () => {

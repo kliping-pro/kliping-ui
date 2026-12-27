@@ -41,8 +41,9 @@ const handleDelayDurationChange = (e: Event) => {
     </TooltipProvider>
 
     <div>
-      <Label>Delay</Label>
+      <Label for="delay">Delay</Label>
       <Input
+        id="delay"
         class="mt-2"
         @change="handleDelayDurationChange"
         type="number"

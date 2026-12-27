@@ -8,7 +8,7 @@ import NavigationSheet from '@/templates/minimal-portfolio/components/Navigation
 </script>
 
 <template>
-  <nav class="fixed z-10 top-6 inset-x-4 h-14 bg-background border dark:border-slate-700/70 max-w-screen-md mx-auto rounded-full">
+  <nav class="fixed z-10 top-6 inset-x-4 h-14 bg-background border max-w-screen-md mx-auto rounded-full">
     <div class="h-full flex items-center justify-between mx-auto px-3">
       <Logo />
 
@@ -18,14 +18,14 @@ import NavigationSheet from '@/templates/minimal-portfolio/components/Navigation
       <div class="flex items-center gap-2">
         <Button
           variant="outline"
-          class="hidden sm:inline-flex rounded-full shadow-none"
+          class="hidden sm:inline-flex rounded-md shadow-none"
           size="icon"
         >
           <XLogo />
         </Button>
         <Button
           variant="outline"
-          class="rounded-full shadow-none"
+          class="rounded-md shadow-none"
           size="icon"
         >
           <GithubLogo class="h-5! w-5!" />

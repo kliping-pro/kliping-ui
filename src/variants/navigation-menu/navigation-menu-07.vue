@@ -33,12 +33,11 @@ const navigationMenuItems = [
               size: 'icon',
               variant: item.isActive ? 'secondary' : 'ghost',
             }),
-            'h-11 w-11',
             !item.isActive && 'text-muted-foreground'
           )"
         >
-          <a :href="item.href">
-            <component :is="item.icon" class="h-6! w-6!" />
+          <a :aria-label="item.title" :href="item.href">
+            <component :is="item.icon" class="h-4! w-4!" />
           </a>
         </NavigationMenuLink>
       </NavigationMenuItem>

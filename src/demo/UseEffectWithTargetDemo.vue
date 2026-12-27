@@ -39,7 +39,7 @@ watch(
         ref="boxOne"
         data-name="box-one"
         class="flex h-20 flex-col items-center justify-center gap-1 rounded-lg border border-dashed text-sm transition-colors"
-        :class="useFirstBox ? 'border-primary bg-primary/5 text-foreground' : 'text-muted-foreground'"
+        :class="useFirstBox ? 'border-primary bg-muted text-foreground' : 'text-muted-foreground'"
       >
         <span class="font-medium">Box one</span>
         <span class="text-xs" :class="useFirstBox ? 'text-primary' : 'text-muted-foreground'">{{ useFirstBox ? 'Watched' : 'Idle' }}</span>
@@ -48,7 +48,7 @@ watch(
         ref="boxTwo"
         data-name="box-two"
         class="flex h-20 flex-col items-center justify-center gap-1 rounded-lg border border-dashed text-sm transition-colors"
-        :class="!useFirstBox ? 'border-primary bg-primary/5 text-foreground' : 'text-muted-foreground'"
+        :class="!useFirstBox ? 'border-primary bg-muted text-foreground' : 'text-muted-foreground'"
       >
         <span class="font-medium">Box two</span>
         <span class="text-xs" :class="!useFirstBox ? 'text-primary' : 'text-muted-foreground'">{{ !useFirstBox ? 'Watched' : 'Idle' }}</span>

@@ -41,7 +41,7 @@ onMounted(() => {
     <div
       ref="box"
       class="flex h-20 items-center justify-center rounded-lg border border-dashed text-muted-foreground text-sm transition-colors"
-      :class="isFlashing ? 'border-primary bg-primary/5 text-foreground' : 'bg-muted/40'"
+      :class="isFlashing ? 'border-primary bg-muted text-foreground' : 'bg-muted/40'"
     >
       Target element
     </div>

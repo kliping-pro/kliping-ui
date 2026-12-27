@@ -12,7 +12,7 @@ import Number4 from '@/blocks/not-found-03/components/Number4.vue'
 <template>
   <div class="grid min-h-screen lg:grid-cols-2">
     <div class="flex flex-col items-center justify-center px-8 py-16 lg:items-start lg:px-16">
-      <div class="flex size-10 items-center justify-center rounded-xl border bg-muted">
+      <div class="flex size-10 items-center justify-center rounded-lg border bg-muted">
         <OctagonXIcon class="size-5 text-muted-foreground" />
       </div>
       <h1 class="mt-6 font-medium text-4xl/none tracking-tight">
@@ -31,10 +31,7 @@ import Number4 from '@/blocks/not-found-03/components/Number4.vue'
         </Button>
       </div>
     </div>
-    <div class="relative hidden items-center justify-center overflow-hidden border-border/70 bg-neutral-950 lg:flex dark:border-s">
-      <div class="absolute top-1/4 left-1/4 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pink-500/20 blur-3xl" />
-      <div class="absolute right-1/4 bottom-1/4 size-72 translate-x-1/2 translate-y-1/2 rounded-full bg-cyan-500/20 blur-3xl" />
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,oklch(0.145_0_0/0.6)_100%)]" />
+    <div class="relative hidden items-center justify-center overflow-hidden border-border/70 bg-primary lg:flex dark:border-s">
       <div class="relative flex items-center gap-2 *:size-32">
         <Number4 />
         <Number0 />

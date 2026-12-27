@@ -61,7 +61,7 @@ const products = [
 
 <template>
   <div class="w-full">
-    <div class="w-full overflow-hidden rounded-md border">
+    <div class="w-full overflow-hidden rounded-lg border">
       <Table>
         <TableHeader>
           <TableRow>

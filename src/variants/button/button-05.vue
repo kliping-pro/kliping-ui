@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 
 <template>
   <div class="flex items-center gap-2">
-    <Button size="icon">
+    <Button aria-label="Star" size="icon">
       <Star />
     </Button>
     <Button>

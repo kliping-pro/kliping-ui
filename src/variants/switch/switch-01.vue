@@ -7,5 +7,5 @@ import { Switch } from '@/components/ui/switch'
 </script>
 
 <template>
-  <Switch />
+  <Switch aria-label="Notifications" />
 </template>

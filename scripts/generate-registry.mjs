@@ -288,9 +288,10 @@ for (const file of ['src/assets/animations.css', 'src/assets/utilities.css']) {
 }
 
 // Token warna buatan Kliping (`pill`, `surface`, `code`, …) — tidak ada di
-// project shadcn-vue biasa. Item yang memakainya membawa definisinya, untuk
+// project shadcn-vue biasa. `destructive-foreground` termasuk: shadcn sudah
+// membuangnya, jadi `text-destructive-foreground` tidak berwarna tanpanya. Item yang memakainya membawa definisinya, untuk
 // tema terang dan gelap.
-const STANDARD_TOKENS = new Set(['background', 'foreground', 'card', 'card-foreground', 'popover', 'popover-foreground', 'primary', 'primary-foreground', 'secondary', 'secondary-foreground', 'muted', 'muted-foreground', 'accent', 'accent-foreground', 'destructive', 'destructive-foreground', 'border', 'input', 'ring', 'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'sidebar', 'sidebar-foreground', 'sidebar-primary', 'sidebar-primary-foreground', 'sidebar-accent', 'sidebar-accent-foreground', 'sidebar-border', 'sidebar-ring'])
+const STANDARD_TOKENS = new Set(['background', 'foreground', 'card', 'card-foreground', 'popover', 'popover-foreground', 'primary', 'primary-foreground', 'secondary', 'secondary-foreground', 'muted', 'muted-foreground', 'accent', 'accent-foreground', 'destructive', 'border', 'input', 'ring', 'chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'sidebar', 'sidebar-foreground', 'sidebar-primary', 'sidebar-primary-foreground', 'sidebar-accent', 'sidebar-accent-foreground', 'sidebar-border', 'sidebar-ring'])
 const token = new Map() // nama → { theme, light, dark }
 {
   const light = {}
@@ -758,7 +759,7 @@ const hooksText = `${JSON.stringify({
   items: items.filter(it => it.type === 'registry:hook').map(it => ({ name: it.name, title: it.title, description: it.siteDescription })),
 }, null, 2)}\n`
 
-// Nama semua butir, untuk keranjang "Start setup" di peramban: memastikan
+// Nama semua butir, untuk daftar Saved di peramban (lewat `saved-pages.data.ts`): memastikan
 // yang disimpan pembaca masih ada di registry. Beberapa kilobita saja.
 const INDEX_FILE = path.join(ROOT, 'src/registry/registry-index.json')
 const indexText = `${JSON.stringify(items.map(it => it.name).sort())}\n`

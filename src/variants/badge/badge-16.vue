@@ -30,7 +30,7 @@ const tabs = [
 
 <template>
   <Tabs :default-value="tabs[0].value">
-    <TabsList class="h-auto flex-wrap sm:h-9">
+    <TabsList class="h-auto flex-wrap sm:h-8">
       <TabsTrigger v-for="feature in tabs" :key="feature.value" :value="feature.value">
         {{ feature.name }}
         <Badge v-if="feature.count" class="min-w-5.5 px-1">{{ feature.count }}</Badge>

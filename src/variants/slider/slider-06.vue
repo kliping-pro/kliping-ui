@@ -12,7 +12,7 @@ const progress = ref([30])
 
 <template>
   <div class="flex w-full max-w-sm items-center gap-2">
-    <Slider :max="100" :step="1" v-model="progress" />
+    <Slider aria-label="Volume" :max="100" :step="1" v-model="progress" />
     <span class="w-[5ch]">{{ progress[0] }}%</span>
   </div>
 </template>

@@ -26,7 +26,7 @@ function onSubmit(values: unknown) {
   <Form v-slot="{ handleSubmit }" as="" :initial-values="initialValues" keep-values :validation-schema="schema">
     <form class="w-full space-y-4 px-4" @submit="handleSubmit($event, onSubmit)">
       <VeeField v-slot="{ value, handleChange, errors }" name="isAdmin" type="checkbox">
-        <Field class="flex w-full items-start gap-4" :data-invalid="!!errors.length">
+        <Field class="items-start gap-4" orientation="horizontal" :data-invalid="!!errors.length">
           <Checkbox
             id="isAdmin"
             :model-value="value"

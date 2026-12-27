@@ -12,7 +12,7 @@ perubahan per item ada di bagian **Changelog** halaman item itu sendiri.
   dipasang dengan satu perintah. Jumlahnya ada di [Registry Directory](/directory/).
 - **CLI `kliping`** — `init`, `add`, `diff`, `search`, `view`, dan `create`
   (project baru yang halaman pertamanya sudah berisi block). Lihat [CLI](/cli).
-- **[Builder](/builder)** — susun halaman dari block di peramban, lalu bawa ke
+- **[Template Builder](/builder)** — susun halaman dari block di peramban, lalu bawa ke
   project Anda dengan satu perintah.
 - **Untuk agen AI** — [server MCP](/mcp) dan `llms.txt`, supaya asisten AI
   memakai komponen yang benar.

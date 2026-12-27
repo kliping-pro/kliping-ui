@@ -250,7 +250,7 @@ const handleDownload = () => {
               </template>
             </Button>
 
-            <Card v-if="isGenerating" class="bg-muted/50">
+            <Card v-if="isGenerating" class="shadow-none bg-muted/50">
               <CardContent class="pt-6">
                 <div class="space-y-2">
                   <div class="flex items-center justify-between text-sm">
@@ -264,7 +264,7 @@ const handleDownload = () => {
               </CardContent>
             </Card>
 
-            <Card v-if="selectedVideo">
+            <Card class="shadow-none" v-if="selectedVideo">
               <CardHeader>
                 <div class="flex items-start justify-between">
                   <div class="space-y-1">
@@ -297,7 +297,7 @@ const handleDownload = () => {
                     <Button
                       size="lg"
                       variant="secondary"
-                      class="h-16 w-16 rounded-full"
+                      class="h-10 w-16 rounded-md"
                       @click="togglePlayPause"
                     >
                       <PauseIcon v-if="isPlaying" class="h-6 w-6" />
@@ -323,7 +323,7 @@ const handleDownload = () => {
               </CardContent>
             </Card>
 
-            <Card v-if="!apiKey" class="bg-muted/50">
+            <Card v-if="!apiKey" class="shadow-none bg-muted/50">
               <CardContent class="flex flex-col items-center justify-center py-12">
                 <FileVideoCameraIcon class="text-muted-foreground mb-4 h-12 w-12" />
                 <p class="text-muted-foreground text-center text-sm">
@@ -334,7 +334,7 @@ const handleDownload = () => {
           </div>
 
           <div class="space-y-4">
-            <Card>
+            <Card class="shadow-none">
               <CardHeader>
                 <CardTitle class="text-base">Generated Videos</CardTitle>
               </CardHeader>
@@ -346,7 +346,7 @@ const handleDownload = () => {
                   <Card
                     v-for="video in generatedVideos"
                     :key="video.id"
-                    :class="`cursor-pointer transition-colors ${
+                    :class="`cursor-pointer shadow-none transition-colors ${
                       selectedVideo?.id === video.id
                         ? 'border-primary'
                         : 'hover:border-primary/50'
@@ -377,7 +377,7 @@ const handleDownload = () => {
               </CardContent>
             </Card>
 
-            <Card class="bg-muted/50">
+            <Card class="shadow-none bg-muted/50">
               <CardHeader>
                 <CardTitle class="text-sm">Tips</CardTitle>
               </CardHeader>

@@ -21,7 +21,7 @@ import { Separator } from '@/components/ui/separator'
       </CardAction>
     </CardHeader>
     <CardContent class="space-y-5">
-      <div class="from-foreground to-foreground/75 text-background relative flex aspect-[1.7] flex-col justify-between overflow-hidden rounded-lg bg-linear-135 p-4 shadow-sm">
+      <div class="bg-foreground text-background relative flex aspect-[1.7] flex-col justify-between overflow-hidden rounded-lg p-4 shadow-xs">
         <div class="pointer-events-none absolute -top-12 -right-8 size-36 rounded-full bg-current opacity-[0.08]" aria-hidden="true" />
         <div class="flex items-start justify-between">
           <div class="h-6 w-8 rounded-sm bg-current/25" aria-hidden="true" />

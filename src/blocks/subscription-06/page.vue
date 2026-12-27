@@ -85,8 +85,8 @@ const endDate = computed(() => {
 
 <template>
   <div class="mx-auto w-full max-w-2xl p-4 sm:p-6">
-    <section class="bg-card text-card-foreground overflow-hidden rounded-lg border shadow-sm">
-      <div class="from-primary/10 bg-linear-to-b to-transparent p-6">
+    <section class="bg-card text-card-foreground overflow-hidden rounded-lg border shadow-xs">
+      <div class="bg-muted p-6">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div class="flex items-center gap-3">
             <div class="bg-primary text-primary-foreground grid size-10 shrink-0 place-items-center rounded-lg">

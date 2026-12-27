@@ -34,12 +34,12 @@ const options = [
     <RadioGroupItem v-for="option in options"
       :class="cn(
         'group relative rounded-lg px-4 py-3 text-start ring-[1px] ring-border',
-        'data-[state=checked]:ring-2 data-[state=checked]:ring-blue-500'
+        'data-[state=checked]:ring-2 data-[state=checked]:ring-primary'
       )"
       :key="option.value"
       :value="option.value"
     >
-      <CircleCheck class="absolute top-0 right-0 h-6 w-6 translate-x-1/2 -translate-y-1/2 fill-blue-500 stroke-white text-primary group-data-[state=unchecked]:hidden" />
+      <CircleCheck class="absolute top-0 right-0 h-6 w-6 translate-x-1/2 -translate-y-1/2 fill-primary stroke-background group-data-[state=unchecked]:hidden" />
 
       <CpuIcon class="mb-2.5 text-muted-foreground" />
       <span class="font-semibold tracking-tight">{{ option.label }}</span>

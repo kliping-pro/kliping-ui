@@ -120,7 +120,7 @@ const open = ref(true)
             <div
               v-for="i in 10"
               :key="i"
-              class="aspect-video max-w-3xl rounded-xl bg-muted/50"
+              class="aspect-video max-w-3xl rounded-lg bg-muted/50"
             />
           </div>
         </main>

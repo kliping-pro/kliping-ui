@@ -49,7 +49,7 @@ const togglePasswordVisibility = () => {
       />
 
       <InputGroupAddon align="inline-end">
-        <InputGroupButton @click="togglePasswordVisibility">
+        <InputGroupButton :aria-label="showPassword ? 'Hide password' : 'Show password'" @click="togglePasswordVisibility">
           <EyeOffIcon v-if="showPassword" class="size-4 text-muted-foreground" />
           <EyeIcon v-else class="size-4 text-muted-foreground" />
         </InputGroupButton>

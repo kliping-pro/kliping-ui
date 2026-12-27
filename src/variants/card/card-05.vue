@@ -21,9 +21,9 @@ import {
 </script>
 
 <template>
-  <Card class="w-full max-w-xs shadow-border/70 shadow-md">
+  <Card class="w-full max-w-xs shadow-border/70 shadow-xs">
     <CardHeader>
-      <CardTitle class="font-semibold text-2xl tracking-tight">
+      <CardTitle class="font-semibold tracking-tight">
         Pro Plan
       </CardTitle>
       <CardDescription>
@@ -38,7 +38,7 @@ import {
       </span>
       <span class="mr-1.5 ml-0.5">/mo</span>
       <Tooltip>
-        <TooltipTrigger class="mb-1">
+        <TooltipTrigger aria-label="About seats" class="mb-1">
           <CircleHelpIcon class="h-4 w-4" />
         </TooltipTrigger>
         <TooltipContent class="max-w-xs">

@@ -52,13 +52,12 @@ const data = [
     </nav>
 
     <div class="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-      <div class="group bg-muted/30 relative overflow-hidden rounded-2xl border p-4 shadow-xl transition-all hover:shadow-2xl">
+      <div class="group bg-muted/30 relative overflow-hidden rounded-lg border p-4 shadow-xs transition-all hover:shadow-xs">
         <img
           src="/samples/photos/photo-23.svg"
           alt="Digital product preview"
           class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
         >
-        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
       </div>
 
       <div class="flex flex-col">
@@ -69,7 +68,7 @@ const data = [
             </h2>
             <Badge
               variant="secondary"
-              class="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+              class="bg-success/10 text-success"
             >
               Best Seller
             </Badge>
@@ -83,7 +82,7 @@ const data = [
 
         <div class="bg-muted/50 mb-6 flex items-center gap-6 rounded-lg p-4">
           <div class="flex items-center gap-2">
-            <StarIcon class="h-5 w-5 fill-yellow-400 text-yellow-400" />
+            <StarIcon class="h-5 w-5 fill-foreground text-foreground" />
             <span class="text-sm font-semibold">4.9/5</span>
             <span class="text-muted-foreground text-sm">
               (127 reviews)
@@ -103,7 +102,7 @@ const data = [
             <div
               v-for="{ name, desc, price, popular } in data"
               :key="name"
-              class="group/item bg-card hover:border-primary rounded-lg border transition-all hover:shadow-md"
+              class="group/item bg-card hover:border-primary rounded-lg border transition-all hover:shadow-xs"
             >
               <Label
                 :for="name"

@@ -31,10 +31,10 @@ const suggestions = [
       <p class="mb-3 text-center text-muted-foreground text-sm">
         You might be looking for:
       </p>
-      <ul class="divide-y rounded-xl border">
+      <ul class="divide-y rounded-lg border">
         <li v-for="s in suggestions" class="group" :key="s.href">
           <a
-            class="flex items-center justify-between px-4 py-3 text-sm transition-colors hover:bg-muted/50 group-first:rounded-t-xl group-last:rounded-b-xl"
+            class="flex items-center justify-between px-4 py-3 text-sm transition-colors hover:bg-muted/50 group-first:rounded-t-lg group-last:rounded-b-lg"
             :href="s.href"
           >
             {{ s.label }}

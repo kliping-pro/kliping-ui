@@ -59,7 +59,7 @@ const usd = { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maxi
             :for="`plan-${plan.id}`"
             :class="cn(
               'group relative flex cursor-pointer items-start gap-4 rounded-lg border bg-card p-4 font-normal transition-all duration-200 hover:border-foreground/25 sm:items-center sm:p-5',
-              selectedId === plan.id && 'border-primary bg-primary/5 ring-1 ring-primary hover:border-primary',
+              selectedId === plan.id && 'border-primary bg-muted ring-1 ring-primary hover:border-primary',
             )"
           >
             <RadioGroupItem :id="`plan-${plan.id}`" :value="plan.id" class="mt-1 sm:mt-0" />

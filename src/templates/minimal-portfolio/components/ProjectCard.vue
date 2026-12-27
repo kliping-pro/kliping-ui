@@ -17,7 +17,7 @@ const { title, description, image, technologies, liveUrl, githubUrl } = definePr
 </script>
 
 <template>
-  <div class="group relative flex flex-col overflow-hidden rounded-xl border border-accent transition-all hover:border-primary/50">
+  <div class="group relative flex flex-col overflow-hidden rounded-lg border border-accent transition-all hover:border-primary/50">
     <!-- Project Image -->
     <!-- `fill` milik `next/image` di sumbernya; `<img>` biasa butuh posisinya
          ditulis sendiri supaya gambarnya menutup bidang dan berpusat. -->
@@ -43,7 +43,7 @@ const { title, description, image, technologies, liveUrl, githubUrl } = definePr
 
       <!-- Actions -->
       <div class="flex gap-3 mt-auto">
-        <Button v-if="liveUrl" variant="default" class="rounded-full" as-child>
+        <Button v-if="liveUrl" variant="default" class="rounded-md" as-child>
           <a :href="liveUrl" target="_blank" rel="noopener noreferrer">
             <ExternalLink class="mr-1 h-4 w-4" />
             Live Demo
@@ -51,7 +51,7 @@ const { title, description, image, technologies, liveUrl, githubUrl } = definePr
         </Button>
         <Button v-if="githubUrl"
           variant="outline"
-          class="rounded-full shadow-none"
+          class="rounded-md shadow-none"
           as-child
         >
           <a :href="githubUrl" target="_blank" rel="noopener noreferrer">

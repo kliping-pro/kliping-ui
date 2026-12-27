@@ -45,6 +45,8 @@ interface CodeFile {
   n: number
   /** Berkas tersorot milik halaman lain yang dipakai ulang, relatif terhadap `/code/`. */
   file?: string
+  /** Sorotan yang sudah tersisip di manifes (komponen). */
+  html?: string
 }
 
 const files = ref<CodeFile[]>([])
@@ -72,6 +74,10 @@ async function loadFiles() {
     if (!response.ok)
       throw new Error(String(response.status))
     files.value = (await response.json()) as CodeFile[]
+    // Manifes komponen membawa sorotannya sendiri (satu permintaan, tanpa berkas per bagian).
+    const inline = Object.fromEntries(files.value.filter(f => f.html).map(f => [f.n, f.html!]))
+    if (Object.keys(inline).length)
+      highlighted.value = { ...highlighted.value, ...inline }
     await select(0)
   }
   catch {
@@ -161,7 +167,7 @@ function copyFile() {
           <button
             v-if="r.kind === 'folder'"
             type="button"
-            class="flex h-8 w-full items-center gap-2 rounded-lg pr-3 text-left transition-colors hover:bg-pill"
+            class="flex h-8 w-full items-center gap-2 rounded-md pr-3 text-left transition-colors hover:bg-pill"
             :style="{ paddingLeft: `${8 + r.depth * 20}px` }"
             @click="toggleFolder(r.key)"
           >
@@ -173,7 +179,7 @@ function copyFile() {
           <button
             v-else
             type="button"
-            class="flex h-8 w-full items-center gap-2 rounded-lg pr-3 text-left transition-colors"
+            class="flex h-8 w-full items-center gap-2 rounded-md pr-3 text-left transition-colors"
             :class="r.n === selected ? 'bg-pill text-foreground font-medium' : 'hover:bg-pill'"
             :style="{ paddingLeft: `${8 + r.depth * 20 + 24}px` }"
             @click="select(r.n!)"

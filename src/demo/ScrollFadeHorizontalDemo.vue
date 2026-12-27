@@ -16,7 +16,7 @@ const tags = [
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-xs overflow-hidden rounded-2xl border">
+  <div class="mx-auto w-full max-w-xs overflow-hidden rounded-lg border">
     <div class="scroll-fade-x scrollbar-none overflow-x-auto">
       <div class="flex w-max gap-1.5 p-1.5">
         <div

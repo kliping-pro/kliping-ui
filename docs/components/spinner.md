@@ -54,7 +54,7 @@ Sesuaikan path import dengan struktur project Anda.
 
 ```vue:line-numbers
 <script setup lang="ts">
-import { Spinner } from '@/components/ui/Spinner'
+import { Spinner } from '@/components/ui/spinner'
 </script>
 
 <template>

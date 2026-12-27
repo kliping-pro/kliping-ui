@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useMediaQuery } from '@vueuse/core'
+import { useMediaQuery, useMounted } from '@vueuse/core'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -35,7 +35,10 @@ import { Label } from '@/components/ui/label'
  */
 const shareUrl = `${import.meta.env.VITE_APP_URL ?? 'https://kliping.pro'}/installation`
 
-const isDesktop = useMediaQuery('(min-width: 640px)')
+// Lebar layar baru dipakai setelah terpasang — render pertama sama dengan HTML server.
+const mounted = useMounted()
+const desktopQuery = useMediaQuery('(min-width: 640px)')
+const isDesktop = computed(() => mounted.value && desktopQuery.value)
 
 const Modal = computed(() => ({
   Root: isDesktop.value ? Dialog : Drawer,
@@ -81,7 +84,7 @@ const open = ref(false)
           <Input
             id="link"
             :default-value="shareUrl"
-            read-only
+            readonly
           />
         </div>
       </div>

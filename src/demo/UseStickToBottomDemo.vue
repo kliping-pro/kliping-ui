@@ -53,7 +53,7 @@ function addMessage() {
           v-if="!isAtBottom"
           size="icon"
           variant="outline"
-          class="-translate-x-1/2 absolute bottom-3 left-1/2 size-8 rounded-full shadow-sm"
+          class="-translate-x-1/2 absolute bottom-3 left-1/2 size-8 rounded-md shadow-xs"
           aria-label="Scroll to bottom"
           @click="scrollToBottom()"
         >

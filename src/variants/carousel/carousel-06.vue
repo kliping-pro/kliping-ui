@@ -60,8 +60,8 @@ watch(api, (newApi) => {
       <CarouselContent>
         <CarouselItem v-for="image in images" :key="image">
           <img
-            alt="dddepth-248"
-            class="size-full rounded-xl object-cover"
+            alt="Sample photo"
+            class="size-full rounded-lg object-cover"
             :src="image"
           />
         </CarouselItem>
@@ -75,6 +75,9 @@ watch(api, (newApi) => {
           'border-primary': current === index + 1,
         })"
         :key="index"
+        type="button"
+        :aria-current="current === index + 1"
+        :aria-label="`Go to slide ${index + 1}`"
         @click="api?.scrollTo(index)"
       />
     </div>

@@ -12,7 +12,7 @@ import Logo from '@/blocks/login-11/components/Logo.vue'
 
 <template>
   <div class="flex h-screen items-center justify-center">
-    <div class="mx-auto w-full max-w-md px-10 py-14 sm:rounded-2xl sm:border sm:border-border/80 sm:bg-card sm:shadow-[0_0_2px_1px_var(--color-muted)]">
+    <div class="mx-auto w-full max-w-md px-10 py-14 sm:rounded-lg sm:border sm:border-border/80 sm:bg-card shadow-xs">
       <Logo class="mx-auto size-9" />
       <h1 class="mt-3 text-center font-medium text-2xl tracking-[-0.015em]">
         Login to Acme UI

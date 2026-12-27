@@ -36,6 +36,7 @@ const tabs = [
           'data-[state=active]:bg-primary data-[state=active]:text-primary-foreground'
         )"
         :key="item.value"
+        :aria-label="item.value"
         :value="item.value"
       >
         <component :is="item.icon" class="h-5 w-5" />

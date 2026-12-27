@@ -48,7 +48,7 @@ const DATA = [
 
 <template>
   <section class="container mx-auto py-16">
-    <Card class="border shadow-sm">
+    <Card class="border shadow-xs">
       <CardHeader class="flex flex-row flex-wrap items-start justify-between gap-6 p-6">
         <div>
           <h1 class="mb-1 text-2xl font-bold">Top Auctions</h1>
@@ -86,7 +86,7 @@ const DATA = [
         </div>
       </CardHeader>
       <CardContent class="grid grid-cols-1 gap-6 px-6 pt-0 pb-6 md:grid-cols-2 lg:grid-cols-3">
-        <Card v-for="({ img, name, desc, profileImg, price, time }, key) in DATA" :key="key" class="overflow-hidden py-0">
+        <Card v-for="({ img, name, desc, profileImg, price, time }, key) in DATA" :key="key" class="shadow-none overflow-hidden py-0">
           <CardHeader class="relative p-0">
             <img
               :src="img"
@@ -95,14 +95,14 @@ const DATA = [
             >
             <Badge
               variant="secondary"
-              class="absolute bottom-4 left-4 flex items-center gap-2 border-white/50 bg-white/70 backdrop-blur"
+              class="absolute bottom-4 left-4 flex items-center gap-2 bg-background/80 backdrop-blur"
             >
               <Avatar class="h-7 w-7">
                 <AvatarImage :src="profileImg" :alt="name" />
                 <AvatarFallback>{{ name[1] }}</AvatarFallback>
               </Avatar>
               <div class="flex flex-col">
-                <span class="text-xs font-semibold text-black">
+                <span class="text-xs font-semibold text-foreground">
                   {{ name }}
                 </span>
                 <span class="text-muted-foreground text-xs">

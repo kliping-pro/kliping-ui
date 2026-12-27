@@ -48,7 +48,7 @@ const DATA = [
 
 <template>
   <section class="container mx-auto py-16">
-    <Card class="border shadow-sm">
+    <Card class="border shadow-xs">
       <CardContent class="p-6">
         <div class="mb-6 flex flex-wrap items-start justify-between gap-6">
           <div>
@@ -77,7 +77,7 @@ const DATA = [
           </div>
         </div>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card v-for="({ price, img, name, title, profileImg, desc }, key) in DATA" :key="key" class="relative overflow-hidden">
+          <Card v-for="({ price, img, name, title, profileImg, desc }, key) in DATA" :key="key" class="shadow-none relative overflow-hidden">
             <img
               :src="img"
               :alt="name"
@@ -97,12 +97,12 @@ const DATA = [
                   {{ title }}
                   <Badge
                     variant="outline"
-                    class="border-blue-400 text-blue-400"
+                    class="border-info text-info"
                   >
                     ✓
                   </Badge>
                 </h3>
-                <p class="mb-4 text-sm text-gray-300">{{ desc }}</p>
+                <p class="mb-4 text-sm text-muted-foreground">{{ desc }}</p>
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-2">
                     <Avatar class="h-8 w-8">

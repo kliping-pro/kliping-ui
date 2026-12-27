@@ -41,13 +41,13 @@ const initials = (name: string) => name.split(" ").map(n => n[0]).join("")
 </script>
 
 <template>
-  <section class="bg-black py-20">
+  <section class="bg-primary py-20">
     <div class="container mx-auto px-4">
       <div class="mb-16 text-center">
-        <h2 class="mb-4 text-3xl font-bold text-white md:text-4xl">
+        <h2 class="mb-4 text-3xl font-bold text-primary-foreground md:text-4xl">
           Trusted by Professionals
         </h2>
-        <p class="mx-auto max-w-2xl text-lg text-white/70">
+        <p class="mx-auto max-w-2xl text-lg text-primary-foreground/70">
           Hear what developers and designers say about our component library
         </p>
       </div>
@@ -55,25 +55,25 @@ const initials = (name: string) => name.split(" ").map(n => n[0]).join("")
         <Card
           v-for="{ name, image, role, quote, rating } in testimonials"
           :key="name"
-          class="border-white/10 bg-white/5 backdrop-blur-sm transition-all hover:border-white/20 hover:bg-white/10"
+          class="border-primary-foreground/10 bg-primary-foreground/5 backdrop-blur-sm transition-all hover:border-primary-foreground/20 hover:bg-primary-foreground/10"
         >
           <CardContent class="p-8 text-center">
             <div class="relative mx-auto mb-6 inline-block">
-              <Avatar class="h-20 w-20 border-4 border-white/20">
+              <Avatar class="h-20 w-20 border-4 border-primary-foreground/20">
                 <AvatarImage :src="image" :alt="`${name} profile`" />
-                <AvatarFallback class="bg-white/10 text-white">
+                <AvatarFallback class="bg-primary-foreground/10 text-primary-foreground">
                   {{ initials(name) }}
                 </AvatarFallback>
               </Avatar>
-              <div class="bg-primary absolute -right-1 -bottom-1 rounded-full p-1.5 shadow-lg">
+              <div class="bg-primary absolute -right-1 -bottom-1 rounded-full p-1.5 shadow-xs">
                 <QuoteIcon class="text-primary-foreground h-3 w-3" />
               </div>
             </div>
 
-            <h3 class="mb-1 text-lg font-semibold text-white">
+            <h3 class="mb-1 text-lg font-semibold text-primary-foreground">
               {{ name }}
             </h3>
-            <p class="mb-6 text-sm text-white/60">{{ role }}</p>
+            <p class="mb-6 text-sm text-primary-foreground/70">{{ role }}</p>
 
             <div class="mb-6 flex items-center justify-center gap-1">
               <StarIcon
@@ -81,13 +81,13 @@ const initials = (name: string) => name.split(" ").map(n => n[0]).join("")
                 :key="i"
                 :class="`h-4 w-4 ${
                   i - 1 < rating
-                    ? 'fill-yellow-400 text-yellow-400'
-                    : 'fill-white/20 text-white/20'
+                    ? 'fill-primary-foreground text-primary-foreground'
+                    : 'fill-primary-foreground/20 text-primary-foreground/20'
                 }`"
               />
             </div>
 
-            <blockquote class="text-sm leading-relaxed text-white/80">
+            <blockquote class="text-sm leading-relaxed text-primary-foreground/80">
               "{{ quote }}"
             </blockquote>
           </CardContent>

@@ -12,13 +12,13 @@ import { cn } from '@/lib/utils'
 
 const themes = [
   { name: 'Default', trackClass: 'text-muted-foreground/20', rangeClass: 'text-primary', textClass: 'text-foreground' },
-  { name: 'Success', trackClass: 'text-green-200 dark:text-green-900', rangeClass: 'text-green-500', textClass: 'text-green-700 dark:text-green-300' },
-  { name: 'Warning', trackClass: 'text-yellow-200 dark:text-yellow-900', rangeClass: 'text-yellow-500', textClass: 'text-yellow-700 dark:text-yellow-300' },
-  { name: 'Destructive', trackClass: 'text-red-200 dark:text-red-900', rangeClass: 'text-red-500', textClass: 'text-red-700 dark:text-red-300' },
-  { name: 'Purple', trackClass: 'text-purple-200 dark:text-purple-900', rangeClass: 'text-purple-500', textClass: 'text-purple-700 dark:text-purple-300' },
-  { name: 'Orange', trackClass: 'text-orange-200 dark:text-orange-900', rangeClass: 'text-orange-500', textClass: 'text-orange-700 dark:text-orange-300' },
-  { name: 'Blue', trackClass: 'text-blue-200 dark:text-blue-900', rangeClass: 'text-blue-500', textClass: 'text-blue-700 dark:text-blue-300' },
-  { name: 'Pink', trackClass: 'text-pink-200 dark:text-pink-900', rangeClass: 'text-pink-500', textClass: 'text-pink-700 dark:text-pink-300' },
+  { name: 'Success', trackClass: 'text-success', rangeClass: 'text-success', textClass: 'text-success' },
+  { name: 'Warning', trackClass: 'text-warning', rangeClass: 'text-warning', textClass: 'text-warning' },
+  { name: 'Destructive', trackClass: 'text-destructive', rangeClass: 'text-destructive', textClass: 'text-destructive' },
+  { name: 'Purple', trackClass: 'text-chart-4', rangeClass: 'text-chart-4', textClass: 'text-chart-4' },
+  { name: 'Orange', trackClass: 'text-warning', rangeClass: 'text-warning', textClass: 'text-warning' },
+  { name: 'Blue', trackClass: 'text-info', rangeClass: 'text-info', textClass: 'text-info' },
+  { name: 'Pink', trackClass: 'text-chart-4', rangeClass: 'text-chart-4', textClass: 'text-chart-4' },
 ]
 
 // Tiap lingkaran naik 0 → 75 dengan easing, bergiliran 150 ms — tanpa pustaka

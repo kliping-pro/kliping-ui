@@ -21,10 +21,10 @@ defineProps<{
 // Circuit Board - Light Pattern
 const circuitBoardPattern = {
   backgroundImage: [
-    "repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px)",
-    "repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(75, 85, 99, 0.08) 19px, rgba(75, 85, 99, 0.08) 20px, transparent 20px, transparent 39px, rgba(75, 85, 99, 0.08) 39px, rgba(75, 85, 99, 0.08) 40px)",
-    "radial-gradient(circle at 20px 20px, rgba(55, 65, 81, 0.12) 2px, transparent 2px)",
-    "radial-gradient(circle at 40px 40px, rgba(55, 65, 81, 0.12) 2px, transparent 2px)",
+    "repeating-linear-gradient(0deg, transparent, transparent 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 20px, transparent 20px, transparent 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 40px)",
+    "repeating-linear-gradient(90deg, transparent, transparent 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 19px, color-mix(in srgb, var(--foreground) 8%, transparent) 20px, transparent 20px, transparent 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 39px, color-mix(in srgb, var(--foreground) 8%, transparent) 40px)",
+    "radial-gradient(circle at 20px 20px, color-mix(in srgb, var(--foreground) 12%, transparent) 2px, transparent 2px)",
+    "radial-gradient(circle at 40px 40px, color-mix(in srgb, var(--foreground) 12%, transparent) 2px, transparent 2px)",
   ].join(", "),
   backgroundSize: "40px 40px, 40px 40px, 40px 40px, 40px 40px",
 }
@@ -33,7 +33,7 @@ const circuitBoardPattern = {
 <template>
   <div
     :class="cn(
-      'relative flex flex-col rounded-xl border bg-muted/50 p-1 dark:bg-muted/75',
+      'relative flex flex-col rounded-lg border bg-muted/50 p-1 dark:bg-muted/75',
       {
         'shadow/5': plan.isRecommended,
       },
@@ -42,7 +42,7 @@ const circuitBoardPattern = {
     <BorderBeam v-if="plan.isRecommended" :duration="8" :size="150" />
 
     <div class="shadow/5 dark:shadow/45 relative overflow-hidden rounded-lg border bg-background px-6 pt-5 pb-4">
-      <Badge v-if="plan.isRecommended" class="absolute top-3 right-3 bg-primary/20 text-primary dark:bg-primary/30">
+      <Badge v-if="plan.isRecommended" class="absolute top-3 right-3 bg-secondary text-primary">
         Most Popular
       </Badge>
       <!-- Circuit Board - Light Pattern -->
@@ -73,7 +73,7 @@ const circuitBoardPattern = {
       </Button>
       <ul class="mt-4 space-y-2">
         <li v-for="feature in plan.features" class="flex items-center gap-2" :key="feature">
-          <CircleCheckIcon class="size-4 shrink-0 fill-primary/10 text-primary dark:fill-primary/15" />
+          <CircleCheckIcon class="size-4 shrink-0 text-primary" />
           {{ feature }}
         </li>
       </ul>

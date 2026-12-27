@@ -56,7 +56,7 @@ const features = [
     <div class="w-full max-w-screen-lg mx-auto mt-10 sm:mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       <div v-for="feature in features"
         :key="feature.title"
-        class="flex flex-col bg-background border rounded-xl py-6 px-5"
+        class="flex flex-col bg-background border rounded-lg py-6 px-5"
       >
         <div class="mb-3 h-10 w-10 flex items-center justify-center bg-muted rounded-full">
           <component :is="feature.icon" class="h-6 w-6" />

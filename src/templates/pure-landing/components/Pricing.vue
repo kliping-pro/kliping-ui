@@ -90,11 +90,11 @@ function monthlyPrice(price: number) {
       v-model="selectedBillingPeriod"
       class="mt-8"
     >
-      <TabsList class="h-11 px-1.5 rounded-full bg-primary/5">
-        <TabsTrigger value="monthly" class="py-1.5 rounded-full">
+      <TabsList class="h-10 px-1.5 rounded-md bg-muted">
+        <TabsTrigger value="monthly" class="py-1.5 rounded-md">
           Monthly
         </TabsTrigger>
-        <TabsTrigger value="yearly" class="py-1.5 rounded-full">
+        <TabsTrigger value="yearly" class="py-1.5 rounded-md">
           Yearly (Save {{ YEARLY_DISCOUNT }}%)
         </TabsTrigger>
       </TabsList>
@@ -102,7 +102,7 @@ function monthlyPrice(price: number) {
     <div class="mt-12 max-w-screen-lg mx-auto grid grid-cols-1 lg:grid-cols-3 items-center gap-8">
       <div v-for="plan in plans"
         :key="plan.name"
-        :class="cn('relative border rounded-xl p-6 bg-background/50', {
+        :class="cn('relative border rounded-lg p-6 bg-background/50', {
           'border-[2px] border-primary bg-background py-10': plan.isPopular,
         })"
       >
@@ -130,11 +130,11 @@ function monthlyPrice(price: number) {
         <Separator class="my-8" />
         <ul class="space-y-2">
           <li v-for="feature in plan.features" :key="feature.title" class="flex items-start gap-1.5">
-            <CircleCheck class="h-4 w-4 mt-1 text-green-600" />
+            <CircleCheck class="h-4 w-4 mt-1 text-success" />
             {{ feature.title }}
             <Tooltip v-if="feature.tooltip">
-              <TooltipTrigger class="cursor-help">
-                <CircleHelp class="h-4 w-4 mt-1 text-gray-500" />
+              <TooltipTrigger class="cursor-help" :aria-label="`About ${feature.title}`">
+                <CircleHelp class="h-4 w-4 mt-1 text-muted-foreground" />
               </TooltipTrigger>
               <TooltipContent>{{ feature.tooltip }}</TooltipContent>
             </Tooltip>

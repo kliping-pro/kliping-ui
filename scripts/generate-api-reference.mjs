@@ -267,6 +267,9 @@ function anatomy(folder, partNames) {
 
 const mainCss = read(path.join(ROOT, 'src/assets/main.css'))
 const THEME_TOKENS = new Set([...mainCss.slice(mainCss.indexOf(':root')).matchAll(/^\s*--([a-z0-9-]+)\s*:/gm)].map(m => m[1]))
+// Keterangan tiap token untuk tabel CSS Variables (Indonesia di situs, Inggris di
+// llms/). Token yang dibaca komponen tapi belum diterangkan = galat, bukan sel kosong.
+const TOKEN_NOTES = JSON.parse(read(path.join(ROOT, 'src/registry/theme-tokens.json'))).tokens
 const COLOR_PREFIX = '(?:bg|text|border(?:-[xytrblse])?|ring(?:-offset)?|outline|fill|stroke|from|via|to|shadow|divide|placeholder|caret|accent|decoration)'
 
 function cssVariables(folder) {
@@ -437,8 +440,16 @@ for (const c of components) {
   if (vars.tokens.length || vars.own.length) {
     out.push('<!-- #region css-variables -->')
     out.push('## CSS Variables\n')
-    if (vars.tokens.length)
-      out.push(`Token tema yang dibaca komponen ini — ubah nilainya di CSS global (\`:root\` dan \`.dark\`, lihat [Theming](/theming)) untuk mengubah tampilannya tanpa menyentuh komponennya: ${vars.tokens.map(t => code(`--${t}`)).join(', ')}.\n`)
+    if (vars.tokens.length) {
+      const missing = vars.tokens.filter(t => !TOKEN_NOTES[t])
+      if (missing.length)
+        throw new Error(`${c.name}: no description for theme token(s) ${missing.join(', ')} — add them to src/registry/theme-tokens.json`)
+      out.push('Token tema yang dibaca komponen ini — ubah nilainya di CSS global (`:root` dan `.dark`, lihat [Theming](/theming)) untuk mengubah tampilannya tanpa menyentuh komponennya.\n')
+      out.push('| Token | Description |\n|---|---|')
+      for (const t of vars.tokens)
+        out.push(`| ${code(`--${t}`)} | ${esc(TOKEN_NOTES[t].note)} |`)
+      out.push('')
+    }
     if (vars.own.length) {
       out.push('Variabel khusus komponen ini — bisa ditimpa lewat `style` atau CSS Anda:\n')
       out.push('| Variable | Value |\n|---|---|')

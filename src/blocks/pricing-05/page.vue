@@ -69,7 +69,7 @@ const plans = [
     <div class="mx-auto mt-12 grid max-w-(--breakpoint-lg) grid-cols-1 items-center gap-10 sm:mt-16 lg:grid-cols-3 lg:gap-0">
       <div v-for="plan in plans"
         :class="cn(
-          'relative rounded-lg border bg-card p-7 lg:rounded-none lg:last:rounded-r-xl lg:first:rounded-l-xl',
+          'relative rounded-lg border bg-card p-7 lg:rounded-none lg:last:rounded-r-lg lg:first:rounded-l-lg',
           {
             'border-primary ring-1 ring-primary ring-inset': plan.isPopular,
           }
@@ -87,7 +87,7 @@ const plans = [
         <Separator class="my-6" />
         <ul class="space-y-2">
           <li v-for="feature in plan.features" class="flex items-start gap-2" :key="feature">
-            <CircleCheck class="mt-1 h-4 w-4 text-green-600" />
+            <CircleCheck class="mt-1 h-4 w-4 text-success" />
             {{ feature }}
           </li>
         </ul>

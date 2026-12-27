@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button'
 <template>
   <div class="flex flex-wrap items-center gap-2">
     <Button class="rounded-full">Rounded</Button>
-    <Button class="rounded-full" size="icon">
+    <Button aria-label="Star" class="rounded-full" size="icon">
       <StarIcon />
     </Button>
     <Button class="rounded-full">

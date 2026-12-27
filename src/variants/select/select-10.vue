@@ -16,7 +16,7 @@ import {
 
 <template>
   <Select>
-    <SelectTrigger class="w-[280px]">
+    <SelectTrigger aria-label="Timezone" class="w-[280px]">
       <SelectValue placeholder="Select a timezone" />
     </SelectTrigger>
     <SelectContent>

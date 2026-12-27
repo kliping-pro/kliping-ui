@@ -179,7 +179,7 @@ watch(messages, async () => {
             id="showThinking"
             v-model="showThinking"
             type="checkbox"
-            class="h-4 w-4 rounded border-gray-300"
+            class="h-4 w-4 rounded border-border"
           >
           <Label for="showThinking" class="cursor-pointer text-sm">
             Show AI thinking process
@@ -189,7 +189,7 @@ watch(messages, async () => {
       <CardContent class="space-y-4">
         <ScrollArea
           ref="scrollAreaRef"
-          class="h-[400px] rounded-md border p-4"
+          class="h-[400px] rounded-lg border p-4"
         >
           <div class="space-y-4">
             <div

@@ -34,25 +34,21 @@ const formatNumber = (number: string) => String(number).match(/.{1,4}/g)?.join("
     <Card
       v-for="{ variant, number, holder, expires } in cards"
       :key="number"
-      :class="`group relative overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl ${
+      :class="`group relative overflow-hidden ${
         variant === 'dark'
-          ? 'bg-black text-white'
-          : 'border-border/50 bg-white text-black shadow-lg'
+          ? 'border-primary bg-primary text-primary-foreground'
+          : 'bg-card text-card-foreground shadow-xs'
       }`"
     >
-      <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-white/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
       <div class="relative m-0 flex w-full items-center justify-between p-6">
         <div
-          :class="`rounded-lg p-2 ${variant === 'dark' ? 'bg-white/10' : 'bg-gray-100'}`"
+          :class="`rounded-lg p-2 ${variant === 'dark' ? 'bg-primary-foreground/10' : 'bg-muted'}`"
         >
           <WifiIcon class="h-6 w-6" />
         </div>
         <div
-          :class="`h-10 w-14 rounded ${variant === 'dark' ? 'bg-gradient-to-br from-yellow-400 to-yellow-600' : 'bg-gradient-to-br from-yellow-300 to-yellow-500'}`"
-        >
-          <div class="h-full w-full rounded bg-gradient-to-tr from-transparent via-white/20 to-white/40" />
-        </div>
+          :class="`h-10 w-14 rounded-md bg-chart-3`"
+        ></div>
       </div>
 
       <div class="relative px-6 py-4">
@@ -65,7 +61,7 @@ const formatNumber = (number: string) => String(number).match(/.{1,4}/g)?.join("
         <div class="flex gap-6">
           <div class="space-y-1">
             <p
-              :class="`text-xs font-semibold tracking-wider uppercase ${variant === 'dark' ? 'text-gray-400' : 'text-gray-500'}`"
+              :class="`text-xs font-semibold tracking-wider uppercase ${variant === 'dark' ? 'text-primary-foreground/70' : 'text-muted-foreground'}`"
             >
               Card Holder
             </p>
@@ -73,7 +69,7 @@ const formatNumber = (number: string) => String(number).match(/.{1,4}/g)?.join("
           </div>
           <div class="space-y-1">
             <p
-              :class="`text-xs font-semibold tracking-wider uppercase ${variant === 'dark' ? 'text-gray-400' : 'text-gray-500'}`"
+              :class="`text-xs font-semibold tracking-wider uppercase ${variant === 'dark' ? 'text-primary-foreground/70' : 'text-muted-foreground'}`"
             >
               Expires
             </p>

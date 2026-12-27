@@ -4,7 +4,7 @@ description: "Wadah gulir untuk transkrip percakapan: menahan posisi giliran bic
 component: true
 ---
 
-<ComponentPreview name="MessageScrollerDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ## MessageScroller
 
@@ -50,6 +50,7 @@ Sesuaikan path import dengan struktur project Anda.
 
 ```vue:line-numbers
 <script setup lang="ts">
+import { ref } from 'vue'
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -58,6 +59,8 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from '@/components/ui/message-scroller'
+
+const messages = ref<{ id: string, role: 'user' | 'assistant', text: string }[]>([])
 </script>
 
 <template>
@@ -71,7 +74,7 @@ import {
             :message-id="message.id"
             :scroll-anchor="message.role === 'user'"
           >
-            <!-- Message / Bubble / Marker goes here -->
+            {{ message.text }}
           </MessageScrollerItem>
         </MessageScrollerContent>
       </MessageScrollerViewport>
@@ -111,43 +114,43 @@ Giliran bicara adalah bagian percakapan yang memulai pertukaran baru — biasany
 
 Scroll anchor tidak terikat pada peran pesan. Baris apa pun bisa Anda jadikan anchor: pesan pengguna, penanda sistem, peristiwa serah terima, atau apa pun yang memulai giliran bicara yang bermakna.
 
-<ComponentPreview name="MessageScrollerAnchoringDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerAnchoringDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Percakapan Grup
 
 Di percakapan grup, batas giliran bicara sering berupa pesan yang meminta model membalas, atau penanda seperti "Marcus bergabung ke percakapan". Indikator "sedang mengetik" dan kontrol riwayat biasanya tidak perlu jadi anchor. Karena penambatan tidak bergantung peran, penanda bisa dijadikan anchor semudah pesan biasa.
 
-<ComponentPreview name="MessageScrollerGroupChatDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerGroupChatDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Menjaga Konteks Tetap Terlihat
 
 Saat giliran bicara baru dimulai, percakapannya harus tetap terasa menyambung. `scrollPreviousItemPeek` menyisakan sepotong item sebelumnya tetap terlihat di atas anchor, supaya pembaca tidak merasa percakapannya dimulai ulang di halaman kosong.
 
-<ComponentPreview name="MessageScrollerPreviousContextDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerPreviousContextDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Mengikuti Ujung Terbaru
 
 Saat pembaca berada di ujung terbaru, `autoScroll` menjaga balasan yang mengalir tetap terlihat selagi bertambah panjang. Begitu pembaca menggulir menjauh — lewat scroll mouse, sentuhan, keyboard, atau menyeret scrollbar — tampilannya dilepas, jadi potongan baru tetap datang tanpa menggeser posisi baca. `autoScroll` bekerja berdampingan dengan penambatan giliran: saat giliran baru tertambat di dekat atas, tampilannya diam sementara balasan mengalir ke ruang di bawahnya.
 
-<ComponentPreview name="MessageScrollerStreamingDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerStreamingDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Membuka Utas Tersimpan
 
 Membuka kembali utas tersimpan tepat di ujung paling akhir sering membuat pembaca kehilangan konteks. Nilai bawaan yang lebih baik adalah `"last-anchor"`: tampilkan giliran bicara bermakna yang terakhir — misalnya pesan terbaru pengguna — beserta balasannya di bawahnya.
 
-<ComponentPreview name="MessageScrollerOpeningPositionDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerOpeningPositionDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Memuat Pesan Sebelumnya
 
 Memuat pesan lama tidak boleh menggeser percakapan yang sedang dibaca. Saat baris lama disisipkan di atas transkrip, `MessageScrollerViewport` mempertahankan baris yang terlihat supaya posisi baca tidak berubah selagi riwayat dimuat di atasnya. Perilaku ini aktif secara bawaan lewat `preserveScrollOnPrepend`.
 
-<ComponentPreview name="MessageScrollerLoadHistoryDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerLoadHistoryDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Menganimasikan Pesan Baru
 
 Pola yang umum di aplikasi chat adalah menganimasikan pesan pengguna saat dikirim, lalu membiarkan balasan asisten mengalir ke baris biasa di bawahnya. Pertahankan `messageId` dan `scrollAnchor` pada item yang dianimasikan, dan pakai transform serta opacity untuk animasi masuknya — hindari menganimasikan height, margin, atau padding karena bisa berbenturan dengan penempatan posisi oleh scroller.
 
-<ComponentPreview name="MessageScrollerAnimationDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerAnimationDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Melompat ke Pesan Tertentu
 
@@ -161,19 +164,19 @@ const { scrollToMessage, scrollToEnd, scrollToStart } = useMessageScroller()
 </script>
 ```
 
-<ComponentPreview name="MessageScrollerCommandsDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerCommandsDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Melacak Posisi Baca Pengguna
 
 Pakai `useMessageScrollerVisibility` untuk melacak posisi baca pengguna — misalnya daftar isi atau menu lompat yang menyorot giliran bicara yang sedang tertambat. `currentAnchorId` menjawab "saya sedang di mana" dan nilainya bertahan meski anchor itu sudah tergulir ke atas layar; `visibleMessageIds` menjawab "apa yang sedang tampil", sesuai urutan dokumen.
 
-<ComponentPreview name="MessageScrollerVisibilityDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerVisibilityDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Membaca State Gulir
 
 Pakai `useMessageScrollerScrollable` kalau Anda butuh state gulir di JavaScript, misalnya untuk indikator status atau tombol "lompat ke terbaru" buatan sendiri. Ia melaporkan ke arah tepi mana saja area tampilan masih bisa digulir.
 
-<ComponentPreview name="MessageScrollerScrollableDemo" class="rounded-[34px] sm:rounded-4xl" previewClass="h-auto theme-green bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
+<ComponentPreview name="MessageScrollerScrollableDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 <!--@include: ./_api/message-scroller.md#requirements-->
 

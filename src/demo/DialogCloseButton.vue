@@ -36,7 +36,7 @@ import { Label } from '@/components/ui/label'
           <Input
             id="link"
             default-value="https://ui.shadcn.com/docs/installation"
-            read-only
+            readonly
           />
         </div>
       </div>

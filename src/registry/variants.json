@@ -1290,6 +1290,26 @@
     "description": "Dua busur berhadapan di atas cincin putih."
   },
   {
+    "name": "stat-01",
+    "component": "stat",
+    "description": "Kartu KPI: angka besar, perubahan dari bulan lalu dengan ikon naik/turun, dan satu kalimat keterangan."
+  },
+  {
+    "name": "stat-02",
+    "component": "stat",
+    "description": "Kartu KPI berikon: ubin ikon berwarna token di samping label, angka besar, dan catatan kecil."
+  },
+  {
+    "name": "stat-03",
+    "component": "stat",
+    "description": "Kartu KPI target: angka saat ini, bilah progres menuju target bulan ini, persentase, dan sisa yang kurang."
+  },
+  {
+    "name": "stat-04",
+    "component": "stat",
+    "description": "Kartu KPI dengan garis tren kecil: angka besar dan sparkline SVG 12 titik terakhir, tanpa pustaka grafik."
+  },
+  {
     "name": "switch-01",
     "component": "switch",
     "description": "Sakelar bawaan."

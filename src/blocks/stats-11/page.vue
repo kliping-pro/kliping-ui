@@ -9,7 +9,7 @@ export default {}
 -->
 <template>
   <div class="w-full px-6">
-    <div class="relative mx-auto my-20 max-w-5xl overflow-hidden rounded-2xl bg-muted px-6 py-16">
+    <div class="relative mx-auto my-20 max-w-5xl overflow-hidden rounded-lg bg-muted px-6 py-16">
       <h2 class="text-balance text-center font-medium text-3xl tracking-[-0.04em] sm:text-4xl md:text-[2.75rem]">
         Reliable by Design
       </h2>

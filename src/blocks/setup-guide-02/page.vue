@@ -73,9 +73,9 @@ const completionPercentage = (completedSteps / totalSteps) * 100
 
 <template>
   <div class="px-6 py-12">
-    <Card class="mx-auto my-10 max-w-xl gap-1 overflow-hidden rounded-xl bg-card pb-0 sm:my-16">
+    <Card class="mx-auto my-10 max-w-xl gap-1 overflow-hidden rounded-lg bg-card pb-0 sm:my-16">
       <CardHeader class="gap-1.5 px-8">
-        <CardTitle class="font-medium text-2xl tracking-[-0.03em]">
+        <CardTitle class="font-medium tracking-[-0.03em]">
           Get Started with Your Account
         </CardTitle>
         <CardDescription class="text-base text-muted-foreground">
@@ -90,7 +90,7 @@ const completionPercentage = (completedSteps / totalSteps) * 100
           :class="cn(
             'relative isolate flex items-center gap-5 border-t px-6 py-4 sm:px-8',
             {
-              'bg-primary/8': step.status === 'completed',
+              'bg-muted': step.status === 'completed',
               'cursor-pointer transition-colors hover:bg-muted/50':
                 step.status === 'pending',
             }
@@ -129,7 +129,7 @@ const completionPercentage = (completedSteps / totalSteps) * 100
             <div class="leading-none">
               <Badge v-if="step.status === 'completed'">Completed</Badge>
               <Button v-if="step.status === 'pending'"
-                class="h-6 sm:ml-0"
+                class="h-7 sm:ml-0"
                 size="sm"
                 variant="secondary"
               >

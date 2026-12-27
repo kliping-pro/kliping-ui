@@ -4,10 +4,10 @@ import { Spinner } from '@/components/ui/spinner'
 
 <template>
   <div class="flex items-center gap-6">
-    <Spinner class="size-6 text-red-500" />
-    <Spinner class="size-6 text-green-500" />
-    <Spinner class="size-6 text-blue-500" />
-    <Spinner class="size-6 text-yellow-500" />
-    <Spinner class="size-6 text-purple-500" />
+    <Spinner class="size-6 text-destructive" />
+    <Spinner class="size-6 text-success" />
+    <Spinner class="size-6 text-info" />
+    <Spinner class="size-6 text-warning" />
+    <Spinner class="size-6 text-chart-4" />
   </div>
 </template>

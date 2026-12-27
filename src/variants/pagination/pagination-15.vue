@@ -18,7 +18,7 @@ import {
     </p>
 
     <Pagination class="justify-end" :items-per-page="1" :total="10">
-      <PaginationContent class="gap-0 divide-x overflow-hidden rounded-lg border">
+      <PaginationContent class="gap-0 divide-x overflow-hidden rounded-md border">
         <PaginationPrevious
             class="rounded-none *:[span]:hidden"
            

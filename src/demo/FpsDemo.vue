@@ -9,7 +9,7 @@ import { Fps } from '@/components/fps'
     sungguhan, tapi di halaman dokumentasi ia akan melayang di atas isi
     halaman lain.
   -->
-  <div class="relative h-32 w-full rounded-md border bg-muted/30">
+  <div class="relative h-32 w-full rounded-lg border bg-muted/30">
     <Fps label="Frames" position="top-right" strategy="absolute" />
   </div>
 </template>

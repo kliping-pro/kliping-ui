@@ -62,7 +62,7 @@ const features = [
     </p>
     <div class="mx-auto mt-10 grid max-w-(--breakpoint-lg) gap-6 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
       <div v-for="feature in features"
-        class="flex flex-col rounded-xl border bg-card p-6"
+        class="flex flex-col rounded-lg border bg-card p-6"
         :key="feature.title"
       >
         <div class="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-muted">

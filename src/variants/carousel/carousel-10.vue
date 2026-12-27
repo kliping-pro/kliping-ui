@@ -63,7 +63,7 @@ watch(api, (newApi) => {
         >
           <img
             alt="dddepth-248"
-            class="size-full rounded-xl object-cover"
+            class="size-full rounded-lg object-cover"
             :src="image"
           />
         </CarouselItem>

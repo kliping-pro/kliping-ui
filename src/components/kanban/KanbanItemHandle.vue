@@ -15,7 +15,7 @@ const { handleRef } = useSortableContext()
   <Button
     :ref="handleRef"
     aria-label="Drag card"
-    :class="cn('size-6 cursor-grab text-muted-foreground hover:bg-transparent active:cursor-grabbing', props.class)"
+    :class="cn('size-7 cursor-grab text-muted-foreground hover:bg-transparent active:cursor-grabbing', props.class)"
     data-slot="kanban-item-handle"
     size="icon"
     type="button"

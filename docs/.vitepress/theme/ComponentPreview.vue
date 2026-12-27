@@ -1,10 +1,19 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
-import { withBase } from 'vitepress'
+import { BotIcon, ChevronDownIcon, CodeIcon, EyeIcon, FileTextIcon, LinkIcon, MonitorIcon, SlidersHorizontalIcon, SmartphoneIcon, TabletIcon } from '@lucide/vue'
+import { useRoute, withBase } from 'vitepress'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Button } from '@/components/ui/button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
 import hookGallery from '@/registry/hook-gallery.json'
+import { klipingAdd } from '../kliping-command.mjs'
+import { docsAgentPrompt, docsItemOf } from './chrome/agent-prompt'
+import { copy, copyLink, copyMarkdown } from './chrome/page-actions'
+import ComponentCustomize from './customize/ComponentCustomize.vue'
+import { CUSTOMIZE } from './customize/config'
+import { data as customizeData } from './customize/customize.data'
+import { useSaved } from './saved'
 
 const props = defineProps<{
   name: string
@@ -148,13 +157,13 @@ const alignClass = computed(() => ({
  * Diambil saat terpasang, bukan saat tombolnya ditekan, supaya potongan
  * teasernya tetap terlihat seperti sebelumnya.
  */
-const codeOpen = ref(false)
 const html = ref('')
 const failed = ref(false)
 
 const hasCode = computed(() => props.code !== 'none')
 
 onMounted(async () => {
+  first.value = root.value === document.querySelector('main [data-slot="component-preview"]')
   if (!hasCode.value)
     return
 
@@ -171,17 +180,119 @@ onMounted(async () => {
     failed.value = true
   }
 })
+
+/**
+ * Bilah pratinjau (UI-11.10): Preview · Code (· Customize) di kiri; lebar
+ * pratinjau, Share, dan Copy for AI di kanan. Customize hanya di pratinjau
+ * pertama halaman komponen yang terdaftar di `customize/config.ts`.
+ */
+const root = ref<HTMLElement>()
+const first = ref(false)
+const view = ref<'preview' | 'code' | 'customize'>('preview')
+const showCode = computed(() => hasCode.value && !!html.value && !failed.value)
+
+const route = useRoute()
+const pageComponent = computed(() => route.path.match(/^\/components\/([\w-]+?)(?:\.html)?$/)?.[1])
+const canCustomize = computed(() => first.value && !!pageComponent.value && !!CUSTOMIZE[pageComponent.value] && !!customizeData[pageComponent.value]?.length)
+
+const WIDTHS = [
+  { id: 'desktop', label: 'Desktop width', icon: MonitorIcon, max: '' },
+  { id: 'tablet', label: 'Tablet width (768px)', icon: TabletIcon, max: 'max-w-[768px]' },
+  { id: 'phone', label: 'Phone width (390px)', icon: SmartphoneIcon, max: 'max-w-[390px]' },
+] as const
+const width = ref<typeof WIDTHS[number]['id']>('desktop')
+const widthClass = computed(() => WIDTHS.find(w => w.id === width.value)!.max)
+
+/** Tautan ke bagian tempat contoh ini berada: judul terdekat di atasnya. */
+function share() {
+  let el: Element | null = root.value ?? null
+  let anchor = ''
+  while (el && !anchor) {
+    let prev = el.previousElementSibling
+    while (prev && !anchor) {
+      if (/^H[23]$/.test(prev.tagName) && prev.id)
+        anchor = prev.id
+      prev = prev.previousElementSibling
+    }
+    el = el.parentElement
+  }
+  copyLink(`${route.path}${anchor ? `#${anchor}` : ''}`)
+}
+
+const codeText = () => {
+  const doc = new DOMParser().parseFromString(html.value, 'text/html')
+  return (doc.querySelector('pre')?.textContent ?? doc.body.textContent ?? '').trim()
+}
+const saved = useSaved()
+const item = computed(() => docsItemOf(route.path, saved.pageOf))
+const copyPrompt = () => item.value && copy(docsAgentPrompt(item.value, 'https://kliping.pro', klipingAdd(item.value.name)), 'Prompt copied')
+
+const tab = 'text-muted-foreground hover:text-foreground flex h-7 items-center gap-1.5 border border-transparent px-2.5 text-xs font-medium aria-pressed:bg-pill aria-pressed:text-foreground pointer-coarse:h-9'
+const tool = 'text-muted-foreground hover:bg-pill hover:text-foreground aria-pressed:bg-pill aria-pressed:text-foreground flex size-7 items-center justify-center rounded-md pointer-coarse:size-9'
 </script>
 
 <template>
   <div
+    ref="root"
     data-slot="component-preview"
     :class="cn(
       'kliping-preview group relative mt-4 mb-12 flex flex-col overflow-hidden rounded-lg border',
       props.class,
     )"
   >
-    <div class="w-full">
+    <div data-preview-toolbar class="flex items-center justify-between gap-2 border-b px-2 py-1.5">
+      <div role="group" aria-label="View" class="kliping-segmented flex items-center">
+        <button type="button" :class="tab" :aria-pressed="view === 'preview'" @click="view = 'preview'">
+          <EyeIcon class="size-3.5" aria-hidden="true" />
+          Preview
+        </button>
+        <button v-if="showCode" type="button" :class="tab" :aria-pressed="view === 'code'" @click="view = 'code'">
+          <CodeIcon class="size-3.5" aria-hidden="true" />
+          Code
+        </button>
+        <button v-if="canCustomize" type="button" :class="tab" :aria-pressed="view === 'customize'" @click="view = 'customize'">
+          <SlidersHorizontalIcon class="size-3.5" aria-hidden="true" />
+          Customize
+        </button>
+      </div>
+      <div class="flex items-center gap-1">
+        <div v-if="!isBlock && view === 'preview'" role="group" aria-label="Preview width" class="hidden items-center gap-0.5 md:flex">
+          <button v-for="w in WIDTHS" :key="w.id" type="button" :class="tool" :aria-pressed="width === w.id" :aria-label="w.label" :title="w.label" @click="width = w.id">
+            <component :is="w.icon" class="size-4" aria-hidden="true" />
+          </button>
+        </div>
+        <button type="button" :class="tool" aria-label="Copy link to this example" title="Copy link to this example" @click="share">
+          <LinkIcon class="size-4" aria-hidden="true" />
+        </button>
+        <DropdownMenu>
+          <DropdownMenuTrigger as-child>
+            <Button size="sm" variant="ghost" class="hover:bg-pill h-7 gap-1 rounded-md px-2.5 text-xs pointer-coarse:h-9">
+              <BotIcon />
+              Copy for AI
+              <ChevronDownIcon class="size-3" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" class="w-56">
+            <DropdownMenuItem v-if="showCode" @select="copy(codeText(), 'Code copied')">
+              <CodeIcon />
+              Copy this example
+            </DropdownMenuItem>
+            <DropdownMenuItem v-if="item" @select="copyPrompt">
+              <BotIcon />
+              Copy prompt for agent
+            </DropdownMenuItem>
+            <DropdownMenuItem @select="copyMarkdown(route.path)">
+              <FileTextIcon />
+              Copy page as Markdown
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+    </div>
+
+    <ComponentCustomize v-if="view === 'customize' && pageComponent" :name="pageComponent" />
+
+    <div v-show="view === 'preview'" class="w-full">
       <div
         v-if="isBlock"
         ref="container"
@@ -214,8 +325,11 @@ onMounted(async () => {
       <div
         v-else
         data-slot="preview"
+        :data-width="width"
         :class="cn(
-          'preview relative flex min-h-72 w-full justify-center p-10',
+          'preview relative mx-auto flex min-h-72 w-full justify-center p-10 transition-[max-width] duration-300 motion-reduce:transition-none',
+          width !== 'desktop' && 'border-x',
+          widthClass,
           alignClass,
           previewClass,
         )"
@@ -230,22 +344,8 @@ onMounted(async () => {
       </div>
     </div>
 
-    <div v-if="hasCode && html && !failed" class="kliping-preview-code relative overflow-hidden" :data-open="codeOpen">
-      <div class="relative" :class="!codeOpen && 'h-[7rem]'">
-        <div class="vp-doc" v-html="html" />
-        <div v-if="!codeOpen" class="absolute inset-0 z-10 flex items-center justify-center pb-4">
-          <div class="kliping-preview-fade absolute inset-0" />
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            class="relative z-10 rounded-lg shadow-none"
-            @click="codeOpen = true"
-          >
-            View Code
-          </Button>
-        </div>
-      </div>
+    <div v-if="showCode" v-show="view === 'code'" class="kliping-preview-code relative max-h-[32rem] overflow-auto">
+      <div class="vp-doc" v-html="html" />
     </div>
   </div>
 </template>

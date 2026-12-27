@@ -9,7 +9,7 @@ import NavMenu from '@/templates/pure-landing/components/NavMenu.vue'
 <template>
   <Sheet>
     <SheetTrigger as-child>
-      <Button variant="outline" size="icon" class="rounded-full">
+      <Button aria-label="Open menu" variant="outline" size="icon" class="rounded-md">
         <Menu />
       </Button>
     </SheetTrigger>

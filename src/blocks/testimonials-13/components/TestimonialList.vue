@@ -116,7 +116,7 @@ const gridPattern = {
     :key="testimonial.id"
   >
     <div
-      :class="cn('rounded-xl border bg-background shadow-xs/3', props.class)"
+      :class="cn('rounded-lg border bg-background shadow-xs', props.class)"
       v-bind="$attrs"
     >
       <div class="p-6">
@@ -124,6 +124,7 @@ const gridPattern = {
           <div class="flex items-center gap-3">
             <Avatar class="size-10">
               <AvatarImage
+                alt=""
                 class="object-cover"
                 :src="testimonial.avatar"
               />

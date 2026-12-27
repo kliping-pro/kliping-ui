@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils"
   <div class="px-6 py-10">
     <div
       :class="cn(
-        'mx-auto max-w-2xl rounded-xl border bg-muted/50 p-1.5',
+        'mx-auto max-w-2xl rounded-lg border bg-muted/50 p-1.5',
         'not-dark:*:data-[slot=table-container]:shadow/3 dark:*:data-[slot=table-container]:shadow/50 *:data-[slot=table-container]:rounded-lg *:data-[slot=table-container]:border *:data-[slot=table-container]:bg-background dark:*:data-[slot=table-container]:border-foreground/12'
       )"
     >

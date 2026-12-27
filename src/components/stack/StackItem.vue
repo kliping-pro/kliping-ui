@@ -14,7 +14,7 @@ const props = defineProps<PrimitiveProps & {
   <Primitive
     :as="props.as"
     :as-child="props.asChild"
-    :class="cn('rounded-lg border bg-card p-4 shadow-sm transition-shadow duration-200 hover:shadow-md', props.class)"
+    :class="cn('rounded-lg border bg-card p-4 shadow-xs transition-shadow duration-200 hover:shadow-xs', props.class)"
     data-slot="stack-item"
   >
     <slot />

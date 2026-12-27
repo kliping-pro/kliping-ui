@@ -38,7 +38,7 @@ const tabs = [
   >
     <TabsList class="grid shrink-0 grid-cols-1 gap-1 bg-background p-0">
       <TabsTrigger v-for="tab in tabs"
-        class="justify-start rounded-none border border-transparent border-b-[3px] px-3 py-1.5 data-[state=active]:border-primary"
+        class="justify-start rounded-none border-0 border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none dark:data-[state=active]:border-primary dark:data-[state=active]:bg-transparent px-3 py-1.5"
         :key="tab.value"
         :value="tab.value"
       >
@@ -46,7 +46,7 @@ const tabs = [
       </TabsTrigger>
     </TabsList>
 
-    <div class="flex h-40 w-full max-w-xs items-center justify-center rounded-md border font-medium text-muted-foreground">
+    <div class="flex h-40 w-full max-w-xs items-center justify-center rounded-lg border font-medium text-muted-foreground">
       <TabsContent v-for="tab in tabs"
         class="flex h-full items-center justify-center"
         :key="tab.value"

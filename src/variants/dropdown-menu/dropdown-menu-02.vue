@@ -19,7 +19,7 @@ import {
   <DropdownMenu>
     <DropdownMenuTrigger class="rounded-full focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2">
       <Avatar>
-        <AvatarImage src="/samples/avatars/avatar-08.svg" />
+        <AvatarImage alt="My account" src="/samples/avatars/avatar-08.svg" />
       </Avatar>
     </DropdownMenuTrigger>
     <DropdownMenuContent>

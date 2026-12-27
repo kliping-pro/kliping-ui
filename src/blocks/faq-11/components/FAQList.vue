@@ -14,7 +14,7 @@ defineProps<{
 <template>
   <Accordion class="space-y-4" collapsible type="single">
     <AccordionItem v-for="(faq, index) in faqs"
-      class="rounded-xl not-last:border-b-0 bg-muted px-5"
+      class="rounded-lg not-last:border-b-0 bg-muted px-5"
       :key="index"
       :value="faq.question"
     >

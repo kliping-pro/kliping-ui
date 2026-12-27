@@ -30,7 +30,7 @@ const formSchema = toTypedSchema(z.object({
 
 function onSubmit(values: any) {
   toast('You submitted the following values:', {
-    description: h('pre', { class: 'mt-2 w-[320px] rounded-md bg-neutral-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(values, null, 2))),
+    description: h('pre', { class: 'mt-2 w-[320px] rounded-md bg-primary p-4' }, h('code', { class: 'text-primary-foreground' }, JSON.stringify(values, null, 2))),
   })
 }
 </script>

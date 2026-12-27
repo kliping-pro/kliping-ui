@@ -103,7 +103,9 @@ jobs:
     needs: check
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Biasanya ± 25 menit; di runner yang lambat bisa ± 40 menit (27 Des 2026: terpotong
+    # di menit ke-30 saat audit aksesibilitas, tanpa ada uji yang gagal).
+    timeout-minutes: 45
 
     steps:
       - uses: actions/checkout@v4
@@ -119,17 +121,25 @@ jobs:
       # Uji integrasi CLI (packages/tests, pola packages/tests shadcn): `init`
       # di folder kosong, Vite TS/JS, Nuxt 4, Tailwind v3, tanpa framework,
       # components.json yang sudah ada; `add`/`diff`; dan SELURUH item registry
-      # dipasang ke satu project Vite lalu di-build. ± 12 menit.
+      # dipasang ke satu project Vite lalu di-build; panduan & resep agen (`llms/`)
+      # dipasang dan di-build persis seperti tertulis. `check:llms` menyusun
+      # registry dan `llms/` lebih dulu. ± 13 menit.
       - name: CLI integration tests
         run: |
           npm install -g pnpm@10
           npm run cli:build
-          node scripts/generate-registry.mjs
+          npm run check:llms
           npm run test:e2e
 
       # `predocs:build` menyusun sorotan kodenya lebih dulu, di prosesnya sendiri.
       - name: Build docs
         run: npm run docs:build
+
+      # `check:links` (fase peramban) dan `check:a11y` sama-sama butuh Chromium —
+      # dipasang sekali, sebelum keduanya (dulu baru di langkah a11y: check:links
+      # gagal "Executable doesn't exist", run manual pertama 26 Okt 2026).
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
 
       - name: Check links
         run: npm run check:links
@@ -137,9 +147,7 @@ jobs:
       # Aksesibilitas (axe, WCAG 2.1 AA) atas situs hasil build: gagal hanya
       # bila masalah serius/kritis bertambah dari scripts/a11y-baseline.json.
       - name: Check accessibility
-        run: |
-          npx playwright install --with-deps chromium
-          npm run check:a11y
+        run: npm run check:a11y
 
       - uses: actions/upload-artifact@v4
         with:

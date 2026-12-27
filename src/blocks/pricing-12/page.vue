@@ -91,7 +91,7 @@ const cols = 'grid grid-cols-3 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1
             :key="plan.id"
             :class="cn(
               'flex flex-col items-center gap-2 rounded-lg px-1 py-2 text-center sm:px-3',
-              plan.featured && 'bg-primary/5 ring-1 ring-primary/30',
+              plan.featured && 'bg-muted ring-1 ring-primary/30',
             )"
           >
             <div class="flex flex-wrap items-center justify-center gap-1.5">
@@ -140,7 +140,7 @@ const cols = 'grid grid-cols-3 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1
                     v-if="value"
                     :class="cn(
                       'grid size-6 place-items-center rounded-full',
-                      plans[i]!.featured ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary',
+                      plans[i]!.featured ? 'bg-primary text-primary-foreground' : 'bg-muted text-primary',
                     )"
                   >
                     <Check class="size-3.5" />

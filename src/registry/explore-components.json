@@ -1,0 +1,731 @@
+{
+  "categories": [
+    {
+      "slug": "inputs",
+      "name": "Inputs",
+      "items": [
+        "angle-slider",
+        "button-group",
+        "button",
+        "calendar",
+        "checkbox-group",
+        "checkbox",
+        "color-picker",
+        "combobox-advanced",
+        "combobox",
+        "date-picker",
+        "editable",
+        "field",
+        "file-upload",
+        "form",
+        "input-group",
+        "input-otp",
+        "input",
+        "key-value",
+        "label",
+        "listbox",
+        "mask-input",
+        "mention",
+        "native-select",
+        "number-field",
+        "phone-input",
+        "questionnaire",
+        "radio-group",
+        "range-calendar",
+        "rating",
+        "segmented-input",
+        "select",
+        "slider",
+        "stepper",
+        "switch",
+        "tags-input-advanced",
+        "tags-input",
+        "textarea",
+        "time-picker",
+        "toggle-group",
+        "toggle"
+      ]
+    },
+    {
+      "slug": "display",
+      "name": "Display",
+      "items": [
+        "accordion",
+        "aspect-ratio",
+        "avatar-group",
+        "avatar",
+        "badge-overflow",
+        "badge",
+        "card",
+        "carousel",
+        "chip",
+        "circular-progress",
+        "collapsible",
+        "color-swatch",
+        "empty",
+        "fps",
+        "gauge",
+        "item",
+        "kbd-advanced",
+        "kbd",
+        "logos",
+        "marker",
+        "qr-code",
+        "relative-time-card",
+        "separator",
+        "software-purchase-card",
+        "stat",
+        "status",
+        "timeline",
+        "typography"
+      ]
+    },
+    {
+      "slug": "navigation",
+      "name": "Navigation",
+      "items": [
+        "action-bar",
+        "breadcrumb",
+        "command",
+        "context-menu",
+        "dropdown-menu",
+        "menubar",
+        "navigation-menu",
+        "pagination",
+        "scroll-spy",
+        "selection-toolbar",
+        "speed-dial",
+        "stepper-advanced",
+        "tabs",
+        "tour"
+      ]
+    },
+    {
+      "slug": "overlays",
+      "name": "Overlays",
+      "items": [
+        "alert-dialog",
+        "dialog",
+        "drawer",
+        "hover-card",
+        "popover",
+        "sheet",
+        "tooltip"
+      ]
+    },
+    {
+      "slug": "feedback",
+      "name": "Feedback",
+      "items": [
+        "alert",
+        "banner",
+        "progress",
+        "responsive-dialog",
+        "skeleton",
+        "sonner",
+        "spinner"
+      ]
+    },
+    {
+      "slug": "data",
+      "name": "Data",
+      "items": [
+        "data-grid",
+        "data-table-advanced",
+        "data-table",
+        "kanban",
+        "list",
+        "sortable",
+        "table"
+      ]
+    },
+    {
+      "slug": "layout",
+      "name": "Layout",
+      "items": [
+        "compare-slider",
+        "marquee",
+        "masonry",
+        "resizable",
+        "scroll-area",
+        "scroller",
+        "stack",
+        "swap"
+      ]
+    },
+    {
+      "slug": "media",
+      "name": "Media & Effects",
+      "items": [
+        "animated-grid-pattern",
+        "attachment",
+        "border-beam",
+        "cropper",
+        "dot-pattern",
+        "map",
+        "media-player",
+        "particles"
+      ]
+    },
+    {
+      "slug": "ai",
+      "name": "AI & Chat",
+      "items": [
+        "ai-chat",
+        "ai-thread-list",
+        "bubble",
+        "message-scroller",
+        "message"
+      ]
+    },
+    {
+      "slug": "utilities",
+      "name": "Utilities",
+      "items": [
+        "client-only",
+        "composition",
+        "direction-provider",
+        "hitbox",
+        "pending",
+        "portal",
+        "presence",
+        "visually-hidden-input",
+        "visually-hidden"
+      ]
+    }
+  ],
+  "info": {
+    "accordion": {
+      "title": "Accordion",
+      "description": "Sekumpulan heading bertumpuk vertikal yang masing-masing membuka satu bagian konten."
+    },
+    "action-bar": {
+      "title": "Action Bar",
+      "description": "Bilah aksi mengambang yang muncul di tepi layar begitu ada yang terpilih, membawa tombol-tombol yang berlaku untuk pilihan itu."
+    },
+    "ai-chat": {
+      "title": "AI Chat",
+      "description": "Antarmuka chat untuk aplikasi AI: percakapan, pesan berformat markdown, penalaran, pemanggilan alat, lampiran, dan saran — dibangun di atas primitif chat headless."
+    },
+    "ai-thread-list": {
+      "title": "AI Thread List",
+      "description": "Daftar percakapan untuk aplikasi AI: percakapan baru, pencarian, kelompok Today/Yesterday/Earlier, arsip, dan hapus."
+    },
+    "alert-dialog": {
+      "title": "Alert Dialog",
+      "description": "Dialog modal yang menyela pengguna dengan pesan penting dan menunggu tanggapan."
+    },
+    "alert": {
+      "title": "Alert",
+      "description": "Menampilkan pesan sorotan untuk menarik perhatian pengguna."
+    },
+    "angle-slider": {
+      "title": "Angle Slider",
+      "description": "Penggeser melingkar untuk memilih sudut — satu nilai atau rentang — lengkap dengan gagang yang bisa ditarik dan dikemudikan papan ketik."
+    },
+    "animated-grid-pattern": {
+      "title": "Animated Grid Pattern",
+      "description": "Latar pola kisi dengan kotak yang menyala dan meredup bergantian."
+    },
+    "aspect-ratio": {
+      "title": "Aspect Ratio",
+      "description": "Menampilkan konten dengan rasio lebar-tinggi yang Anda tentukan."
+    },
+    "attachment": {
+      "title": "Attachment",
+      "description": "Menampilkan lampiran berupa berkas atau gambar, lengkap dengan media, metadata, status unggah, dan aksinya."
+    },
+    "avatar-group": {
+      "title": "Avatar Group",
+      "description": "Deretan avatar yang saling menumpuk, dengan penghitung sisa di ujungnya saat jumlahnya melebihi batas."
+    },
+    "avatar": {
+      "title": "Avatar",
+      "description": "Elemen gambar dengan cadangan tampilan untuk mewakili pengguna."
+    },
+    "badge-overflow": {
+      "title": "Badge Overflow",
+      "description": "Deretan lencana yang mengukur ruang yang tersedia lalu menampilkan sebanyak yang muat saja, sisanya diringkas jadi satu penanda."
+    },
+    "badge": {
+      "title": "Badge",
+      "description": "Menampilkan badge, atau komponen lain yang tampil seperti badge."
+    },
+    "banner": {
+      "title": "Banner",
+      "description": "Pita pemberitahuan di tepi atas atau bawah layar, dengan antrean, prioritas, dan penutupan otomatis."
+    },
+    "border-beam": {
+      "title": "Border Beam",
+      "description": "Sinar cahaya yang berjalan mengelilingi tepi sebuah elemen."
+    },
+    "breadcrumb": {
+      "title": "Breadcrumb",
+      "description": "Menampilkan jalur menuju halaman saat ini lewat susunan tautan berjenjang."
+    },
+    "bubble": {
+      "title": "Bubble",
+      "description": "Menampilkan isi percakapan dalam gelembung pesan. Mendukung varian, perataan, pengelompokan, reaksi, dan konten yang bisa dilipat."
+    },
+    "button-group": {
+      "title": "Button Group",
+      "description": "Wadah yang menyatukan beberapa tombol terkait dengan tampilan yang seragam."
+    },
+    "button": {
+      "title": "Button",
+      "description": "Menampilkan tombol, atau komponen lain yang tampil seperti tombol."
+    },
+    "calendar": {
+      "title": "Calendar",
+      "description": "Komponen isian tanggal yang memungkinkan pengguna memasukkan dan menyunting tanggal."
+    },
+    "card": {
+      "title": "Card",
+      "description": "Menampilkan kartu dengan bagian header, konten, dan footer."
+    },
+    "carousel": {
+      "title": "Carousel",
+      "description": "Carousel dengan animasi dan gestur geser, dibangun memakai Embla."
+    },
+    "checkbox-group": {
+      "title": "Checkbox Group",
+      "description": "Sekelompok kotak centang yang dikelola bersama: satu nilai jamak, satu pesan error, satu label."
+    },
+    "checkbox": {
+      "title": "Checkbox",
+      "description": "Kontrol yang memungkinkan pengguna berpindah antara tercentang dan tidak."
+    },
+    "chip": {
+      "title": "Chip",
+      "description": "Penanda bulat untuk tag, filter, atau pilihan, dalam tiga ukuran dan enam varian."
+    },
+    "circular-progress": {
+      "title": "Circular Progress",
+      "description": "Penunjuk kemajuan berbentuk cincin, termasuk keadaan tak tentu yang berputar terus."
+    },
+    "client-only": {
+      "title": "Client Only",
+      "description": "Menahan isinya sampai hidrasi selesai, dengan cadangan yang digambar server."
+    },
+    "collapsible": {
+      "title": "Collapsible",
+      "description": "Komponen interaktif yang membuka dan menutup sebuah panel."
+    },
+    "color-picker": {
+      "title": "Color Picker",
+      "description": "Pemilih warna dengan bidang saturasi, penggeser rona dan alfa, serta masukan teks dalam beberapa format."
+    },
+    "color-swatch": {
+      "title": "Color Swatch",
+      "description": "Petak warna yang menggambar papan catur di belakangnya supaya warna tembus pandang terbaca apa adanya."
+    },
+    "combobox-advanced": {
+      "title": "Combobox Advanced",
+      "description": "Masukan teks bersandingan daftar pilihan yang menyaring sambil diketik."
+    },
+    "combobox": {
+      "title": "Combobox",
+      "description": "Isian dengan pelengkapan otomatis dan command palette berisi daftar saran."
+    },
+    "command": {
+      "title": "Command",
+      "description": "Menu perintah untuk Vue yang cepat, bisa dikomposisikan, dan tanpa style bawaan."
+    },
+    "compare-slider": {
+      "title": "Compare Slider",
+      "description": "Penggeser pembanding sebelum-sesudah: dua lapisan bertumpuk, satu garis pemisah yang bisa ditarik."
+    },
+    "composition": {
+      "title": "Composition",
+      "description": "Kumpulan pembantu untuk menggabungkan penangan peristiwa dan ref jadi satu."
+    },
+    "context-menu": {
+      "title": "Context Menu",
+      "description": "Menampilkan menu berisi aksi atau fungsi, dipicu lewat klik kanan."
+    },
+    "cropper": {
+      "title": "Cropper",
+      "description": "Pemotong gambar dan video dengan zum, putar, dan bingkai potong yang bisa dibentuk."
+    },
+    "data-grid": {
+      "title": "Data Grid",
+      "description": "Petak data yang bisa disunting langsung di selnya, dengan kemudi papan ketik, tempel dari papan klip, dan virtualisasi baris."
+    },
+    "data-table-advanced": {
+      "title": "Data Table Advanced",
+      "description": "Tabel data lengkap: penyaringan, pengurutan, penghalaman, dan pemilihan kolom."
+    },
+    "data-table": {
+      "title": "Data Table",
+      "description": "Tabel dan datagrid bertenaga, dibangun memakai TanStack Table."
+    },
+    "date-picker": {
+      "title": "Date Picker",
+      "description": "Komponen pemilih tanggal, lengkap dengan rentang tanggal dan pilihan siap pakai."
+    },
+    "dialog": {
+      "title": "Dialog",
+      "description": "Jendela yang menumpuk di atas jendela utama atau dialog lain, membuat konten di bawahnya tidak bisa disentuh."
+    },
+    "direction-provider": {
+      "title": "Direction Provider",
+      "description": "Menyediakan arah baca — kiri-ke-kanan atau kanan-ke-kiri — untuk seluruh pohon di bawahnya."
+    },
+    "dot-pattern": {
+      "title": "Dot Pattern",
+      "description": "Latar pola titik, bisa dengan titik yang berdenyut."
+    },
+    "drawer": {
+      "title": "Drawer",
+      "description": "Komponen laci geser yang dirancang untuk perangkat mobile."
+    },
+    "dropdown-menu": {
+      "title": "Dropdown Menu",
+      "description": "Menampilkan menu berisi aksi atau fungsi, dipicu lewat sebuah tombol."
+    },
+    "editable": {
+      "title": "Editable",
+      "description": "Teks yang disunting di tempat — sekali klik berubah jadi masukan, sekali Escape kembali seperti semula."
+    },
+    "empty": {
+      "title": "Empty",
+      "description": "Menampilkan keadaan saat belum ada data yang bisa ditampilkan."
+    },
+    "field": {
+      "title": "Field",
+      "description": "Menggabungkan label, kontrol, dan teks bantuan menjadi satu baris form yang mudah diakses."
+    },
+    "file-upload": {
+      "title": "File Upload",
+      "description": "Pengunggah berkas dengan seret-dan-lepas, pratinjau, dan bilah kemajuan per berkas."
+    },
+    "form": {
+      "title": "Form",
+      "description": "Membangun form memakai VeeValidate dan Zod."
+    },
+    "fps": {
+      "title": "FPS",
+      "description": "Penghitung bingkai per detik yang berjalan langsung, untuk mengintip biaya render sambil mengembangkan."
+    },
+    "gauge": {
+      "title": "Gauge",
+      "description": "Penunjuk nilai berbentuk busur — lingkaran penuh atau sepotong — untuk dashboard dan metrik."
+    },
+    "hitbox": {
+      "title": "Hitbox",
+      "description": "Melebarkan daerah yang bisa disentuh sebuah elemen tanpa mengubah tampilannya."
+    },
+    "hover-card": {
+      "title": "Hover Card",
+      "description": "Menampilkan pratinjau konten di balik sebuah tautan bagi pengguna yang melihat layar."
+    },
+    "input-group": {
+      "title": "Input Group",
+      "description": "Menyisipkan informasi atau aksi tambahan ke dalam input maupun textarea."
+    },
+    "input-otp": {
+      "title": "Input OTP",
+      "description": "Komponen kode sekali pakai yang mudah diakses, lengkap dengan dukungan salin-tempel."
+    },
+    "input": {
+      "title": "Input",
+      "description": "Menampilkan isian form, atau komponen lain yang tampil seperti isian form."
+    },
+    "item": {
+      "title": "Item",
+      "description": "Komponen serbaguna untuk menampilkan konten apa pun dalam satu baris."
+    },
+    "kanban": {
+      "title": "Kanban",
+      "description": "Papan kanban seret-dan-lepas: kartu berpindah antar kolom, kolomnya sendiri bisa diurutkan ulang."
+    },
+    "kbd-advanced": {
+      "title": "Kbd Advanced",
+      "description": "Penanda tombol papan ketik untuk menuliskan pintasan."
+    },
+    "kbd": {
+      "title": "Kbd",
+      "description": "Menampilkan tombol keyboard yang ditekan pengguna."
+    },
+    "key-value": {
+      "title": "Key Value",
+      "description": "Masukan pasangan kunci-nilai yang tumbuh sendiri, mengerti tempelan berbaris banyak, dan memvalidasi kuncinya."
+    },
+    "label": {
+      "title": "Label",
+      "description": "Menampilkan label yang mudah diakses dan terhubung ke sebuah kontrol."
+    },
+    "list": {
+      "title": "List",
+      "description": "Daftar baris dengan slot awal dan akhir, penanda terpilih, dan baris nonaktif."
+    },
+    "listbox": {
+      "title": "Listbox",
+      "description": "Daftar pilihan yang dikemudikan papan ketik, bisa berbentuk lajur maupun petak."
+    },
+    "logos": {
+      "title": "Logos",
+      "description": "Kumpulan logo contoh untuk block dan pratinjau."
+    },
+    "map": {
+      "title": "Map",
+      "description": "Peta interaktif MapLibre dengan marker, popup, tooltip, rute, cluster, dan kontrol zoom."
+    },
+    "marker": {
+      "title": "Marker",
+      "description": "Menampilkan status sebaris, catatan sistem, baris berbingkai, atau pemisah berlabel di dalam percakapan."
+    },
+    "marquee": {
+      "title": "Marquee",
+      "description": "Deretan isi yang berjalan sendiri tanpa henti, mendatar atau menegak."
+    },
+    "mask-input": {
+      "title": "Mask Input",
+      "description": "Masukan berpola yang merapikan ketikan mengikuti bentuk yang ditentukan — nomor telepon, tanggal, kartu."
+    },
+    "masonry": {
+      "title": "Masonry",
+      "description": "Tata letak batu bata: kolom-kolom yang tingginya tidak seragam, disusun rapat mengikuti lebar wadahnya."
+    },
+    "media-player": {
+      "title": "Media Player",
+      "description": "Pemutar video dan audio dengan kendali sendiri: putar, gulir waktu, volume, kecepatan, teks, dan layar penuh."
+    },
+    "mention": {
+      "title": "Mention",
+      "description": "Masukan yang membuka daftar saran begitu aksara pemicu diketik — pola @sebut."
+    },
+    "menubar": {
+      "title": "Menubar",
+      "description": "Menu yang menetap di layar, umum dipakai di aplikasi desktop untuk mengakses sekumpulan perintah."
+    },
+    "message-scroller": {
+      "title": "Message Scroller",
+      "description": "Wadah gulir untuk transkrip percakapan: menahan posisi giliran bicara, mengikuti balasan yang mengalir, memulihkan riwayat yang disisipkan di atas, dan melompat ke pesan tertentu."
+    },
+    "message": {
+      "title": "Message",
+      "description": "Menampilkan satu pesan dalam percakapan, lengkap dengan avatar, header, footer, dan perataan yang bisa diatur."
+    },
+    "native-select": {
+      "title": "Native Select",
+      "description": "Elemen select bawaan HTML yang di-style agar menyatu dengan design system Anda."
+    },
+    "navigation-menu": {
+      "title": "Navigation Menu",
+      "description": "Kumpulan tautan untuk menavigasi situs."
+    },
+    "number-field": {
+      "title": "Number Field",
+      "description": "Isian angka yang memungkinkan pengguna mengetik nilai atau menaik-turunkannya lewat tombol stepper."
+    },
+    "pagination": {
+      "title": "Pagination",
+      "description": "Navigasi antar halaman, lengkap dengan tautan sebelumnya dan berikutnya."
+    },
+    "particles": {
+      "title": "Particles",
+      "description": "Latar partikel yang melayang perlahan dan menjauhi kursor."
+    },
+    "pending": {
+      "title": "Pending",
+      "description": "Menahan interaksi selama sesuatu sedang berjalan, tanpa membuang fokus papan ketik dan tanpa menghilangkan elemennya dari pembaca layar."
+    },
+    "phone-input": {
+      "title": "Phone Input",
+      "description": "Masukan nomor telepon internasional dengan pemilih negara dan perapian nomor mengikuti negaranya."
+    },
+    "popover": {
+      "title": "Popover",
+      "description": "Menampilkan konten kaya di dalam portal, dipicu lewat sebuah tombol."
+    },
+    "portal": {
+      "title": "Portal",
+      "description": "Menggambar isinya di tempat lain dalam pohon DOM."
+    },
+    "presence": {
+      "title": "Presence",
+      "description": "Menahan elemen tetap ada sampai animasi keluarnya selesai."
+    },
+    "progress": {
+      "title": "Progress",
+      "description": "Menampilkan indikator kemajuan sebuah proses, biasanya berbentuk bilah progres."
+    },
+    "qr-code": {
+      "title": "QR Code",
+      "description": "Penggambar kode QR, dengan tingkat koreksi error, ukuran modul, dan sisipan logo di tengahnya."
+    },
+    "questionnaire": {
+      "title": "Questionnaire",
+      "description": "Kuesioner bertahap dengan pertanyaan pilihan tunggal, pilihan ganda, isian bebas, dan pertanyaan yang boleh dilewati."
+    },
+    "radio-group": {
+      "title": "Radio Group",
+      "description": "Sekumpulan tombol pilihan — dikenal sebagai radio button — yang hanya boleh terpilih satu dalam satu waktu."
+    },
+    "range-calendar": {
+      "title": "Range Calendar",
+      "description": "Tampilan kalender yang dirancang khusus untuk memilih rentang tanggal."
+    },
+    "rating": {
+      "title": "Rating",
+      "description": "Penilaian berbintang yang mengerti nilai separuh, bisa dikemudikan papan ketik, dan ikut terkirim dalam formulir."
+    },
+    "relative-time-card": {
+      "title": "Relative Time Card",
+      "description": "Waktu relatif — “3 jam lalu” — yang saat di-hover membuka kartu berisi waktu persisnya di beberapa zona."
+    },
+    "resizable": {
+      "title": "Resizable",
+      "description": "Kelompok panel yang bisa diubah ukurannya, mudah diakses, dan mendukung navigasi keyboard."
+    },
+    "responsive-dialog": {
+      "title": "Responsive Dialog",
+      "description": "Dialog yang berubah bentuk mengikuti lebar layar: kotak di tengah pada desktop, laci dari bawah pada ponsel."
+    },
+    "scroll-area": {
+      "title": "Scroll Area",
+      "description": "Menyempurnakan gulir bawaan browser agar tampilannya bisa di-style dan konsisten lintas browser."
+    },
+    "scroll-spy": {
+      "title": "Scroll Spy",
+      "description": "Tautan navigasi yang menyorot bagian yang sedang terlihat, termasuk bagian bersarang."
+    },
+    "scroller": {
+      "title": "Scroller",
+      "description": "Wadah bergulir dengan bayangan di tepi yang muncul-hilang sendiri dan tombol gulir di kedua ujungnya."
+    },
+    "segmented-input": {
+      "title": "Segmented Input",
+      "description": "Beberapa kotak masukan yang tampak menyatu jadi satu — kode OTP, tanggal, nomor bersegmen."
+    },
+    "select": {
+      "title": "Select",
+      "description": "Menampilkan daftar pilihan untuk dipilih pengguna, dibuka lewat sebuah tombol."
+    },
+    "selection-toolbar": {
+      "title": "Selection Toolbar",
+      "description": "Bilah alat mengambang yang muncul di atas teks yang sedang disorot."
+    },
+    "separator": {
+      "title": "Separator",
+      "description": "Memisahkan konten, baik secara visual maupun secara makna."
+    },
+    "sheet": {
+      "title": "Sheet",
+      "description": "Pengembangan dari komponen Dialog untuk menampilkan konten pelengkap di sisi layar."
+    },
+    "skeleton": {
+      "title": "Skeleton",
+      "description": "Menampilkan kerangka sementara selagi konten sesungguhnya masih dimuat."
+    },
+    "slider": {
+      "title": "Slider",
+      "description": "Isian tempat pengguna memilih nilai dari rentang tertentu."
+    },
+    "software-purchase-card": {
+      "title": "Software Purchase Card",
+      "description": "Card persetujuan pembelian software: tanggal mulai, jumlah seat, harga, dan tombol Approve/Discard."
+    },
+    "sonner": {
+      "title": "Sonner",
+      "description": "Komponen notifikasi toast untuk Vue dengan pilihan desain yang sudah ditentukan."
+    },
+    "sortable": {
+      "title": "Sortable",
+      "description": "Daftar yang bisa diurutkan ulang dengan seret-dan-lepas, mendatar maupun menegak."
+    },
+    "speed-dial": {
+      "title": "Speed Dial",
+      "description": "Tombol aksi mengambang yang membuka kipas aksi saat disentuh."
+    },
+    "spinner": {
+      "title": "Spinner",
+      "description": "Indikator untuk menunjukkan bahwa sesuatu sedang dimuat."
+    },
+    "stack": {
+      "title": "Stack",
+      "description": "Tumpukan kartu yang merapat saat diam dan merenggang saat disinggahi, seperti tumpukan toast Sonner."
+    },
+    "stat": {
+      "title": "Stat",
+      "description": "Angka utama beserta label, keterangan, dan penanda naik-turunnya."
+    },
+    "status": {
+      "title": "Status",
+      "description": "Penanda keadaan bertitik berdenyut — online, error, menunggu — dengan ragam warna."
+    },
+    "stepper-advanced": {
+      "title": "Stepper Advanced",
+      "description": "Penuntun proses berlangkah dengan penanda kemajuan, langkah yang bisa dilompati, dan keadaan error per langkah."
+    },
+    "stepper": {
+      "title": "Stepper",
+      "description": "Rangkaian langkah untuk menunjukkan kemajuan dalam proses bertahap."
+    },
+    "swap": {
+      "title": "Swap",
+      "description": "Dua isi yang bertukar tempat saat diklik atau disinggahi, dengan peralihan yang bisa dipilih."
+    },
+    "switch": {
+      "title": "Switch",
+      "description": "Kontrol yang memungkinkan pengguna berpindah antara aktif dan tidak aktif."
+    },
+    "table": {
+      "title": "Table",
+      "description": "Komponen tabel yang responsif."
+    },
+    "tabs": {
+      "title": "Tabs",
+      "description": "Sekumpulan bagian konten bertumpuk — dikenal sebagai tab panel — yang ditampilkan satu per satu."
+    },
+    "tags-input-advanced": {
+      "title": "Tags Input Advanced",
+      "description": "Masukan tag: mengetik lalu Enter menambahkan, Backspace menghapus, dan tiap tag bisa disunting ulang."
+    },
+    "tags-input": {
+      "title": "Tags Input",
+      "description": "Isian yang menampilkan tag di dalamnya, diikuti isian teks sungguhan."
+    },
+    "textarea": {
+      "title": "Textarea",
+      "description": "Menampilkan textarea, atau komponen lain yang tampil seperti textarea."
+    },
+    "time-picker": {
+      "title": "Time Picker",
+      "description": "Pemilih waktu yang bisa diketik langsung maupun dipilih dari daftar, dan mengikuti format 12 atau 24 jam sesuai lokal."
+    },
+    "timeline": {
+      "title": "Timeline",
+      "description": "Garis waktu peristiwa, mendatar maupun menegak, dengan keadaan per simpul."
+    },
+    "toggle-group": {
+      "title": "Toggle Group",
+      "description": "Sekumpulan tombol dua keadaan yang bisa dinyalakan atau dimatikan."
+    },
+    "toggle": {
+      "title": "Toggle",
+      "description": "Tombol dua keadaan yang bisa dinyalakan atau dimatikan."
+    },
+    "tooltip": {
+      "title": "Tooltip",
+      "description": "Kotak kecil berisi keterangan sebuah elemen, muncul saat elemen itu di-hover atau menerima fokus keyboard."
+    },
+    "tour": {
+      "title": "Tour",
+      "description": "Tur berpandu yang menyorot elemen satu per satu sambil menerangkan kegunaannya."
+    },
+    "typography": {
+      "title": "Typography",
+      "description": "Style untuk heading, paragraf, list, dan elemen teks lainnya."
+    },
+    "visually-hidden-input": {
+      "title": "Visually Hidden Input",
+      "description": "Masukan tersembunyi yang tetap terbaca teknologi bantu dan tetap ikut terkirim dalam formulir."
+    },
+    "visually-hidden": {
+      "title": "Visually Hidden",
+      "description": "Menyembunyikan isi dari mata tapi tidak dari pembaca layar."
+    }
+  }
+}

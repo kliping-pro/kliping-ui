@@ -62,13 +62,13 @@ const faq = [
         Quick answers to common questions about our products and services.
       </p>
 
-      <div class="mt-12 grid gap-4 rounded-xl sm:mt-16 md:grid-cols-2">
+      <div class="mt-12 grid gap-4 rounded-lg sm:mt-16 md:grid-cols-2">
         <div v-for="{ question, answer, icon: Icon } in faq"
-          class="rounded-xl border border-border/85 bg-card p-6 shadow-xs/3"
+          class="rounded-lg border border-border/85 bg-card p-6 shadow-xs"
           :key="question"
         >
           <div class="flex items-center gap-3">
-            <div class="flex size-9 items-center justify-center rounded-full bg-foreground/5">
+            <div class="flex size-9 items-center justify-center rounded-full bg-muted">
               <component :is="Icon" class="size-4.5" />
             </div>
             <span class="font-medium text-[1.175rem] tracking-tight">

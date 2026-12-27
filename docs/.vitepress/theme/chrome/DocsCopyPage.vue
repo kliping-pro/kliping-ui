@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { CheckIcon, ChevronDownIcon, CopyIcon, ExternalLinkIcon, FileTextIcon } from '@lucide/vue'
-import { useData, withBase } from 'vitepress'
+import { BotIcon, CheckIcon, ChevronDownIcon, CopyIcon, ExternalLinkIcon, FileTextIcon } from '@lucide/vue'
+import { useData, useRoute, withBase } from 'vitepress'
 import { computed, ref } from 'vue'
 import { Button } from '@/components/ui/button'
 import {
@@ -10,6 +10,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { toast } from 'vue-sonner'
+import { klipingAdd } from '../../kliping-command.mjs'
+import { useSaved } from '../saved'
+import { docsAgentPrompt, docsItemOf } from './agent-prompt'
 
 /**
  * Menyerahkan halaman ini ke model bahasa.
@@ -43,6 +47,27 @@ function promptUrl(baseUrl: string) {
     + 'Bantu saya memahami cara memakainya — boleh menjelaskan konsepnya, memberi contoh, '
     + 'atau membantu menelusuri masalah berdasarkan halaman itu. Jawab dalam Bahasa Indonesia.',
   )}`
+}
+
+/**
+ * Halaman dokumentasi sebuah item registry juga menawarkan "Copy prompt for
+ * agent" (UI-10.3): satu klik → tempel ke Claude Code/Cursor, dan agennya
+ * diarahkan ke halaman API `llms/` alih-alih menebak prop.
+ */
+const route = useRoute()
+const saved = useSaved()
+const item = computed(() => docsItemOf(route.path, saved.pageOf))
+
+async function copyAgentPrompt() {
+  if (!item.value)
+    return
+  try {
+    await navigator.clipboard.writeText(docsAgentPrompt(item.value, 'https://kliping.pro', klipingAdd(item.value.name)))
+    toast.success('Prompt copied', { description: 'Paste it into Claude Code, Cursor or any coding agent.' })
+  }
+  catch {
+    toast('Could not copy to the clipboard')
+  }
 }
 
 const copied = ref(false)
@@ -85,6 +110,9 @@ async function copyMarkdown() {
         <a :href="rawPath" target="_blank" rel="noreferrer">
           <FileTextIcon /> View as Markdown
         </a>
+      </DropdownMenuItem>
+      <DropdownMenuItem v-if="item" data-agent-prompt @select="copyAgentPrompt">
+        <BotIcon /> Copy prompt for agent
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem as-child>

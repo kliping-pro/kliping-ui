@@ -177,7 +177,7 @@ provideSelectionToolbarContext(computed(() => ({
       v-if="open && position && !isDetached"
       ref="toolbar"
       :class="cn(
-        'fade-in-0 zoom-in-95 fixed z-50 flex animate-in items-center gap-1 rounded-lg border bg-card px-1.5 py-1.5 shadow-lg outline-none duration-200 [animation-timing-function:cubic-bezier(0.16,1,0.3,1)]',
+        'fade-in-0 zoom-in-95 fixed z-50 flex animate-in items-center gap-1 rounded-lg border bg-card px-1.5 py-1.5 shadow-md outline-none duration-200 [animation-timing-function:cubic-bezier(0.16,1,0.3,1)]',
         'motion-reduce:animate-none motion-reduce:transition-none',
         props.class,
       )"

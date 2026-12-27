@@ -58,7 +58,10 @@ function run(command: string, args: string[], cwd: string, env: Record<string, s
       },
       // No stdin, like CI: the CLI must not wait for an answer.
       stdio: ['ignore', 'pipe', 'pipe'],
-      shell: process.platform === 'win32',
+      // A shell only for package managers (npm.cmd / pnpm.cmd on Windows). Never for
+      // node itself: cmd.exe splits arguments at `&`, and Builder links are full of it
+      // (`?n=…&f=panel&b=…`) — that failed every create test on Windows CI.
+      shell: process.platform === 'win32' && command !== process.execPath,
     })
     let output = ''
     child.stdout.on('data', (chunk) => { output += chunk })
@@ -70,7 +73,7 @@ function run(command: string, args: string[], cwd: string, env: Record<string, s
 
 /** Runs the built CLI against the local registry. */
 export function kliping(cwd: string, args: string[], env: Record<string, string> = {}) {
-  return run('node', [CLI_PATH, ...args], cwd, { REGISTRY_URL: inject('registryUrl'), ...env })
+  return run(process.execPath, [CLI_PATH, ...args], cwd, { REGISTRY_URL: inject('registryUrl'), ...env })
 }
 
 /** Runs a package manager command and fails with its output when it fails. */

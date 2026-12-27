@@ -37,7 +37,7 @@ const isOpen = ref(false)
           <div class="flex-1">
             <TriangleAlertIcon class="text-destructive mb-6 h-14 w-14" />
             <DialogHeader>
-              <DialogTitle class="mb-1 text-xl">
+              <DialogTitle class="mb-1">
                 Reset Settings
               </DialogTitle>
             </DialogHeader>

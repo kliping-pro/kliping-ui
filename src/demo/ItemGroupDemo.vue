@@ -39,7 +39,7 @@ const people = [
         <Item role="listitem">
           <ItemMedia>
             <Avatar>
-              <AvatarImage :src="person.avatar" class="grayscale" />
+              <AvatarImage :src="person.avatar" :alt="`@${person.username}`" class="grayscale" />
               <AvatarFallback>{{ person.username.charAt(0) }}</AvatarFallback>
             </Avatar>
           </ItemMedia>
@@ -48,7 +48,7 @@ const people = [
             <ItemDescription>{{ person.email }}</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button variant="ghost" size="icon" class="rounded-full" :aria-label="`Add ${person.username}`">
+            <Button variant="ghost" size="icon" class="rounded-md" :aria-label="`Add ${person.username}`">
               <Plus />
             </Button>
           </ItemActions>

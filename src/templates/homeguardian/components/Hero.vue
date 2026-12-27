@@ -24,7 +24,7 @@ import { Button } from '@/components/ui/button'
        </div>
 
        <div class="mt-20 aspect-video border rounded-lg bg-muted p-2">
-         <div class="bg-background h-full w-full rounded border relative">
+         <div class="bg-background h-full w-full rounded-lg border relative">
            <div
              class="absolute inset-0 z-0"
              :style="{

@@ -19,11 +19,11 @@ const progress = ref([30])
       :max="100"
       :step="1"
     >
-      <SliderTrack class="relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/20">
+      <SliderTrack class="relative h-1.5 w-full grow overflow-hidden rounded-full bg-secondary">
         <SliderRange class="absolute h-full bg-primary" />
       </SliderTrack>
 
-      <SliderThumb class="flex h-6 w-6 items-center justify-center rounded-full border border-primary/50 bg-background shadow-sm transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
+      <SliderThumb aria-label="Volume" class="flex h-6 w-6 items-center justify-center rounded-full border border-primary/50 bg-background shadow-xs transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
         <Settings2 class="h-3.5 w-3.5" />
       </SliderThumb>
     </SliderRoot>

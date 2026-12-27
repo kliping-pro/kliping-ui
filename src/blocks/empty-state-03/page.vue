@@ -49,7 +49,7 @@ import { cn } from "@/lib/utils"
         </TabsList>
 
         <TabsContent value="invoices">
-          <Empty class="rounded-xl border bg-muted/30 py-12">
+          <Empty class="rounded-lg border bg-muted/30 py-12">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <Receipt />
@@ -74,7 +74,7 @@ import { cn } from "@/lib/utils"
         </TabsContent>
 
         <TabsContent value="payments">
-          <Empty class="rounded-xl border bg-muted/30 py-12">
+          <Empty class="rounded-lg border bg-muted/30 py-12">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <BadgeDollarSign />
@@ -96,7 +96,7 @@ import { cn } from "@/lib/utils"
         </TabsContent>
 
         <TabsContent value="subscriptions">
-          <Empty class="rounded-xl border bg-muted/30 py-12">
+          <Empty class="rounded-lg border bg-muted/30 py-12">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <CreditCard />

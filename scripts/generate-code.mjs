@@ -37,6 +37,7 @@ import { createHighlighterCore } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 import lightTheme from '../docs/.vitepress/shiki-light-theme.mjs'
 import { formatCode } from './format-code.mjs'
+import { rewriteProjectImports, toProjectPaths } from './project-imports.mjs'
 
 const ROOT = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..')
 const OUTPUT_DIR = path.join(ROOT, 'docs/public/code')
@@ -54,17 +55,6 @@ function registryItem(name) {
   if (!fs.existsSync(p))
     throw new Error(`docs/public/r/${name}.json does not exist yet — run \`npm run generate:registry\` first.`)
   return JSON.parse(fs.readFileSync(p, 'utf-8'))
-}
-const ALIAS = [
-  ['registry/kliping/ui/', 'components/ui/'],
-  ['registry/kliping/components/', 'components/'],
-  ['registry/kliping/composables/', 'composables/'],
-  ['registry/kliping/lib/', 'lib/'],
-]
-const toProjectPaths = (text) => {
-  for (const [from, to] of ALIAS)
-    text = text.replaceAll(`@/${from}`, `@/${to}`).replaceAll(from, to)
-  return text
 }
 /** Berkas sebuah item registry dalam bentuk di project pemakai: `[{ filePath, code }]`. */
 const itemFiles = name => registryItem(name).files.map(f => ({ filePath: toProjectPaths(f.path), code: toProjectPaths(f.content).trimEnd() }))
@@ -180,10 +170,12 @@ function itemName(name, file) {
 for (const [name, file] of collectSources()) {
   const item = itemName(name, file)
   // Item registry: berkas utamanya persis seperti yang dipasang. Demo
-  // dokumentasi juga disalin pembaca, jadi dirapikan dengan aturan yang sama.
+  // dokumentasi juga disalin pembaca, jadi dirapikan dengan aturan yang sama —
+  // termasuk impornya: `@/components/file-upload` di repo = `@/components/ui/file-upload`
+  // di project pemakai.
   const code = item
     ? itemFiles(item)[0].code
-    : (await formatCode(fs.readFileSync(file, 'utf-8'), file)).trimEnd()
+    : rewriteProjectImports((await formatCode(fs.readFileSync(file, 'utf-8'), file)).trimEnd()).code
   fs.writeFileSync(path.join(OUTPUT_DIR, `${name}.html`), highlight(code, langOf(file)))
 }
 
@@ -248,6 +240,22 @@ for (const [name, file] of collectSources()) {
     fs.writeFileSync(path.join(outDir, `${n}.html`), highlight(code, langOf(filePath)))
     return { path: filePath, n }
   }))
+}
+
+/**
+ * Manifes komponen (`registry:ui`) untuk mode Code halaman komponen (UI-7.3):
+ *
+ *   code/components/<nama>.json   [{ path, n, html }]
+ *
+ * Sorotannya disisipkan di manifes, bukan satu berkas per bagian: komponen punya
+ * ± 680 berkas bagian, dan Cloudflare Pages menolak deploy di atas 20.000 berkas
+ * (26 Okt 2026). Berkas utama (`button.vue`) di depan, `index.ts` di belakang.
+ */
+const registryManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'registry.json'), 'utf-8'))
+for (const it of registryManifest.items.filter(i => i.type === 'registry:ui')) {
+  const rank = f => (path.posix.basename(f) === `${it.name}.vue` ? 0 : path.posix.basename(f).startsWith('index.') ? 2 : 1)
+  const ordered = itemFiles(it.name).sort((a, b) => rank(a.filePath) - rank(b.filePath) || a.filePath.localeCompare(b.filePath))
+  writeManifest('components', it.name, ordered.map(({ filePath, code }, n) => ({ path: filePath, n, html: highlight(code, langOf(filePath)) })))
 }
 
 /**

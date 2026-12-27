@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input'
 
 <template>
   <div class="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-    <div class="flex size-12 items-center justify-center rounded-2xl border bg-muted">
+    <div class="flex size-12 items-center justify-center rounded-lg border bg-muted">
       <SearchXIcon class="size-6 text-muted-foreground" />
     </div>
     <h1 class="mt-6 font-medium text-4xl/none tracking-tight">

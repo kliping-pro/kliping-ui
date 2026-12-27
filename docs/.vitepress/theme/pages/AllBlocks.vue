@@ -8,15 +8,13 @@ import { CATALOG } from '../gallery'
  * Isi halaman All sebuah galeri — `/blocks`, `/variants`, `/charts` — satu kartu
  * per kategori.
  *
- * Featured tidak ikut — itu pilihan kurasi dari kategori lain, bukan kategori
- * tersendiri. Jumlahnya dihitung dari galeri yang sama dengan sidebar dan
+ * Jumlahnya dihitung dari galeri yang sama dengan sidebar dan
  * pencarian, jadi angka di kartu selalu cocok dengan isi halaman kategorinya.
  */
 const props = withDefaults(defineProps<{ kind?: GalleryKind }>(), { kind: 'block' })
 
 const catalog = computed(() => CATALOG[props.kind])
 const categories = computed(() => catalog.value.categories
-  .filter(r => r.slug !== 'featured')
   .map(r => ({ ...r, href: `${catalog.value.root}/${r.slug}`, count: r.items.length })))
 </script>
 

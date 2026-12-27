@@ -31,7 +31,7 @@ function formatCurrency(amount: number) {
         ${{ formatCurrency(totalClaimable) }}
       </CardTitle>
       <Badge variant="outline">
-        <span class="size-2 rounded-full bg-yellow-500" />
+        <span class="size-2 rounded-full bg-warning" />
         Pending Setup
       </Badge>
     </CardHeader>

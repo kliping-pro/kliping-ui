@@ -36,13 +36,13 @@
         <path d="M200 0H0v200h200V0z" fill="#fff" />
         <path
           d="M200 0H0v200h200V0z"
-          fill="var(--color-indigo-500)"
+          fill="var(--chart-2)"
           fill-opacity="0.19"
         />
         <g filter="url(#filter0_f_748_4624)">
-          <path d="M152 84H13v105h139V84z" fill="var(--color-indigo-500)" />
-          <path d="M163-10H42v89h121v-89z" fill="var(--color-orange-400)" />
-          <path d="M204 77H100v129h104V77z" fill="var(--color-indigo-300)" />
+          <path d="M152 84H13v105h139V84z" fill="var(--chart-2)" />
+          <path d="M163-10H42v89h121v-89z" fill="var(--chart-3)" />
+          <path d="M204 77H100v129h104V77z" fill="var(--chart-2)" />
         </g>
       </g>
     </g>

@@ -2877,5 +2877,33 @@
     "categories": [
       "usage"
     ]
+  },
+  {
+    "name": "widget-01",
+    "description": "Timer fokus dengan jeda pendek, jeda panjang tiap empat sesi, dan bunyi lembut yang bisa dimatikan.",
+    "categories": [
+      "widget"
+    ]
+  },
+  {
+    "name": "widget-02",
+    "description": "Rutinitas gerak ringan satu sampai tiga menit tanpa alat, dengan hitung mundur per gerakan.",
+    "categories": [
+      "widget"
+    ]
+  },
+  {
+    "name": "widget-03",
+    "description": "Pencatat air minum harian dengan target sendiri, grafik per jam, dan pengingat lembut yang bisa dinyalakan.",
+    "categories": [
+      "widget"
+    ]
+  },
+  {
+    "name": "widget-04",
+    "description": "Daftar rutinitas pagi dan malam yang dicentang tiap hari — skincare, peregangan, atau jeda layar.",
+    "categories": [
+      "widget"
+    ]
   }
 ]

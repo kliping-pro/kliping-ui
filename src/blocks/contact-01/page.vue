@@ -18,7 +18,7 @@ import { MailIcon, MapPinIcon, PhoneIcon } from '@lucide/vue'
       </p>
       <div class="mx-auto grid max-w-(--breakpoint-xl) gap-16 px-6 py-24 md:grid-cols-2 md:gap-10 md:px-0 lg:grid-cols-3">
         <div class="flex flex-col items-center text-center">
-          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-border/30 bg-primary/5 text-primary shadow-xl/2 dark:bg-primary/10">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-border/30 bg-muted text-primary shadow-xs">
             <MailIcon />
           </div>
           <h3 class="mt-6 font-medium text-xl">Email</h3>
@@ -33,7 +33,7 @@ import { MailIcon, MapPinIcon, PhoneIcon } from '@lucide/vue'
           </a>
         </div>
         <div class="flex flex-col items-center text-center">
-          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-border/30 bg-primary/5 text-primary shadow-xl/2 dark:bg-primary/10">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-border/30 bg-muted text-primary shadow-xs">
             <MapPinIcon />
           </div>
           <h3 class="mt-6 font-medium text-xl">Office</h3>
@@ -49,7 +49,7 @@ import { MailIcon, MapPinIcon, PhoneIcon } from '@lucide/vue'
           </a>
         </div>
         <div class="flex flex-col items-center text-center">
-          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-border/30 bg-primary/5 text-primary shadow-xl/2 dark:bg-primary/10">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full border border-border/30 bg-muted text-primary shadow-xs">
             <PhoneIcon />
           </div>
           <h3 class="mt-6 font-medium text-xl">Phone</h3>

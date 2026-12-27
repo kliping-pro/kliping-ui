@@ -164,7 +164,7 @@ const categories = [
           </div>
           <CardContent class="flex flex-col px-0 py-0 sm:px-6">
             <div class="flex items-center gap-6">
-              <Badge class="bg-primary/5 text-primary shadow-none hover:bg-primary/5">
+              <Badge class="bg-muted text-primary shadow-none hover:bg-accent">
                 {{ post.category }}
               </Badge>
             </div>
@@ -198,7 +198,7 @@ const categories = [
             <component :is="category.icon" class="h-5 w-5" />
             <span class="font-medium">{{ category.name }}</span>
           </div>
-          <Badge class="rounded-full bg-foreground/7 px-1.5 text-foreground">
+          <Badge class="rounded-full bg-muted px-1.5 text-foreground">
             {{ category.totalPosts }}
           </Badge>
         </div>

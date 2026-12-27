@@ -86,7 +86,7 @@ const summary = computed(() => [
       </StepperList>
     </Stepper>
 
-    <div v-if="currentStep === 1" class="flex flex-col gap-4 rounded-md border bg-card p-4 text-card-foreground">
+    <div v-if="currentStep === 1" class="flex flex-col gap-4 rounded-lg border bg-card p-4 text-card-foreground">
       <Field :data-invalid="!!errors.username || undefined">
         <FieldLabel for="validation-username">
           Username
@@ -103,7 +103,7 @@ const summary = computed(() => [
       </Field>
     </div>
 
-    <div v-else-if="currentStep === 2" class="flex flex-col gap-4 rounded-md border bg-card p-4 text-card-foreground">
+    <div v-else-if="currentStep === 2" class="flex flex-col gap-4 rounded-lg border bg-card p-4 text-card-foreground">
       <div class="grid grid-cols-2 gap-4">
         <Field :data-invalid="!!errors.firstName || undefined">
           <FieldLabel for="validation-first-name">
@@ -129,8 +129,8 @@ const summary = computed(() => [
       </Field>
     </div>
 
-    <div v-else class="grid grid-cols-2 gap-4 rounded-md border bg-card p-4 text-card-foreground lg:grid-cols-3">
-      <div v-for="[label, value] in summary" :key="label" class="flex flex-col gap-1 rounded-md border p-2">
+    <div v-else class="grid grid-cols-2 gap-4 rounded-lg border bg-card p-4 text-card-foreground lg:grid-cols-3">
+      <div v-for="[label, value] in summary" :key="label" class="flex flex-col gap-1 rounded-lg border p-2">
         <span class="font-medium text-sm">{{ label }}</span>
         <span class="text-muted-foreground text-sm">{{ value }}</span>
       </div>

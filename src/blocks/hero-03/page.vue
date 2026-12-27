@@ -30,9 +30,9 @@ import Navbar from '@/blocks/hero-03/components/Navbar.vue'
              :animation-speed="2"
              class="border-b-2 border-dotted sm:border-b-3"
              :colors="[
-               'var(--color-purple-500)',
-               'var(--color-indigo-400)',
-               'var(--color-sky-500)',
+               'var(--chart-4)',
+               'var(--chart-2)',
+               'var(--chart-5)',
              ]"
              direction="diagonal"
            >
@@ -45,11 +45,11 @@ import Navbar from '@/blocks/hero-03/components/Navbar.vue'
            blocks that give you a solid foundation for any UI.
          </p>
          <div class="mt-10 flex items-center justify-center gap-4">
-           <Button class="rounded-full" size="lg">
+           <Button class="rounded-md" size="lg">
              Get Started <ArrowUpRight class="h-5! w-5!" />
            </Button>
            <Button
-             class="rounded-full shadow-none"
+             class="rounded-md shadow-none"
              size="lg"
              variant="outline"
            >
@@ -57,7 +57,7 @@ import Navbar from '@/blocks/hero-03/components/Navbar.vue'
            </Button>
          </div>
        </div>
-       <div class="relative mx-auto mt-20 aspect-video w-full max-w-(--breakpoint-xl) rounded-xl bg-linear-to-br from-indigo-400/90 via-indigo-300 to-sky-400/80 p-2">
+       <div class="relative mx-auto mt-20 aspect-video w-full max-w-(--breakpoint-xl) rounded-lg border bg-muted p-2">
          <div class="size-full rounded-lg bg-background" />
          <div
            class="absolute inset-0 isolate z-0"
@@ -107,13 +107,5 @@ import Navbar from '@/blocks/hero-03/components/Navbar.vue'
            }"
          />
        </div>
-
-       <div
-         class="fixed inset-0 isolate -z-1 h-screen [--color-hero-bg:var(--color-indigo-600)] dark:[--color-hero-bg:var(--color-indigo-500)]"
-         :style="{
-           background:
-             'radial-gradient(125% 125% at 50% 10%, var(--color-background) 40%, var(--color-hero-bg) 100%)',
-         }"
-       />
      </div>
 </template>

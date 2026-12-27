@@ -35,7 +35,7 @@ const qrCells = [
 <template>
   <Card>
     <CardContent class="flex justify-center pt-6">
-      <div class="rounded-xl border bg-white p-4">
+      <div class="rounded-lg border bg-background p-4">
         <svg
           viewBox="0 0 21 21"
           class="size-40 text-black"

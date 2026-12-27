@@ -62,8 +62,8 @@ const features = [
     </p>
 
     <div class="mt-16 grid grid-cols-1 gap-6 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
-      <div v-for="(feature, index) in features" class="rounded-xl border bg-card px-6 py-7" :key="index">
-        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/5 text-primary dark:bg-primary/15">
+      <div v-for="(feature, index) in features" class="rounded-lg border bg-card px-6 py-7" :key="index">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-primary">
           <component :is="feature.icon" />
         </div>
         <h3 class="mt-5 font-medium text-lg tracking-[-0.005em]">

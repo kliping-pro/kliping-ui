@@ -25,7 +25,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
               <InputGroupButton
                 variant="ghost"
                 aria-label="Help"
-                class="ml-auto rounded-full"
+                class="ml-auto rounded-md"
                 size="icon-xs"
               >
                 <InfoIcon />

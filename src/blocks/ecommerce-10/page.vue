@@ -50,7 +50,7 @@ onBeforeUnmount(() => {
         <div>
           <div class="mb-3 flex items-center gap-3">
             <h2 class="text-3xl font-bold">Order #1234</h2>
-            <Badge class="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+            <Badge class="bg-success/10 text-success">
               In Transit
             </Badge>
           </div>
@@ -73,10 +73,10 @@ onBeforeUnmount(() => {
         </Button>
       </div>
 
-      <Card class="shadow-lg">
+      <Card class="shadow-xs">
         <CardHeader class="grid w-full grid-cols-1 gap-8 border-b p-6 md:grid-cols-2">
           <div class="flex gap-4">
-            <div class="bg-muted/30 relative h-32 w-32 overflow-hidden rounded-xl border p-2 md:h-40 md:w-40">
+            <div class="bg-muted/30 relative h-32 w-32 overflow-hidden rounded-lg border p-2 md:h-40 md:w-40">
               <img
                 src="/samples/products/product-03.svg"
                 alt="Premium Suit"
@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
           <div class="grid gap-6 sm:grid-cols-2">
             <div class="space-y-3">
               <div class="flex items-center gap-2">
-                <div class="bg-primary/10 flex h-8 w-8 items-center justify-center rounded-full">
+                <div class="bg-muted flex h-8 w-8 items-center justify-center rounded-full">
                   <MapPinIcon class="text-primary h-4 w-4" />
                 </div>
                 <p class="font-semibold">Delivery Address</p>
@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
 
             <div class="space-y-3">
               <div class="flex items-center gap-2">
-                <div class="bg-primary/10 flex h-8 w-8 items-center justify-center rounded-full">
+                <div class="bg-muted flex h-8 w-8 items-center justify-center rounded-full">
                   <MailIcon class="text-primary h-4 w-4" />
                 </div>
                 <p class="font-semibold">Shipping Updates</p>
@@ -145,8 +145,8 @@ onBeforeUnmount(() => {
               <div class="space-y-6">
                 <div class="flex gap-4">
                   <div class="flex flex-col items-center">
-                    <div class="bg-primary flex h-10 w-10 items-center justify-center rounded-full shadow-md">
-                      <HouseIcon class="h-5 w-5 text-white" />
+                    <div class="bg-primary flex h-10 w-10 items-center justify-center rounded-full shadow-xs">
+                      <HouseIcon class="h-5 w-5 text-primary-foreground" />
                     </div>
                     <div class="bg-primary my-2 w-0.5 flex-1" />
                   </div>
@@ -155,7 +155,7 @@ onBeforeUnmount(() => {
                       <p class="font-semibold">Order Placed</p>
                       <Badge
                         variant="outline"
-                        class="border-green-500/30 bg-green-50 text-green-700 dark:bg-green-950/30 dark:text-green-400"
+                        class="border-success/30 bg-success/10 text-success"
                       >
                         Complete
                       </Badge>
@@ -168,8 +168,8 @@ onBeforeUnmount(() => {
 
                 <div class="flex gap-4">
                   <div class="flex flex-col items-center">
-                    <div class="bg-primary flex h-10 w-10 items-center justify-center rounded-full shadow-md">
-                      <CircleCheckBigIcon class="h-5 w-5 text-white" />
+                    <div class="bg-primary flex h-10 w-10 items-center justify-center rounded-full shadow-xs">
+                      <CircleCheckBigIcon class="h-5 w-5 text-primary-foreground" />
                     </div>
                     <div class="bg-primary my-2 w-0.5 flex-1" />
                   </div>
@@ -178,7 +178,7 @@ onBeforeUnmount(() => {
                       <p class="font-semibold">Order Confirmed</p>
                       <Badge
                         variant="outline"
-                        class="border-green-500/30 bg-green-50 text-green-700 dark:bg-green-950/30 dark:text-green-400"
+                        class="border-success/30 bg-success/10 text-success"
                       >
                         Complete
                       </Badge>
@@ -191,8 +191,8 @@ onBeforeUnmount(() => {
 
                 <div class="flex gap-4">
                   <div class="flex flex-col items-center">
-                    <div class="bg-primary flex h-10 w-10 items-center justify-center rounded-full shadow-md">
-                      <ArchiveIcon class="h-5 w-5 text-white" />
+                    <div class="bg-primary flex h-10 w-10 items-center justify-center rounded-full shadow-xs">
+                      <ArchiveIcon class="h-5 w-5 text-primary-foreground" />
                     </div>
                     <div class="bg-border my-2 w-0.5 flex-1" />
                   </div>
@@ -201,7 +201,7 @@ onBeforeUnmount(() => {
                       <p class="font-semibold">Order Shipped</p>
                       <Badge
                         variant="outline"
-                        class="border-blue-500/30 bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-400"
+                        class="border-info/30 bg-info/10 text-info"
                       >
                         In Progress
                       </Badge>
@@ -241,7 +241,7 @@ onBeforeUnmount(() => {
             <Separator class="lg:hidden" />
 
             <div class="w-full lg:w-80">
-              <div class="bg-muted/30 rounded-xl border p-6">
+              <div class="bg-muted/30 rounded-lg border p-6">
                 <h3 class="mb-4 text-lg font-semibold">Order Summary</h3>
                 <div class="space-y-3">
                   <div v-for="{ title, value } in OPTIONS" :key="title" class="flex justify-between text-sm">
@@ -255,7 +255,7 @@ onBeforeUnmount(() => {
                   <span class="text-2xl font-bold">$1,785.00</span>
                 </div>
 
-                <div class="bg-primary/10 mt-6 flex items-start gap-2 rounded-lg p-4">
+                <div class="bg-muted mt-6 flex items-start gap-2 rounded-lg p-4">
                   <TruckIcon class="text-primary mt-0.5 h-5 w-5 shrink-0" />
                   <div class="space-y-1">
                     <p class="text-sm font-medium">Track Your Order</p>

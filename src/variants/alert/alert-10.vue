@@ -35,7 +35,7 @@ const hideAlert = () => {
           </AlertDescription>
         </div>
       </div>
-      <Button
+      <Button aria-label="Close"
         class="pl-0!"
         @click="hideAlert"
         size="icon"

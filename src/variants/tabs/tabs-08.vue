@@ -28,7 +28,7 @@ const tabs = [
       <TabsTrigger
         v-for="tab in tabs"
         :key="tab.value"
-        class="flex h-full flex-col rounded-none border-transparent border-b-2 bg-background py-2 data-[state=active]:border-primary data-[state=active]:shadow-none [&>svg]:h-5 [&>svg]:w-5 [&>svg]:shrink-0"
+        class="flex h-full flex-col rounded-none border-0 border-b-2 border-transparent bg-background data-[state=active]:border-primary data-[state=active]:shadow-none dark:data-[state=active]:border-primary dark:data-[state=active]:bg-transparent py-2 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:shrink-0"
         :value="tab.value"
       >
         <component :is="tab.icon" />

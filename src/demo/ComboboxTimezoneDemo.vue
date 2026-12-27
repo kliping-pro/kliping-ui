@@ -69,7 +69,7 @@ const selectedGroup = computed(() =>
       <ComboboxTrigger as-child>
         <Button
           variant="outline"
-          class="h-12 w-[200px] justify-between px-2.5"
+          class="h-10 w-[200px] justify-between px-2.5"
         >
           <template v-if="selectedTimezone">
             <div class="flex flex-col items-start gap-0.5">

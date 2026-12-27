@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button'
       <Button class="active:scale-95">Tap</Button>
     </Button>
     <Button as-child size="icon">
-      <Button class="active:scale-95">
+      <Button aria-label="Star" class="active:scale-95">
         <StarIcon />
       </Button>
     </Button>

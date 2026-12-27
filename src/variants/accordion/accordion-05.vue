@@ -32,7 +32,7 @@ const items = [
 <template>
   <Accordion class="my-4 w-full max-w-lg" collapsible type="single">
     <AccordionItem v-for="({ title, content }, index) in items"
-      class="bg-muted px-4 first:rounded-t-md last:rounded-b-md last:border-none"
+      class="bg-muted px-4 first:rounded-t-lg last:rounded-b-lg last:border-none"
       :key="index"
       :value="`item-${index}`"
     >

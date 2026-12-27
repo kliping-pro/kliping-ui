@@ -25,7 +25,7 @@ const nextLabel = computed(() => theme.value.docFooter?.next || 'Next')
       as-child
       variant="secondary"
       size="icon"
-      class="ml-auto size-8 rounded-full shadow-none md:size-7"
+      class="ml-auto size-8 rounded-md shadow-none md:size-7"
     >
       <a :href="withBase(neighbors.prev.link)">
         <ArrowLeftIcon />
@@ -37,7 +37,7 @@ const nextLabel = computed(() => theme.value.docFooter?.next || 'Next')
       as-child
       variant="secondary"
       size="icon"
-      class="size-8 rounded-full shadow-none md:size-7"
+      class="size-8 rounded-md shadow-none md:size-7"
     >
       <a :href="withBase(neighbors.next.link)">
         <span class="sr-only">{{ nextLabel }}</span>

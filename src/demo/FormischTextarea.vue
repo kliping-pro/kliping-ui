@@ -44,7 +44,7 @@ const handleSubmit: SubmitHandler<typeof FormSchema> = (output) => {
     position: 'bottom-right',
     class: 'flex flex-col gap-2',
     style: {
-      '--border-radius': 'calc(var(--radius)  + 4px)',
+      '--border-radius': 'var(--radius)',
     },
   })
 }

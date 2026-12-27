@@ -26,7 +26,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger as-child>
-              <InputGroupButton class="rounded-full" size="icon-xs" aria-label="Info">
+              <InputGroupButton class="rounded-md" size="icon-xs" aria-label="Info">
                 <InfoIcon class="size-4" />
               </InputGroupButton>
             </TooltipTrigger>
@@ -40,7 +40,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
       <InputGroupAddon align="block-end">
         <InputGroupButton
           variant="outline"
-          class="rounded-full"
+          class="rounded-md"
           size="icon-xs"
           aria-label="Add"
         >
@@ -55,7 +55,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
           <DropdownMenuContent
             side="top"
             align="start"
-            class="[--radius:0.95rem]"
+           
           >
             <DropdownMenuItem>Auto</DropdownMenuItem>
             <DropdownMenuItem>Agent</DropdownMenuItem>
@@ -68,7 +68,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
         <Separator orientation="vertical" class="!h-4" />
         <InputGroupButton
           variant="default"
-          class="rounded-full"
+          class="rounded-md"
           size="icon-xs"
           disabled
         >

@@ -4,7 +4,6 @@ export const description = "Satu butirnya dimatikan dan tidak bisa dibuka."
 
 <script setup lang="ts">
 import { RotateCcw, ShoppingCart, Truck } from '@lucide/vue'
-import { cn } from "@/lib/utils"
 import {
   Accordion,
   AccordionContent,
@@ -42,13 +41,8 @@ const items = [
     defaultValue="item-0"
     type="single"
   >
-    <AccordionItem v-for="({ title, content, icon: Icon, disabled }, index) in items" :key="index" :value="`item-${index}`">
-      <AccordionTrigger
-        :class="cn({
-          'opacity-50': disabled,
-        })"
-        :disabled="disabled"
-      >
+    <AccordionItem v-for="({ title, content, icon: Icon, disabled }, index) in items" :key="index" :disabled="disabled" :value="`item-${index}`">
+      <AccordionTrigger>
         <div class="flex items-start gap-3">
           <component :is="Icon" />
           {{ title }}

@@ -63,7 +63,7 @@ const testimonials = [
 
 <template>
   <div v-for="testimonial in testimonials"
-    class="min-w-96 max-w-sm rounded-xl bg-accent p-6"
+    class="min-w-96 max-w-sm rounded-lg bg-accent p-6"
     :key="testimonial.id"
   >
     <div class="flex items-center justify-between">

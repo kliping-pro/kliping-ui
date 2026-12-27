@@ -4,9 +4,6 @@ import {
   ArrowLeftIcon,
   ArrowUpIcon,
   ArrowUpRightIcon,
-  BlocksIcon,
-  BracesIcon,
-  ChartAreaIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,
@@ -15,10 +12,7 @@ import {
   EyeIcon,
   EyeOffIcon,
   GripVerticalIcon,
-  HammerIcon,
   KeyboardIcon,
-  LayoutGridIcon,
-  LayoutTemplateIcon,
   LinkIcon,
   MonitorIcon,
   MoonIcon,
@@ -27,7 +21,6 @@ import {
   PlusIcon,
   Redo2Icon,
   SearchIcon,
-  ShapesIcon,
   SmartphoneIcon,
   SunIcon,
   TabletIcon,
@@ -43,6 +36,9 @@ import { useClipboard } from '@/composables/use-clipboard'
 import { klipingAddPage } from '../../kliping-command.mjs'
 import { CATALOG } from '../gallery'
 import PackageCommand from '../PackageCommand.vue'
+import BuilderNav from './BuilderNav.vue'
+import BuilderTheme from './BuilderTheme.vue'
+import ThemeSetupStep from './ThemeSetupStep.vue'
 
 /**
  * Kliping Builder — builder halaman, layar penuh (spesifikasi:
@@ -56,21 +52,8 @@ import PackageCommand from '../PackageCommand.vue'
  * (`?n=Landing+page&b=navbar-01,hero-03`): tanpa akun, tanpa server.
  */
 
-/**
- * Bilah atas: Builder (halaman ini) sejajar dengan katalog lain di situs.
- * Hanya ada builder halaman — yang lain tautan ke katalognya.
- */
-const TOOLS = [
-  { title: 'Components', href: '/components', icon: BlocksIcon },
-  { title: 'Blocks', href: '/blocks', icon: LayoutGridIcon },
-  { title: 'Variants', href: '/variants', icon: ShapesIcon },
-  { title: 'Charts', href: '/charts', icon: ChartAreaIcon },
-  { title: 'Hooks', href: '/hooks', icon: BracesIcon },
-  { title: 'Templates', href: '/templates', icon: LayoutTemplateIcon },
-] as const
-
 const catalog = CATALOG.block
-const categories = catalog.categories.filter(c => c.slug !== 'featured' && c.items.length)
+const categories = catalog.categories.filter(c => c.items.length)
 const allBlocks = new Set(categories.flatMap(c => c.items))
 const categoryName = (name: string) => catalog.categoryOf(name)?.name ?? ''
 
@@ -335,6 +318,8 @@ watch(dark, (value) => {
 // --- Setup ----------------------------------------------------------------------------
 
 const setupOpen = ref(false)
+// CSS tema pilihan (Theme color) untuk Setup.
+const theme = ref<{ css: string, fontImport: string | null }>({ css: '', fontImport: null })
 const helpOpen = ref(false)
 const componentName = (name: string) => name.split(/[^a-z0-9]+/i).filter(Boolean).map(p => p[0]!.toUpperCase() + p.slice(1)).join('')
 /** Page name → file name: "Landing page" → LandingPage.vue. */
@@ -416,30 +401,8 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="bg-background text-foreground flex h-svh flex-col overflow-hidden" @dragend="endDrag">
-    <!-- Bilah atas: satu alat saja — Builder halaman. -->
-    <header class="flex h-12 shrink-0 items-center gap-3 border-b px-4">
-      <a :href="withBase('/')" class="flex items-center gap-2 font-semibold tracking-tight no-underline">
-        <img :src="withBase('/favicon.svg')" alt="" class="size-6">
-        <span class="hidden sm:inline">kliping.pro</span>
-      </a>
-      <span class="bg-border h-5 w-px shrink-0" />
-      <nav aria-label="Tools" class="-my-2 flex min-w-0 items-center gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
-        <span aria-current="page" title="Builder" class="bg-pill flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 font-medium text-sm">
-          <HammerIcon class="size-4" />
-          <span class="max-sm:sr-only">Builder</span>
-        </span>
-        <a
-          v-for="t in TOOLS"
-          :key="t.href"
-          :href="withBase(t.href)"
-          :title="t.title"
-          class="text-muted-foreground hover:bg-muted hover:text-foreground flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-sm no-underline"
-        >
-          <component :is="t.icon" class="size-4" />
-          <span class="max-lg:hidden">{{ t.title }}</span>
-        </a>
-      </nav>
-    </header>
+    <!-- Bilah atas bersama dengan Block Builder. -->
+    <BuilderNav current="page" />
 
     <!-- Bilah halaman -->
     <div class="flex h-14 shrink-0 items-center gap-2 border-b px-4">
@@ -450,7 +413,7 @@ onBeforeUnmount(() => {
       <input
         v-if="editingName"
         v-model="pageName"
-        class="w-48 rounded-md border bg-background px-2 py-1 font-semibold text-lg"
+        class="border-input w-48 rounded-md border bg-background px-2 py-1 font-semibold text-lg"
         aria-label="Page name"
         autofocus
         @blur="editingName = false; pageName = pageName.trim() || 'Untitled page'"
@@ -475,7 +438,7 @@ onBeforeUnmount(() => {
             :key="w.id"
             type="button"
             role="tab"
-            class="flex h-7 items-center gap-1 rounded-full px-2 text-xs"
+            class="flex h-7 items-center gap-1 rounded-md px-2 text-xs"
             :class="widthMode === w.id ? 'bg-pill font-medium' : 'text-muted-foreground'"
             :aria-selected="widthMode === w.id"
             :title="w.label"
@@ -493,6 +456,7 @@ onBeforeUnmount(() => {
           <SunIcon v-if="dark" />
           <MoonIcon v-else />
         </Button>
+        <BuilderTheme @change="theme = $event" />
         <Button variant="ghost" size="icon-sm" title="Keyboard shortcuts (?)" class="hidden sm:inline-flex" @click="helpOpen = true">
           <KeyboardIcon />
         </Button>
@@ -523,7 +487,7 @@ onBeforeUnmount(() => {
         <div class="flex items-center gap-2 p-3">
           <label class="relative block flex-1">
             <SearchIcon class="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
-            <input v-model="query" type="search" placeholder="Search blocks…" aria-label="Search blocks" class="h-9 w-full rounded-md border bg-background pr-2 pl-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <input v-model="query" type="search" placeholder="Search blocks…" aria-label="Search blocks" class="border-input h-8 w-full rounded-md border bg-background pr-2 pl-8 text-base md:text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
           </label>
           <Button variant="ghost" size="icon-sm" class="md:hidden" aria-label="Close blocks" @click="libraryOpen = false">
             <XIcon />
@@ -609,16 +573,16 @@ onBeforeUnmount(() => {
         <div
           v-if="!stack.length"
           class="mx-auto flex max-w-3xl flex-col items-center gap-3 rounded-lg border-2 border-dashed px-6 py-20 text-center transition-colors"
-          :class="dropIndex !== null ? 'border-primary bg-primary/5' : 'border-border bg-[repeating-linear-gradient(135deg,transparent,transparent_10px,var(--muted)_10px,var(--muted)_11px)]'"
+          :class="dropIndex !== null ? 'border-primary bg-accent/60' : 'border-border bg-[repeating-linear-gradient(135deg,transparent,transparent_10px,var(--muted)_10px,var(--muted)_11px)]'"
         >
-          <span class="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-full">
+          <span class="bg-secondary text-secondary-foreground flex size-10 items-center justify-center rounded-full">
             <PlusIcon class="size-5" />
           </span>
           <p class="text-primary font-medium">
             {{ dropIndex !== null ? 'Drop here' : 'Drag in your first block' }}
           </p>
           <p class="text-muted-foreground text-sm">
-            Seret block dari sidebar ke sini — atau klik block-nya.
+            Drag a block from the sidebar here, or click a block.
           </p>
           <div class="mt-2 flex flex-wrap justify-center gap-2">
             <Button size="sm" class="md:hidden" @click="libraryOpen = true">
@@ -710,7 +674,7 @@ onBeforeUnmount(() => {
       </main>
       <Button
         v-if="stack.length && !preview && !libraryOpen"
-        class="fixed right-4 bottom-4 z-30 rounded-full shadow-lg md:hidden"
+        class="fixed right-4 bottom-4 z-30 shadow-md md:hidden"
         @click="libraryOpen = true"
       >
         <PlusIcon /> Add block
@@ -722,13 +686,13 @@ onBeforeUnmount(() => {
         <DialogHeader>
           <DialogTitle>Setup</DialogTitle>
           <DialogDescription>
-            Satu perintah memasang {{ new Set(stack).size }} block dan menulis
-            <code>src/{{ fileName }}</code> yang merender semuanya sesuai urutan di Builder.
+            One command installs {{ new Set(stack).size }} {{ new Set(stack).size === 1 ? 'block' : 'blocks' }} and writes
+            <code>src/{{ fileName }}</code>, which renders them in the Builder's order.
           </DialogDescription>
         </DialogHeader>
         <PackageCommand :command="command" />
         <p class="text-sm">
-          Lalu tampilkan halamannya dari <code>src/App.vue</code>:
+          Then render the page from <code>src/App.vue</code>:
         </p>
         <div class="relative">
           <pre class="max-h-64 overflow-auto rounded-lg bg-(--code) p-4 font-mono text-(--code-foreground) text-xs leading-relaxed"><code>{{ appCode }}</code></pre>
@@ -737,11 +701,12 @@ onBeforeUnmount(() => {
             <CopyIcon v-else />
           </Button>
         </div>
+        <ThemeSetupStep :css="theme.css" :font-import="theme.fontImport" />
         <p class="text-muted-foreground text-xs">
-          Di Nuxt, ganti <code>src/{{ fileName }}</code> dengan <code>app/pages/index.vue</code>.
-          Belum ada project? Jalankan <code>npx kliping@latest init</code> dulu —
-          <a :href="withBase('/installation')" class="underline underline-offset-4">lihat Installation</a>.
-          Tautan Builder ini menyimpan susunannya; bagikan untuk membukanya lagi.
+          On Nuxt, use <code>app/pages/index.vue</code> instead of <code>src/{{ fileName }}</code>.
+          No project yet? Run <code>npx kliping@latest init</code> first —
+          <a :href="withBase('/installation')" class="underline underline-offset-4">see Installation</a>.
+          The Builder link keeps this layout; share it to open it again.
         </p>
       </DialogContent>
     </Dialog>
@@ -750,7 +715,7 @@ onBeforeUnmount(() => {
       <DialogContent class="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Keyboard shortcuts</DialogTitle>
-          <DialogDescription>Klik sebuah section untuk memilihnya.</DialogDescription>
+          <DialogDescription>Click a section to select it.</DialogDescription>
         </DialogHeader>
         <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
           <template v-for="[keysLabel, label] in SHORTCUTS" :key="keysLabel">

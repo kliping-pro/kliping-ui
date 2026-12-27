@@ -27,7 +27,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '
         </DropdownMenu>
       </InputGroupAddon>
     </InputGroup>
-    <InputGroup class="[--radius:1rem]">
+    <InputGroup>
       <InputGroupInput placeholder="Enter search query" />
       <InputGroupAddon align="inline-end">
         <DropdownMenu>
@@ -36,7 +36,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '
               Search In... <ChevronDownIcon class="size-3" />
             </InputGroupButton>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" class="[--radius:0.95rem]">
+          <DropdownMenuContent align="end">
             <DropdownMenuItem>Documentation</DropdownMenuItem>
             <DropdownMenuItem>Blog Posts</DropdownMenuItem>
             <DropdownMenuItem>Changelog</DropdownMenuItem>

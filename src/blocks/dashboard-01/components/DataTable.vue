@@ -131,7 +131,7 @@ const columns = columnHelper.columns([
       const status = row.getValue("status") as string
       return h("div", { class: "flex items-center gap-2" }, [
         status === "Done"
-          ? h(IconCircleCheckFilled, { class: "h-4 w-4 text-emerald-500" })
+          ? h(IconCircleCheckFilled, { class: "h-4 w-4 text-success" })
           : h(IconLoader, { class: "h-4 w-4 animate-spin text-muted-foreground" }),
         h("span", {}, status),
       ])

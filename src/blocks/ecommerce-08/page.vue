@@ -38,7 +38,7 @@ const CARDS = [
         <Card
           v-for="({ image, title, subtitle }, index) in CARDS"
           :key="index"
-          class="group relative h-96 overflow-hidden border-0 p-0 shadow-lg transition-all hover:shadow-xl"
+          class="group relative h-96 overflow-hidden border-0 p-0 shadow-xs transition-all hover:shadow-xs"
         >
           <img
             :src="image"
@@ -57,7 +57,7 @@ const CARDS = [
           </div>
         </Card>
       </div>
-      <Card class="group relative mt-6 h-96 overflow-hidden border-0 p-0 shadow-lg transition-all hover:shadow-xl">
+      <Card class="group relative mt-6 h-96 overflow-hidden border-0 p-0 shadow-xs transition-all hover:shadow-xs">
         <img
           src="/samples/photos/photo-04.svg"
           alt="Formal Elegance"

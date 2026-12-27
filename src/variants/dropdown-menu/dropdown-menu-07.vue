@@ -32,7 +32,7 @@ import {
   <DropdownMenu>
     <DropdownMenuTrigger class="flex items-center gap-3">
       <Avatar>
-        <AvatarImage src="/samples/avatars/avatar-13.svg" />
+        <AvatarImage alt="" src="/samples/avatars/avatar-13.svg" />
       </Avatar>
       <div class="flex flex-col text-start">
         <p class="font-medium text-sm">My Workspace</p>
@@ -42,7 +42,7 @@ import {
     <DropdownMenuContent class="mt-2 w-72">
       <DropdownMenuItem class="py-3">
         <Avatar>
-          <AvatarImage src="/samples/avatars/avatar-13.svg" />
+          <AvatarImage alt="" src="/samples/avatars/avatar-13.svg" />
         </Avatar>
         <div class="ml-1 flex flex-col">
           <p class="font-medium text-sm">My Workspace</p>

@@ -17,7 +17,7 @@ import { CompareSlider, CompareSliderAfter, CompareSliderBefore, CompareSliderHa
         </div>
       </CompareSliderAfter>
       <CompareSliderHandle>
-        <div class="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-2 ring-background">
+        <div class="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-xs ring-2 ring-background">
           <span class="text-xs font-bold">VS</span>
         </div>
       </CompareSliderHandle>

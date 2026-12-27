@@ -48,11 +48,11 @@ const OPTIONS = [
           :key="key"
           class="group text-center transition-transform hover:scale-105"
         >
-          <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-xl bg-white/10 shadow-lg transition-all group-hover:bg-white/20 group-hover:shadow-xl">
+          <div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-lg bg-white/10 shadow-xs transition-all group-hover:bg-white/20 group-hover:shadow-xs">
             <component :is="icon" class="h-8 w-8 text-white" />
           </div>
           <p class="mb-2 text-xl font-bold text-white">{{ title }}</p>
-          <p class="text-base text-gray-300">{{ description }}</p>
+          <p class="text-base text-white/80">{{ description }}</p>
         </div>
       </div>
     </div>

@@ -82,7 +82,7 @@ setelah inisialisasi.**
 ```json [components.json]
 {
   "tailwind": {
-    "baseColor": "gray" | "neutral" | "slate" | "stone" | "zinc"
+    "baseColor": "paper" | "gray" | "neutral" | "slate" | "stone" | "zinc"
   }
 }
 ```

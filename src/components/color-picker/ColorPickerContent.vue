@@ -28,7 +28,7 @@ const forward = useForwardPropsEmits(reactiveOmit(props, 'class'), emits)
     <PopoverContent
       v-bind="{ ...$attrs, ...forward }"
       :class="cn(
-        'z-50 flex w-64 origin-(--reka-popover-content-transform-origin) flex-col gap-3 rounded-md border bg-popover p-3 text-popover-foreground shadow-md outline-hidden data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
+        'z-50 flex w-64 origin-(--reka-popover-content-transform-origin) flex-col gap-3 rounded-lg border bg-popover p-3 text-popover-foreground shadow-md outline-hidden data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
         props.class,
       )"
       data-slot="color-picker-content"

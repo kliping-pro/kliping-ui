@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AddToSetup from '../AddToSetup.vue'
+import SaveButton from '../SaveButton.vue'
 import { chartSlug } from '@/lib/blocks'
 import {
   ArrowRightIcon,
@@ -21,7 +21,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { GalleryKind } from '../gallery'
 import { cn } from '@/lib/utils'
 import BlockCode from '../BlockCode.vue'
-import { mainMenu } from '../chrome/main-menu'
+import { GALLERIES } from '../chrome/main-menu'
 import { categoryItemLinks, CATALOG, installCommand } from '../gallery'
 import PackageCommand from '../PackageCommand.vue'
 import CategoryList from './CategoryList.vue'
@@ -61,7 +61,7 @@ const gallery = computed(() => catalog.value.categoryOf(props.name))
 /**
  * Previous/Next berjalan di seluruh galeri, bukan cuma di kategori ini: dari
  * isi pertama kategori pertama sampai isi terakhir kategori terakhir, berurutan
- * seperti di sidebar. Isi yang muncul di dua kategori (Featured) dihitung sekali,
+ * seperti di sidebar. Isi yang (pernah) muncul di dua kategori dihitung sekali,
  * di tempat pertama ia muncul. "n of N" juga dihitung dari seluruh galeri.
  */
 const allItems = computed(() => [...new Set(catalog.value.categories.flatMap(r => r.items))])
@@ -131,7 +131,7 @@ function toggleSidebar(e: KeyboardEvent) {
   sidebar.value = !sidebar.value
 }
 
-const otherGalleries = (mainMenu.find(e => e.title === 'Browse') as { items: { title: string, href: string, icon?: unknown }[] } | undefined)?.items ?? []
+const otherGalleries = GALLERIES
 
 const categoryNav = computed(() => [
   { name: 'All', href: catalog.value.root, count: catalog.value.count },
@@ -159,8 +159,8 @@ onBeforeUnmount(() => {
 
 // Pill, seperti item sidebar dan nav utama: sorotan membulat saat disorot dan saat aktif.
 // Pembuka dan penutup sidebar: pill ikon + teks — tanpa nama situs; jalan keluar dari halaman ini sudah ada di tombol Docs.
-const sidebarButton = 'flex h-8 shrink-0 items-center gap-2 rounded-lg px-2.5 text-muted-foreground text-sm outline-none transition-colors hover:bg-pill hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring'
-const tabButton = 'flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-sm no-underline outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring'
+const sidebarButton = 'flex h-8 shrink-0 items-center gap-2 rounded-md px-2.5 text-muted-foreground text-sm outline-none transition-colors hover:bg-pill hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring'
+const tabButton = 'flex h-8 shrink-0 items-center gap-2 rounded-md px-3 text-sm no-underline outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring'
 </script>
 
 <template>
@@ -186,7 +186,7 @@ const tabButton = 'flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-sm 
           <li v-for="g in otherGalleries" :key="g.href">
             <a
               :href="withBase(g.href)"
-              class="flex h-9 items-center gap-3 rounded-lg px-2.5 text-sm no-underline outline-none transition-colors hover:bg-pill hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              class="flex h-8 items-center gap-3 rounded-md px-2.5 text-sm no-underline outline-none transition-colors hover:bg-pill hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               :class="g.href === catalog.root ? 'bg-pill font-medium text-foreground' : 'text-sidebar-foreground'"
             >
               <component :is="g.icon" class="size-4 shrink-0" />
@@ -296,7 +296,7 @@ const tabButton = 'flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-sm 
               </p>
             </template>
             <PackageCommand v-else :command="command" />
-            <AddToSetup v-if="command" class="w-fit" :name="kind === 'chart' ? chartSlug(name) : name" />
+            <SaveButton v-if="command" class="w-fit" :name="kind === 'chart' ? chartSlug(name) : name" />
             <p v-if="command && kind === 'template'" class="text-muted-foreground text-sm">
               Perintah ini memasang komponen yang dipakai template ini. Setelah itu salin
               berkasnya dari tab
@@ -319,7 +319,7 @@ const tabButton = 'flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-sm 
         </div>
 
         <div class="absolute right-4 bottom-4 z-10 flex items-center gap-2">
-          <div v-if="tab === 'preview'" class="kliping-segmented hidden items-center gap-1 border bg-background p-1 shadow-sm lg:flex">
+          <div v-if="tab === 'preview'" class="kliping-segmented hidden items-center gap-1 border bg-background p-1 shadow-xs lg:flex">
             <button
               v-for="l in WIDTHS"
               :key="l.n"
@@ -336,7 +336,7 @@ const tabButton = 'flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-sm 
           </div>
           <button
             type="button"
-            class="flex size-10 items-center justify-center rounded-full border bg-background text-muted-foreground shadow-sm transition-colors hover:bg-pill hover:text-foreground"
+            class="flex size-10 items-center justify-center rounded-md border bg-background text-muted-foreground shadow-xs transition-colors hover:bg-pill hover:text-foreground"
             title="Toggle theme"
             @click="isDark = !isDark"
           >

@@ -70,7 +70,7 @@ const faqs = [
     <div class="mx-auto mt-8 max-w-2xl">
       <Accordion collapsible :default-value="faqs[0].question" type="single">
         <AccordionItem v-for="(faq, index) in faqs"
-          class="border not-last:border-b-0 bg-muted/35 last:border-b"
+          class="overflow-hidden border not-last:border-b-0 bg-muted/35 first:rounded-t-lg last:rounded-b-lg last:border-b"
           :key="`${faq.question}-${index}`"
           :value="faq.question"
         >
@@ -87,7 +87,7 @@ const faqs = [
                   }
                 )"
               >
-                <component :is="faq.icon" class="size-5 fill-foreground/7" />
+                <component :is="faq.icon" class="size-5 fill-background" />
               </div>
               <span class="py-3.5 pl-2.5">{{ faq.question }}</span>
             </div>

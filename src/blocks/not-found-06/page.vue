@@ -44,7 +44,7 @@ const pages = [
 
 <template>
   <div class="flex min-h-screen flex-col items-center justify-center px-6 text-center">
-    <div class="flex size-12 items-center justify-center rounded-2xl border bg-muted">
+    <div class="flex size-12 items-center justify-center rounded-lg border bg-muted">
       <OctagonXIcon class="size-6 text-muted-foreground" />
     </div>
     <h1 class="mt-6 font-medium text-[2rem] tracking-tight">
@@ -56,7 +56,7 @@ const pages = [
     </p>
     <div class="mt-10 grid w-full max-w-lg gap-3 sm:grid-cols-2">
       <a v-for="page in pages"
-        class="group flex items-center gap-4 rounded-xl border p-4 text-left transition-colors hover:bg-muted/50"
+        class="group flex items-center gap-4 rounded-lg border p-4 text-left transition-colors hover:bg-muted/50"
         :href="page.href"
         :key="page.href"
       >

@@ -20,7 +20,7 @@ const isActive = computed(() => state.value.activeValue === props.value)
   <a
     :aria-current="isActive ? 'location' : undefined"
     :class="cn(
-      'rounded px-3 py-1.5 font-medium text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-accent-foreground data-[state=active]:bg-accent data-[state=active]:text-foreground',
+      'rounded-md px-3 py-1.5 font-medium text-muted-foreground text-sm transition-colors hover:bg-accent hover:text-accent-foreground data-[state=active]:bg-accent data-[state=active]:text-foreground',
       props.class,
     )"
     data-slot="scroll-spy-link"

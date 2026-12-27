@@ -24,7 +24,7 @@ const formatNumber = (n: number) => (Number.isNaN(n) ? '—' : Math.round(n))
     <p
       ref="container"
       class="rounded-lg border border-dashed bg-muted/40 p-4 text-sm leading-relaxed transition-colors selection:bg-primary selection:text-primary-foreground"
-      :class="text ? 'border-primary bg-primary/5' : ''"
+      :class="text ? 'border-primary bg-muted' : ''"
     >
       Highlight part of this sentence by dragging the pointer across it. The selected
       text shows up below, along with its position on the screen.

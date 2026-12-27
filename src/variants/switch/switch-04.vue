@@ -8,9 +8,9 @@ import { Switch } from '@/components/ui/switch'
 
 <template>
   <div class="flex items-center gap-3">
-    <Switch defaultChecked />
-    <Switch class="data-[state=checked]:bg-green-500" defaultChecked />
-    <Switch class="data-[state=checked]:bg-indigo-500" defaultChecked />
-    <Switch class="data-[state=checked]:bg-rose-500" defaultChecked />
+    <Switch aria-label="Primary" :default-value="true" />
+    <Switch aria-label="Success" class="data-[state=checked]:bg-success" :default-value="true" />
+    <Switch aria-label="Neutral" class="data-[state=checked]:bg-primary" :default-value="true" />
+    <Switch aria-label="Destructive" class="data-[state=checked]:bg-destructive" :default-value="true" />
   </div>
 </template>

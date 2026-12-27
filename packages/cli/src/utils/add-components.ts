@@ -13,7 +13,7 @@ import { resolveRegistryTree } from '@/src/registry/resolver'
 import {
   registryItemSchema,
 } from '@/src/schema'
-import { getFont, getFontImport, getFontVariable } from '@/src/utils/fonts'
+import { getFont, getFontFamily, getFontImport, getFontVariable } from '@/src/utils/fonts'
 import {
   findCommonRoot,
   findPackageRoot,
@@ -112,7 +112,10 @@ async function addProjectComponents(
 
   const overwriteCssVars = await shouldOverwriteCssVars(components, config)
   const fontImports = resolveFontImports(config)
-  const cssVarsWithFontHeading = overlayFontHeadingVar(tree.cssVars, config)
+  const cssVarsWithFontHeading = overlayFontHeadingVar(
+    options.baseStyle ? overlayBodyFontVar(tree.cssVars, config) : tree.cssVars,
+    config,
+  )
   await updateCssVars(cssVarsWithFontHeading, config, {
     cleanupDefaultNextStyles: options.isNewProject,
     silent: options.silent,
@@ -223,7 +226,7 @@ async function addWorkspaceComponents(
     const overwriteCssVars = await shouldOverwriteCssVars(components, config)
     const fontImports = resolveFontImports(mainTargetConfig)
     const cssVarsWithFontHeading = overlayFontHeadingVar(
-      tree.cssVars,
+      options.baseStyle ? overlayBodyFontVar(tree.cssVars, mainTargetConfig) : tree.cssVars,
       mainTargetConfig,
     )
     await updateCssVars(cssVarsWithFontHeading, mainTargetConfig, {
@@ -447,6 +450,25 @@ function resolveFontHeadingVar(config: Config): string | undefined {
   const fallback
     = headingFont.variable === '--font-mono' ? 'monospace' : 'sans-serif'
   return `'${headingFont.family} Variable', ${fallback}`
+}
+
+/**
+ * Adds the chosen body font to the theme (`--font-sans`, or `--font-mono`), so
+ * `init` also applies the font it imports. A font set by the registry wins.
+ */
+function overlayBodyFontVar(
+  cssVars: z.infer<typeof registryItemCssVarsSchema> | undefined,
+  config: Config,
+): z.infer<typeof registryItemCssVarsSchema> | undefined {
+  const font = config.font ? getFont(config.font) : undefined
+  const theme = cssVars?.theme ?? {}
+  if (!font || theme[font.variable] || theme[font.variable.slice(2)]) {
+    return cssVars
+  }
+  return {
+    ...(cssVars ?? {}),
+    theme: { ...theme, [font.variable]: getFontFamily(font.name) },
+  }
 }
 
 /**

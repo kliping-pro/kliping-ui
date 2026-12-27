@@ -1,18 +1,5 @@
 [
   {
-    "slug": "featured",
-    "name": "Featured",
-    "title": "Building Blocks for the Web",
-    "description": "Halaman siap pakai yang disusun dari komponen Kliping. Salin, tempel, lalu ganti isinya. Berjalan di semua framework berbasis Vue.",
-    "items": [
-      "dashboard-01",
-      "sidebar-07",
-      "sidebar-03",
-      "login-03",
-      "signup-01"
-    ]
-  },
-  {
     "slug": "hero",
     "name": "Hero",
     "title": "Hero",
@@ -637,6 +624,15 @@
     ]
   },
   {
+    "slug": "dashboard",
+    "name": "Dashboard",
+    "title": "Dashboard",
+    "description": "Dashboard lengkap dengan sidebar, kartu statistik, grafik interaktif, dan tabel data — titik awal panel admin.",
+    "items": [
+      "dashboard-01"
+    ]
+  },
+  {
     "slug": "sidebar",
     "name": "Sidebar",
     "title": "Sidebar",
@@ -657,7 +653,8 @@
       "sidebar-13",
       "sidebar-14",
       "sidebar-15",
-      "sidebar-16"
+      "sidebar-16",
+      "sidebar-demo"
     ]
   },
   {
@@ -716,13 +713,24 @@
     ]
   },
   {
-    "slug": "lainnya",
+    "slug": "widget",
+    "name": "Widgets",
+    "title": "Widgets",
+    "description": "Widget kecil untuk jeda yang sehat saat bekerja lama: timer fokus, gerak ringan, air minum, dan rutinitas harian. Desain orisinal Kliping.",
+    "items": [
+      "widget-01",
+      "widget-02",
+      "widget-03",
+      "widget-04"
+    ]
+  },
+  {
+    "slug": "other",
     "name": "Other",
     "title": "Other Blocks",
-    "description": "Halaman produk dengan tabel dan penyaring, card persetujuan pembelian software, plus contoh sidebar lengkap.",
+    "description": "Halaman produk dengan tabel dan penyaring, serta card persetujuan pembelian software.",
     "items": [
       "products-01",
-      "sidebar-demo",
       "software-purchase-01"
     ]
   }

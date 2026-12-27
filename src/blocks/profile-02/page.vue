@@ -51,7 +51,7 @@ const projects = [
 <template>
   <div class="min-h-dvh bg-muted/50 px-6 py-10">
     <div class="mx-auto w-full max-w-2xl">
-      <div class="relative overflow-hidden rounded-xl border border-border/55 bg-background p-8 shadow-[0_0_10px_rgba(0,0,0,0.04)] dark:border-border/75 dark:shadow-[0_0_20px_rgba(0,0,0,0.4)]">
+      <div class="relative overflow-hidden rounded-lg border border-border/55 bg-background p-8 shadow-xs dark:border-border/75">
         <div
           class="absolute inset-0 -top-px z-0"
           :style="{
@@ -167,7 +167,7 @@ const projects = [
 
       <div class="mt-4 grid grid-cols-1 gap-4 *:h-72 sm:grid-cols-2">
         <div v-for="project in projects"
-          class="relative flex flex-col overflow-hidden rounded-xl border border-border/60 bg-background p-1 shadow-[0_0_15px_rgba(0,0,0,0.05)] dark:border-border/85 dark:shadow-[0_0_20px_rgba(0,0,0,0.4)]"
+          class="relative flex flex-col overflow-hidden rounded-lg border border-border/60 bg-background p-1 shadow-xs dark:border-border/85"
           :key="project.name"
         >
           <div class="mask-b-from-50% dark:mask-b-from-10% dark:mask-b-to-70% size-full rounded-lg">
@@ -178,7 +178,7 @@ const projects = [
             />
           </div>
 
-          <div class="mask-t-from-50% absolute inset-x-0 bottom-0 rounded-b-xl bg-background/80 p-6 pt-20">
+          <div class="mask-t-from-50% absolute inset-x-0 bottom-0 rounded-b-lg bg-background/80 p-6 pt-20">
             <h3 class="font-medium text-xl tracking-[-0.005em]">
               {{ project.name }}
             </h3>

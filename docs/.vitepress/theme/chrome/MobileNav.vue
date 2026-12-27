@@ -39,7 +39,7 @@ function isActive(link: string) {
 <template>
   <Sheet v-model:open="open">
     <SheetTrigger as-child>
-      <Button variant="ghost" size="icon" class="size-8 rounded-full shadow-none hover:bg-pill">
+      <Button variant="ghost" size="icon" class="size-8 rounded-md shadow-none hover:bg-pill">
         <MenuIcon class="size-5" />
         <span class="sr-only">{{ theme.sidebarMenuLabel ?? 'Menu' }}</span>
       </Button>

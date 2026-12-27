@@ -4,16 +4,6 @@
     "title": "Blocks",
     "categories": [
       {
-        "slug": "featured",
-        "name": "Featured",
-        "items": [
-          {
-            "text": "dashboard-01",
-            "link": "/blocks/docs/dashboard-01"
-          }
-        ]
-      },
-      {
         "slug": "hero",
         "name": "Hero",
         "items": [
@@ -1548,6 +1538,16 @@
         ]
       },
       {
+        "slug": "dashboard",
+        "name": "Dashboard",
+        "items": [
+          {
+            "text": "dashboard-01",
+            "link": "/blocks/docs/dashboard-01"
+          }
+        ]
+      },
+      {
         "slug": "sidebar",
         "name": "Sidebar",
         "items": [
@@ -1614,6 +1614,10 @@
           {
             "text": "sidebar-16",
             "link": "/blocks/docs/sidebar-16"
+          },
+          {
+            "text": "sidebar-demo",
+            "link": "/blocks/docs/sidebar-demo"
           }
         ]
       },
@@ -1760,16 +1764,34 @@
         ]
       },
       {
-        "slug": "lainnya",
+        "slug": "widget",
+        "name": "Widgets",
+        "items": [
+          {
+            "text": "widget-01",
+            "link": "/blocks/docs/widget-01"
+          },
+          {
+            "text": "widget-02",
+            "link": "/blocks/docs/widget-02"
+          },
+          {
+            "text": "widget-03",
+            "link": "/blocks/docs/widget-03"
+          },
+          {
+            "text": "widget-04",
+            "link": "/blocks/docs/widget-04"
+          }
+        ]
+      },
+      {
+        "slug": "other",
         "name": "Other",
         "items": [
           {
             "text": "products-01",
             "link": "/blocks/docs/products-01"
-          },
-          {
-            "text": "sidebar-demo",
-            "link": "/blocks/docs/sidebar-demo"
           },
           {
             "text": "software-purchase-01",
@@ -2944,6 +2966,28 @@
           {
             "text": "spinner-11",
             "link": "/variants/docs/spinner-11"
+          }
+        ]
+      },
+      {
+        "slug": "stat",
+        "name": "Stat",
+        "items": [
+          {
+            "text": "stat-01",
+            "link": "/variants/docs/stat-01"
+          },
+          {
+            "text": "stat-02",
+            "link": "/variants/docs/stat-02"
+          },
+          {
+            "text": "stat-03",
+            "link": "/variants/docs/stat-03"
+          },
+          {
+            "text": "stat-04",
+            "link": "/variants/docs/stat-04"
           }
         ]
       },

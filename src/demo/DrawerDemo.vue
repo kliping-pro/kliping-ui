@@ -36,7 +36,7 @@ const goal = ref(350)
             <Button
               variant="outline"
               size="icon"
-              class="h-8 w-8 shrink-0 rounded-full"
+              class="h-8 w-8 shrink-0 rounded-md"
               :disabled="goal <= 200"
               @click="goal -= 10"
             >
@@ -54,7 +54,7 @@ const goal = ref(350)
             <Button
               variant="outline"
               size="icon"
-              class="h-8 w-8 shrink-0 rounded-full"
+              class="h-8 w-8 shrink-0 rounded-md"
               :disabled="goal >= 400"
               @click="goal += 10"
             >

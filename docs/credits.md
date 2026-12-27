@@ -13,6 +13,7 @@ template juga mencantumkan sumber langsungnya di bagian **Credits**.
 | Bagian | Sumber | Hak cipta | Lisensi |
 |---|---|---|---|
 | Komponen primitif | [shadcn-vue](https://github.com/unovue/shadcn-vue), berbasis [shadcn/ui](https://ui.shadcn.com) | Copyright (c) 2023 unovue; Copyright (c) 2023 shadcn | MIT |
+| CLI `kliping` dan server MCP-nya (`kliping mcp`) | fork CLI [shadcn-vue](https://github.com/unovue/shadcn-vue), berbasis CLI [shadcn/ui](https://ui.shadcn.com) | Copyright (c) 2023 unovue; Copyright (c) 2023 shadcn | MIT |
 | Interaksi keyboard primitif | [Reka UI](https://github.com/unovue/reka-ui) | Copyright (c) 2023 UnoVue | MIT |
 | Block dan varian komponen | [shadcn-ui-blocks](https://www.shadcnui-blocks.com) | Copyright 2025 Shadcn UI Blocks | MIT |
 | Sebagian block, komponen Chip, List, Map, Software Purchase Card, varian Card 09–13 | [Creative Tim UI](https://github.com/creativetimofficial/ui) | Copyright (c) 2025 Creative Tim | MIT |

@@ -15,7 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
       <BubbleReactions>
         <Popover>
           <PopoverTrigger as-child>
-            <Button variant="ghost" size="icon-sm" aria-label="Show error details" class="aria-expanded:text-destructive rounded-full">
+            <Button variant="ghost" size="icon-sm" aria-label="Show error details" class="aria-expanded:text-destructive rounded-md">
               <InfoIcon />
             </Button>
           </PopoverTrigger>

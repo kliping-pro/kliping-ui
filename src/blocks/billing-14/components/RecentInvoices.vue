@@ -60,7 +60,7 @@ const INVOICES = [
             <TableCell>
               <Badge
                 variant="outline"
-                :class="invoice.status === 'Paid' ? 'border-transparent bg-primary/10 text-primary' : 'text-muted-foreground'"
+                :class="invoice.status === 'Paid' ? 'border-transparent bg-muted text-primary' : 'text-muted-foreground'"
               >
                 {{ invoice.status }}
               </Badge>

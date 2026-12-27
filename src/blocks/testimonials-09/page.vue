@@ -58,7 +58,7 @@ const testimonials = [
 
     <div class="mx-auto mt-16 max-w-5xl columns-1 gap-6 sm:columns-2 lg:columns-3">
       <div v-for="({ name, avatar, role, testimonial }, index) in testimonials"
-        class="relative mb-6 flex break-inside-avoid flex-col rounded-lg border border-primary/20 bg-linear-to-br from-primary/20 to-primary/10 px-5 pt-10 pb-3"
+        class="relative mb-6 flex break-inside-avoid flex-col rounded-lg border bg-muted px-5 pt-10 pb-3"
         :key="index"
       >
         <!-- Quote -->

@@ -44,7 +44,7 @@ const isOpen = ref(false)
           <span class="sr-only">Close</span>
         </button>
         <DialogHeader>
-          <DialogTitle class="mb-1 text-xl">Upload Files</DialogTitle>
+          <DialogTitle class="mb-1">Upload Files</DialogTitle>
           <p class="text-muted-foreground text-sm">
             Easily upload files to your account with just a few clicks.
           </p>

@@ -20,7 +20,7 @@ const toggleOption = (option: string) => {
 </script>
 
 <template>
-  <section class="bg-white py-16">
+  <section class="bg-background py-16">
     <div class="container mx-auto">
       <div class="mb-20 text-center">
         <Badge variant="secondary">Customer Care</Badge>
@@ -37,7 +37,7 @@ const toggleOption = (option: string) => {
         <img
           src="/samples/photos/photo-03.svg"
           alt="Contact"
-          class="h-full min-h-[400px] w-full rounded-2xl object-cover"
+          class="h-full min-h-[400px] w-full rounded-lg object-cover"
         />
         <form
           action="#"

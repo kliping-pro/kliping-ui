@@ -80,11 +80,11 @@ const expired = computed(() => deadline.value !== null && now.value !== null && 
         <div class="bg-primary text-primary-foreground relative overflow-hidden rounded-t-lg px-6 pt-8 pb-6">
           <div
             aria-hidden="true"
-            class="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-white/10"
+            class="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-primary-foreground/10"
           />
           <div
             aria-hidden="true"
-            class="pointer-events-none absolute -bottom-20 -left-12 size-40 rounded-full bg-black/10"
+            class="pointer-events-none absolute -bottom-20 -left-12 size-40 rounded-full bg-primary-foreground/5"
           />
           <DialogClose
             class="text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10 focus-visible:ring-primary-foreground/50 absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-md transition-colors outline-none focus-visible:ring-2"
@@ -97,7 +97,7 @@ const expired = computed(() => deadline.value !== null && now.value !== null && 
               Limited-time offer
             </Badge>
             <DialogHeader class="mt-4 gap-1 text-left">
-              <DialogTitle class="text-primary-foreground text-4xl font-semibold tracking-tight sm:text-5xl">
+              <DialogTitle class="text-primary-foreground font-semibold tracking-tight">
                 {{ DISCOUNT }}% off Pro
               </DialogTitle>
               <DialogDescription class="text-primary-foreground/95">
@@ -152,7 +152,7 @@ const expired = computed(() => deadline.value !== null && now.value !== null && 
                   <CheckIcon v-else-if="row.free" class="mx-auto size-4" aria-label="Included" />
                   <MinusIcon v-else class="mx-auto size-4 opacity-50" aria-label="Not included" />
                 </td>
-                <td class="bg-primary/5 py-2.5 text-center font-medium">
+                <td class="bg-muted py-2.5 text-center font-medium">
                   <template v-if="typeof row.pro === 'string'">
                     {{ row.pro }}
                   </template>

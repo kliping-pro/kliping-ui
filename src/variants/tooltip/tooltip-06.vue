@@ -55,8 +55,9 @@ const handleDelayDurationChange = (e: Event) => {
     </TooltipProvider>
 
     <div>
-      <Label>Skip delay duration</Label>
+      <Label for="skip-delay">Skip delay duration</Label>
       <Input
+        id="skip-delay"
         class="mt-2"
         @change="handleDelayDurationChange"
         type="number"

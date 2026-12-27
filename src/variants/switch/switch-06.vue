@@ -11,5 +11,5 @@ const checked = ref<boolean>()
 </script>
 
 <template>
-  <Switch v-model="checked" />
+  <Switch aria-label="Notifications" v-model="checked" />
 </template>

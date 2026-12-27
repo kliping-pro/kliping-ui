@@ -74,7 +74,7 @@ const ring = computed(() => {
       :aria-valuemax="100"
       :aria-valuemin="0"
       :aria-valuenow="file.progress"
-      :class="cn('relative h-1.5 w-full overflow-hidden rounded-full bg-primary/20', props.class)"
+      :class="cn('relative h-1.5 w-full overflow-hidden rounded-full bg-secondary', props.class)"
       data-slot="file-upload-item-progress"
       role="progressbar"
     >

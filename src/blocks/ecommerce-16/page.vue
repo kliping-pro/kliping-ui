@@ -46,17 +46,17 @@ const CHECKOUT_PRODUCTS = [
 <template>
   <section class="py-16">
     <div class="container mx-auto">
-      <Card class="rounded-2xl shadow-lg">
+      <Card class="rounded-lg shadow-xs">
         <CardHeader class="text-center">
           <div class="mb-4 flex items-center justify-center gap-2">
-            <div class="bg-primary/10 flex h-14 w-14 items-center justify-center rounded-full">
+            <div class="bg-muted flex h-14 w-14 items-center justify-center rounded-full">
               <ShoppingBagIcon class="text-primary h-7 w-7" />
             </div>
           </div>
-          <CardTitle class="text-4xl">Shopping Cart</CardTitle>
-          <div class="mt-4 inline-flex items-center gap-2 rounded-full bg-green-50 px-5 py-2.5">
-            <TruckIcon class="h-5 w-5 text-green-600" />
-            <p class="text-sm font-semibold text-green-700">
+          <CardTitle>Shopping Cart</CardTitle>
+          <div class="mt-4 inline-flex items-center gap-2 rounded-full bg-success/10 px-5 py-2.5">
+            <TruckIcon class="h-5 w-5 text-success" />
+            <p class="text-sm font-semibold text-success">
               You are eligible for Free Shipping
             </p>
           </div>
@@ -64,11 +64,11 @@ const CHECKOUT_PRODUCTS = [
         <CardContent>
           <div class="grid w-full grid-cols-1 gap-8 lg:grid-cols-3">
             <div class="col-span-2">
-              <Card class="border-2">
+              <Card class="shadow-none border-2">
                 <CardHeader class="gap-0 border-b px-6">
                   <div class="flex items-center gap-2">
                     <PackageIcon class="text-primary h-5 w-5" />
-                    <CardTitle class="text-xl">
+                    <CardTitle>
                       Cart Items ({{ CHECKOUT_PRODUCTS.length }})
                     </CardTitle>
                   </div>
@@ -80,7 +80,7 @@ const CHECKOUT_PRODUCTS = [
                   >
                     <div class="p-6">
                       <div class="flex flex-col items-stretch gap-6 sm:flex-row">
-                        <div class="bg-muted/50 h-36 w-36 shrink-0 overflow-hidden rounded-xl p-3">
+                        <div class="bg-muted/50 h-36 w-36 shrink-0 overflow-hidden rounded-lg p-3">
                           <img
                             :src="img"
                             :alt="name"
@@ -101,7 +101,7 @@ const CHECKOUT_PRODUCTS = [
                               aria-label="Remove item"
                               size="icon"
                               variant="ghost"
-                              class="text-muted-foreground hover:bg-destructive/10 hover:text-destructive h-9 w-9 rounded-full"
+                              class="text-muted-foreground hover:bg-destructive/10 hover:text-destructive h-8 w-8 rounded-md"
                             >
                               <XIcon class="h-5 w-5" />
                             </Button>
@@ -117,7 +117,7 @@ const CHECKOUT_PRODUCTS = [
                                 {{ size }}
                               </span>
                             </Badge>
-                            <Badge class="gap-1.5 border-green-200 bg-green-50 px-3 py-1 text-green-700 hover:bg-green-100">
+                            <Badge class="gap-1.5 border-success/30 bg-success/10 px-3 py-1 text-success hover:bg-success/10">
                               {{ stock }}
                             </Badge>
                           </div>
@@ -156,9 +156,9 @@ const CHECKOUT_PRODUCTS = [
 
             <div class="col-span-1">
               <div class="sticky top-4">
-                <Card class="border-2">
+                <Card class="shadow-none border-2">
                   <CardHeader class="gap-0 border-b px-6">
-                    <CardTitle class="text-xl">Order Summary</CardTitle>
+                    <CardTitle>Order Summary</CardTitle>
                   </CardHeader>
                   <CardContent class="p-0">
                     <div class="space-y-4 p-6">
@@ -172,7 +172,7 @@ const CHECKOUT_PRODUCTS = [
                         <span class="text-muted-foreground">
                           Shipping Tax
                         </span>
-                        <span class="font-semibold text-green-700 dark:text-green-500">
+                        <span class="font-semibold text-success">
                           $0
                         </span>
                       </div>
@@ -214,16 +214,16 @@ const CHECKOUT_PRODUCTS = [
                       </Button>
                     </div>
                   </CardContent>
-                  <CardFooter class="bg-green-50">
+                  <CardFooter class="bg-success/10">
                     <div class="flex items-start gap-3">
-                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100">
-                        <TruckIcon class="h-5 w-5 text-green-600" />
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-success/10">
+                        <TruckIcon class="h-5 w-5 text-success" />
                       </div>
                       <div>
-                        <p class="font-semibold text-green-900">
+                        <p class="font-semibold text-success">
                           Free Shipping Applied
                         </p>
-                        <p class="mt-1 text-sm text-green-700">
+                        <p class="mt-1 text-sm text-success">
                           Estimated delivery: 3-5 business days
                         </p>
                       </div>

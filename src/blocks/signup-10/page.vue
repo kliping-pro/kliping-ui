@@ -47,7 +47,7 @@ function onSubmit(values: unknown) {
 
           <div class="mt-8 flex items-center gap-3">
             <Button
-              class="h-10 w-10 rounded-full"
+              class="h-10 w-10 rounded-md"
               size="icon"
               variant="outline"
               aria-label="Sign up with GitHub"
@@ -56,7 +56,7 @@ function onSubmit(values: unknown) {
 ="h-[18px]! w-[18px]!" />
             </Button>
             <Button
-              class="h-10 w-10 rounded-full"
+              class="h-10 w-10 rounded-md"
               size="icon"
               variant="outline"
               aria-label="Sign up with Instagram"
@@ -65,7 +65,7 @@ function onSubmit(values: unknown) {
 ="h-[18px]! w-[18px]!" />
             </Button>
             <Button
-              class="h-10 w-10 rounded-full"
+              class="h-10 w-10 rounded-md"
               size="icon"
               variant="outline"
               aria-label="Sign up with Twitter"
@@ -74,7 +74,7 @@ function onSubmit(values: unknown) {
 ="h-[18px]! w-[18px]!" />
             </Button>
             <Button
-              class="h-10 w-10 rounded-full"
+              class="h-10 w-10 rounded-md"
               size="icon"
               variant="outline"
               aria-label="Sign up with Figma"
@@ -83,7 +83,7 @@ function onSubmit(values: unknown) {
 ="h-[18px]! w-[18px]!" />
             </Button>
             <Button
-              class="h-10 w-10 rounded-full"
+              class="h-10 w-10 rounded-md"
               size="icon"
               variant="outline"
               aria-label="Sign up with Twitch"

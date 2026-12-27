@@ -34,7 +34,7 @@ const notice = ref(true)
 
       <div
         v-if="notice"
-        class="bg-primary/5 border-primary/20 flex items-start gap-3 rounded-lg border p-4 text-sm"
+        class="bg-muted border-primary/20 flex items-start gap-3 rounded-lg border p-4 text-sm"
       >
         <InfoIcon class="text-primary mt-0.5 size-4 shrink-0" />
         <p class="flex-1">

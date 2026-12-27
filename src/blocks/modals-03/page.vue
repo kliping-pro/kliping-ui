@@ -34,7 +34,7 @@ const isOpen = ref(false)
           <span class="sr-only">Close</span>
         </button>
         <DialogHeader>
-          <DialogTitle class="mb-1 text-xl">
+          <DialogTitle class="mb-1">
             Share with New Members
           </DialogTitle>
           <p class="text-muted-foreground max-w-xl text-sm">

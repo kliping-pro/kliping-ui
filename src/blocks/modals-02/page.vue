@@ -46,7 +46,7 @@ const isOpen = ref(false)
           <span class="sr-only">Close</span>
         </button>
         <DialogHeader>
-          <DialogTitle class="mb-1 text-xl">Edit Profile</DialogTitle>
+          <DialogTitle class="mb-1">Edit Profile</DialogTitle>
           <p class="text-muted-foreground text-sm">
             Update your profile information below.
           </p>

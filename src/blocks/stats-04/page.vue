@@ -16,7 +16,7 @@ export default {}
       Trusted by thousands to build modern UIs faster
     </p>
 
-    <div class="mt-14 grid grid-cols-1 overflow-hidden rounded-2xl border sm:grid-cols-2 md:grid-cols-3">
+    <div class="mt-14 grid grid-cols-1 overflow-hidden rounded-lg border sm:grid-cols-2 md:grid-cols-3">
       <div class="-m-px border-t border-l p-10">
         <span class="font-medium text-5xl">70%</span>
         <p class="mt-4 text-foreground/80 text-xl">

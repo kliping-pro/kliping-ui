@@ -58,7 +58,7 @@ const steps: TourStep[] = [
         <div class="flex items-center gap-2">
           <input
             id="tour-search"
-            class="h-9 flex-1 rounded-md border bg-transparent px-3 text-base outline-none md:text-sm focus-visible:ring-3 focus-visible:ring-ring/50"
+            class="h-8 flex-1 rounded-md border border-input bg-transparent px-3 text-base outline-none md:text-sm focus-visible:ring-3 focus-visible:ring-ring/50"
             placeholder="Search…"
             type="search"
           >
@@ -68,7 +68,7 @@ const steps: TourStep[] = [
         </div>
 
         <div class="grid gap-2 sm:grid-cols-3">
-          <div v-for="n in 3" :key="n" class="rounded-md border bg-muted/40 p-3 text-muted-foreground text-sm">
+          <div v-for="n in 3" :key="n" class="rounded-lg border bg-muted/40 p-3 text-muted-foreground text-sm">
             Card {{ n }}
           </div>
         </div>

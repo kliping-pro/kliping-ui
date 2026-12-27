@@ -27,7 +27,7 @@ defineProps<{
     <div class="flex flex-1 flex-col gap-4 p-5">
       <div class="flex items-center gap-4">
         <!-- Card face -->
-        <div class="from-foreground/90 to-foreground/70 text-background relative flex h-14 w-22 shrink-0 flex-col justify-between rounded-md bg-linear-to-br p-2 shadow-sm">
+        <div class="bg-foreground text-background relative flex h-14 w-22 shrink-0 flex-col justify-between rounded-md p-2 shadow-xs">
           <div class="bg-background/40 h-2.5 w-4 rounded-[3px]" />
           <span class="text-[10px] font-semibold tracking-wider uppercase">{{ brand }}</span>
         </div>

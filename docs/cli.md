@@ -75,8 +75,8 @@ Options:
   --base <base>                  the component library base to use. (reka)
   --style <style>                the visual style to use. (vega, nova, maia, lyra, mira)
   --icon-library <icon-library>  the icon library to use. (lucide, tabler, hugeicons, phosphor, remixicon)
-  --font <font>                  the font to use. (inter, figtree, jetbrains-mono, geist, geist-mono)
-  -b, --base-color <base-color>  the base color to use. (neutral, gray, zinc, stone, slate)
+  --font <font>                  the font to use. (plus-jakarta-sans, inter, figtree, geist-sans, jetbrains-mono, geist-mono)
+  -b, --base-color <base-color>  the base color to use. (paper, neutral, gray, zinc, stone, slate)
   -y, --yes                      skip confirmation prompt. (default: true)
   -d, --defaults,                use default configuration. (default: false)
   -f, --force                    force overwrite of existing configuration. (default: false)
@@ -111,7 +111,7 @@ block pilihan Anda — dari nol sampai `npm run dev` dalam satu perintah. Tersed
 npx kliping@latest create my-landing navbar-01 hero-03 footer-01
 ```
 
-Atau ambil susunannya langsung dari tautan [Builder](/builder) (salin lewat **Copy link**):
+Atau ambil susunannya langsung dari tautan [Template Builder](/builder) (salin lewat **Copy link**):
 
 ```bash
 npx kliping@latest create --from "https://kliping.pro/builder?n=Landing+page&b=navbar-01,hero-03,footer-01"
@@ -121,6 +121,27 @@ npx kliping@latest create --from "https://kliping.pro/builder?n=Landing+page&b=n
 `my-landing`), menyiapkan Vite + Tailwind CSS + alias `@`, menjalankan `init`, memasang
 block, lalu mengganti halaman sambutan dengan halaman yang merender block sesuai urutan:
 `src/App.vue` di Vite, `app/pages/index.vue` di Nuxt (`--template nuxt`).
+
+Tautan [Block Builder](/builder/block) juga diterima. Item di block dipasang, block ditulis
+ke folder komponen dengan nama block (`src/components/SalesOverview.vue`: satu grid 12
+kolom per baris, ukuran, nada, dan jaraknya sama dengan di Builder), lalu halaman pertama
+merendernya:
+
+```bash
+npx kliping@latest create --from "https://kliping.pro/builder/block?n=Sales+overview&b=0xl:chart-area-interactive,8m:chart-pie-donut-text~muted;0xxl:table-09"
+```
+
+Tautan **mode Dashboard** [Template Builder](/builder/dashboard) juga diterima: block-nya ditulis
+seperti di atas, lalu halaman pertama project menjadi kerangka dashboard di sekelilingnya —
+*sidebar* + header (bisa dilipat jadi deret ikon, laci di HP), header saja, atau *sidebar* +
+panel samping. Kerangkanya setinggi layar dan hanya isi yang menggulir (mulai `kliping` 0.5.0):
+
+```bash
+npx kliping@latest create --from "https://kliping.pro/builder/dashboard?n=Sales+overview&f=sidebar&b=0s:card-07,3s:card-07;0xxl:table-09"
+```
+
+Perintah ini juga tersedia di dialog **Setup** Block Builder (tab *New project*). Tersedia
+mulai `kliping` 0.4.0.
 
 **Opsi**
 
@@ -134,8 +155,10 @@ Arguments:
   blocks                     blocks (or other items) to install, in page order.
 
 Options:
-  --from <link>              take the blocks, in order, from a
-                             kliping.pro/builder link.
+  --from <link>              take the blocks from a kliping.pro/builder link,
+                             the block from a kliping.pro/builder/block link, or
+                             the dashboard from a kliping.pro/builder/dashboard
+                             link.
   -t, --template <template>  the template for the new project. (vite, nuxt)
                              (default: "vite")
   -c, --cwd <cwd>            the folder to create the project in. defaults to
@@ -182,7 +205,7 @@ konfigurasi bawaan lebih dulu. Berkas yang sudah ada tidak ditimpa tanpa ditanya
 Anda memakai `--overwrite`.
 
 Dengan `--page`, CLI sekaligus menulis satu halaman yang merender block yang dipasang,
-sesuai urutan — halaman yang sama dengan yang Anda susun di [Builder](/builder):
+sesuai urutan — halaman yang sama dengan yang Anda susun di [Template Builder](/builder):
 
 ```bash
 npx kliping@latest add navbar-01 hero-03 footer-01 --page src/LandingPage.vue
@@ -191,6 +214,16 @@ npx kliping@latest add navbar-01 hero-03 footer-01 --page src/LandingPage.vue
 Di Vite, render halaman itu dari `App.vue`; di Nuxt, tulis langsung ke `app/pages/index.vue`.
 Item tanpa satu berkas utama (hook, helper, komponen majemuk) dilewati dengan catatan, dan
 berkas yang sudah ada hanya ditimpa bila ditambah `--overwrite`. Tersedia mulai `kliping` 0.2.0.
+
+Dengan `--block`, CLI memasang item dari tautan [Block Builder](/builder/block) dan menulis
+berkas block-nya ke folder komponen — sama dengan langkah 2 di dialog **Setup**:
+
+```bash
+npx kliping@latest add --block "https://kliping.pro/builder/block?n=KPIs&b=0s:card-07,3s:card-12"
+```
+
+Hasilnya `src/components/KPIs.vue`, siap dirender di halaman mana pun. Berkas yang sudah
+ada hanya ditimpa bila ditambah `--overwrite`. Tersedia mulai `kliping` 0.4.0.
 
 **Opsi**
 
@@ -210,6 +243,9 @@ Options:
   -p, --path <path>   the path to add the component to.
   --page <file>       also write a page (.vue) that renders the added blocks in
                       order, e.g. src/LandingPage.vue.
+  --block <link>      add the items of a kliping.pro/builder/block link and
+                      write its block file, e.g.
+                      src/components/SalesOverview.vue.
   -s, --silent        mute output. (default: false)
   --css-variables     use css variables for theming. (default: true)
   --no-css-variables  do not use css variables for theming.

@@ -17,7 +17,7 @@ const item = injectSpeedDialItemContext('SpeedDialLabel')
   <Primitive
     :as="props.as"
     :as-child="props.asChild"
-    :class="cn('pointer-events-none whitespace-nowrap rounded-md bg-popover px-2 py-1 text-popover-foreground text-sm shadow-md', props.class)"
+    :class="cn('pointer-events-none whitespace-nowrap rounded-md border bg-popover px-2 py-1 text-popover-foreground text-sm shadow-xs', props.class)"
     data-slot="speed-dial-label"
     :id="item.labelId"
   >

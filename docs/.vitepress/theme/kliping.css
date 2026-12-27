@@ -1,3 +1,31 @@
+/* Plus Jakarta Sans — SIL Open Font License 1.1, teksnya di docs/public/fonts/OFL.txt. */
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-wght-italic.woff2') format('woff2');
+  unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Variable';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20AB, U+20AD-20AE, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113;
+}
+
 /*
  * Jembatan token: nama lama VitePress diarahkan ke token Kliping.
  *
@@ -40,8 +68,7 @@
   --vp-c-tip-2: var(--primary);
   --vp-c-tip-3: var(--primary);
   --vp-c-tip-soft: color-mix(in oklab, var(--primary) 12%, transparent);
-  /* Kode di dalam callout sama dengan kode inline di luar: hijau di atas latar
-     hijau muda hanya ± 4,3:1 (di bawah WCAG AA 4,5:1). */
+  /* Kode di dalam callout sama dengan kode inline di luar. */
   --vp-custom-block-tip-code-bg: var(--vp-code-bg);
 
   --vp-font-family-base: var(--default-font-family, ui-sans-serif, system-ui, sans-serif);
@@ -67,7 +94,7 @@
   --vp-code-tab-active-bar-color: var(--primary);
   --vp-code-tab-divider: var(--border);
 
-  --vp-backdrop-bg-color: rgb(0 0 0 / 80%);
+  --vp-backdrop-bg-color: rgb(0 0 0 / 50%);
   --vp-local-search-bg: var(--popover);
   --vp-local-search-result-bg: var(--popover);
   --vp-local-search-result-border: transparent;
@@ -95,25 +122,30 @@
  * dan sidebar terbaca sebagai satu bingkai, tidak ada sisi yang menempel.
  */
 :root {
+  /* Lebar kolom prosa dokumentasi; mode baca "Wide" melebarkannya (UI-10.7). */
+  --reading-width: 40rem;
   --frame-gap: 0.75rem;
   --frame-inset: 0.5rem;
   --wrapper-padding: 0.5rem;
 
-  /* Radius menurut peran, untuk yang tidak boleh ikut skala --radius:
-     kontrol bersegmen selalu kapsul penuh, tabel selalu bersudut tegas. */
+  /* Radius menurut peran. Kapsul hanya untuk lencana, foto profil, dan kotak
+     cari; tombol, tab, dan pilihan berdampingan memakai --radius-control. */
   --radius-capsule: 9999px;
+  --radius-control: var(--radius-md);
   --radius-table: var(--radius-lg);
 }
 
 /*
  * Kontrol bersegmen di chrome situs — Preview/Code, CLI/Manual,
- * pnpm/npm/yarn/bun, Desktop/Tablet/Mobile — berbentuk kapsul, wadahnya
- * maupun tiap pilihannya. Satu kelas di wadahnya; tidak ada radius yang
- * ditulis di pilihan satu per satu.
+ * pnpm/npm/yarn/bun, Desktop/Tablet/Mobile. Rel membulat 8px, pilihannya
+ * selangkah lebih kecil supaya lengkungnya sejajar. Satu kelas di wadahnya.
  */
-.kliping-segmented,
+.kliping-segmented {
+  border-radius: var(--radius-control);
+}
+
 .kliping-segmented > * {
-  border-radius: var(--radius-capsule);
+  border-radius: var(--radius-sm);
 }
 
 /*
@@ -125,7 +157,7 @@
  * tiap komponen, supaya mengubah satu mengubah semuanya.
  */
 :root {
-  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 1px 3px rgb(20 20 19 / 0.07), 0 6px 18px rgb(20 20 19 / 0.08);
 }
 
 .kliping-card {
@@ -152,33 +184,6 @@
 }
 
 /*
- * Komponen bersegmen di demo dan block — Tabs, Toggle, Toggle Group — ikut
- * kapsul, lewat data-slot-nya. Kode komponennya tidak diubah: bentuk ini milik
- * tema situs, sama seperti --radius, bukan bagian dari yang dipasang pemakai.
- *
- * Toggle Group tanpa jarak (data-spacing="0") adalah satu kapsul yang dibelah:
- * hanya ujung luar item pertama dan terakhir yang membulat, sambungan di
- * tengahnya tetap lurus.
- */
-[data-slot="tabs-list"],
-[data-slot="tabs-trigger"],
-[data-slot="toggle"],
-[data-slot="toggle-group"],
-[data-slot="toggle-group-item"]:not([data-spacing="0"]) {
-  border-radius: var(--radius-capsule);
-}
-
-[data-slot="toggle-group-item"][data-spacing="0"]:first-child {
-  border-start-start-radius: var(--radius-capsule);
-  border-end-start-radius: var(--radius-capsule);
-}
-
-[data-slot="toggle-group-item"][data-spacing="0"]:last-child {
-  border-start-end-radius: var(--radius-capsule);
-  border-end-end-radius: var(--radius-capsule);
-}
-
-/*
  * Tabel membulat seperti kartu dan panel (`--radius-table` = `--radius-lg`).
  * Berlaku untuk pembungkus yang langsung memuat tabel — di demo, block,
  * maupun dokumentasi — tanpa menyentuh berkasnya satu per satu. `overflow:
@@ -186,9 +191,9 @@
  * tidak menyembul keluar lengkungan; `clip`, bukan `hidden`, supaya tidak
  * menjadi wadah gulir yang memutus `sticky` di dalamnya.
  */
-/* Tabel markdown (`[tabindex]`) dikecualikan: pembungkusnya adalah seluruh
+/* Tabel markdown (`[tabindex="0"]`) dikecualikan: pembungkusnya adalah seluruh
    isi halaman dokumentasi, dan tabelnya sendiri sudah membulat di bawah. */
-:where(*):has(> [data-slot="table-container"], > table:not([tabindex])) {
+:where(*):has(> [data-slot="table-container"], > table:not([tabindex="0"])) {
   border-radius: var(--radius-table);
   overflow: clip;
 }
@@ -198,11 +203,11 @@
  * dengan `border-collapse`, dan tabel yang selnya bergaris sendiri tidak bisa
  * dibulatkan sudutnya. Di sini garisnya pindah: satu bingkai membulat di
  * tabelnya, garis tipis di antara baris dan kolom — bentuk Table shadcn.
- * `[tabindex]`: VitePress memberikannya ke setiap tabel markdown, dan tidak
+ * `[tabindex="0"]`: VitePress memberikannya ke setiap tabel markdown, dan tidak
  * ke tabel milik demo di dalam pratinjau — yang terakhir tetap milik
  * komponennya.
  */
-.vp-doc table[tabindex] {
+.vp-doc table[tabindex="0"] {
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid var(--border);
@@ -214,42 +219,49 @@
    halaman — latar baris kepala berhenti di tengah. Di layar lebar tabel kembali
    jadi tabel selebar wadahnya; di layar sempit tetap blok yang bisa digulir. */
 @media (min-width: 640px) {
-  .vp-doc table[tabindex] {
+  .vp-doc table[tabindex="0"] {
     display: table;
     width: 100%;
   }
+
+  /* Nama di kolom pertama (token `--accent-foreground`, nama prop) tidak
+     dipatah di tengah; kolom keterangan yang mengalah. Di HP tetap boleh
+     dipatah supaya tabel muat. */
+  .vp-doc table[tabindex="0"] td:first-child > code:only-child {
+    white-space: nowrap;
+  }
 }
 
-.vp-doc table[tabindex] tr {
+.vp-doc table[tabindex="0"] tr {
   border-top: 0;
 }
 
-.vp-doc table[tabindex] :is(th, td) {
+.vp-doc table[tabindex="0"] :is(th, td) {
   border: 0;
   border-bottom: 1px solid var(--border);
 }
 
-.vp-doc table[tabindex] :is(th, td) + :is(th, td) {
+.vp-doc table[tabindex="0"] :is(th, td) + :is(th, td) {
   border-left: 1px solid var(--border);
 }
 
-.vp-doc table[tabindex] tbody tr:last-child td {
+.vp-doc table[tabindex="0"] tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.vp-doc table[tabindex] thead th:first-child {
+.vp-doc table[tabindex="0"] thead th:first-child {
   border-top-left-radius: calc(var(--radius-table) - 1px);
 }
 
-.vp-doc table[tabindex] thead th:last-child {
+.vp-doc table[tabindex="0"] thead th:last-child {
   border-top-right-radius: calc(var(--radius-table) - 1px);
 }
 
-.vp-doc table[tabindex] tbody tr:last-child td:first-child {
+.vp-doc table[tabindex="0"] tbody tr:last-child td:first-child {
   border-bottom-left-radius: calc(var(--radius-table) - 1px);
 }
 
-.vp-doc table[tabindex] tbody tr:last-child td:last-child {
+.vp-doc table[tabindex="0"] tbody tr:last-child td:last-child {
   border-bottom-right-radius: calc(var(--radius-table) - 1px);
 }
 
@@ -322,7 +334,7 @@
   text-decoration: none;
 }
 
-/* Daftar komponen: nama komponen, bukan deretan tautan hijau bergaris. */
+/* Daftar komponen: nama komponen, bukan deretan tautan bergaris. */
 .vp-doc a[data-slot="components-list-item"] {
   color: var(--foreground);
   font-weight: 500;
@@ -375,7 +387,7 @@
 }
 
 .vp-doc .custom-block.warning {
-  border-color: color-mix(in oklab, var(--color-amber-500, oklch(0.77 0.16 70)) 40%, transparent);
+  border-color: color-mix(in oklab, var(--warning) 40%, transparent);
 }
 
 .vp-doc .custom-block.danger {
@@ -397,19 +409,7 @@
   border-color: var(--vp-c-divider);
 }
 
-/* Kode dipotong pendek dan dipudarkan sampai pembaca memintanya. */
-.kliping-preview-code [class*="language-"] {
-  border-top: 1px solid var(--vp-c-divider);
-}
-
-.kliping-preview-fade {
-  background: linear-gradient(
-    to top,
-    var(--code),
-    color-mix(in oklab, var(--code) 60%, transparent),
-    transparent
-  );
-}
+/* Kode tampil di tab Code bilah pratinjau (UI-11.10). */
 
 /* Blok kode di dalam pratinjau sudah dibingkai wadahnya, jadi bingkai dan jarak
    bawaan VitePress dilepas supaya tidak ada kotak di dalam kotak. */
@@ -450,14 +450,14 @@
   flex-wrap: wrap;
   max-width: 100%;
   gap: 0.25rem;
-  border-radius: var(--radius-capsule);
+  border-radius: var(--radius-control);
   background: var(--muted);
   padding: 0.2rem;
 }
 
 .kliping-tabs-list button {
   white-space: nowrap;
-  border-radius: var(--radius-capsule);
+  border-radius: var(--radius-sm);
   padding: 0.3rem 0.75rem;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -472,7 +472,7 @@
 .kliping-tabs-list button.active {
   background: var(--background);
   color: var(--foreground);
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  box-shadow: var(--shadow-xs);
 }
 
 /* Jarak atas milik anak pertama dilepas: yang mengatur jaraknya wadah tab. */
@@ -709,7 +709,7 @@ textarea {
   width: 28px;
   height: 28px;
   border: 0;
-  border-radius: var(--radius-capsule);
+  border-radius: var(--radius-control);
   color: var(--foreground);
   background-color: transparent;
   background-image: none;
@@ -740,15 +740,9 @@ textarea {
 .vp-doc [class*="language-"] > button.copy.copied,
 .vp-doc [class*="language-"] > button.copy:hover.copied {
   opacity: 1;
-  border-radius: var(--radius-capsule);
+  border-radius: var(--radius-control);
   background-color: var(--accent);
   background-image: none;
-}
-
-/* Sebelum "Lihat Kode" ditekan, tombol salin di pratinjau disembunyikan —
-   yang terlihat baru potongan kodenya, belum kodenya. */
-.kliping-preview-code:not([data-open="true"]) [class*="language-"] > button.copy {
-  display: none;
 }
 
 /* Bilah gulir kode setipis mungkin, tidak bersaing dengan kodenya. */
@@ -791,9 +785,9 @@ textarea {
   width: min(100vw - 2rem, 32rem);
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   color: var(--popover-foreground);
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  box-shadow: var(--shadow-lg);
 }
 
 .VPLocalSearchBox[aria-haspopup] .search-bar {
@@ -806,7 +800,7 @@ textarea {
   border-radius: 0;
 }
 
-/* Tanpa garis hijau saat difokus: isian ini tidak berkotak, sama seperti
+/* Tanpa garis tebal saat difokus: isian ini tidak berkotak, sama seperti
    CommandInput. */
 .VPLocalSearchBox[aria-haspopup] .search-bar:focus-within {
   border-color: var(--border);
@@ -895,7 +889,7 @@ textarea {
 
 .VPLocalSearchBox[aria-haspopup] .titles mark,
 .VPLocalSearchBox[aria-haspopup] .excerpt mark {
-  border-radius: 0.25rem;
+  border-radius: var(--radius-sm);
 }
 
 .VPLocalSearchBox[aria-haspopup] .no-results {
@@ -999,4 +993,631 @@ textarea {
 
 .kliping-fade-slide[data-fade="both"] {
   mask-image: linear-gradient(to right, transparent, black var(--fade-size), black calc(100% - var(--fade-size)), transparent);
+}
+
+/*
+ * Sorotan sesaat pada heading tujuan saat datang dari Saved (`arrival.ts`):
+ * latar pill memudar, mata langsung menemukan tempat berhenti membaca. Tanpa
+ * gerak untuk `prefers-reduced-motion` — cukup latar yang tampil lalu hilang.
+ */
+.kliping-flash {
+  border-radius: var(--radius-sm);
+  animation: kliping-flash 2.2s ease-out;
+}
+
+@keyframes kliping-flash {
+  0%, 35% { background-color: var(--pill); box-shadow: 0 0 0 0.375rem var(--pill); }
+  100% { background-color: transparent; box-shadow: 0 0 0 0.375rem transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kliping-flash {
+    animation: none;
+    background-color: var(--pill);
+    box-shadow: 0 0 0 0.375rem var(--pill);
+  }
+}
+
+/*
+ * Split view (UI-7.6): halaman di panel kanan dimuat dengan `?pane=1`; skrip
+ * `<head>` memasang `data-pane` sebelum hidrasi. Kerangka (header, pohon, bilah
+ * tab) disembunyikan dan isi mengambil seluruh lebar iframe.
+ */
+html[data-pane] [data-pane-hide] {
+  display: none !important;
+}
+
+html[data-pane] .group\/body {
+  --header-height: 0px !important;
+}
+
+html[data-pane] [data-slot='sidebar-wrapper'] {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/*
+ * Split atas–bawah di HP (UI-7.7): halaman mendapat ruang setinggi panel bawah,
+ * dan tombol pengalih kartu naik di atasnya.
+ */
+html[data-split-down] body {
+  padding-bottom: var(--split-pane-height);
+}
+
+/*
+ * Mode baca (UI-10.7) — atribut di <html> dipasang skrip <head> dan menu
+ * Reading. Ukuran huruf hanya untuk teks isi dokumentasi (judul tetap);
+ * "hangat" = nada terang berlatar kertas, lewat token yang sama dengan seluruh
+ * situs, jadi semua yang memakai --background/--card/--muted ikut.
+ */
+html[data-reading-width="wide"] {
+  --reading-width: 52rem;
+}
+
+html[data-reading-size] .vp-doc :is(p, li, td, th, blockquote, summary) {
+  font-size: var(--reading-font-size);
+  line-height: 1.75;
+}
+
+html[data-reading-size="sm"] {
+  --reading-font-size: 0.875rem;
+}
+
+html[data-reading-size="lg"] {
+  --reading-font-size: 1.125rem;
+}
+
+html[data-reading-tone="warm"]:not(.dark) {
+  --background: #faf6ec;
+  --foreground: #2a2620;
+  --card: #fdfaf2;
+  --popover: #fdfaf2;
+  --muted: #f1ebdc;
+  --accent: #ede6d5;
+  --pill: #e8e0cc;
+  --muted-foreground: #5f594e;
+  --surface: #f5efe1;
+  --sidebar: #f3ecdc;
+  --code: #f2ecdd;
+}
+
+/* Jumlah prop di atas tabel API Reference (UI-11.10, `props-count.mjs`). */
+.vp-doc .kliping-props-count {
+  margin: 1.5rem 0 -0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/*
+ * Home bergaya shadcn.io (keputusan pemilik 29 Okt 2026: "samakan persis dulu,
+ * baru improvisasi"). Angka-angkanya diukur dari tangkapan layar shadcn.io
+ * 1920px yang dikirim pemilik:
+ *
+ * - kolom 1104px berpagar garis 1px, seksi dipisah garis selebar layar, tanda +
+ *   13px di tiap persilangan pagar dan garis seksi;
+ * - kepala seksi: kiri-kanan 48, atas 64, bawah 44; judul 36px; kalimat
+ *   17px/28px; tombol kapsul 42px rata bawah dengan kalimatnya;
+ * - kisi 4 kolom, sel 276×160, isi 20px; judul sel 15px, keterangan 12px;
+ * - pratinjau: benda depan di (108, 72) bersudut 12px, cincin tiap 24px ke
+ *   kiri-atas, makin pudar; kotak ikon 96px di (kanan −5, 76).
+ *
+ * Sel kisi bersudut tegas — pengecualian sengaja dari aturan kartu `rounded-lg`:
+ * pagar, garis seksi, dan garis kisi satu jaringan garis.
+ */
+.home-page {
+  --home-line: var(--border);
+  /* Cincin dan bingkai potret: sedikit lebih tegas dari --border, seperti rujukannya. */
+  --home-edge: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --home-shadow: 0 6px 16px -6px color-mix(in oklab, var(--foreground) 20%, transparent);
+  border-top: 1px solid var(--home-line);
+}
+
+.home-row {
+  border-bottom: 1px solid var(--home-line);
+}
+
+.home-col {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* Tanda + di persilangan pagar dan garis seksi (titik tengahnya tepat di garis). */
+.home-cross {
+  position: absolute;
+  z-index: 3;
+  bottom: -7px;
+  display: none;
+  width: 13px;
+  height: 13px;
+}
+
+.home-cross::before,
+.home-cross::after {
+  content: '';
+  position: absolute;
+  background: var(--muted-foreground);
+}
+
+.home-cross::before {
+  top: 0;
+  left: 6px;
+  width: 1px;
+  height: 13px;
+}
+
+.home-cross::after {
+  top: 6px;
+  left: 0;
+  width: 13px;
+  height: 1px;
+}
+
+.home-cross[data-side='left'] {
+  left: -7px;
+}
+
+.home-cross[data-side='right'] {
+  right: -7px;
+}
+
+@media (min-width: 640px) {
+  .home-col {
+    width: min(1104px, calc(100% - 2rem));
+    border-inline: 1px solid var(--home-line);
+  }
+
+  .home-cross {
+    display: block;
+  }
+}
+
+/* Kepala seksi. */
+.home-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 3rem 1.25rem 2.5rem;
+}
+
+.home-title {
+  color: var(--foreground);
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.home-text {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.75rem;
+}
+
+.home-text > span:first-child {
+  font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  .home-head {
+    padding: 4rem 3rem 42px;
+  }
+
+  .home-title {
+    font-size: 2.25rem;
+  }
+
+  .home-text {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* Tombol seksi — 42px, isi 15px tebal, seperti tombol seksi rujukannya. */
+.home-pill {
+  height: 42px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  padding-inline: 1.5rem;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.home-pill-outline {
+  background: var(--background);
+  font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  .home-head .home-pill {
+    align-self: auto;
+  }
+}
+
+/* Kisi: celah 1px memperlihatkan warna garis di belakang sel. */
+.home-grid {
+  display: grid;
+  gap: 1px;
+  border-top: 1px solid var(--home-line);
+  background: var(--home-line);
+}
+
+@media (min-width: 640px) {
+  .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Sel kosong penggenap baris: arsir miring 45°, garis tiap 6px. */
+.home-filler {
+  background-color: var(--background);
+  background-image: repeating-linear-gradient(-45deg, var(--home-line) 0 1px, transparent 1px 6px);
+}
+
+.home-card {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+  background: var(--background);
+  transition: background-color 150ms;
+}
+
+.home-card:hover {
+  background: color-mix(in oklab, var(--muted) 50%, var(--background));
+}
+
+/* Seluruh sel bisa diklik: ::after tautan menutupi sel (tautan sendiri statis). */
+.home-card-link {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.home-card-link::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.home-card-link:focus-visible::after {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.home-card:has(.home-card-action) .home-card-link {
+  padding-right: 3.25rem;
+}
+
+.home-card-title,
+.home-card-subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-card-title {
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.home-card-subtitle {
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.home-card-action {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+}
+
+.home-copy {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  color: var(--muted-foreground);
+}
+
+.home-copy svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Pratinjau berlapis. */
+.home-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-ring {
+  position: absolute;
+  top: calc(72px - 24px * var(--k));
+  right: -2px;
+  bottom: -2px;
+  left: calc(108px - 24px * var(--k));
+  border: 1px solid var(--home-edge);
+  border-top-left-radius: calc(12px + 24px * var(--k));
+  opacity: calc(1.15 - 0.3 * var(--k));
+  mask-image: linear-gradient(to bottom, transparent, black 60%);
+}
+
+.home-art[data-kind='tile'] .home-ring {
+  top: calc(76px - 24px * var(--k));
+  right: -5px;
+  bottom: auto;
+  left: auto;
+  width: calc(96px + 24px * var(--k));
+  height: calc(96px + 24px * var(--k));
+  border-radius: calc(var(--radius-xl) + 24px * var(--k));
+}
+
+.home-shot,
+.home-tile {
+  position: absolute;
+  border: 1px solid var(--home-edge);
+  background: var(--background);
+  box-shadow: var(--home-shadow);
+  transition: transform 300ms ease;
+}
+
+.home-shot {
+  top: 72px;
+  right: -12px;
+  left: 108px;
+  /* Kotak tetap; bagian bawahnya terpotong tepi sel, jadi yang tampil 88px teratas. */
+  height: 128px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+/* Tanpa `display` di sini: potret terang/gelap ditukar kelas `dark:hidden` / `hidden dark:block`. */
+.home-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(1);
+  transition: filter 300ms ease;
+}
+
+/* Kipas: dua potret di belakang, miring ke kiri, terpotong di tepi bawah sel. */
+.home-shot[data-layer='1'],
+.home-shot[data-layer='2'] {
+  right: auto;
+  width: 112px;
+  height: 140px;
+  border-radius: var(--radius-lg);
+  transform-origin: 0 0;
+}
+
+.home-shot[data-layer='1'] {
+  top: 88px;
+  left: 50px;
+  transform: rotate(-5deg);
+}
+
+.home-shot[data-layer='2'] {
+  top: 104px;
+  left: -10px;
+  transform: rotate(-8deg);
+}
+
+.home-shot[data-layer='1'] img,
+.home-shot[data-layer='2'] img {
+  object-position: left top;
+}
+
+/* Depan kipas diperbesar 1,3× di sekitar tengahnya, seperti potret block rujukannya —
+   isi varian yang kecil dan berada di tengah tetap terlihat di sel selebar apa pun. */
+.home-art[data-kind='fan'] .home-shot[data-layer='0'] img {
+  object-position: 50% 40%;
+  transform: scale(1.3);
+  transform-origin: 50% 40%;
+}
+
+.home-tile {
+  top: 76px;
+  right: -5px;
+  width: 96px;
+  height: 96px;
+  padding: 6px;
+  border-radius: var(--radius-xl);
+}
+
+.home-tile-inner {
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  padding-top: 9px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--muted) 70%, var(--background)), var(--background));
+}
+
+/* 52px: ikon garis 24-unit punya tepi kosong; tampaknya jadi ±48px seperti ikon rujukannya. */
+.home-tile-icon {
+  width: 52px;
+  height: 52px;
+  color: color-mix(in oklab, var(--foreground) 62%, transparent);
+}
+
+.home-card:hover .home-shot[data-layer='0'],
+.home-card:hover .home-tile {
+  transform: translateY(-4px);
+}
+
+.home-card:hover .home-shot img {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-shot,
+  .home-tile,
+  .home-shot img {
+    transition: none;
+  }
+}
+
+/* Baris halaman di bawah kisi. */
+.home-pager {
+  display: flex;
+  height: 69px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-pager-button {
+  width: 35px;
+  height: 35px;
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+
+/* Hero dan ajakan penutup: pola karakter di belakang, isi di tengah. */
+.home-ascii {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-ascii pre {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--cols) * (1ch + 1.6px));
+  margin: 0;
+  transform: translateX(-50%);
+  font: 700 9px/11px var(--vp-font-family-mono);
+  letter-spacing: 1.6px;
+  white-space: pre;
+}
+
+.home-ascii-marks {
+  color: color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+.home-ascii-letters {
+  color: color-mix(in oklab, var(--primary) 55%, transparent);
+}
+
+.home-hero-body,
+.home-closing-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4.5rem 1.25rem;
+  text-align: center;
+}
+
+.home-hero-title,
+.home-closing-title {
+  color: var(--foreground);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.home-hero-title {
+  max-width: 56rem;
+  margin-top: 1.25rem;
+  font-size: 2.75rem;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.home-closing-title {
+  margin-top: 1.75rem;
+  font-size: 2.5rem;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+}
+
+.home-hero-text {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+  margin-bottom: 2.25rem;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.75rem;
+  text-wrap: balance;
+}
+
+.home-hero-text > span:first-child {
+  font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  .home-hero-body {
+    padding: 92px 3rem 106px;
+  }
+
+  .home-closing-body {
+    padding: 113px 3rem 104px;
+  }
+
+  .home-hero-title {
+    font-size: 4.5rem;
+  }
+
+  .home-closing-title {
+    font-size: 3.75rem;
+  }
+
+  .home-hero-text {
+    font-size: 1.125rem;
+  }
+}
+
+/*
+ * Kerangka dokumentasi di laptop: latar luar krem, isi halaman di atas satu
+ * papan kertas bersudut 16px. Di HP dan di panel split halamannya selebar layar, tanpa papan.
+ */
+@media (min-width: 1024px) {
+  html:not([data-pane]) .group\/body:has([data-docs-shell]),
+  html:not([data-pane]) .group\/body:has([data-docs-shell]) header[data-pane-hide] {
+    background: var(--sidebar);
+  }
+
+  /* Bilah tab menempel di tepi atas papan, jadi ikut lengkungnya. */
+  html:not([data-pane]) .docs-board nav[aria-label="Open pages"] {
+    border-top-left-radius: calc(var(--radius-xl) - 1px);
+  }
+
+  html:not([data-pane]) .docs-board {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--background);
+    box-shadow: 0 1px 2px rgb(20 20 19 / 0.04), 0 8px 28px rgb(20 20 19 / 0.05);
+  }
 }

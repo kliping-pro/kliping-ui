@@ -244,9 +244,10 @@ const onSubmit = form.handleSubmit((values) => {
 
 <TabItem value="component" label="Component">
 
-```vue:line-numbers{5,24-26}
+```vue:line-numbers{6,25-27}
 <script setup lang="ts">
 import { toTypedSchema } from '@vee-validate/zod'
+import type { GenericObject } from 'vee-validate'
 import * as z from 'zod'
 import {
   Form,
@@ -262,7 +263,7 @@ const formSchema = toTypedSchema(z.object({
   username: z.string().min(2).max(50),
 }))
 
-function onSubmit(values) {
+function onSubmit(values: GenericObject) {
   console.log('Form submitted!', values)
 }
 </script>

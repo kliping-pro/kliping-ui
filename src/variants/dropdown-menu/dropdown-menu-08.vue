@@ -65,7 +65,7 @@ function setSelectedWorkspace(value: typeof selectedWorkspace['value']) {
       >
         <div class="flex items-center gap-2">
           <Avatar class="h-8 w-8 rounded-md">
-            <AvatarFallback class="rounded-md bg-primary/10 text-foreground">
+            <AvatarFallback class="rounded-md bg-muted text-foreground">
               {{ workspace.name[0] }}
             </AvatarFallback>
           </Avatar>

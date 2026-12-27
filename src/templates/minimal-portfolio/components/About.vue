@@ -30,11 +30,11 @@ import ProfileImage from '@/templates/minimal-portfolio/components/ProfileImage.
             community.
           </p>
           <div class="flex flex-wrap gap-4 justify-start">
-            <Button class="rounded-full">
+            <Button class="rounded-md">
               <GithubLogo />
               View Github
             </Button>
-            <Button variant="outline" class="rounded-full">
+            <Button variant="outline" class="rounded-md">
               <Download />
               Download CV
             </Button>

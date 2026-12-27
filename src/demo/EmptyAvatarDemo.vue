@@ -18,6 +18,7 @@ import {
         <Avatar class="size-12">
           <AvatarImage
             src="/samples/avatars/avatar-24.svg"
+            alt="User avatar"
             class="grayscale"
           />
           <AvatarFallback>ZN</AvatarFallback>

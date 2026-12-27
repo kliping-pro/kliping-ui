@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
  * bagian yang berbeda diterima sebagai prop, bukan disalin ulang enam kali.
  */
 const trackVariants = cva(
-  'relative w-full grow overflow-hidden rounded-full bg-primary/20 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5',
+  'relative w-full grow overflow-hidden rounded-full bg-secondary data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5',
   {
     variants: {
       size: { base: 'h-1.5', medium: 'h-2', large: 'h-2.5' },
@@ -25,7 +25,7 @@ const trackVariants = cva(
 )
 
 const thumbVariants = cva(
-  'block rounded-full border border-primary/50 bg-background shadow-sm transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
+  'block rounded-full border border-primary/50 bg-background shadow-xs transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       size: { base: 'h-4 w-4', medium: 'h-5 w-5', large: 'h-6 w-6' },

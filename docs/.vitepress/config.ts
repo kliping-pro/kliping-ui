@@ -3,7 +3,13 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vitepress'
+import { isRawSource } from './raw-markdown.mjs'
+import { propsCount } from './props-count.mjs'
 import lightTheme from './shiki-light-theme.mjs'
+import { TREE_WIDTH_SCRIPT } from './theme/chrome/docs-tree-width'
+import { READING_SCRIPT } from './theme/chrome/reading-mode'
+import { MY_THEME_SCRIPT } from './theme/my-theme'
+import { PANE_SCRIPT } from './theme/chrome/split-view'
 import { isPackageCommand } from './theme/package-manager'
 
 const srcRoot = path.resolve(fileURLToPath(new URL('../..', import.meta.url)), 'src')
@@ -265,6 +271,7 @@ function previewSource(md: any) {
  *
  * Disalin saat build, bukan dilayani route handler: berkasnya jadi aset statis
  * biasa, sama seperti gambar, dan tidak ada yang perlu dijalankan di server.
+ * Mana yang disalin: `raw-markdown.mjs` (tanpa public/, _api/, view/).
  */
 function copyRawMarkdown(outDir: string) {
   const docsRoot = fileURLToPath(new URL('..', import.meta.url))
@@ -278,7 +285,7 @@ function copyRawMarkdown(outDir: string) {
       if (entry.isDirectory()) {
         walk(fullPath)
       }
-      else if (entry.name.endsWith('.md')) {
+      else if (isRawSource(path.relative(docsRoot, fullPath).split(path.sep).join('/'))) {
         const relativePath = path.relative(docsRoot, fullPath)
         const destination = path.join(outDir, 'raw', relativePath)
         mkdirSync(path.dirname(destination), { recursive: true })
@@ -332,12 +339,20 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
-    ['meta', { name: 'theme-color', content: '#009966' }],
+    ['meta', { name: 'theme-color', content: '#ffffff' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Kliping' }],
     ['meta', { property: 'og:image', content: `${SITE_URL}/og.png` }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:image', content: `${SITE_URL}/og.png` }],
+    // Lebar pohon dokumentasi tersimpan, dipasang sebelum halaman digambar (UI-7.2).
+    ['script', {}, TREE_WIDTH_SCRIPT],
+    // Mode baca tersimpan (ukuran huruf, lebar teks, nada hangat), sebelum halaman digambar (UI-10.7).
+    ['script', {}, READING_SCRIPT],
+    // "Tema saya" (aksen, radius, fon) untuk semua pratinjau dan kanvas /view/ (UI-10.9).
+    ['script', {}, MY_THEME_SCRIPT],
+    // Halaman di panel split view (`?pane=1`) tampil tanpa kerangka (UI-7.6).
+    ['script', {}, PANE_SCRIPT],
   ],
 
   // Berkas berawalan titik pernah dipakai upstream untuk menyembunyikan halaman.
@@ -360,8 +375,10 @@ export default defineConfig({
 
     // Tema terang Primer (shiki-light-theme.mjs), bukan `github-light` bawaan
     // VitePress: warna kata kunci dan tag `github-light` hanya ± 4,3:1 di atas
-    // latar blok kode — di bawah ambang WCAG AA 4,5:1. Tema gelapnya tetap.
-    theme: { light: lightTheme, dark: 'github-dark' },
+    // latar blok kode — di bawah ambang WCAG AA 4,5:1. Tema gelap
+    // `github-dark-default`, sama dengan penyorot lain di situs: komentar
+    // `github-dark` (#6A737D) hanya 3,75:1 di atas latar gelap, #8B949E ± 6:1.
+    theme: { light: lightTheme, dark: 'github-dark-default' },
 
     // Label bawaan container, dalam Bahasa Indonesia.
     container: {
@@ -375,6 +392,7 @@ export default defineConfig({
       calloutWithoutTitle(md)
       previewSource(md)
       packageCommandBlocks(md)
+      propsCount(md)
     },
   },
 
@@ -422,6 +440,28 @@ export default defineConfig({
       '/charts/docs': galleryDocsSidebar('chart'),
       '/templates/docs': galleryDocsSidebar('template'),
       '/blocks/': blocksSidebar(),
+      // Seri belajar: sidebar sendiri, urut sesuai bacaannya.
+      '/learn/sql/': [
+        {
+          text: 'Learn SQL',
+          items: [
+            { text: 'Overview', link: '/learn/sql/' },
+            { text: '1. Basics & SELECT', link: '/learn/sql/select' },
+            { text: '2. Filtering with WHERE', link: '/learn/sql/where' },
+            { text: '3. Aggregation & GROUP BY', link: '/learn/sql/group-by' },
+            { text: '4. JOIN', link: '/learn/sql/join' },
+            { text: '5. Subqueries & CTE', link: '/learn/sql/subquery-cte' },
+            { text: '6. CASE & Functions', link: '/learn/sql/case-functions' },
+            { text: '7. Window Functions', link: '/learn/sql/window-functions' },
+            { text: '8. Modifying Data', link: '/learn/sql/modifying-data' },
+            { text: '9. Indexes & EXPLAIN', link: '/learn/sql/indexes-explain' },
+            { text: '10. Ready for Work', link: '/learn/sql/ready-for-work' },
+            { text: 'Cheat Sheet', link: '/learn/sql/cheatsheet' },
+            { text: 'Flashcards', link: '/learn/sql/flashcards' },
+            { text: 'SQL Drill', link: '/learn/sql/drill' },
+          ],
+        },
+      ],
       '/': [
       {
         text: 'Sections',
@@ -497,6 +537,7 @@ export default defineConfig({
           { text: 'JavaScript', link: '/javascript' },
           { text: 'Figma', link: '/figma' },
           { text: 'Registry Directory', link: '/directory/' },
+          { text: 'Learn SQL', link: '/learn/sql/' },
           // Warna dan Typeset ikut di sini sejak keduanya pindah ke menu turun
           // di header. Isi menu turun baru digambar setelah dibuka, jadi tanpa
           // baris ini keduanya tidak punya satu pun tautan di HTML statis —

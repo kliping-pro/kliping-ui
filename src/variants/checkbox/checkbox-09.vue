@@ -9,22 +9,22 @@ import Checkbox from '@/variants/checkbox/components/Checkbox.vue'
 
 <template>
   <div class="flex items-center space-x-3">
-    <Checkbox default-value>
+    <Checkbox aria-label="Like" :default-value="true">
       <Heart />
       <template #checked>
-        <Heart class="fill-rose-500 stroke-rose-500" />
+        <Heart class="fill-destructive stroke-destructive" />
       </template>
     </Checkbox>
-    <Checkbox default-value>
+    <Checkbox aria-label="Bookmark" :default-value="true">
       <BookmarkIcon />
       <template #checked>
         <BookmarkIcon class="fill-primary" />
       </template>
     </Checkbox>
-    <Checkbox default-value>
+    <Checkbox aria-label="Star" :default-value="true">
       <StarIcon />
       <template #checked>
-        <StarIcon class="fill-yellow-400 stroke-yellow-400" />
+        <StarIcon class="fill-foreground stroke-foreground" />
       </template>
     </Checkbox>
   </div>

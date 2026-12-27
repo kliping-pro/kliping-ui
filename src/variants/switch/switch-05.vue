@@ -8,16 +8,16 @@ import Switch from '@/variants/switch/components/Switch.vue'
 
 <template>
   <div class="flex items-center gap-3">
-    <Switch defaultChecked />
-    <Switch class="h-6 w-10" defaultChecked thumb-class="h-5 w-5" />
-    <Switch
+    <Switch aria-label="Small" :default-value="true" />
+    <Switch aria-label="Medium" class="h-6 w-10" :default-value="true" thumb-class="h-5 w-5" />
+    <Switch aria-label="Large"
       class="h-7 w-12"
-      defaultChecked
+      :default-value="true"
       thumb-class="h-6 w-6 data-[state=checked]:translate-x-5"
     />
-    <Switch
+    <Switch aria-label="Extra large"
       class="h-8 w-14"
-      defaultChecked
+      :default-value="true"
       thumb-class="h-7 w-7 data-[state=checked]:translate-x-6"
     />
   </div>

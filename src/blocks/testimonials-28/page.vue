@@ -43,7 +43,7 @@ const testimonials = [
         <Card
           v-for="{ name, image, role, quote, rating } in testimonials"
           :key="name"
-          class="group border-border/50 hover:border-border transition-all hover:shadow-lg"
+          class="group border-border/50 hover:border-border transition-all hover:shadow-xs"
         >
           <CardContent class="p-6 text-center">
             <div class="relative mx-auto mb-4 inline-block">
@@ -52,7 +52,7 @@ const testimonials = [
                 :alt="`${name} profile`"
                 class="border-border mx-auto h-20 w-20 rounded-full border-4 object-cover transition-transform group-hover:scale-105"
               >
-              <div class="bg-primary absolute -right-1 -bottom-1 rounded-full p-1.5 shadow-lg">
+              <div class="bg-primary absolute -right-1 -bottom-1 rounded-full p-1.5 shadow-xs">
                 <QuoteIcon class="text-primary-foreground h-3 w-3" />
               </div>
             </div>
@@ -70,7 +70,7 @@ const testimonials = [
                 :key="i"
                 :class="`h-4 w-4 ${
                   i - 1 < rating
-                    ? 'fill-yellow-400 text-yellow-400'
+                    ? 'fill-foreground text-foreground'
                     : 'fill-muted text-muted'
                 }`"
               />

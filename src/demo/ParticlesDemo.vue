@@ -7,6 +7,6 @@ import { Particles } from '@/components/ui/particles'
     <p class="z-10 text-3xl font-medium tracking-tight">
       Particles
     </p>
-    <Particles class="absolute inset-0" color="#71717a" :quantity="120" :ease="80" />
+    <Particles class="absolute inset-0" :quantity="120" :ease="80" />
   </div>
 </template>

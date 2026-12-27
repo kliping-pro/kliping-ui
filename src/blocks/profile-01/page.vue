@@ -27,7 +27,7 @@ import Reddit from '@/blocks/profile-01/components/Reddit.vue'
 
 <template>
   <div class="min-h-dvh bg-muted/50 px-6 py-10">
-    <div class="relative mx-auto flex w-full max-w-md flex-col items-center rounded-xl border border-border/55 bg-background px-8 py-10 shadow-[0_0_10px_rgba(0,0,0,0.04)] dark:border-border/75 dark:shadow-[0_0_20px_rgba(0,0,0,0.4)]">
+    <div class="relative mx-auto flex w-full max-w-md flex-col items-center rounded-lg border border-border/55 bg-background px-8 py-10 shadow-xs dark:border-border/75">
       <Tooltip>
         <TooltipTrigger as-child>
           <Button

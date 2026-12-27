@@ -30,7 +30,7 @@ const selected = ref('All')
         {{ f }}
         <button
           type="button"
-          class="rounded-full p-0.5 hover:bg-muted"
+          class="rounded-md p-0.5 hover:bg-muted"
           :aria-label="`Remove ${f}`"
           @click="filters = filters.filter(x => x !== f)"
         >

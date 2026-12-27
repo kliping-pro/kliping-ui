@@ -36,7 +36,7 @@ const features = [
           class="flex w-full flex-col text-start"
           :key="feature.title"
         >
-          <div class="relative mb-5 aspect-4/5 w-full overflow-hidden rounded-xl sm:mb-6">
+          <div class="relative mb-5 aspect-4/5 w-full overflow-hidden rounded-lg sm:mb-6">
             <img
               alt=""
               class="size-full bg-muted object-cover"

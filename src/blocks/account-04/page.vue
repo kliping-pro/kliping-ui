@@ -42,7 +42,7 @@ const meetsRequirement = (regex: RegExp) => regex.test(String(newPassword.value)
     <Card class="bg-card border p-8">
       <div class="border-b pb-6">
         <div class="flex items-center gap-3">
-          <div class="bg-primary/10 flex h-12 w-12 items-center justify-center rounded-lg">
+          <div class="bg-muted flex h-12 w-12 items-center justify-center rounded-lg">
             <ShieldIcon class="text-primary h-6 w-6" />
           </div>
           <div>
@@ -92,7 +92,7 @@ const meetsRequirement = (regex: RegExp) => regex.test(String(newPassword.value)
             </p>
             <ul class="space-y-3">
               <li v-for="(req, index) in PASSWORD_REQUIREMENTS" :key="index" class="flex items-start gap-3">
-                <CircleCheckIcon v-if="meetsRequirement(req.regex)" class="mt-0.5 h-5 w-5 shrink-0 text-green-500" />
+                <CircleCheckIcon v-if="meetsRequirement(req.regex)" class="mt-0.5 h-5 w-5 shrink-0 text-success" />
                 <CircleXIcon v-else class="text-muted-foreground mt-0.5 h-5 w-5 shrink-0" />
                 <span
                   :class="`text-sm ${

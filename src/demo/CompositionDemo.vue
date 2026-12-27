@@ -31,7 +31,7 @@ const handlePreventedClick = composeEventHandlers<MouseEvent>(
 
 <template>
   <div class="flex flex-col items-start gap-3">
-    <div :ref="attachRefs" class="rounded-md border px-3 py-2 text-sm">
+    <div :ref="attachRefs" class="rounded-lg border px-3 py-2 text-sm">
       This element is stored in two refs at once.
     </div>
 

@@ -23,21 +23,21 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
         <AvatarImage alt="@shadcn" src="/samples/avatars/avatar-01.svg" />
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
-      <BadgeCheck class="absolute -right-1 -bottom-1 size-4.5 rounded-full fill-blue-500 text-white" />
+      <BadgeCheck class="absolute -right-1 -bottom-1 size-4.5 rounded-full fill-info text-background" />
     </div>
     <div class="relative">
       <Avatar class="size-10">
         <AvatarImage alt="@shadcn" src="/samples/avatars/avatar-01.svg" />
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
-      <BadgeMinus class="absolute -right-1 -bottom-1 size-4.5 rounded-full fill-amber-500 text-white" />
+      <BadgeMinus class="absolute -right-1 -bottom-1 size-4.5 rounded-full fill-warning text-background" />
     </div>
     <div class="relative">
       <Avatar class="size-10">
         <AvatarImage alt="@shadcn" src="/samples/avatars/avatar-01.svg" />
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
-      <BadgeX class="absolute -right-1 -bottom-1 size-4.5 rounded-full fill-red-500 text-white" />
+      <BadgeX class="absolute -right-1 -bottom-1 size-4.5 rounded-full fill-destructive text-background" />
     </div>
   </div>
 </template>

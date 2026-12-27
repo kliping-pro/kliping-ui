@@ -98,16 +98,16 @@ const footerLinks = [
         </span>
 
         <div class="flex items-center gap-5 text-muted-foreground">
-          <a href="#" target="_blank">
+          <a aria-label="Twitter" href="#" target="_blank">
             <IconBrandTwitter class="h-5 w-5" />
           </a>
-          <a href="#" target="_blank">
+          <a aria-label="Dribbble" href="#" target="_blank">
             <IconBrandDribbble class="h-5 w-5" />
           </a>
-          <a href="#" target="_blank">
+          <a aria-label="Twitch" href="#" target="_blank">
             <IconBrandTwitch class="h-5 w-5" />
           </a>
-          <a href="#" target="_blank">
+          <a aria-label="Github" href="#" target="_blank">
             <IconBrandGithub class="h-5 w-5" />
           </a>
         </div>

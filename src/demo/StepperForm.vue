@@ -66,7 +66,7 @@ const steps = [
 
 function onSubmit(values: any) {
   toast('You submitted the following values:', {
-    description: h('pre', { class: 'mt-2 w-[320px] rounded-md bg-neutral-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(values, null, 2))),
+    description: h('pre', { class: 'mt-2 w-[320px] rounded-md bg-primary p-4' }, h('code', { class: 'text-primary-foreground' }, JSON.stringify(values, null, 2))),
   })
 }
 </script>
@@ -104,7 +104,7 @@ function onSubmit(values: any) {
               <Button
                 :variant="state === 'completed' || state === 'active' ? 'default' : 'outline'"
                 size="icon"
-                class="z-10 rounded-full shrink-0"
+                class="z-10 rounded-md shrink-0"
                 :class="[state === 'active' && 'ring-2 ring-ring ring-offset-2 ring-offset-background']"
                 :disabled="state !== 'completed' && (index >= (modelValue || 0) && !meta.valid)"
               >

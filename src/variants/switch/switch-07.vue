@@ -12,6 +12,7 @@ const isDarkMode = ref(false)
 
 <template>
   <Switch
+    aria-label="Dark mode"
     v-model="isDarkMode"
     class="h-7 w-12"
     thumb-class="h-6 w-6 data-[state=checked]:translate-x-5"

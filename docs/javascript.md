@@ -18,7 +18,7 @@ Untuk keluar dari TypeScript, atur flag `typescript` di file `components.json`:
   "tailwind": {
     "config": "tailwind.config.js",
     "css": "src/app/globals.css",
-    "baseColor": "zinc",
+    "baseColor": "paper",
     "cssVariables": true
   },
   "typescript": false,

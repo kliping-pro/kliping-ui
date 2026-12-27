@@ -18,7 +18,7 @@ import {
       <FieldDescription>
         Yearly and lifetime plans offer significant savings.
       </FieldDescription>
-      <RadioGroup defaultvalue="monthly">
+      <RadioGroup default-value="monthly">
         <Field orientation="horizontal">
           <RadioGroupItem id="plan-monthly" value="monthly" />
           <FieldLabel for="plan-monthly" class="font-normal">

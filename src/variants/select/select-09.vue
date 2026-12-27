@@ -20,7 +20,7 @@ import {
     <div class="grow">
       <Label class="mb-2 block">Popper (Default)</Label>
       <Select defaultValue="apple">
-        <SelectTrigger class="w-full">
+        <SelectTrigger aria-label="Popper" class="w-full">
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent position="popper">
@@ -38,7 +38,7 @@ import {
     <div class="grow">
       <Label class="mb-2 block">Item Aligned</Label>
       <Select defaultValue="apple">
-        <SelectTrigger class="w-full">
+        <SelectTrigger aria-label="Item aligned" class="w-full">
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent position="item-aligned">

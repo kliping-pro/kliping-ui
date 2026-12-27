@@ -69,15 +69,15 @@ const ICONS = {
 }
 
 const COLORS = {
-  increasing: "text-green-700 dark:text-green-500",
-  decreasing: "text-red-600",
+  increasing: "text-success",
+  decreasing: "text-destructive",
   pending: "text-muted-foreground",
 }
 
 const ICON_COLORS = {
-  increasing: "text-green-600",
-  decreasing: "text-red-600",
-  pending: "text-black dark:text-white",
+  increasing: "text-success",
+  decreasing: "text-destructive",
+  pending: "text-foreground",
 }
 
 const PREFIX = {
@@ -107,7 +107,7 @@ const formatPPP = (value: DateValue) => {
 
 <template>
   <div class="mx-auto max-w-xl p-6">
-    <div class="dark:bg-card rounded-xl border bg-white p-6 shadow-sm">
+    <div class="dark:bg-card rounded-lg border bg-background p-6 shadow-xs">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 class="font-semibold">History Transactions</h2>
@@ -149,7 +149,7 @@ const formatPPP = (value: DateValue) => {
               :key="name"
               class="flex items-center gap-4 rounded-lg border p-4"
             >
-              <div class="bg-card text-card-foreground hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl border shadow-sm sm:flex">
+              <div class="bg-card text-card-foreground hidden h-12 w-12 shrink-0 items-center justify-center rounded-lg border shadow-xs sm:flex">
                 <component
                   :is="ICONS[status]"
                   :class="cn('h-5 w-5', ICON_COLORS[status])"

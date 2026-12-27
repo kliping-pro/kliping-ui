@@ -51,7 +51,7 @@ const timeFrame = ref("month")
 
 <template>
   <section class="container mx-auto py-16">
-    <Card class="border shadow-sm">
+    <Card class="border shadow-xs">
       <CardHeader class="flex flex-row flex-wrap items-start justify-between gap-6 p-6">
         <div>
           <h1 class="mb-1 text-2xl font-bold">Top Creators</h1>
@@ -84,7 +84,7 @@ const timeFrame = ref("month")
         </div>
       </CardHeader>
       <CardContent class="grid grid-cols-1 gap-6 px-6 pt-0 pb-6 md:grid-cols-2 lg:grid-cols-3">
-        <Card v-for="({ tokenId, profileImg, name, desc, imgs }, key) in DATA" :key="key" class="flex flex-col justify-between py-4">
+        <Card v-for="({ tokenId, profileImg, name, desc, imgs }, key) in DATA" :key="key" class="shadow-none flex flex-col justify-between py-4">
           <CardHeader class="gap-0 px-4">
             <p class="font-semibold">{{ tokenId }}</p>
             <div class="mt-4 flex flex-wrap items-start justify-between gap-4">

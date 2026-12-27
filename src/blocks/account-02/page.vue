@@ -46,7 +46,7 @@ const toggleStatus = () => {
     <Card class="bg-card border p-8">
       <div class="border-b pb-6">
         <div class="flex items-center gap-3">
-          <div class="bg-primary/10 flex h-12 w-12 items-center justify-center rounded-lg">
+          <div class="bg-muted flex h-12 w-12 items-center justify-center rounded-lg">
             <UserIcon class="text-primary h-6 w-6" />
           </div>
           <div>
@@ -81,7 +81,7 @@ const toggleStatus = () => {
                 for="avatar-upload"
                 class="absolute right-0 bottom-0 cursor-pointer"
               >
-                <div class="bg-primary/10 text-primary hover:bg-primary/20 border-border rounded-full border p-1.5">
+                <div class="bg-muted text-primary hover:bg-accent border-border rounded-full border p-1.5">
                   <PencilIcon class="h-3.5 w-3.5" />
                 </div>
                 <input
@@ -129,7 +129,7 @@ const toggleStatus = () => {
               for="status"
               class="flex cursor-pointer items-center gap-2"
             >
-              <CircleCheckIcon v-if="status === 'Online'" class="h-4 w-4 text-green-500" />
+              <CircleCheckIcon v-if="status === 'Online'" class="h-4 w-4 text-success" />
               <CircleXIcon v-else class="text-muted-foreground h-4 w-4" />
               {{ status }}
             </Label>
@@ -139,7 +139,7 @@ const toggleStatus = () => {
 
       <div class="bg-muted/50 mt-6 rounded-lg border p-4">
         <div class="flex items-start gap-3">
-          <CircleCheckIcon class="mt-0.5 h-5 w-5 text-blue-500" />
+          <CircleCheckIcon class="mt-0.5 h-5 w-5 text-info" />
           <div>
             <h4 class="mb-1 text-sm font-medium">Profile Picture Tips</h4>
             <p class="text-muted-foreground text-sm">

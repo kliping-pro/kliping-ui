@@ -87,7 +87,7 @@ const priceLabel = (t: Tier, unit: string) => (t.price === 0 ? 'Included' : `${u
                 v-for="row in requestRows"
                 :key="row.from"
                 class="rounded-lg border px-3 py-2.5 transition-colors"
-                :class="row.active ? 'border-primary/40 bg-primary/5' : 'text-muted-foreground'"
+                :class="row.active ? 'border-primary/40 bg-muted' : 'text-muted-foreground'"
               >
                 <p class="text-muted-foreground text-xs">{{ tierLabel(row, 'M') }}</p>
                 <p class="mt-1 text-sm font-medium">{{ priceLabel(row, 'M') }}</p>
@@ -114,7 +114,7 @@ const priceLabel = (t: Tier, unit: string) => (t.price === 0 ? 'Included' : `${u
                 v-for="row in storageRows"
                 :key="row.from"
                 class="rounded-lg border px-3 py-2.5 transition-colors"
-                :class="row.active ? 'border-primary/40 bg-primary/5' : 'text-muted-foreground'"
+                :class="row.active ? 'border-primary/40 bg-muted' : 'text-muted-foreground'"
               >
                 <p class="text-muted-foreground text-xs">{{ tierLabel(row, 'GB') }}</p>
                 <p class="mt-1 text-sm font-medium">{{ priceLabel(row, 'GB') }}</p>

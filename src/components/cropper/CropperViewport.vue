@@ -88,7 +88,7 @@ function onKeydown(event: KeyboardEvent) {
     :aria-disabled="state.disabled || undefined"
     aria-label="Drag to move the image, scroll to zoom"
     :class="cn(
-      'relative aspect-video w-full touch-none select-none overflow-hidden rounded-lg bg-neutral-900 outline-none focus-visible:ring-2 focus-visible:ring-ring',
+      'relative aspect-video w-full touch-none select-none overflow-hidden rounded-lg bg-black outline-none focus-visible:ring-2 focus-visible:ring-ring',
       state.disabled ? 'cursor-not-allowed' : 'cursor-grab active:cursor-grabbing',
       props.class,
     )"

@@ -57,10 +57,6 @@ function priceFor(monthly: number) {
 
 <template>
   <section class="relative overflow-hidden bg-background px-4 py-20 sm:px-6 sm:py-24">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-x-0 top-0 mx-auto h-72 max-w-3xl rounded-full bg-primary/10 blur-3xl"
-    />
 
     <div class="relative mx-auto max-w-2xl text-center">
       <Badge variant="outline" class="gap-1.5 px-3 py-1">
@@ -75,7 +71,7 @@ function priceFor(monthly: number) {
       </p>
 
       <Tabs v-model="period" class="mt-8 items-center">
-        <TabsList class="h-11 p-1">
+        <TabsList class="h-10 p-1">
           <TabsTrigger value="monthly" class="px-5">
             Monthly
           </TabsTrigger>
@@ -96,15 +92,10 @@ function priceFor(monthly: number) {
         :class="cn(
           'relative flex flex-col rounded-lg border bg-card p-7 transition-transform duration-300',
           plan.featured
-            ? 'z-10 border-primary/60 shadow-xl shadow-primary/10 ring-1 ring-primary/40 md:-my-4 md:py-11'
+            ? 'z-10 border-primary/60 shadow-xs shadow-primary/10 ring-1 ring-primary/40 md:-my-4 md:py-11'
             : 'md:first:rounded-r-none md:last:rounded-l-none md:first:border-r-0 md:last:border-l-0 bg-card/70',
         )"
       >
-        <div
-          v-if="plan.featured"
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-b from-primary/10 via-transparent to-transparent"
-        />
 
         <div class="relative flex items-center justify-between gap-3">
           <h3 class="font-semibold text-lg">{{ plan.name }}</h3>

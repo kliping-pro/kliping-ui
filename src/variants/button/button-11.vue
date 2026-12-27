@@ -13,13 +13,13 @@ import {
 
 <template>
   <div class="flex items-center gap-2">
-    <Button class="rounded-full" size="icon">
+    <Button aria-label="Twitch" class="rounded-full" size="icon">
       <IconBrandTwitch />
     </Button>
-    <Button class="rounded-full" size="icon">
+    <Button aria-label="Instagram" class="rounded-full" size="icon">
       <IconBrandInstagram />
     </Button>
-    <Button class="rounded-full" size="icon">
+    <Button aria-label="Twitter" class="rounded-full" size="icon">
       <IconBrandTwitter />
     </Button>
   </div>

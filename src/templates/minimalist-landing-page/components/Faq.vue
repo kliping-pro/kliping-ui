@@ -64,7 +64,7 @@ const faq = [
         <AccordionItem v-for="({ question, answer }, index) in faq"
           :key="question"
           :value="`question-${index}`"
-          class="bg-accent py-1 px-4 rounded-xl border-none mt-0! mb-4! break-inside-avoid"
+          class="bg-accent py-1 px-4 rounded-lg border-none mt-0! mb-4! break-inside-avoid"
         >
           <AccordionHeader class="flex">
             <AccordionTrigger

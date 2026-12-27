@@ -77,15 +77,15 @@ import {
     <CommandList>
       <CommandEmpty>No results found.</CommandEmpty>
       <CommandGroup heading="Suggestions">
-        <CommandItem>Calendar</CommandItem>
-        <CommandItem>Search Emoji</CommandItem>
-        <CommandItem>Calculator</CommandItem>
+        <CommandItem value="calendar">Calendar</CommandItem>
+        <CommandItem value="search-emoji">Search Emoji</CommandItem>
+        <CommandItem value="calculator">Calculator</CommandItem>
       </CommandGroup>
       <CommandSeparator />
       <CommandGroup heading="Settings">
-        <CommandItem>Profile</CommandItem>
-        <CommandItem>Billing</CommandItem>
-        <CommandItem>Settings</CommandItem>
+        <CommandItem value="profile">Profile</CommandItem>
+        <CommandItem value="billing">Billing</CommandItem>
+        <CommandItem value="settings">Settings</CommandItem>
       </CommandGroup>
     </CommandList>
   </Command>

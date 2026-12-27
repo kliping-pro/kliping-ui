@@ -33,7 +33,7 @@ const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class', 'thumbClass'
   >
     <SwitchThumb
       :class="cn(
-        'pointer-events-none flex h-4 w-4 items-center justify-center rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0',
+        'pointer-events-none flex h-4 w-4 items-center justify-center rounded-full bg-background shadow-xs ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0',
         props.thumbClass,
       )"
     >

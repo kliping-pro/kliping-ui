@@ -115,7 +115,7 @@ const currency = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 
               :key="b.label"
               :class="cn(
                 'rounded-lg border px-3 py-3 text-center transition-colors duration-200',
-                b === band ? 'border-primary bg-primary/5' : 'bg-muted/40',
+                b === band ? 'border-primary bg-muted' : 'bg-muted/40',
               )"
             >
               <p :class="cn('font-semibold tabular-nums', b === band && 'text-primary')">${{ b.price }}</p>
@@ -126,7 +126,7 @@ const currency = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 
       </div>
 
       <aside class="rounded-lg border bg-muted/40 p-2 lg:sticky lg:top-8">
-        <div class="rounded-lg border bg-card p-6 shadow-sm sm:p-7">
+        <div class="rounded-lg border bg-card p-6 shadow-xs sm:p-7">
           <div class="flex items-center justify-between gap-3">
             <h3 class="whitespace-nowrap font-semibold text-lg">Team plan</h3>
             <Tabs v-model="period">
@@ -154,7 +154,7 @@ const currency = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 
           <div
             :class="cn(
               'mt-5 flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-opacity',
-              savings > 0 ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground',
+              savings > 0 ? 'bg-muted text-primary' : 'bg-muted text-muted-foreground',
             )"
           >
             <span>{{ savings > 0 ? 'You save' : 'Add seats to unlock volume pricing' }}</span>

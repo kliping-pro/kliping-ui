@@ -38,7 +38,7 @@ export function hasAlpha(value: string): boolean {
 }
 
 export const colorSwatchVariants = cva(
-  'box-border rounded-sm border bg-clip-padding shadow-sm data-disabled:pointer-events-none data-disabled:opacity-50',
+  'box-border rounded-sm border bg-clip-padding shadow-xs data-disabled:pointer-events-none data-disabled:opacity-50',
   {
     variants: {
       size: {

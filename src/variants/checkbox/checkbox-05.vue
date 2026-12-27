@@ -35,7 +35,7 @@ const options = [
 <template>
   <div class="mt-2 flex flex-col items-start gap-4">
     <div v-for="{ name, label, icon: Icon, defaultChecked } in options" class="flex items-center gap-4" :key="name">
-      <Checkbox :default-checked="defaultChecked" :id="`${name}-vertical`" />
+      <Checkbox :default-value="defaultChecked" :id="`${name}-vertical`" />
       <label
         class="flex items-center gap-2 font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
         :for="`${name}-vertical`"

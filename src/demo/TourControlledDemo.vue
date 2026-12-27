@@ -78,7 +78,7 @@ function reset() {
         <div
           v-if="open && step >= 2"
           id="controlled-step-3"
-          class="rounded-lg border border-primary/50 bg-primary/5 p-6 text-center"
+          class="rounded-lg border border-primary/50 bg-muted p-6 text-center"
         >
           <h4 class="font-semibold">
             Step 3

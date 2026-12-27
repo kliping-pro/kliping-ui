@@ -11,79 +11,79 @@ const integrations = [
   {
     title: "PostHog",
     description: "PostHog is an open-source product analytics tool.",
-    url: "https://posthog.com/",
+    logo: "/samples/logos/logo-01.svg",
     status: "connected",
   },
   {
     title: "Mailchimp",
     description:
       "Marketing platform for creating, sending, and automating emails.",
-    url: "https://mailchimp.com",
+    logo: "/samples/logos/logo-02.svg",
     status: "pending",
   },
   {
     title: "Notion",
     description:
       "Note-taking and project management tool for organizing ideas, tasks, and documents.",
-    url: "https://notion.com",
+    logo: "/samples/logos/logo-03.svg",
     status: "pending",
   },
   {
     title: "Stripe",
     description: "Payment processing for online businesses and platforms.",
-    url: "https://stripe.com",
+    logo: "/samples/logos/logo-04.svg",
     status: "pending",
   },
   {
     title: "Resend",
     description: "Email platform for developers to send, track, and manage.",
-    url: "https://resend.com",
+    logo: "/samples/logos/logo-05.svg",
     status: "pending",
   },
   {
     title: "Zapier",
     description:
       "Automation tool for connecting and syncing data between different apps and services.",
-    url: "https://zapier.com",
+    logo: "/samples/logos/logo-06.svg",
     status: "pending",
   },
   {
     title: "Cal.com",
     description:
       "Calendar booking tool for scheduling meetings and appointments.",
-    url: "https://cal.com/",
+    logo: "/samples/logos/logo-07.svg",
     status: "pending",
   },
   {
     title: "Linear",
     description: "Project management tool for tracking tasks and projects.",
-    url: "https://linear.app/",
+    logo: "/samples/logos/logo-08.svg",
     status: "connected",
   },
   {
     title: "Plausible",
     description:
       "Analytics tool for tracking website traffic and user behavior.",
-    url: "https://plausible.io/",
+    logo: "/samples/logos/logo-01.svg",
     status: "pending",
   },
   {
     title: "Webflow",
     description: "Website builder for creating and managing websites.",
-    url: "https://webflow.com/",
+    logo: "/samples/logos/logo-02.svg",
     status: "pending",
   },
   {
     title: "Sanity",
     description:
       "Content management system for creating and managing websites.",
-    url: "https://sanity.io/",
+    logo: "/samples/logos/logo-03.svg",
     status: "pending",
   },
   {
     title: "Clerk",
     description: "Authentication for your website and application.",
-    url: "https://clerk.com/",
+    logo: "/samples/logos/logo-04.svg",
     status: "pending",
   },
 ]
@@ -99,19 +99,19 @@ const integrations = [
     </p>
     <div class="mt-12 grid grid-cols-1 gap-5 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
       <div v-for="integration in integrations"
-        class="flex items-center gap-4 rounded-lg border border-border/85 bg-card pe-4 shadow-xs/2"
+        class="flex items-center gap-4 rounded-lg border border-border/85 bg-card pe-4 shadow-xs"
         :key="integration.title"
       >
         <div class="border-e border-dashed p-4">
           <img
             :alt="integration.title"
             class="size-8 rounded"
-            :src="`https://www.google.com/s2/favicons?domain=${encodeURIComponent(integration.url)}&sz=64`"
+            :src="integration.logo"
           />
         </div>
         <h3 class="font-medium text-lg">{{ integration.title }}</h3>
 
-        <Badge v-if="integration.status === 'connected'" class="ms-auto h-7 min-w-26 rounded-lg bg-emerald-600/10 px-3 text-emerald-700 text-sm dark:text-emerald-400">
+        <Badge v-if="integration.status === 'connected'" class="ms-auto h-7 min-w-26 rounded-lg bg-success/10 px-3 text-success text-sm">
           Connected
         </Badge>
         <Button v-else class="ms-auto h-7.5" size="sm" variant="outline">

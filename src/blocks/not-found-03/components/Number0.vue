@@ -34,10 +34,10 @@
           fill-opacity="0.55"
         />
         <g filter="url(#filter0_f_880_3290)">
-          <path d="M115-19H-13V94h128V-19z" fill="#06F" />
-          <path d="M87 91H-20v99H87V91z" fill="#FF00D6" />
-          <path d="M168 125H87v75h81v-75z" fill="#FFD749" />
-          <path d="M200-22H93v99h107v-99z" fill="#07FFE1" />
+          <path d="M115-19H-13V94h128V-19z" fill="var(--chart-2)" />
+          <path d="M87 91H-20v99H87V91z" fill="var(--chart-4)" />
+          <path d="M168 125H87v75h81v-75z" fill="var(--chart-3)" />
+          <path d="M200-22H93v99h107v-99z" fill="var(--chart-2)" />
         </g>
       </g>
     </g>
@@ -74,8 +74,8 @@
         y1="0"
         y2="200"
       >
-        <stop stop-color="#FF1F00" />
-        <stop offset="1" stop-color="#FFD600" />
+        <stop stop-color="var(--chart-3)" />
+        <stop offset="1" stop-color="var(--chart-3)" />
       </linearGradient>
       <clipPath id="cs_clip_1_number-0">
         <path d="M0 0H200V200H0z" fill="#fff" />

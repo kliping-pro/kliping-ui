@@ -11,7 +11,7 @@ import { Textarea } from '@/components/ui/textarea'
 </script>
 
 <template>
-  <section class="from-background to-muted/20 bg-gradient-to-b py-20">
+  <section class="py-20">
     <div class="container mx-auto max-w-4xl">
       <div class="mb-12 text-center">
         <span class="text-primary text-sm font-semibold">

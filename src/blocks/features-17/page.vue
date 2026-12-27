@@ -62,9 +62,9 @@ const features = [
       Reduce dependencies and keep things easy
     </p>
 
-    <div class="mt-16 grid grid-cols-1 gap-1.5 border bg-muted p-1.5 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
-      <div v-for="(feature, index) in features" class="relative -m-px border bg-card px-5 py-7" :key="index">
-        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/5 text-primary dark:bg-primary/10">
+    <div class="mt-16 grid grid-cols-1 gap-1.5 rounded-lg border bg-muted p-1.5 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
+      <div v-for="(feature, index) in features" class="relative -m-px rounded-md border bg-card px-5 py-7" :key="index">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-primary">
           <component :is="feature.icon" />
         </div>
         <h3 class="mt-5 font-medium text-lg tracking-[-0.005em]">

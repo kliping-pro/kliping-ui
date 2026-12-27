@@ -18,7 +18,7 @@ import Logo from '@/blocks/navbar-05/components/Logo.vue'
         <div class="relative hidden md:block">
           <Search class="absolute inset-y-0 left-2.5 my-auto h-5 w-5" />
           <Input
-            class="w-[280px] flex-1 rounded-full border-none bg-muted pl-10 shadow-none"
+            class="w-[280px] flex-1 rounded-md border-none bg-muted pl-10 shadow-none"
             placeholder="Search"
           />
         </div>
@@ -26,18 +26,18 @@ import Logo from '@/blocks/navbar-05/components/Logo.vue'
 
       <div class="flex items-center gap-2">
         <Button
-          class="rounded-full bg-muted text-foreground shadow-none hover:bg-accent md:hidden"
+          class="rounded-md bg-muted text-foreground shadow-none hover:bg-accent md:hidden"
           size="icon"
         >
           <Search class="h-5! w-5!" />
         </Button>
         <Button
-          class="hidden rounded-full sm:inline-flex"
+          class="hidden rounded-md sm:inline-flex"
           variant="outline"
         >
           Sign In
         </Button>
-        <Button class="rounded-full">Get Started</Button>
+        <Button class="rounded-md">Get Started</Button>
       </div>
     </div>
   </nav>

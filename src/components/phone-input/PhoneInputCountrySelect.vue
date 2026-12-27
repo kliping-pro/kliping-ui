@@ -39,7 +39,7 @@ function select(code: string) {
       <Button
         :aria-expanded="open"
         aria-label="Select country"
-        :class="cn('h-9 shrink-0 gap-1 rounded-e-none border-0 border-input border-r px-2 font-normal', props.class)"
+        :class="cn('h-8 shrink-0 gap-1 rounded-e-none border-0 border-input border-r px-2 font-normal', props.class)"
         data-slot="phone-input-country-select"
         :disabled="state.disabled || state.readonly"
         role="combobox"

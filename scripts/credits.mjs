@@ -46,8 +46,16 @@ const componentSources = readJson('scripts/component-sources.json')
 const catalogSource = new Map([...componentSources.components, ...componentSources.utilities]
   .map(c => [c.slug, c.source?.name === 'Creative Tim UI' ? 'creative-tim' : 'dice-ui']))
 
-/** Kunci `SOURCES` untuk sebuah item, atau `null` bila asalnya belum dipastikan. */
+// Item orisinal Kliping (clean-room, `origin: "kliping"` di scripts/provenance.json):
+// tidak punya sumber luar, jadi tidak punya baris Credits. Tanpa daftar ini, block
+// yang tidak dikenal jatuh ke `shadcn-ui-blocks` — kredit yang salah.
+const provenance = readJson('scripts/provenance.json')
+const KLIPING_ORIGINAL = new Set(Object.entries(provenance.items).filter(([, p]) => p.origin === 'kliping').map(([n]) => n))
+
+/** Kunci `SOURCES` untuk sebuah item, atau `null` bila asalnya belum dipastikan atau orisinal Kliping. */
 export function sourceOf(kind, name) {
+  if (KLIPING_ORIGINAL.has(name))
+    return null
   switch (kind) {
     case 'component':
       if (ASSISTANT_UI.has(name)) return 'assistant-ui'

@@ -57,12 +57,15 @@ Sesuaikan path import dengan struktur project Anda.
 
 ```vue:line-numbers
 <script setup lang="ts">
+import { ref } from 'vue'
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
 } from '@/components/ui/input-otp'
+
+const value = ref('')
 </script>
 
 <template>

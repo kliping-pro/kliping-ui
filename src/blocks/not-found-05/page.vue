@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 
 <template>
   <div class="flex min-h-screen flex-col items-center justify-center gap-5 px-6 text-center">
-    <div class="flex size-12 items-center justify-center rounded-2xl border bg-muted">
+    <div class="flex size-12 items-center justify-center rounded-lg border bg-muted">
       <OctagonXIcon class="size-6 text-muted-foreground" />
     </div>
     <h1 class="font-medium text-4xl tracking-tight">

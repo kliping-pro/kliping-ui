@@ -66,7 +66,7 @@ const isFavorite = ref(false)
 </script>
 
 <template>
-  <section class="min-h-screen bg-neutral-50 py-12">
+  <section class="min-h-screen bg-muted py-12">
     <div class="container mx-auto px-4">
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
         <div class="flex flex-col-reverse lg:flex-row lg:gap-4">
@@ -76,8 +76,8 @@ const isFavorite = ref(false)
               :key="index"
               :class="`h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
                 selectedImage === index
-                  ? 'border-neutral-900'
-                  : 'border-neutral-200 hover:border-neutral-400'
+                  ? 'border-border'
+                  : 'border-border hover:border-input'
               }`"
               @click="selectedImage = index"
             >
@@ -90,7 +90,7 @@ const isFavorite = ref(false)
           </div>
 
           <div class="flex-1">
-            <div class="aspect-square overflow-hidden rounded-2xl bg-white">
+            <div class="aspect-square overflow-hidden rounded-lg bg-background">
               <img
                 :src="IMAGES[selectedImage]"
                 alt="Product main view"
@@ -103,17 +103,17 @@ const isFavorite = ref(false)
         <div class="flex flex-col">
           <Badge
             variant="outline"
-            class="mb-4 w-fit border-neutral-300 text-xs font-medium text-neutral-600"
+            class="mb-4 w-fit border-border text-xs font-medium text-muted-foreground"
           >
             New Arrival
           </Badge>
 
-          <h1 class="mb-2 text-3xl font-light tracking-tight text-neutral-900 sm:text-4xl">
+          <h1 class="mb-2 text-3xl font-light tracking-tight text-foreground sm:text-4xl">
             Premium Winter Coat
           </h1>
 
           <div class="mb-6 flex items-center gap-4">
-            <span class="text-2xl font-normal text-neutral-900">
+            <span class="text-2xl font-normal text-foreground">
               $1,490.00
             </span>
             <div class="flex items-center gap-1">
@@ -123,16 +123,16 @@ const isFavorite = ref(false)
                   :key="i"
                   :class="`h-4 w-4 ${
                     i - 1 < 4
-                      ? 'fill-neutral-900 text-neutral-900'
-                      : 'fill-neutral-300 text-neutral-300'
+                      ? 'fill-muted-foreground text-foreground'
+                      : 'fill-border text-muted-foreground'
                   }`"
                 />
               </div>
-              <span class="text-sm text-neutral-500">(100 reviews)</span>
+              <span class="text-sm text-muted-foreground">(100 reviews)</span>
             </div>
           </div>
 
-          <p class="mb-6 text-sm leading-relaxed text-neutral-600">
+          <p class="mb-6 text-sm leading-relaxed text-muted-foreground">
             Experience unparalleled comfort and style with our premium winter
             coat. Meticulously crafted with attention to detail, this coat
             features weather-resistant fabric and a timeless design that
@@ -141,7 +141,7 @@ const isFavorite = ref(false)
           </p>
 
           <div class="mb-6">
-            <p class="mb-3 text-sm font-medium text-neutral-900">
+            <p class="mb-3 text-sm font-medium text-foreground">
               Color:
               <span class="font-normal">
                 {{ COLORS[selectedColor]!.name }}
@@ -153,8 +153,8 @@ const isFavorite = ref(false)
                 :key="index"
                 :class="`h-10 w-10 rounded-md border-2 transition-all ${
                   selectedColor === index
-                    ? 'border-neutral-900 ring-2 ring-neutral-900 ring-offset-2'
-                    : 'border-neutral-200 hover:border-neutral-400'
+                    ? 'border-border ring-2 ring-border ring-offset-2'
+                    : 'border-border hover:border-input'
                 }`"
                 :style="{ backgroundColor: color.hex }"
                 :title="color.name"
@@ -164,7 +164,7 @@ const isFavorite = ref(false)
           </div>
 
           <div class="mb-6">
-            <p class="mb-3 text-sm font-medium text-neutral-900">
+            <p class="mb-3 text-sm font-medium text-foreground">
               Size: <span class="font-normal">{{ selectedSize }}</span>
             </p>
             <div class="flex gap-2">
@@ -173,8 +173,8 @@ const isFavorite = ref(false)
                 :key="size"
                 :class="`flex h-10 w-12 items-center justify-center rounded-md border-2 text-sm font-medium transition-all ${
                   selectedSize === size
-                    ? 'border-neutral-900 bg-neutral-900 text-white'
-                    : 'border-neutral-200 bg-white text-neutral-900 hover:border-neutral-400'
+                    ? 'border-border bg-primary text-primary-foreground'
+                    : 'border-border bg-background text-foreground hover:border-input'
                 }`"
                 @click="selectedSize = size"
               >
@@ -186,7 +186,7 @@ const isFavorite = ref(false)
           <div class="mb-6 flex flex-col gap-3 sm:flex-row">
             <Button
               size="lg"
-              class="flex-1 bg-neutral-900 text-white hover:bg-neutral-800"
+              class="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
             >
               Add to Cart
             </Button>
@@ -196,10 +196,10 @@ const isFavorite = ref(false)
               size="lg"
               variant="outline"
 
-              :class="`border-neutral-900 transition-colors ${
+              :class="`border-primary transition-colors ${
                 isFavorite
-                  ? 'bg-neutral-900 text-white hover:bg-neutral-800'
-                  : 'text-neutral-900 hover:bg-neutral-900 hover:text-white'
+                  ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                  : 'text-foreground hover:bg-primary hover:text-primary-foreground'
               }`"
               @click="isFavorite = !isFavorite"
             >
@@ -213,7 +213,7 @@ const isFavorite = ref(false)
             <div
               v-for="(feature, index) in FEATURES"
               :key="index"
-              class="flex items-center gap-2 text-sm text-neutral-600"
+              class="flex items-center gap-2 text-sm text-muted-foreground"
             >
               <component :is="feature.icon" class="h-4 w-4 flex-shrink-0" />
               <span>{{ feature.text }}</span>
@@ -224,13 +224,13 @@ const isFavorite = ref(false)
             type="single"
             default-value="one"
             collapsible
-            class="w-full border-t border-neutral-200"
+            class="w-full border-t border-border"
           >
             <AccordionItem v-for="{ value, title, desc } in ACCORDION_DATA" :key="value" :value="value">
-              <AccordionTrigger class="text-sm font-medium text-neutral-900 hover:text-neutral-600">
+              <AccordionTrigger class="text-sm font-medium text-foreground hover:text-muted-foreground">
                 {{ title }}
               </AccordionTrigger>
-              <AccordionContent class="text-sm leading-relaxed text-neutral-600">
+              <AccordionContent class="text-sm leading-relaxed text-muted-foreground">
                 {{ desc }}
               </AccordionContent>
             </AccordionItem>

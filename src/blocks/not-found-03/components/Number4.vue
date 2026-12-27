@@ -24,11 +24,11 @@
       </mask>
       <g mask="url(#cs_mask_1_number-4)">
         <path d="M200 0H0v200h200V0z" fill="#fff" />
-        <path d="M200 0H0v200h200V0z" fill="#FFF500" fill-opacity="0.54" />
+        <path d="M200 0H0v200h200V0z" fill="var(--chart-3)" fill-opacity="0.54" />
         <g filter="url(#filter0_f_880_3334)">
-          <ellipse cx="89.5" cy="30.5" fill="#FF00D6" rx="65.5" ry="51.5" />
-          <ellipse cx="26.5" cy="149.5" fill="#07FFE1" rx="73.5" ry="85.5" />
-          <path d="M211 119H93v132h118V119z" fill="#06F" />
+          <ellipse cx="89.5" cy="30.5" fill="var(--chart-4)" rx="65.5" ry="51.5" />
+          <ellipse cx="26.5" cy="149.5" fill="var(--chart-2)" rx="73.5" ry="85.5" />
+          <path d="M211 119H93v132h118V119z" fill="var(--chart-2)" />
         </g>
       </g>
     </g>

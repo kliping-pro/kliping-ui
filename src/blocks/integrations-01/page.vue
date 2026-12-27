@@ -10,37 +10,37 @@ const integrations = [
   {
     title: "PostHog",
     description: "PostHog is an open-source product analytics tool.",
-    url: "https://posthog.com/",
+    logo: "/samples/logos/logo-01.svg",
   },
   {
     title: "Mailchimp",
     description:
       "Marketing platform for creating, sending, and automating emails.",
-    url: "https://mailchimp.com",
+    logo: "/samples/logos/logo-02.svg",
   },
   {
     title: "Webflow",
     description: "Website builder for creating and managing websites.",
-    url: "https://webflow.com/",
+    logo: "/samples/logos/logo-03.svg",
     status: "pending",
   },
   {
     title: "Stripe",
     description: "Payment processing for online businesses and platforms.",
-    url: "https://stripe.com",
+    logo: "/samples/logos/logo-04.svg",
   },
   {
     title: "Sanity",
     description:
       "Content management system for creating and managing websites.",
-    url: "https://sanity.io/",
+    logo: "/samples/logos/logo-05.svg",
     status: "pending",
   },
   {
     title: "Zapier",
     description:
       "Automation tool for connecting and syncing data between different apps and services.",
-    url: "https://zapier.com",
+    logo: "/samples/logos/logo-06.svg",
   },
 ]
 </script>
@@ -55,14 +55,14 @@ const integrations = [
     </p>
     <div class="mt-12 grid grid-cols-1 gap-6 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
       <div v-for="integration in integrations"
-        class="flex flex-col items-start rounded-lg border bg-card p-6 shadow-xs/3"
+        class="flex flex-col items-start rounded-lg border bg-card p-6 shadow-xs"
         :key="integration.title"
       >
         <div class="grow">
           <img
             :alt="integration.title"
             class="size-10 rounded"
-            :src="`https://www.google.com/s2/favicons?domain=${encodeURIComponent(integration.url)}&sz=64`"
+            :src="integration.logo"
           />
           <h3 class="mt-5 font-medium text-xl">{{ integration.title }}</h3>
           <p class="mt-1 text-pretty text-muted-foreground tracking-normal">

@@ -65,7 +65,7 @@ const plans = [
     </p>
     <div class="mx-auto mt-12 grid max-w-(--breakpoint-lg) grid-cols-1 gap-8 sm:mt-16 lg:grid-cols-3">
       <div v-for="plan in plans"
-        class="rounded-lg border border-border/85 bg-card p-6 shadow-xs/3"
+        class="rounded-lg border border-border/85 bg-card p-6 shadow-xs"
         :key="plan.name"
       >
         <h3 class="font-medium text-lg">{{ plan.name }}</h3>
@@ -78,7 +78,7 @@ const plans = [
         <Separator class="my-4" />
         <ul class="space-y-2">
           <li v-for="feature in plan.features" class="flex items-start gap-2" :key="feature">
-            <CircleCheck class="mt-1 h-4 w-4 text-green-600" /> 
+            <CircleCheck class="mt-1 h-4 w-4 text-success" /> 
             {{ feature }}
           </li>
         </ul>

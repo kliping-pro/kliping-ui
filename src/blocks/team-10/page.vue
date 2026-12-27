@@ -120,7 +120,7 @@ watch(api, (newApi) => {
             class="sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
             :key="index"
           >
-            <div class="border bg-muted py-12">
+            <div class="rounded-lg border bg-muted py-12">
               <div class="mx-auto aspect-square max-w-40 select-none overflow-hidden rounded-full bg-muted">
                 <img :alt="member.name" :src="member.image" />
               </div>
@@ -149,7 +149,7 @@ watch(api, (newApi) => {
           <div v-for="(_, index) in Array.from({ length: count })"
             :class="cn(
               'h-2 w-2 rounded-full',
-              current === index + 1 ? 'bg-primary' : 'bg-primary/20'
+              current === index + 1 ? 'bg-primary' : 'bg-secondary'
             )"
             :key="index"
           />

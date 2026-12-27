@@ -46,11 +46,11 @@
       </mask>
       <g mask="url(#cs_mask_1_flower-10)">
         <path d="M200 0H0v200h200V0z" fill="#fff" />
-        <path d="M200 0H0v200h200V0z" fill="#FF6C02" fill-opacity="0.19" />
+        <path d="M200 0H0v200h200V0z" fill="var(--chart-3)" fill-opacity="0.19" />
         <g filter="url(#filter0_f_748_4624)">
-          <path class="fill-indigo-500" d="M152 84H13v105h139V84z" />
-          <path class="fill-purple-300" d="M163-10H42v89h121v-89z" />
-          <path class="fill-indigo-400" d="M204 77H100v129h104V77z" />
+          <path class="fill-primary" d="M152 84H13v105h139V84z" />
+          <path class="fill-chart-4" d="M163-10H42v89h121v-89z" />
+          <path class="fill-primary" d="M204 77H100v129h104V77z" />
         </g>
       </g>
     </g>

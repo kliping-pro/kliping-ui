@@ -54,7 +54,7 @@ const currency = new Intl.NumberFormat("en-US", {
 
 <template>
   <div class="mx-auto max-w-xl p-6">
-    <div class="dark:bg-card rounded-xl border bg-white p-6 shadow-sm">
+    <div class="dark:bg-card rounded-lg border bg-background p-6 shadow-xs">
       <div class="flex items-start justify-between gap-4">
         <div>
           <h2 class="font-semibold">Invoices</h2>
@@ -78,7 +78,7 @@ const currency = new Intl.NumberFormat("en-US", {
               :class="
                 isOverdue
                   ? 'w-max sm:ml-auto'
-                  : 'w-max bg-green-100 text-green-800 hover:bg-green-100 sm:ml-auto'
+                  : 'w-max bg-success/10 text-success hover:bg-success/10 sm:ml-auto'
               "
             >
               {{ badge }}

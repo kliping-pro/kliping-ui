@@ -15,9 +15,9 @@ const progress = ref([13])
   <div class="mx-auto flex w-full max-w-xs flex-col items-center">
     <div class="flex items-center gap-1">
       <CircularProgress
-        class="stroke-indigo-500/25"
+        class="stroke-secondary"
         label-class="text-xl font-bold"
-        progress-class="stroke-indigo-600"
+        progress-class="stroke-primary"
         :render-label="(progress) => `${progress}%`"
         showLabel
         :size="120"
@@ -25,9 +25,9 @@ const progress = ref([13])
         :value="progress[0]"
       />
       <CircularProgress
-        class="stroke-orange-500/25"
+        class="stroke-warning/25"
         label-class="text-xl font-bold"
-        progress-class="stroke-orange-600"
+        progress-class="stroke-warning"
         :render-label="(progress) => `${progress}%`"
         showLabel
         :size="120"
@@ -35,7 +35,7 @@ const progress = ref([13])
         :value="progress[0]"
       />
     </div>
-    <Slider
+    <Slider aria-label="Value"
       class="mt-6"
       v-model="progress"
       :max="100"

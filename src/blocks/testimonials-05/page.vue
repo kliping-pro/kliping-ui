@@ -84,11 +84,11 @@ const testimonials = [
             :key="testimonial.id"
           >
             <div class="flex items-center justify-center gap-1">
-              <StarIcon class="h-6 w-6 fill-yellow-500 stroke-yellow-500" />
-              <StarIcon class="h-6 w-6 fill-yellow-500 stroke-yellow-500" />
-              <StarIcon class="h-6 w-6 fill-yellow-500 stroke-yellow-500" />
-              <StarIcon class="h-6 w-6 fill-yellow-500 stroke-yellow-500" />
-              <StarIcon class="h-6 w-6 fill-yellow-500 stroke-yellow-500" />
+              <StarIcon class="h-6 w-6 fill-foreground stroke-foreground" />
+              <StarIcon class="h-6 w-6 fill-foreground stroke-foreground" />
+              <StarIcon class="h-6 w-6 fill-foreground stroke-foreground" />
+              <StarIcon class="h-6 w-6 fill-foreground stroke-foreground" />
+              <StarIcon class="h-6 w-6 fill-foreground stroke-foreground" />
             </div>
             <p class="my-6 max-w-md text-pretty text-center text-[17px]">
               {{ testimonial.testimonial }}

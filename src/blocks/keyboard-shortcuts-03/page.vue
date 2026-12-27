@@ -168,7 +168,7 @@ const shortcuts = [
 
       <ul class="mt-6 columns-1 gap-4 sm:columns-2">
         <li v-for="shortcut in shortcuts"
-          class="mb-4 flex break-inside-avoid flex-col rounded-xl bg-muted p-5"
+          class="mb-4 flex break-inside-avoid flex-col rounded-lg bg-muted p-5"
           :key="shortcut.category"
         >
           <span class="font-medium text-muted-foreground text-sm">
@@ -180,7 +180,7 @@ const shortcuts = [
               :key="subShortcut.shortcut"
             >
               <span>{{ subShortcut.description }}</span>
-              <Kbd class="shrink-0 whitespace-nowrap border border-border/70 bg-foreground/5 px-1.5 font-mono">
+              <Kbd class="shrink-0 whitespace-nowrap rounded-sm border border-border/70 bg-muted px-1.5 font-mono">
                 {{ subShortcut.shortcut }}
               </Kbd>
             </li>

@@ -124,6 +124,6 @@ function submit() {
       </Button>
     </div>
 
-    <pre v-if="result" class="overflow-x-auto rounded-md border bg-muted p-3 text-xs" aria-live="polite">{{ result }}</pre>
+    <pre v-if="result" class="overflow-x-auto rounded-lg border bg-muted p-3 text-xs" aria-live="polite">{{ result }}</pre>
   </form>
 </template>

@@ -113,7 +113,7 @@ watch([size, () => props.numSquares], () => {
     data-slot="animated-grid-pattern"
     aria-hidden="true"
     :class="cn(
-      'pointer-events-none absolute inset-0 h-full w-full fill-gray-400/30 stroke-gray-400/30',
+      'pointer-events-none absolute inset-0 h-full w-full fill-muted-foreground/30 stroke-muted-foreground/30',
       props.class,
     )"
   >

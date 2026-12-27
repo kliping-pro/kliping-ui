@@ -101,23 +101,18 @@ const formatDate = (date: string) => {
 
     <div class="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
       <a v-for="post in blogPosts" :href="post.link" :key="post.link">
-        <div class="overflow-hidden rounded-xl bg-muted p-2 pb-4">
+        <div class="overflow-hidden rounded-lg bg-muted p-2 pb-4">
           <div class="relative isolate">
             <img
               :alt="post.title"
               class="aspect-[14/9] rounded-lg bg-muted"
               :src="post.image"
             />
-            <img
-              :alt="post.title"
-              class="absolute inset-0 -z-10 aspect-17/9 scale-y-110 rounded bg-muted blur-2xl"
-              :src="post.image"
-            />
           </div>
           <div class="px-2 py-1">
             <div class="-ms-0.5 mt-4 flex flex-wrap items-center gap-2">
               <Badge v-for="tag in post.tags"
-                class="bg-indigo-600/10 text-indigo-700 dark:bg-indigo-500/35 dark:text-indigo-300"
+                class="bg-secondary text-secondary-foreground"
                 :key="tag"
                 variant="secondary"
               >

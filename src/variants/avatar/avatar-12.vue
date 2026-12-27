@@ -11,19 +11,19 @@ import AvatarGroup from '@/variants/avatar/components/AvatarGroup.vue'
   <AvatarGroup>
     <Avatar class="-ml-2 cursor-pointer first:ml-0">
       <AvatarImage alt="@shadcn" src="/samples/avatars/avatar-23.svg" />
-      <AvatarFallback class="bg-indigo-500 text-white">CN</AvatarFallback>
+      <AvatarFallback class="bg-primary text-primary-foreground">CN</AvatarFallback>
     </Avatar>
     <Avatar class="-ml-2 cursor-pointer first:ml-0">
-      <AvatarFallback class="bg-green-600 text-white">CN</AvatarFallback>
+      <AvatarFallback class="bg-success text-success-foreground">CN</AvatarFallback>
     </Avatar>
     <Avatar class="-ml-2 cursor-pointer first:ml-0">
-      <AvatarFallback class="bg-red-500 text-white">AB</AvatarFallback>
+      <AvatarFallback class="bg-destructive text-destructive-foreground">AB</AvatarFallback>
     </Avatar>
     <Avatar class="-ml-2 cursor-pointer first:ml-0">
-      <AvatarFallback class="bg-indigo-500 text-white">VK</AvatarFallback>
+      <AvatarFallback class="bg-primary text-primary-foreground">VK</AvatarFallback>
     </Avatar>
     <Avatar class="-ml-2 cursor-pointer first:ml-0">
-      <AvatarFallback class="bg-orange-500 text-white">RS</AvatarFallback>
+      <AvatarFallback class="bg-warning text-warning-foreground">RS</AvatarFallback>
     </Avatar>
   </AvatarGroup>
 </template>

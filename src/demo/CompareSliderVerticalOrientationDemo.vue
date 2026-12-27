@@ -7,10 +7,10 @@ import { CompareSlider, CompareSliderAfter, CompareSliderBefore, CompareSliderHa
   <div class="w-full max-w-lg">
     <CompareSlider :default-value="50" orientation="vertical" class="h-80 w-full overflow-hidden rounded-lg border">
       <CompareSliderBefore label="Color">
-        <div class="size-full bg-gradient-to-br from-orange-400 via-rose-500 to-violet-600" />
+        <div class="size-full bg-chart-3" />
       </CompareSliderBefore>
       <CompareSliderAfter label="Grayscale">
-        <div class="size-full bg-gradient-to-br from-orange-400 via-rose-500 to-violet-600 grayscale" />
+        <div class="size-full bg-chart-3 grayscale" />
       </CompareSliderAfter>
       <CompareSliderHandle />
     </CompareSlider>

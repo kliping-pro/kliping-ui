@@ -56,7 +56,7 @@ function prevSlide() {
               <Button
                 variant="ghost"
                 size="icon"
-                class="absolute top-1/2 left-2 -translate-y-1/2 rounded-full"
+                class="absolute top-1/2 left-2 -translate-y-1/2 rounded-md"
                 aria-label="Previous image"
                 @click="prevSlide"
               >
@@ -65,7 +65,7 @@ function prevSlide() {
               <Button
                 variant="ghost"
                 size="icon"
-                class="absolute top-1/2 right-2 -translate-y-1/2 rounded-full"
+                class="absolute top-1/2 right-2 -translate-y-1/2 rounded-md"
                 aria-label="Next image"
                 @click="nextSlide"
               >
@@ -82,12 +82,12 @@ function prevSlide() {
               <svg
                 v-for="star in [1, 2, 3, 4]"
                 :key="star"
-                class="h-5 w-5 fill-yellow-400"
+                class="h-5 w-5 fill-foreground"
                 viewBox="0 0 20 20"
               >
                 <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
               </svg>
-              <svg class="h-5 w-5 fill-gray-300" viewBox="0 0 20 20">
+              <svg class="h-5 w-5 fill-border" viewBox="0 0 20 20">
                 <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
               </svg>
             </div>
@@ -104,8 +104,8 @@ function prevSlide() {
           </h3>
           <div class="flex justify-center gap-2">
             <div class="h-5 w-5 cursor-pointer rounded bg-black" />
-            <div class="h-5 w-5 cursor-pointer rounded border bg-white" />
-            <div class="h-5 w-5 cursor-pointer rounded border bg-gray-200" />
+            <div class="h-5 w-5 cursor-pointer rounded border bg-background" />
+            <div class="h-5 w-5 cursor-pointer rounded border bg-secondary" />
           </div>
           <h3 class="mt-8 mb-4 text-center text-lg font-semibold">
             Size
@@ -124,7 +124,7 @@ function prevSlide() {
             <Button size="lg" class="w-full max-w-60">
               Add to Cart
             </Button>
-            <Button aria-label="Add to favorites" size="lg" variant="outline" class="text-red-500">
+            <Button aria-label="Add to favorites" size="lg" variant="outline" class="text-destructive">
 
               <HeartIcon class="h-5 w-5" />
             </Button>

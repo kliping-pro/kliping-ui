@@ -53,7 +53,7 @@ const viewBox = computed(() => `0 0 ${props.size} ${props.size}`)
     >
       <!-- Lingkaran dasar -->
       <circle
-        :class="cn('stroke-primary/25', props.class)"
+        :class="cn('stroke-secondary', props.class)"
         :cx="size / 2"
         :cy="size / 2"
         fill="transparent"

@@ -72,14 +72,14 @@ const features = [
             </AccordionTrigger>
             <AccordionContent class="text-[17px] text-muted-foreground leading-relaxed">
               {{ description }}
-              <div class="mt-6 mb-2 aspect-video w-full rounded-xl bg-muted md:hidden" />
+              <div class="mt-6 mb-2 aspect-video w-full rounded-lg bg-muted md:hidden" />
             </AccordionContent>
           </AccordionItem>
         </Accordion>
       </div>
 
       <!-- Media -->
-      <div class="hidden h-full w-full rounded-xl bg-muted md:block" />
+      <div class="hidden h-full w-full rounded-lg bg-muted md:block" />
     </div>
   </div>
 </template>

@@ -9,7 +9,7 @@ import { Gauge, GaugeCombined, GaugeIndicator, GaugeLabel, GaugeRange, GaugeTrac
     <Gauge :end-angle="270" :size="140" :start-angle="-90" :value="82">
       <GaugeIndicator>
         <GaugeTrack />
-        <GaugeRange class="text-emerald-500" />
+        <GaugeRange class="text-success" />
       </GaugeIndicator>
       <GaugeValueText />
       <GaugeLabel>Availability</GaugeLabel>
@@ -18,7 +18,7 @@ import { Gauge, GaugeCombined, GaugeIndicator, GaugeLabel, GaugeRange, GaugeTrac
     <Gauge :end-angle="90" :size="140" :start-angle="-90" :value="34">
       <GaugeIndicator>
         <GaugeTrack />
-        <GaugeRange class="text-orange-500" />
+        <GaugeRange class="text-warning" />
       </GaugeIndicator>
       <GaugeValueText />
       <GaugeLabel>Capacity</GaugeLabel>

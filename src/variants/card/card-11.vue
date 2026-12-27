@@ -16,7 +16,7 @@ import {
 
 <template>
   <Card class="w-full max-w-md overflow-hidden">
-    <div class="aspect-video w-full bg-gradient-to-br from-blue-500 to-purple-600" />
+    <div class="aspect-video w-full bg-gradient-to-br from-info to-chart-4" />
     <CardHeader>
       <div class="text-muted-foreground flex items-center gap-2 text-sm">
         <CalendarIcon class="h-4 w-4" />

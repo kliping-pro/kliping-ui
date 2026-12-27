@@ -64,7 +64,7 @@ const initials = (name: string) => name.split(" ").map(n => n[0]).join("")
                 <AvatarImage :src="image" :alt="`${name} profile`" />
                 <AvatarFallback>{{ initials(name) }}</AvatarFallback>
               </Avatar>
-              <div class="bg-primary absolute -right-2 -bottom-2 rounded-full p-2 shadow-lg">
+              <div class="bg-primary absolute -right-2 -bottom-2 rounded-full p-2 shadow-xs">
                 <QuoteIcon class="text-primary-foreground h-3 w-3" />
               </div>
             </div>
@@ -78,7 +78,7 @@ const initials = (name: string) => name.split(" ").map(n => n[0]).join("")
                 :key="i"
                 :class="`h-4 w-4 ${
                   i - 1 < rating
-                    ? 'fill-yellow-400 text-yellow-400'
+                    ? 'fill-foreground text-foreground'
                     : 'fill-muted text-muted'
                 }`"
               />

@@ -80,21 +80,17 @@ const testimonials = [
           </ul>
         </article>
 
-        <article class="relative flex flex-col overflow-hidden rounded-lg border border-primary bg-card p-7 shadow-lg shadow-primary/10 ring-1 ring-primary sm:p-8">
+        <article class="relative flex flex-col overflow-hidden rounded-lg border border-primary bg-card p-7 shadow-xs shadow-primary/10 ring-1 ring-primary sm:p-8">
           <!-- Pita miring di sudut kanan atas -->
           <div class="pointer-events-none absolute top-0 right-0 size-32 overflow-hidden" aria-hidden="true">
             <span
-              class="absolute top-7 -right-10 w-44 rotate-45 bg-primary py-1.5 text-center font-semibold text-[0.6875rem] text-primary-foreground uppercase tracking-wider shadow-sm"
+              class="absolute top-7 -right-10 w-44 rotate-45 bg-primary py-1.5 text-center font-semibold text-[0.6875rem] text-primary-foreground uppercase tracking-wider shadow-xs"
             >
               Most popular
             </span>
           </div>
           <span class="sr-only">Most popular plan</span>
 
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-primary/10 blur-3xl"
-          />
 
           <h3 class="relative font-semibold text-lg">Pro</h3>
           <p class="relative mt-1 text-muted-foreground text-sm">For people who write every day.</p>

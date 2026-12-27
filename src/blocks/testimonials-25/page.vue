@@ -19,7 +19,7 @@ import { Card, CardContent, CardFooter } from '@/components/ui/card'
         </p>
       </div>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Card class="grid bg-white">
+        <Card class="grid bg-background">
           <CardContent class="p-6">
             <blockquote class="text-center text-2xl font-medium md:text-start">
               "The team went above and beyond to ensure my issue was
@@ -40,7 +40,7 @@ import { Card, CardContent, CardFooter } from '@/components/ui/card'
             >
           </CardFooter>
         </Card>
-        <Card class="grid bg-white">
+        <Card class="grid bg-background">
           <CardContent class="p-6">
             <blockquote class="text-center text-2xl font-medium md:text-start">
               "It have broadened my horizons and helped me advance my
@@ -61,7 +61,7 @@ import { Card, CardContent, CardFooter } from '@/components/ui/card'
             >
           </CardFooter>
         </Card>
-        <Card class="col-span-full grid bg-white">
+        <Card class="col-span-full grid bg-background">
           <CardContent class="p-6">
             <blockquote class="text-center text-2xl font-medium">
               "Its intuitive design and powerful features make it

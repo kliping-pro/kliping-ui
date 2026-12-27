@@ -33,7 +33,7 @@ const isOpen = ref(false)
           <span class="sr-only">Close</span>
         </button>
         <DialogHeader>
-          <DialogTitle class="mb-2 text-xl">
+          <DialogTitle class="mb-2">
             Permanently Remove Archive
           </DialogTitle>
         </DialogHeader>

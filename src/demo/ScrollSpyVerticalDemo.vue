@@ -22,7 +22,7 @@ const viewport = ref<HTMLElement | null>(null)
 
 <template>
   <div class="flex w-full flex-col gap-3">
-    <ScrollSpy :offset="10" orientation="vertical" :scroll-container="viewport" class="h-[400px] w-full overflow-hidden rounded-md border">
+    <ScrollSpy :offset="10" orientation="vertical" :scroll-container="viewport" class="h-[400px] w-full overflow-hidden rounded-lg border">
       <ScrollSpyNav class="border-b p-4">
         <ScrollSpyLink v-for="section in sections" :key="section.value" :value="section.value">
           {{ section.title }}

@@ -13,7 +13,7 @@ const isVisible = ref(true)
     </Button>
 
     <Presence :present="isVisible">
-      <div class="rounded-md border bg-card p-4 text-sm data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
+      <div class="rounded-lg border bg-card p-4 text-sm data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
         This box waits for its exit animation to finish before it leaves the DOM.
       </div>
     </Presence>

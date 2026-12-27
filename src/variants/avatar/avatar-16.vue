@@ -18,7 +18,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 <template>
   <DropdownMenu>
-    <DropdownMenuTrigger as-child>
+    <DropdownMenuTrigger aria-label="Open account menu" class="rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
       <Avatar>
         <AvatarImage alt="@shadcn" src="/samples/avatars/avatar-03.svg" />
         <AvatarFallback>CN</AvatarFallback>

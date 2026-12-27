@@ -22,7 +22,7 @@ const isOpen = ref(true)
       tempatnya dituliskan. Di dalam `<Banners>`, komponen yang sama ikut
       antrean dan menempel di tepi layar.
     -->
-    <Banner v-model:open="isOpen" class="rounded-md border" variant="info">
+    <Banner v-model:open="isOpen" class="rounded-lg border" variant="info">
       <BannerIcon>
         <Info />
       </BannerIcon>
@@ -38,7 +38,7 @@ const isOpen = ref(true)
       </BannerActions>
     </Banner>
 
-    <Banner class="rounded-md border" :dismissible="false" variant="warning">
+    <Banner class="rounded-lg border" :dismissible="false" variant="warning">
       <BannerIcon>
         <TriangleAlert />
       </BannerIcon>

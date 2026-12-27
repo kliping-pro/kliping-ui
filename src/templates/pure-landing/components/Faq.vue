@@ -61,7 +61,7 @@ const faq = [
         Quick answers to common questions about our products and services.
       </p>
 
-      <div class="mt-12 grid md:grid-cols-2 bg-background rounded-xl overflow-hidden outline outline-[1px] outline-border outline-offset-[-1px]">
+      <div class="mt-12 grid md:grid-cols-2 bg-background rounded-lg overflow-hidden outline outline-[1px] outline-border outline-offset-[-1px]">
         <div v-for="{ question, answer, icon: Icon } in faq" :key="question" class="border p-6 -mt-px -ml-px">
           <div class="h-8 w-8 xs:h-10 xs:w-10 flex items-center justify-center rounded-full bg-accent">
             <component :is="Icon" class="h-4 w-4 xs:h-6 xs:w-6" />

@@ -26,10 +26,10 @@ import { Button } from '@/components/ui/button'
     </AlertDialogTrigger>
     <AlertDialogContent class="sm:max-w-lg!">
       <AlertDialogHeader>
-        <div class="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 sm:mx-0">
+        <div class="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-muted sm:mx-0">
           <CircleFadingArrowUp class="h-[18px] w-[18px] text-primary" />
         </div>
-        <AlertDialogTitle class="font-semibold text-2xl tracking-[-0.015em]">
+        <AlertDialogTitle class="font-semibold tracking-[-0.015em]">
           New Software Update Available
         </AlertDialogTitle>
         <AlertDialogDescription class="text-[15px]">

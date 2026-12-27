@@ -112,7 +112,7 @@ const TranscriptOutline = defineComponent({
               align: 'center',
               side: 'left',
               sideOffset: -28,
-              class: 'flex w-64 flex-col gap-1 rounded-2xl p-1',
+              class: 'flex w-64 flex-col gap-1 rounded-lg p-1',
             },
             {
               default: () =>
@@ -123,7 +123,7 @@ const TranscriptOutline = defineComponent({
                       'key': message.id,
                       'type': 'button',
                       'aria-current': currentAnchorId === message.id ? 'location' : undefined,
-                      'class': 'flex min-h-7 items-center rounded-xl px-2 py-1.5 text-left text-sm transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground aria-current:bg-accent aria-current:text-accent-foreground',
+                      'class': 'flex min-h-7 items-center rounded-lg px-2 py-1.5 text-left text-sm transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground aria-current:bg-accent aria-current:text-accent-foreground',
                       'onClick': () =>
                         scrollToMessage(message.id, {
                           align: 'start',

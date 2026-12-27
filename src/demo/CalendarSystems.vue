@@ -125,7 +125,7 @@ const placeholder = computed(() => toCalendar(today(getLocalTimeZone()), createC
       v-model="date"
       v-model:placeholder="placeholder"
       :locale="locale"
-      class="rounded-md border shadow-sm"
+      class="rounded-lg border shadow-xs"
     />
   </div>
 </template>

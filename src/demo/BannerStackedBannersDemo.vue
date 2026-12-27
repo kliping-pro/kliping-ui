@@ -47,7 +47,7 @@ function remove(id: number, immediately = false) {
 
 <template>
   <div class="flex w-full flex-col gap-6">
-    <Banners :max-visible="1" strategy="static" class="overflow-hidden rounded-md border empty:hidden">
+    <Banners :max-visible="1" strategy="static" class="overflow-hidden rounded-lg border empty:hidden">
       <Banner
         v-for="item in queue"
         :key="item.id"

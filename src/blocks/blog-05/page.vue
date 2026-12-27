@@ -101,7 +101,7 @@ const formatDate = (date: string) => {
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <a v-for="post in blogPosts" :href="post.link" :key="post.link">
-        <div class="flex flex-col gap-x-6 gap-y-4 rounded-xl bg-muted p-2.5 pb-4 transition-colors hover:bg-muted/50 sm:flex-row sm:items-center sm:pe-4 sm:pb-3">
+        <div class="flex flex-col gap-x-6 gap-y-4 rounded-lg bg-muted p-2.5 pb-4 transition-colors hover:bg-muted/50 sm:flex-row sm:items-center sm:pe-4 sm:pb-3">
           <img
             :alt="post.title"
             class="aspect-video w-full rounded-lg bg-muted object-cover sm:aspect-square sm:max-w-40"
@@ -113,7 +113,7 @@ const formatDate = (date: string) => {
             </h3>
             <div class="mt-4 flex flex-wrap items-center gap-2">
               <Badge v-for="tag in post.tags"
-                class="bg-indigo-500/10 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-400"
+                class="bg-secondary text-secondary-foreground"
                 :key="tag"
               >
                 {{ tag }}

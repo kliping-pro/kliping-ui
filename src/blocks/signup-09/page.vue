@@ -94,7 +94,7 @@ function onSubmit(values: unknown) {
         <div class="relative hidden max-w-xl grow lg:block">
           <img
             alt="Sign up"
-            class="absolute inset-0 size-full rounded-xl object-cover"
+            class="absolute inset-0 size-full rounded-lg object-cover"
             src="/images/ascii-art.png"
           />
         </div>

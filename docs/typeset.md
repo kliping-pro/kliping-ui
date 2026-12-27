@@ -2,6 +2,7 @@
 title: Typeset
 description: Sistem penataan untuk HTML dan markdown hasil render — dari tulisan blog sampai chat yang mengalir. Satu berkas CSS yang jadi milik Anda.
 layout: page
+tool: typeset
 head:
   - - link
     - rel: stylesheet

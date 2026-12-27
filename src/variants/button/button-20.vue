@@ -19,11 +19,11 @@ const { copied, copy } = useClipboard({ copiedDuring: 2000 })
 </script>
 
 <template>
-  <div class="flex items-center overflow-hidden rounded-xl border bg-muted/70 p-0.75 ps-0">
+  <div class="flex items-center overflow-hidden rounded-lg border bg-muted/70 p-0.75 ps-0">
     <p class="max-w-[25ch] select-all overflow-hidden text-ellipsis whitespace-nowrap pr-2 pl-3 text-sm">
       {{ link }}
     </p>
-    <Button size="icon" @click="copy(link)">
+    <Button :aria-label="copied ? 'Copied' : 'Copy link'" size="icon" @click="copy(link)">
       <Check v-if="copied" />
       <Copy v-else />
     </Button>

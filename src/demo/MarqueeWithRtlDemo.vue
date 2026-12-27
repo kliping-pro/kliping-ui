@@ -16,7 +16,7 @@ const features = [
       <MarqueeItem
         v-for="feature in features"
         :key="feature.title"
-        class="flex w-[280px] flex-col gap-1 rounded-md border bg-card p-4 text-card-foreground shadow-sm"
+        class="flex w-[280px] flex-col gap-1 rounded-lg border bg-card p-4 text-card-foreground shadow-xs"
       >
         <div class="text-sm leading-tight font-medium sm:text-base">
           {{ feature.title }}

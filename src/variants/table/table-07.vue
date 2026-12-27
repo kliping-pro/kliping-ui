@@ -117,7 +117,7 @@ const products = [
 </script>
 
 <template>
-  <div class="grid w-full [&>div]:max-h-[300px] [&>div]:rounded [&>div]:border">
+  <div class="grid w-full [&>div]:max-h-[300px] [&>div]:rounded-lg [&>div]:border">
     <Table>
       <TableHeader>
         <TableRow class="*:whitespace-nowrap hover:bg-background">
@@ -137,13 +137,13 @@ const products = [
       </TableHeader>
       <TableBody class="overflow-hidden">
         <TableRow v-for="product in products"
-          class="group odd:bg-muted [&>td]:whitespace-nowrap hover:[&>td]:bg-blue-100 dark:hover:[&>td]:bg-blue-400"
+          class="group odd:bg-muted [&>td]:whitespace-nowrap hover:[&>td]:bg-accent"
           :key="product.id"
         >
-          <TableCell class="sticky left-0 bg-background pl-4 group-odd:bg-muted group-hover:bg-blue-100">
+          <TableCell class="sticky left-0 bg-background pl-4 group-odd:bg-muted group-hover:bg-accent">
             {{ product.id }}
           </TableCell>
-          <TableCell class="sticky left-[50px] bg-background font-medium group-odd:bg-muted group-hover:bg-blue-100">
+          <TableCell class="sticky left-[50px] bg-background font-medium group-odd:bg-muted group-hover:bg-accent">
             {{ product.name }}
           </TableCell>
           <TableCell>{{ product.category }}</TableCell>

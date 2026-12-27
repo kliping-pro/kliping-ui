@@ -18,7 +18,7 @@ const props = defineProps<{
   <ComboboxInputPrimitive
     :auto-focus="props.autoFocus"
     :class="cn(
-      'flex h-9 w-full rounded-md bg-transparent text-base placeholder:text-muted-foreground focus:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+      'flex h-8 w-full rounded-md bg-transparent text-base placeholder:text-muted-foreground focus:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
       props.class,
     )"
     data-slot="combobox-input"

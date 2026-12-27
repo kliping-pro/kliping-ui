@@ -36,7 +36,7 @@ const DATA = [
 
 <template>
   <section class="container mx-auto py-16">
-    <Card class="border shadow-sm">
+    <Card class="border shadow-xs">
       <CardHeader class="p-6">
         <Avatar class="h-12 w-12">
           <AvatarImage
@@ -53,7 +53,7 @@ const DATA = [
         </p>
       </CardHeader>
       <CardContent class="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2 lg:grid-cols-3">
-        <Card v-for="({ img, name, tokenId, profession, profileImg }, key) in DATA" :key="key" class="py-4">
+        <Card v-for="({ img, name, tokenId, profession, profileImg }, key) in DATA" :key="key" class="shadow-none py-4">
           <CardHeader class="gap-0 px-4">
             <img
               :src="img"

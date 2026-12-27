@@ -30,7 +30,7 @@ const following = [
       <TabsTrigger value="following">Following</TabsTrigger>
     </TabsList>
 
-    <div class="mt-2 rounded-md border p-3 sm:p-4">
+    <div class="mt-2 rounded-lg border p-3 sm:p-4">
       <TabsContent value="followers">
         <UserList :users="followers" />
       </TabsContent>

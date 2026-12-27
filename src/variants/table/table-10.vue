@@ -100,7 +100,7 @@ function copyId(id: string) {
         @update:model-value="table.getColumn('email')?.setFilterValue($event)"
       />
       <Select v-model="density">
-        <SelectTrigger class="ml-auto w-[180px]">
+        <SelectTrigger aria-label="Density" class="ml-auto w-[180px]">
           <SelectValue placeholder="Density" />
         </SelectTrigger>
         <SelectContent>
@@ -126,7 +126,7 @@ function copyId(id: string) {
       </Select>
     </div>
 
-    <div class="rounded-md border">
+    <div class="rounded-lg border">
       <Table :class="cn(density && DENSITY_CLASSES[density])">
         <TableHeader>
           <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">

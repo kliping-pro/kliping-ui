@@ -14,7 +14,7 @@ import Testimonials from '@/blocks/signup-12/components/Testimonials.vue'
 <template>
   <div class="grid grid-cols-1 lg:grid-cols-2 lg:divide-x">
     <div class="flex h-screen items-center justify-center">
-      <div class="mx-auto w-full max-w-md px-10 py-14 sm:rounded-2xl sm:border sm:bg-card sm:shadow-2xl/5">
+      <div class="mx-auto w-full max-w-md px-10 py-14 sm:rounded-lg sm:border sm:bg-card sm:shadow-xs">
         <Logo class="mx-auto size-9" />
         <h1 class="mt-3 text-center font-medium text-2xl tracking-[-0.015em]">
           Sign up to Acme UI
@@ -37,7 +37,7 @@ import Testimonials from '@/blocks/signup-12/components/Testimonials.vue'
 
         <p class="mt-6 text-center text-sm">
           Already have an account? 
-          <a class="text-muted-foreground" href="#">
+          <a class="text-foreground underline underline-offset-4" href="#">
             Login
           </a>
         </p>

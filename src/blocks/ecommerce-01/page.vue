@@ -54,12 +54,12 @@ const PRICE_OPTIONS = [
         </p>
       </div>
 
-      <div class="rounded-2xl border bg-white p-6 shadow-lg md:p-8 lg:p-12 dark:bg-gray-950">
+      <div class="rounded-lg border bg-background p-6 shadow-xs md:p-8 lg:p-12">
         <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           <div class="space-y-8">
             <div class="space-y-6">
               <div class="flex items-center gap-3">
-                <div class="bg-primary/10 flex h-10 w-10 items-center justify-center rounded-full">
+                <div class="bg-muted flex h-10 w-10 items-center justify-center rounded-full">
                   <MailIcon class="text-primary h-5 w-5" />
                 </div>
                 <div>
@@ -75,7 +75,7 @@ const PRICE_OPTIONS = [
                   id="email"
                   type="email"
                   placeholder="you@example.com"
-                  class="h-11"
+                  class="h-10"
                 />
               </div>
               <div class="flex items-start gap-2">
@@ -100,7 +100,7 @@ const PRICE_OPTIONS = [
 
             <div class="space-y-6">
               <div class="flex items-center gap-3">
-                <div class="bg-primary/10 flex h-10 w-10 items-center justify-center rounded-full">
+                <div class="bg-muted flex h-10 w-10 items-center justify-center rounded-full">
                   <MapPinIcon class="text-primary h-5 w-5" />
                 </div>
                 <div>
@@ -116,7 +116,7 @@ const PRICE_OPTIONS = [
                   <Input
                     id="address"
                     placeholder="123 Main Street"
-                    class="h-11"
+                    class="h-10"
                   />
                 </div>
                 <div class="grid gap-4 sm:grid-cols-3">
@@ -125,16 +125,16 @@ const PRICE_OPTIONS = [
                     <Input
                       id="city"
                       placeholder="New York"
-                      class="h-11"
+                      class="h-10"
                     />
                   </div>
                   <div class="space-y-2">
                     <Label for="postal">Postal Code</Label>
-                    <Input id="postal" placeholder="10001" class="h-11" />
+                    <Input id="postal" placeholder="10001" class="h-10" />
                   </div>
                   <div class="space-y-2">
                     <Label for="country">Country</Label>
-                    <Input id="country" placeholder="USA" class="h-11" />
+                    <Input id="country" placeholder="USA" class="h-10" />
                   </div>
                 </div>
               </div>
@@ -144,7 +144,7 @@ const PRICE_OPTIONS = [
 
             <div class="space-y-6">
               <div class="flex items-center gap-3">
-                <div class="bg-primary/10 flex h-10 w-10 items-center justify-center rounded-full">
+                <div class="bg-muted flex h-10 w-10 items-center justify-center rounded-full">
                   <CreditCardIcon class="text-primary h-5 w-5" />
                 </div>
                 <div class="flex-1">
@@ -155,7 +155,7 @@ const PRICE_OPTIONS = [
                 </div>
                 <Badge
                   variant="outline"
-                  class="gap-1 border-green-500/30 bg-green-50 text-green-700 dark:bg-green-950/30 dark:text-green-400"
+                  class="gap-1 border-success/30 bg-success/10 text-success"
                 >
                   <LockIcon class="h-3 w-3" />
                   Secure
@@ -167,32 +167,32 @@ const PRICE_OPTIONS = [
                   <Input
                     id="card"
                     placeholder="1234 5678 9012 3456"
-                    class="h-11"
+                    class="h-10"
                   />
                 </div>
                 <div class="grid gap-4 sm:grid-cols-2">
                   <div class="space-y-2">
                     <Label for="expiry">Expiration Date</Label>
-                    <Input id="expiry" placeholder="MM/YY" class="h-11" />
+                    <Input id="expiry" placeholder="MM/YY" class="h-10" />
                   </div>
                   <div class="space-y-2">
                     <Label for="cvv">CVV</Label>
-                    <Input id="cvv" placeholder="123" class="h-11" />
+                    <Input id="cvv" placeholder="123" class="h-10" />
                   </div>
                 </div>
               </div>
             </div>
 
-            <Button class="mt-4 h-12 w-full text-base" size="lg">
+            <Button class="mt-4 h-10 w-full text-base" size="lg">
               <LockIcon class="mr-2 h-4 w-4" />
               Place Order - $2,095
             </Button>
           </div>
 
           <div class="lg:sticky lg:top-8 lg:h-fit">
-            <div class="bg-muted/30 rounded-xl border p-6">
+            <div class="bg-muted/30 rounded-lg border p-6">
               <div class="mb-6 flex items-center gap-3">
-                <div class="bg-primary/10 flex h-10 w-10 items-center justify-center rounded-full">
+                <div class="bg-muted flex h-10 w-10 items-center justify-center rounded-full">
                   <ShoppingBagIcon class="text-primary h-5 w-5" />
                 </div>
                 <h2 class="text-xl font-bold">Order Summary</h2>
@@ -204,7 +204,7 @@ const PRICE_OPTIONS = [
                   :key="index"
                   class="bg-background hover:bg-muted/50 flex items-start gap-4 rounded-lg border p-3 transition-colors"
                 >
-                  <div class="relative h-20 w-20 overflow-hidden rounded-md border">
+                  <div class="relative h-20 w-20 overflow-hidden rounded-lg border">
                     <img
                       :src="image"
                       :alt="title"

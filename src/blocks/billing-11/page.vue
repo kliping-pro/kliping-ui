@@ -63,7 +63,7 @@ const ICONS = {
 
 const DOT = {
   failed: "bg-destructive/10 text-destructive",
-  succeeded: "bg-primary/10 text-primary",
+  succeeded: "bg-muted text-primary",
   scheduled: "bg-muted text-muted-foreground",
 }
 
@@ -87,14 +87,14 @@ function retry() {
           <div
             :class="cn(
               'grid size-12 place-items-center rounded-full',
-              state === 'paid' ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive',
+              state === 'paid' ? 'bg-muted text-primary' : 'bg-destructive/10 text-destructive',
             )"
           >
             <CircleCheckIcon v-if="state === 'paid'" class="size-6" />
             <TriangleAlertIcon v-else class="size-6" />
           </div>
           <div class="space-y-1.5">
-            <CardTitle class="text-xl">
+            <CardTitle>
               {{ state === 'paid' ? "Payment received — you're all set" : "Your payment didn't go through" }}
             </CardTitle>
             <CardDescription>
@@ -110,7 +110,7 @@ function retry() {
         </CardHeader>
 
         <CardContent class="space-y-6">
-          <Alert v-if="state !== 'paid'" variant="destructive" class="border-destructive/30 bg-destructive/5 text-red-700 *:data-[slot=alert-description]:text-red-700 dark:text-destructive dark:*:data-[slot=alert-description]:text-destructive/90">
+          <Alert v-if="state !== 'paid'" variant="destructive" class="border-destructive/30 bg-destructive/5 text-destructive *:data-[slot=alert-description]:text-destructive dark:text-destructive dark:*:data-[slot=alert-description]:text-destructive/90">
             <CircleXIcon />
             <AlertTitle class="line-clamp-none">Declined by your bank: insufficient funds</AlertTitle>
             <AlertDescription>

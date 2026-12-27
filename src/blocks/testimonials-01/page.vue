@@ -77,7 +77,7 @@ const testimonials = [
       </p>
       <div class="mx-auto mt-14 max-w-(--breakpoint-xl) columns-1 gap-8 md:columns-2 lg:mt-16 lg:columns-3">
         <div v-for="testimonial in testimonials"
-          class="mb-8 break-inside-avoid rounded-xl bg-muted p-6 dark:bg-muted/60"
+          class="mb-8 break-inside-avoid rounded-lg bg-muted p-6 dark:bg-muted/60"
           :key="testimonial.id"
         >
           <div class="flex items-center justify-between">

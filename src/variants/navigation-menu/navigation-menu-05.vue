@@ -27,8 +27,8 @@ const navigationMenuItems = [
           :active="item.isActive"
           as-child
           :class="cn(
-            'group relative inline-flex h-9 w-max items-center justify-center px-0.5 py-2 font-medium text-sm',
-            'before:absolute before:inset-x-0 before:bottom-0 before:h-[2px] before:scale-x-0 before:bg-primary before:transition-transform',
+            'group relative inline-flex h-8 w-max items-center justify-center px-0.5 py-2 font-medium text-sm',
+            'before:absolute before:inset-x-0 before:bottom-0 before:h-0.5 before:scale-x-0 before:bg-primary before:transition-transform',
             'hover:text-accent-foreground hover:before:scale-x-100',
             'focus:text-accent-foreground focus:outline-hidden focus:before:scale-x-100',
             'disabled:pointer-events-none disabled:opacity-50',

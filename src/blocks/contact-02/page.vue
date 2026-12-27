@@ -32,9 +32,9 @@ import { Textarea } from '@/components/ui/textarea'
         an email.
       </p>
       <div class="mt-16 flex flex-col gap-16 md:gap-10 lg:flex-row">
-        <div class="grid w-full max-w-3xl grid-cols-1 gap-1 rounded-xl border bg-muted p-1 *:rounded-lg *:border *:bg-background *:p-6 sm:grid-cols-2 lg:col-span-2 dark:*:border-foreground/20">
+        <div class="grid w-full max-w-3xl grid-cols-1 gap-1 rounded-lg border bg-muted p-1 *:rounded-lg *:border *:bg-background *:p-6 sm:grid-cols-2 lg:col-span-2 dark:*:border-foreground/20">
           <div>
-            <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-foreground/3 bg-foreground/5 text-foreground dark:border-foreground/20 dark:bg-foreground/10">
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg border border-foreground/3 bg-muted text-foreground dark:border-foreground/20">
               <MailIcon />
             </div>
             <h3 class="mt-6 font-medium text-xl">Email</h3>
@@ -49,7 +49,7 @@ import { Textarea } from '@/components/ui/textarea'
             </a>
           </div>
           <div>
-            <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-foreground/3 bg-foreground/5 text-foreground dark:bg-foreground/10">
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg border border-foreground/3 bg-muted text-foreground">
               <MessageCircle />
             </div>
             <h3 class="mt-6 font-medium text-xl">Live chat</h3>
@@ -61,7 +61,7 @@ import { Textarea } from '@/components/ui/textarea'
             </a>
           </div>
           <div>
-            <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-foreground/3 bg-foreground/5 text-foreground dark:bg-foreground/10">
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg border border-foreground/3 bg-muted text-foreground">
               <MapPinIcon />
             </div>
             <h3 class="mt-6 font-medium text-xl">Office</h3>
@@ -77,7 +77,7 @@ import { Textarea } from '@/components/ui/textarea'
             </a>
           </div>
           <div>
-            <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-foreground/3 bg-foreground/5 text-foreground dark:bg-foreground/10">
+            <div class="flex h-12 w-12 items-center justify-center rounded-lg border border-foreground/3 bg-muted text-foreground">
               <PhoneIcon />
             </div>
             <h3 class="mt-6 font-medium text-xl">Phone</h3>
@@ -94,10 +94,10 @@ import { Textarea } from '@/components/ui/textarea'
         </div>
 
         <!-- Form -->
-        <div class="w-full max-w-lg rounded-xl border bg-muted p-1">
+        <div class="w-full max-w-lg rounded-lg border bg-muted p-1">
           <Card class="relative isolate rounded-lg bg-background shadow-none lg:ms-auto dark:border-foreground/20">
             <CardHeader class="gap-1">
-              <CardTitle class="font-medium text-xl">Contact Us</CardTitle>
+              <CardTitle class="font-medium">Contact Us</CardTitle>
               <CardDescription class="text-base">
                 We'd love to hear from you. Please fill out this form.
               </CardDescription>
@@ -108,7 +108,7 @@ import { Textarea } from '@/components/ui/textarea'
                   <div class="col-span-2 sm:col-span-1">
                     <Label for="firstName">First Name</Label>
                     <Input
-                      class="mt-2 bg-white shadow-none"
+                      class="mt-2 bg-background shadow-none"
                       id="firstName"
                       placeholder="First name"
                     />
@@ -116,7 +116,7 @@ import { Textarea } from '@/components/ui/textarea'
                   <div class="col-span-2 sm:col-span-1">
                     <Label for="lastName">Last Name</Label>
                     <Input
-                      class="mt-2 bg-white shadow-none"
+                      class="mt-2 bg-background shadow-none"
                       id="lastName"
                       placeholder="Last name"
                     />
@@ -124,7 +124,7 @@ import { Textarea } from '@/components/ui/textarea'
                   <div class="col-span-2">
                     <Label for="email">Email</Label>
                     <Input
-                      class="mt-2 bg-white shadow-none"
+                      class="mt-2 bg-background shadow-none"
                       id="email"
                       placeholder="Email"
                       type="email"
@@ -133,7 +133,7 @@ import { Textarea } from '@/components/ui/textarea'
                   <div class="col-span-2">
                     <Label for="message">Message</Label>
                     <Textarea
-                      class="mt-2 bg-white shadow-none"
+                      class="mt-2 bg-background shadow-none"
                       id="message"
                       placeholder="Message"
                       :rows="6"

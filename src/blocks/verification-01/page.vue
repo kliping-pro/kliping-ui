@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils"
 
 <template>
   <div class="flex min-h-screen flex-col items-center justify-center">
-    <div class="w-full max-w-sm border bg-card max-[32rem]:max-w-none max-[32rem]:border-x-0">
+    <div class="w-full max-w-sm overflow-hidden rounded-lg border bg-card max-[32rem]:max-w-none max-[32rem]:rounded-none max-[32rem]:border-x-0">
       <div
         :class="cn(
           'flex w-full items-center justify-center gap-3 border-b py-4 font-medium text-[1.35rem] tracking-tight',

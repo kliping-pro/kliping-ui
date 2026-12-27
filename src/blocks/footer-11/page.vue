@@ -40,7 +40,7 @@ const YEAR = new Date().getFullYear()
             id="email"
             type="email"
             placeholder="someone@example.com"
-            class="border-white/20 bg-white/10 text-white placeholder:text-white/60"
+            class="border-primary-foreground/50 bg-primary-foreground/10 text-primary-foreground placeholder:text-primary-foreground/70"
           />
           <Button variant="secondary" class="shrink-0">
             Subscribe

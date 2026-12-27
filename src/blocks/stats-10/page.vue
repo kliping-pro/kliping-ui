@@ -26,7 +26,7 @@ import { Button } from '@/components/ui/button'
     <div
       :class="cn(
         'grow',
-        'space-y-4 *:space-y-3 *:rounded-xl *:bg-muted *:p-6 dark:*:bg-muted/70'
+        'space-y-4 *:space-y-3 *:rounded-lg *:bg-muted *:p-6 dark:*:bg-muted/70'
       )"
     >
       <div class="">

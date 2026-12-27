@@ -62,12 +62,12 @@ const teamMembers = [
       Passionate people building great products
     </p>
 
-    <div class="mt-12 grid grid-cols-1 gap-2 rounded-xl border border-border/75 bg-muted p-2 sm:mt-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 dark:border-border/60">
+    <div class="mt-12 grid grid-cols-1 gap-2 rounded-lg border border-border/75 bg-muted p-2 sm:mt-16 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 dark:border-border/60">
       <div v-for="(member, index) in teamMembers"
         class="rounded-lg border border-border/85 bg-background py-8 dark:border-foreground/13"
         :key="index"
       >
-        <div class="mx-auto aspect-square max-w-48 overflow-hidden rounded-4xl bg-muted">
+        <div class="mx-auto aspect-square max-w-48 overflow-hidden rounded-lg bg-muted">
           <img :alt="member.name" :src="member.image" />
         </div>
         <p class="mt-6 text-center font-medium text-lg">

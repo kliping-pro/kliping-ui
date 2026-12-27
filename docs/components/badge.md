@@ -49,7 +49,7 @@ import { Badge } from '@/components/ui/badge'
 </script>
 
 <template>
-  <Badge variant="default | outline | secondary | destructive">
+  <Badge variant="secondary">
     Badge
   </Badge>
 </template>

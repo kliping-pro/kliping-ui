@@ -1,12 +1,17 @@
 import { Command } from 'commander'
+import fs from 'fs-extra'
 import path from 'pathe'
 import { runInit } from '@/src/commands/init'
+import { DEFAULT_BASE_COLOR } from '@/src/registry/constants'
 import { clearRegistryContext } from '@/src/registry/context'
+import { blockItems, isBlockLink, parseBlockLink } from '@/src/utils/block-link'
+import { dashboardSource, FRAME_ITEMS, isDashboardLink, parseDashboardLink } from '@/src/utils/dashboard-frame'
 import { createProject, TEMPLATES } from '@/src/utils/create-project'
 import { handleError } from '@/src/utils/handle-error'
 import { highlighter } from '@/src/utils/highlighter'
 import { logger } from '@/src/utils/logger'
 import { getPackageManager } from '@/src/utils/updaters/update-dependencies'
+import { blockPageSource, writeBlock } from '@/src/utils/write-block'
 import { writePage } from '@/src/utils/write-page'
 
 // Builder tahap C (KLIPING-ROADMAP-REGISTRY-CLI.md): satu perintah dari nol
@@ -52,7 +57,7 @@ export const create = new Command()
   .description('create a new project with the given blocks on its first page')
   .argument('[name]', 'the folder and package name of the new project.')
   .argument('[blocks...]', 'blocks (or other items) to install, in page order.')
-  .option('--from <link>', 'take the blocks, in order, from a kliping.pro/builder link.')
+  .option('--from <link>', 'take the blocks from a kliping.pro/builder link, the block from a kliping.pro/builder/block link, or the dashboard from a kliping.pro/builder/dashboard link.')
   .option('-t, --template <template>', 'the template for the new project. (vite, nuxt)', 'vite')
   .option(
     '-c, --cwd <cwd>',
@@ -70,7 +75,19 @@ export const create = new Command()
 
       let items = blocks
       let pageName: string | undefined
-      if (opts.from) {
+      // Tautan Block Builder: item dipasang, lalu berkas block + halaman yang merendernya.
+      // Tautan dashboard Template Builder: block + kerangka (sidebar/header/panel).
+      const dashboard = opts.from && isDashboardLink(opts.from) ? parseDashboardLink(opts.from) : null
+      const block = dashboard ?? (opts.from && isBlockLink(opts.from) ? parseBlockLink(opts.from) : null)
+      if (dashboard) {
+        items = [...new Set([...blockItems(dashboard.nodes), ...FRAME_ITEMS[dashboard.frame], ...blocks])]
+        pageName = dashboard.name
+      }
+      else if (block) {
+        items = [...new Set([...blockItems(block.nodes), ...blocks])]
+        pageName = block.name
+      }
+      else if (opts.from) {
         const link = parseBuilderLink(opts.from)
         items = [...link.blocks, ...blocks]
         pageName = link.pageName
@@ -99,12 +116,22 @@ export const create = new Command()
         silent: opts.silent,
         cssVariables: true,
         baseStyle: true,
-        baseColor: 'neutral',
+        baseColor: DEFAULT_BASE_COLOR,
       })
 
-      // The welcome page becomes the assembled page.
-      if (items.length)
+      // The welcome page becomes the assembled page — or renders the assembled block.
+      if (block) {
+        const written = await writeBlock(block, config, { overwrite: true, silent: opts.silent, container: !!dashboard })
+        if (written) {
+          const page = dashboard
+            ? dashboardSource({ name: dashboard.name, frame: dashboard.frame, block: written, uiAlias: config.aliases.ui ?? `${config.aliases.components}/ui`, typescript: config.typescript })
+            : blockPageSource(written, config.typescript)
+          await fs.outputFile(path.resolve(projectPath, PAGE_FILES[template]), page, 'utf8')
+        }
+      }
+      else if (items.length) {
         await writePage(items, PAGE_FILES[template], config, { overwrite: true, silent: opts.silent })
+      }
 
       const packageManager = await getPackageManager(projectPath, { withFallback: true })
       const dev = packageManager === 'npm' ? 'npm run dev' : `${packageManager} dev`

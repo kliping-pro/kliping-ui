@@ -6,7 +6,7 @@ import NavigationSheet from '@/blocks/hero-03/components/NavigationSheet.vue'
 </script>
 
 <template>
-  <nav class="mx-auto h-16 w-full max-w-5xl rounded-full border border-border/85 bg-background shadow-xs/3">
+  <nav class="mx-auto h-16 w-full max-w-5xl rounded-full border border-border/85 bg-background shadow-xs">
     <div class="mx-auto flex h-full items-center justify-between px-4">
       <Logo />
 
@@ -15,12 +15,12 @@ import NavigationSheet from '@/blocks/hero-03/components/NavigationSheet.vue'
 
       <div class="flex items-center gap-3">
         <Button
-          class="hidden rounded-full sm:inline-flex"
+          class="hidden rounded-md sm:inline-flex"
           variant="outline"
         >
           Sign In
         </Button>
-        <Button class="rounded-full">Get Started</Button>
+        <Button class="rounded-md">Get Started</Button>
 
         <!-- Mobile Menu -->
         <div class="md:hidden">

@@ -60,22 +60,26 @@ const initials = (name: string) => name.split(" ").map(n => n[0]).join("")
             :key="index"
             :class="index !== 0 ? 'px-4' : 'pr-4'"
           >
-            <Avatar
-              role="button"
-              class="h-12 w-12 cursor-pointer rounded-lg"
+            <button
+              type="button"
+              class="block cursor-pointer rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              :aria-label="`Show the review by ${testimonial.name}`"
+              :aria-pressed="selectedTestimonial === index"
               @click="selectedTestimonial = index"
             >
-              <AvatarImage :src="testimonial.image" />
-              <AvatarFallback>{{ initials(testimonial.name) }}</AvatarFallback>
-            </Avatar>
+              <Avatar class="h-12 w-12 rounded-lg">
+                <AvatarImage alt="" :src="testimonial.image" />
+                <AvatarFallback>{{ initials(testimonial.name) }}</AvatarFallback>
+              </Avatar>
+            </button>
           </div>
         </div>
       </div>
       <div class="col-span-full md:col-span-4">
         <img
           :src="testimonials[selectedTestimonial]!.image"
-          alt="user profile"
-          class="h-full max-h-96 w-full max-w-96 rounded-xl object-cover object-center"
+          :alt="testimonials[selectedTestimonial]!.name"
+          class="h-full max-h-96 w-full max-w-96 rounded-lg object-cover object-center"
         >
       </div>
     </div>

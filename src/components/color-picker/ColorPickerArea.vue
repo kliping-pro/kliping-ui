@@ -45,7 +45,7 @@ function forward(color: string | Color) {
     @update:model-value="forward"
   >
     <ColorAreaArea class="size-full">
-      <ColorAreaThumb class="size-4 rounded-full border-2 border-white shadow-md ring-1 ring-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+      <ColorAreaThumb class="size-4 rounded-full border-2 border-white shadow-xs ring-1 ring-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
     </ColorAreaArea>
   </ColorAreaRoot>
 </template>

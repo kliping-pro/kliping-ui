@@ -32,7 +32,7 @@ const positionClasses: Record<LabelPosition, string> = {
   <Teleport v-if="markerElement" :to="markerElement">
     <div
       :class="cn(
-        'pointer-events-none absolute whitespace-nowrap rounded-md border border-border bg-background px-2 py-1 font-medium text-foreground text-xs shadow-sm',
+        'pointer-events-none absolute whitespace-nowrap rounded-lg border border-border bg-background px-2 py-1 font-medium text-foreground text-xs shadow-xs',
         positionClasses[props.position],
         props.class,
       )"

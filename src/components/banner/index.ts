@@ -26,10 +26,10 @@ export const bannerVariants = cva(
     variants: {
       variant: {
         default: 'bg-card text-card-foreground',
-        info: 'bg-blue-50 text-blue-900 dark:bg-blue-950 dark:text-blue-50',
-        success: 'bg-green-50 text-green-900 dark:bg-green-950 dark:text-green-50',
-        warning: 'bg-yellow-50 text-yellow-900 dark:bg-yellow-950 dark:text-yellow-50',
-        destructive: 'bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-50',
+        info: 'bg-info/10 text-info',
+        success: 'bg-success/10 text-success',
+        warning: 'bg-warning/10 text-warning',
+        destructive: 'bg-destructive/10 text-destructive',
       },
     },
     defaultVariants: {

@@ -62,7 +62,7 @@ watch(api, (newApi) => {
           <img
             alt="dddepth-248"
             :class="cn(
-              'size-full rounded-xl object-cover transition-transform',
+              'size-full rounded-lg object-cover transition-transform',
               {
                 'scale-[0.6]': index !== current - 1,
               }

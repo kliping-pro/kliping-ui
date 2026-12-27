@@ -26,7 +26,7 @@ const viewport = ref<HTMLElement | null>(null)
       Active section: <strong>{{ value }}</strong>
     </p>
 
-    <ScrollSpy v-model="value" :offset="16" orientation="horizontal" :scroll-container="viewport" class="h-[400px] w-full overflow-hidden rounded-md border">
+    <ScrollSpy v-model="value" :offset="16" orientation="horizontal" :scroll-container="viewport" class="h-[400px] w-full overflow-hidden rounded-lg border">
       <ScrollSpyNav class="w-40 shrink-0 border-r p-4">
         <ScrollSpyLink v-for="section in sections" :key="section.value" :value="section.value">
           {{ section.title }}

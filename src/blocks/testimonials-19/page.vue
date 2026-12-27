@@ -15,7 +15,7 @@ import { Card, CardContent } from '@/components/ui/card'
           <img
             src="/samples/logos/logo-05.svg"
             alt="user profile"
-            class="h-full max-h-96 w-full max-w-96 rounded-xl object-cover lg:max-h-[30rem] lg:max-w-full"
+            class="h-full max-h-96 w-full max-w-96 rounded-lg object-cover lg:max-h-[30rem] lg:max-w-full"
           >
         </div>
         <CardContent class="col-span-full px-0 py-6 md:col-span-8 md:px-8 lg:px-12">

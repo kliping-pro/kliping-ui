@@ -1,0 +1,45 @@
+{
+  "note": "Asal tiap item yang ditulis ulang atau dibuat dari nol (KLIPING-ROADMAP-CLEAN-ROOM.md, aturan 6). origin: kliping = desain & kode orisinal dari spesifikasi di specs/<item>.md. Registry premium hanya boleh memuat item ber-origin kliping.",
+  "items": {
+    "stat-01": {
+      "origin": "kliping",
+      "spec": "specs/stat-cards.md",
+      "since": "2026-10-27"
+    },
+    "stat-02": {
+      "origin": "kliping",
+      "spec": "specs/stat-cards.md",
+      "since": "2026-10-27"
+    },
+    "stat-03": {
+      "origin": "kliping",
+      "spec": "specs/stat-cards.md",
+      "since": "2026-10-27"
+    },
+    "stat-04": {
+      "origin": "kliping",
+      "spec": "specs/stat-cards.md",
+      "since": "2026-10-27"
+    },
+    "widget-01": {
+      "origin": "kliping",
+      "spec": "specs/widget-01.md",
+      "since": "2026-10-23"
+    },
+    "widget-02": {
+      "origin": "kliping",
+      "spec": "specs/widget-02.md",
+      "since": "2026-10-23"
+    },
+    "widget-03": {
+      "origin": "kliping",
+      "spec": "specs/widget-03.md",
+      "since": "2026-10-23"
+    },
+    "widget-04": {
+      "origin": "kliping",
+      "spec": "specs/widget-04.md",
+      "since": "2026-10-23"
+    }
+  }
+}

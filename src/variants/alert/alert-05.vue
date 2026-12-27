@@ -8,10 +8,10 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 </script>
 
 <template>
-  <Alert class="border-cyan-600/50 text-cyan-600 dark:border-cyan-600 [&>svg]:text-cyan-600">
+  <Alert class="border-info/50 text-info [&>svg]:text-info">
     <InfoIcon class="size-4" />
     <AlertTitle>Important Information</AlertTitle>
-    <AlertDescription class="text-cyan-600">
+    <AlertDescription class="text-info">
       Make sure to review the recent updates before proceeding.
     </AlertDescription>
   </Alert>

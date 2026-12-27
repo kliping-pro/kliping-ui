@@ -24,10 +24,10 @@ defineProps<{
 </script>
 
 <template>
-  <div class="mb-8 rounded-xl bg-accent px-6 py-8 sm:py-6">
+  <div class="mb-8 rounded-lg bg-accent px-6 py-8 sm:py-6">
     <div class="flex items-center justify-between gap-20">
       <div class="relative hidden aspect-3/4 w-full max-w-[18rem] shrink-0 lg:block">
-        <div class="absolute inset-0 overflow-hidden rounded-xl">
+        <div class="absolute inset-0 overflow-hidden rounded-lg">
           <img
             loading="lazy"
             :alt="testimonial.name"

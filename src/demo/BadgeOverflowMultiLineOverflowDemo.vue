@@ -20,7 +20,7 @@ const examples = [
       <h3 class="text-sm font-medium">
         {{ example.title }}
       </h3>
-      <div class="w-64 rounded-md border p-3">
+      <div class="w-64 rounded-lg border p-3">
         <BadgeOverflow class="gap-1.5" :items="technologies" :line-count="example.lineCount">
           <template #badge="{ label }">
             <Badge :variant="example.variant">

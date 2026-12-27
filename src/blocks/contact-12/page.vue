@@ -27,20 +27,20 @@ const DATA = [
 
 <template>
   <section class="p-6">
-    <div class="grid items-center gap-6 rounded-xl bg-black p-4 lg:grid-cols-2 lg:p-8">
+    <div class="grid items-center gap-6 rounded-lg bg-primary p-4 lg:grid-cols-2 lg:p-8">
       <div class="p-8 lg:mx-auto lg:max-w-lg lg:p-0">
-        <h2 class="mb-4 text-3xl font-bold text-white">Get in Touch</h2>
-        <p class="text-lg text-white lg:max-w-xl">
+        <h2 class="mb-4 text-3xl font-bold text-primary-foreground">Get in Touch</h2>
+        <p class="text-lg text-primary-foreground lg:max-w-xl">
           You need more information? Check what other persons are saying about
           our product. They are very happy with their purchase.
         </p>
         <div v-for="({ icon, title, options }, key) in DATA" :key="key" class="mt-12">
           <div class="mb-6 flex items-center gap-3">
-            <component :is="icon" class="h-7 w-7 text-white" />
-            <h4 class="text-lg font-semibold text-white">{{ title }}</h4>
+            <component :is="icon" class="h-7 w-7 text-primary-foreground" />
+            <h4 class="text-lg font-semibold text-primary-foreground">{{ title }}</h4>
           </div>
           <div class="ml-10 space-y-2">
-            <p v-for="(option, idx) in options" :key="idx" class="text-white">
+            <p v-for="(option, idx) in options" :key="idx" class="text-primary-foreground">
               {{ option }}
             </p>
           </div>

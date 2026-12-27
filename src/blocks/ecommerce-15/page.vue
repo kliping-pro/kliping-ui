@@ -33,20 +33,20 @@ const product = computed(() => PRODUCTS[currentProduct.value]!)
 <template>
   <section class="py-16">
     <div class="container mx-auto">
-      <div class="grid grid-cols-1 overflow-hidden rounded-2xl shadow-xl lg:grid-cols-2">
+      <div class="grid grid-cols-1 overflow-hidden rounded-lg shadow-xs lg:grid-cols-2">
         <!-- Left: Product Showcase -->
-        <div class="flex flex-col items-center justify-center bg-[#e8e3dc] p-16">
+        <div class="flex flex-col items-center justify-center bg-muted p-16">
           <div class="mb-8 flex h-80 w-80 items-center justify-center">
             <img
               :src="product.image"
               :alt="product.name"
-              class="h-full w-full object-contain drop-shadow-2xl transition-all duration-500"
+              class="h-full w-full object-contain transition-all duration-500"
             >
           </div>
-          <h3 class="mb-2 text-center text-lg font-medium text-gray-800">
+          <h3 class="mb-2 text-center text-lg font-medium text-foreground">
             {{ product.name }}
           </h3>
-          <p class="mb-6 text-center text-xl font-semibold text-gray-900">
+          <p class="mb-6 text-center text-xl font-semibold text-foreground">
             {{ product.price }}
           </p>
           <div class="flex gap-2">
@@ -55,8 +55,8 @@ const product = computed(() => PRODUCTS[currentProduct.value]!)
               :key="index"
               :class="`h-2.5 w-2.5 rounded-full transition-all ${
                 currentProduct === index
-                  ? 'w-8 bg-gray-800'
-                  : 'bg-gray-400 hover:bg-gray-600'
+                  ? 'w-8 bg-primary'
+                  : 'bg-muted-foreground hover:bg-muted-foreground'
               }`"
               :aria-label="`View product ${index + 1}`"
               @click="currentProduct = index"
@@ -72,7 +72,7 @@ const product = computed(() => PRODUCTS[currentProduct.value]!)
             class="absolute inset-0 h-full w-full object-cover"
           >
           <div class="relative z-10 px-8 text-center lg:px-16">
-            <h2 class="font-serif text-5xl leading-tight font-light text-white drop-shadow-lg lg:text-6xl">
+            <h2 class="text-5xl leading-tight font-light text-white lg:text-6xl">
               Glow up with
               <br>
               nature

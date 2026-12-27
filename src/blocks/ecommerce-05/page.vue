@@ -94,11 +94,11 @@ function togglePlay() {
 </script>
 
 <template>
-  <section class="relative w-full overflow-hidden rounded-xl">
+  <section class="relative w-full overflow-hidden rounded-lg">
     <div class="relative aspect-[16/9] w-full lg:aspect-[16/9]">
       <div
         id="youtube-player"
-        class="absolute inset-0 h-full w-full rounded-xl"
+        class="absolute inset-0 h-full w-full rounded-lg"
         :style="{
           pointerEvents: 'none',
         }"
@@ -109,7 +109,7 @@ function togglePlay() {
       <Button
         variant="outline"
         size="icon"
-        class="absolute top-4 left-4 rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/70 hover:text-white lg:top-6 lg:left-6"
+        class="absolute top-4 left-4 rounded-md bg-black/50 text-white backdrop-blur-sm hover:bg-black/70 hover:text-white lg:top-6 lg:left-6"
         :aria-label="isPlaying ? 'Pause video' : 'Play video'"
         @click="togglePlay"
       >
@@ -122,7 +122,7 @@ function togglePlay() {
           <div
             v-for="product in PRODUCTS"
             :key="product.id"
-            class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-lg dark:bg-white/95"
+            class="flex items-center gap-4 rounded-lg bg-background p-4 shadow-xs"
           >
             <div class="h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg">
               <img
@@ -133,20 +133,20 @@ function togglePlay() {
             </div>
 
             <div class="min-w-0 flex-1">
-              <p class="text-xs font-medium tracking-wide text-gray-500 uppercase">
+              <p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                 {{ product.eyebrow }}
               </p>
-              <h3 class="truncate font-semibold text-gray-900">
+              <h3 class="truncate font-semibold text-foreground">
                 {{ product.title }}
               </h3>
-              <p class="font-semibold text-gray-900">{{ product.price }}</p>
+              <p class="font-semibold text-foreground">{{ product.price }}</p>
             </div>
 
             <div class="flex flex-shrink-0 items-center gap-2">
               <Button
                 variant="ghost"
                 size="icon"
-                class="h-8 w-8 text-gray-600 hover:text-gray-900"
+                class="h-8 w-8 text-muted-foreground hover:text-foreground"
                 aria-label="Add to bag"
               >
                 <ShoppingBagIcon class="h-4 w-4" />
@@ -154,7 +154,7 @@ function togglePlay() {
               <Button
                 variant="ghost"
                 size="icon"
-                class="h-8 w-8 text-gray-600 hover:text-gray-900"
+                class="h-8 w-8 text-muted-foreground hover:text-foreground"
                 aria-label="Compare"
               >
                 <ShuffleIcon class="h-4 w-4" />
@@ -168,7 +168,7 @@ function togglePlay() {
           <Button
             variant="outline"
             size="lg"
-            class="rounded-full border-white/80 bg-white/10 px-8 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+            class="rounded-md border-white/80 bg-white/10 px-8 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
           >
             VIEW ALL PRODUCTS
           </Button>

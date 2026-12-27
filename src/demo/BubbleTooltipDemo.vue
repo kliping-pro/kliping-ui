@@ -15,7 +15,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
       <BubbleReactions>
         <Tooltip>
           <TooltipTrigger as-child>
-            <Button variant="ghost" size="icon-sm" class="rounded-full" aria-label="Read receipt">
+            <Button variant="ghost" size="icon-sm" class="rounded-md" aria-label="Read receipt">
               <CheckIcon />
             </Button>
           </TooltipTrigger>

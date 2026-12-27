@@ -104,7 +104,7 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
     <Card class="bg-card border p-8">
       <div class="border-b pb-6">
         <div class="flex items-center gap-3">
-          <div class="bg-primary/10 flex h-12 w-12 items-center justify-center rounded-lg">
+          <div class="bg-muted flex h-12 w-12 items-center justify-center rounded-lg">
             <ShieldIcon class="text-primary h-6 w-6" />
           </div>
           <div>
@@ -181,7 +181,7 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
               </Button>
             </div>
             <div v-else-if="integration.connectedEmail" class="space-y-4">
-              <Card class="bg-muted/50 border p-4">
+              <Card class="shadow-none bg-muted/50 border p-4">
                 <div class="flex items-center justify-between">
                   <div class="space-y-1">
                     <h4 class="font-semibold">Verification Code</h4>
@@ -198,7 +198,7 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
                       size="sm"
                       @click="copyVerificationCode(integration.verificationCode!)"
                     >
-                      <CheckIcon v-if="copiedCode === integration.verificationCode" class="mr-2 h-4 w-4 text-green-500" />
+                      <CheckIcon v-if="copiedCode === integration.verificationCode" class="mr-2 h-4 w-4 text-success" />
                       <CopyIcon v-else class="mr-2 h-4 w-4" />
                       {{ copiedCode === integration.verificationCode
                         ? "Copied"
@@ -207,7 +207,7 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
                   </div>
                 </div>
               </Card>
-              <Card class="bg-muted/50 border p-4">
+              <Card class="shadow-none bg-muted/50 border p-4">
                 <div class="flex items-center justify-between">
                   <div class="space-y-1">
                     <h4 class="font-semibold">Connected Account</h4>
@@ -232,7 +232,7 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
 
       <div class="bg-muted/50 mt-6 rounded-lg border p-4">
         <div class="flex items-start gap-3">
-          <ShieldIcon class="mt-0.5 h-5 w-5 text-blue-500" />
+          <ShieldIcon class="mt-0.5 h-5 w-5 text-info" />
           <div>
             <h4 class="mb-1 text-sm font-medium">Integration Security</h4>
             <p class="text-muted-foreground text-sm">

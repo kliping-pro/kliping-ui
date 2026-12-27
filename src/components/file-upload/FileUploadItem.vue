@@ -21,7 +21,7 @@ provideFileUploadItemContext(computed(() => props.file))
   <Primitive
     :as="props.as"
     :as-child="props.asChild"
-    :class="cn('relative flex items-center gap-2.5 rounded-md border p-3', props.class)"
+    :class="cn('relative flex items-center gap-2.5 rounded-lg border p-3', props.class)"
     data-slot="file-upload-item"
     :data-status="props.file.status"
   >

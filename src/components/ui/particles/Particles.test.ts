@@ -81,10 +81,18 @@ describe('particles', () => {
     expect(minta.mock.calls.length).toBe(sebelum)
   })
 
-  it('menerima hex tiga digit', () => {
-    // Kalau `#f00` tidak dilebarkan jadi `#ff0000`, hasilnya NaN dan tiap
-    // partikel digambar dengan fillStyle yang tidak sah.
-    mount(Particles, { props: { color: '#f00', quantity: 1 } })
-    expect(konteks.fillStyle).toContain('255, 0, 0')
+  it('meneruskan warna CSS apa pun apa adanya', () => {
+    // Kegelapan partikel diatur lewat globalAlpha, jadi warnanya tidak perlu
+    // diurai: hex tiga digit, oklch(), dan nama warna sama-sama berlaku.
+    for (const color of ['#f00', 'oklch(0.7 0.1 200)', 'tomato']) {
+      const wrapper = mount(Particles, { props: { color, quantity: 1 } })
+      expect(konteks.fillStyle).toBe(color)
+      wrapper.unmount()
+    }
+  })
+
+  it('tanpa color memakai warna teks wadahnya', () => {
+    mount(Particles, { props: { quantity: 1 }, attrs: { style: 'color: rgb(22, 22, 21)' } })
+    expect(konteks.fillStyle).toBe('rgb(22, 22, 21)')
   })
 })

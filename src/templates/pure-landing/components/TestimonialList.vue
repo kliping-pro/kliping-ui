@@ -64,7 +64,7 @@ const testimonials = [
 <template>
     <div v-for="testimonial in testimonials"
       :key="testimonial.id"
-      class="min-w-96 max-w-sm bg-accent rounded-xl p-6"
+      class="min-w-96 max-w-sm bg-accent rounded-lg p-6"
     >
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-4">
@@ -75,11 +75,11 @@ const testimonials = [
           </Avatar>
           <div>
             <p class="text-lg font-semibold">{{ testimonial.name }}</p>
-            <p class="text-sm text-gray-500">{{ testimonial.designation }}</p>
+            <p class="text-sm text-muted-foreground">{{ testimonial.designation }}</p>
           </div>
         </div>
         <Button variant="ghost" size="icon" as-child>
-          <a href="#" target="_blank">
+          <a :aria-label="`${testimonial.name} on Twitter`" href="#" target="_blank">
             <TwitterLogo class="w-4 h-4" />
           </a>
         </Button>
