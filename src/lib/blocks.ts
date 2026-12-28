@@ -25,10 +25,10 @@ export const allBlocks = blockList as Block[]
 
 const CHART_CATEGORIES = new Set(['chart', 'chart-area', 'chart-bar', 'chart-line', 'chart-pie', 'chart-tooltip'])
 
-/** Block halaman utuh — yang bukan chart. */
+// Block halaman utuh — yang bukan chart.
 export const blocks = allBlocks.filter(b => !(b.categories ?? []).some(c => CHART_CATEGORIES.has(c)))
 
-/** Chart, dikelompokkan terpisah karena halamannya sendiri. */
+// Chart, dikelompokkan terpisah karena halamannya sendiri.
 export const charts = allBlocks.filter(b => (b.categories ?? []).some(c => CHART_CATEGORIES.has(c)))
 
 export function findBlock(name: string) {
@@ -55,19 +55,19 @@ export const blockGalleries: Gallery[] = blockGalleryData
 
 export const blockCategories = blockGalleries.map(g => ({ name: g.name, href: `/blocks/${g.slug}` }))
 
-/** Blocks page nav: All (`/blocks`) first, then each category. */
+// Blocks page nav: All (`/blocks`) first, then each category.
 export const blockNav = [{ name: 'All', href: '/blocks' }, ...blockCategories]
 
 export function findBlockGallery(slug: string) {
   return blockGalleries.find(g => g.slug === slug)
 }
 
-/** The gallery a block belongs to. */
+// The gallery a block belongs to.
 export function blockGalleryOf(name: string) {
   return blockGalleries.find(g => g.items.includes(name))
 }
 
-/** Halaman kategori sebuah block, dari galerinya. */
+// Halaman kategori sebuah block, dari galerinya.
 export function blockCategoryPage(name: string) {
   const g = blockGalleryOf(name)
   return g ? `/blocks/${g.slug}` : '/blocks'
