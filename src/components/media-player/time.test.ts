@@ -61,16 +61,16 @@ describe('formatRemaining', () => {
 
 describe('readTimeRanges', () => {
   /** `TimeRanges` tiruan — antarmukanya cuma tiga anggota. */
-  function rentangPalsu(potongan: [number, number][]): TimeRanges {
+  function fakeRanges(segments: [number, number][]): TimeRanges {
     return {
-      length: potongan.length,
-      start: (i: number) => potongan[i]![0],
-      end: (i: number) => potongan[i]![1],
+      length: segments.length,
+      start: (i: number) => segments[i]![0],
+      end: (i: number) => segments[i]![1],
     } as TimeRanges
   }
 
   it('mengubah tiap potongan jadi objek', () => {
-    expect(readTimeRanges(rentangPalsu([[0, 10], [20, 30]]))).toEqual([
+    expect(readTimeRanges(fakeRanges([[0, 10], [20, 30]]))).toEqual([
       { start: 0, end: 10 },
       { start: 20, end: 30 },
     ])
@@ -94,8 +94,8 @@ describe('bufferedPercent', () => {
   })
 
   it('memilih rentang yang tepat dari beberapa', () => {
-    const rentang = [{ start: 0, end: 20 }, { start: 60, end: 90 }]
-    expect(bufferedPercent(rentang, 70, 100)).toBe(90)
+    const range = [{ start: 0, end: 20 }, { start: 60, end: 90 }]
+    expect(bufferedPercent(range, 70, 100)).toBe(90)
   })
 
   it('tidak melewati seratus', () => {
@@ -143,18 +143,18 @@ describe('clampTime', () => {
 })
 
 describe('nextPlaybackRate', () => {
-  const daftar = [0.5, 1, 1.5, 2]
+  const list = [0.5, 1, 1.5, 2]
 
   it('maju satu langkah', () => {
-    expect(nextPlaybackRate(1, daftar)).toBe(1.5)
+    expect(nextPlaybackRate(1, list)).toBe(1.5)
   })
 
   it('berputar kembali ke awal', () => {
-    expect(nextPlaybackRate(2, daftar)).toBe(0.5)
+    expect(nextPlaybackRate(2, list)).toBe(0.5)
   })
 
   it('mengembalikan yang pertama untuk kecepatan di luar daftar', () => {
-    expect(nextPlaybackRate(1.75, daftar)).toBe(0.5)
+    expect(nextPlaybackRate(1.75, list)).toBe(0.5)
   })
 
   it('tidak mengubah apa pun kalau daftarnya kosong', () => {

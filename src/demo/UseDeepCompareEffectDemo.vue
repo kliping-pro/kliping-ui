@@ -4,11 +4,11 @@ import { Button } from '@/components/ui/button'
 
 const filter = reactive({ type: 'all', sort: 'newest' })
 const dangkal = ref(0)
-const dalam = ref(0)
+const inner = ref(0)
 
 // Tanpa `deep`, mengubah isi objeknya tidak terdeteksi.
 watch(() => filter, () => (dangkal.value += 1))
-watch(filter, () => (dalam.value += 1), { deep: true })
+watch(filter, () => (inner.value += 1), { deep: true })
 </script>
 
 <template>
@@ -40,7 +40,7 @@ watch(filter, () => (dalam.value += 1), { deep: true })
         </div>
         <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
           <span class="text-muted-foreground text-xs">Deep watch</span>
-          <span class="font-mono font-semibold text-2xl tabular-nums">{{ dalam }}</span>
+          <span class="font-mono font-semibold text-2xl tabular-nums">{{ inner }}</span>
         </div>
       </div>
     </div>

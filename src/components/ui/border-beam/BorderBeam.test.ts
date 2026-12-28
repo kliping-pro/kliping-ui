@@ -3,19 +3,19 @@ import { describe, expect, it } from 'vitest'
 import BorderBeam from './BorderBeam.vue'
 
 /** Elemen sinarnya — anak dari pembungkus bertopeng. */
-function sinar(wrapper: ReturnType<typeof mount>) {
+function beam(wrapper: ReturnType<typeof mount>) {
   return wrapper.get('[data-slot="border-beam"] > div')
 }
 
 describe('borderBeam', () => {
   it('menempuh jalurnya lewat CSS, bukan lewat JavaScript', () => {
     const wrapper = mount(BorderBeam, { props: { duration: 6, size: 50 } })
-    const gaya = sinar(wrapper).attributes('style') ?? ''
+    const style = beam(wrapper).attributes('style') ?? ''
 
-    expect(gaya).toContain('animation-name: border-beam')
-    expect(gaya).toContain('animation-duration: 6s')
-    expect(gaya).toContain('animation-iteration-count: infinite')
-    expect(gaya).toContain('offset-path: rect(0 auto auto 0 round 50px)')
+    expect(style).toContain('animation-name: border-beam')
+    expect(style).toContain('animation-duration: 6s')
+    expect(style).toContain('animation-iteration-count: infinite')
+    expect(style).toContain('offset-path: rect(0 auto auto 0 round 50px)')
   })
 
   // Ini inti komponennya: posisi awal sinar tidak dibuat dengan keyframes
@@ -26,7 +26,7 @@ describe('borderBeam', () => {
       props: { duration: 8, initialOffset: 25 },
     })
 
-    expect(sinar(wrapper).attributes('style')).toContain('animation-delay: -2s')
+    expect(beam(wrapper).attributes('style')).toContain('animation-delay: -2s')
   })
 
   it('menjumlahkan delay ke geseran awalnya', () => {
@@ -35,15 +35,15 @@ describe('borderBeam', () => {
     })
 
     // -(10% × 10 detik) - 3 detik = -4 detik
-    expect(sinar(wrapper).attributes('style')).toContain('animation-delay: -4s')
+    expect(beam(wrapper).attributes('style')).toContain('animation-delay: -4s')
   })
 
   it('membalik arah tanpa mengganti keyframes-nya', () => {
-    const maju = mount(BorderBeam)
-    const mundur = mount(BorderBeam, { props: { reverse: true } })
+    const forward = mount(BorderBeam)
+    const backward = mount(BorderBeam, { props: { reverse: true } })
 
-    expect(sinar(maju).attributes('style')).toContain('animation-direction: normal')
-    expect(sinar(mundur).attributes('style')).toContain('animation-direction: reverse')
+    expect(beam(forward).attributes('style')).toContain('animation-direction: normal')
+    expect(beam(backward).attributes('style')).toContain('animation-direction: reverse')
   })
 
   it('meneruskan warna dan tebal garis sebagai variabel CSS', () => {
@@ -51,8 +51,8 @@ describe('borderBeam', () => {
       props: { colorFrom: '#111111', colorTo: '#222222', borderWidth: 3 },
     })
 
-    expect(sinar(wrapper).attributes('style')).toContain('--color-from: #111111')
-    expect(sinar(wrapper).attributes('style')).toContain('--color-to: #222222')
+    expect(beam(wrapper).attributes('style')).toContain('--color-from: #111111')
+    expect(beam(wrapper).attributes('style')).toContain('--color-to: #222222')
     expect(wrapper.get('[data-slot="border-beam"]').attributes('style'))
       .toContain('--border-beam-width: 3px')
   })

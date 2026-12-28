@@ -3,21 +3,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import AnimatedGridPattern from './AnimatedGridPattern.vue'
 
-let laporUkuran: ((entri: { contentRect: { width: number, height: number } }[]) => void) | undefined
-let putusDipanggil = 0
+let reportSize: ((entry: { contentRect: { width: number, height: number } }[]) => void) | undefined
+let disconnectCalled = 0
 
 beforeEach(() => {
-  laporUkuran = undefined
-  putusDipanggil = 0
+  reportSize = undefined
+  disconnectCalled = 0
 
   vi.stubGlobal('ResizeObserver', class {
-    constructor(cb: typeof laporUkuran) {
-      laporUkuran = cb
+    constructor(cb: typeof reportSize) {
+      reportSize = cb
     }
 
     observe() {}
     disconnect() {
-      putusDipanggil += 1
+      disconnectCalled += 1
     }
   })
 })
@@ -26,8 +26,8 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-function beriUkuran(width: number, height: number) {
-  laporUkuran?.([{ contentRect: { width, height } }])
+function giveSize(width: number, height: number) {
+  reportSize?.([{ contentRect: { width, height } }])
   return nextTick()
 }
 
@@ -38,7 +38,7 @@ describe('animatedGridPattern', () => {
     const wrapper = mount(AnimatedGridPattern, { props: { numSquares: 5 } })
     expect(wrapper.findAll('svg svg rect')).toHaveLength(0)
 
-    await beriUkuran(400, 400)
+    await giveSize(400, 400)
     expect(wrapper.findAll('svg svg rect')).toHaveLength(5)
   })
 
@@ -46,11 +46,11 @@ describe('animatedGridPattern', () => {
     const wrapper = mount(AnimatedGridPattern, {
       props: { numSquares: 20, width: 40, height: 40 },
     })
-    await beriUkuran(400, 200)
+    await giveSize(400, 200)
 
-    for (const kotak of wrapper.findAll('svg svg rect')) {
-      const x = Number(kotak.attributes('x'))
-      const y = Number(kotak.attributes('y'))
+    for (const box of wrapper.findAll('svg svg rect')) {
+      const x = Number(box.attributes('x'))
+      const y = Number(box.attributes('y'))
       expect(x).toBeGreaterThanOrEqual(0)
       expect(x).toBeLessThanOrEqual(400)
       expect(y).toBeGreaterThanOrEqual(0)
@@ -62,14 +62,14 @@ describe('animatedGridPattern', () => {
     const wrapper = mount(AnimatedGridPattern, {
       props: { numSquares: 1, duration: 3, maxOpacity: 0.7 },
     })
-    await beriUkuran(400, 400)
+    await giveSize(400, 400)
 
-    const gaya = wrapper.get('svg svg rect').attributes('style') ?? ''
-    expect(gaya).toContain('animation-name: grid-square-fade')
-    expect(gaya).toContain('animation-duration: 3s')
-    expect(gaya).toContain('animation-iteration-count: 2')
-    expect(gaya).toContain('animation-direction: alternate')
-    expect(gaya).toContain('--grid-square-opacity: 0.7')
+    const style = wrapper.get('svg svg rect').attributes('style') ?? ''
+    expect(style).toContain('animation-name: grid-square-fade')
+    expect(style).toContain('animation-duration: 3s')
+    expect(style).toContain('animation-iteration-count: 2')
+    expect(style).toContain('animation-direction: alternate')
+    expect(style).toContain('--grid-square-opacity: 0.7')
   })
 
   // Inti komponennya: setelah animasinya habis, kotaknya pindah petak. Kalau
@@ -80,31 +80,31 @@ describe('animatedGridPattern', () => {
     const wrapper = mount(AnimatedGridPattern, {
       props: { numSquares: 1, width: 10, height: 10 },
     })
-    await beriUkuran(500, 500)
+    await giveSize(500, 500)
 
-    const sebelum = wrapper.get('svg svg rect').element
+    const before = wrapper.get('svg svg rect').element
 
     // Dipicu berkali-kali: satu petak acak bisa saja terpilih ulang, tapi
     // elemennya tetap harus diganti tiap kali.
     await wrapper.get('svg svg rect').trigger('animationend')
-    const sesudah = wrapper.get('svg svg rect').element
+    const after = wrapper.get('svg svg rect').element
 
-    expect(sesudah).not.toBe(sebelum)
+    expect(after).not.toBe(before)
   })
 
   it('memberi tiap kotak delay bertahap supaya tidak menyala serempak', async () => {
     const wrapper = mount(AnimatedGridPattern, { props: { numSquares: 3 } })
-    await beriUkuran(400, 400)
+    await giveSize(400, 400)
 
-    const kotak = wrapper.findAll('svg svg rect')
-    expect(kotak[0].attributes('style')).toContain('animation-delay: 0s')
-    expect(kotak[1].attributes('style')).toContain('animation-delay: 0.1s')
-    expect(kotak[2].attributes('style')).toContain('animation-delay: 0.2s')
+    const box = wrapper.findAll('svg svg rect')
+    expect(box[0].attributes('style')).toContain('animation-delay: 0s')
+    expect(box[1].attributes('style')).toContain('animation-delay: 0.1s')
+    expect(box[2].attributes('style')).toContain('animation-delay: 0.2s')
   })
 
   it('melepas pengamatnya saat dilepas', () => {
     const wrapper = mount(AnimatedGridPattern)
     wrapper.unmount()
-    expect(putusDipanggil).toBe(1)
+    expect(disconnectCalled).toBe(1)
   })
 })

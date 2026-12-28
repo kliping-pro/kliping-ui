@@ -117,10 +117,15 @@ function allFiles(p) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const targets = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_TARGETS
-  const files = targets.flatMap(allFiles).filter(f => /\.(vue|ts)$/.test(f) && !/\.(test|spec)\.ts$|\.d\.ts$/.test(f))
+  const files = targets.flatMap(allFiles).filter(f => /\.(vue|ts)$/.test(f) && !/\.d\.ts$/.test(f))
   let total = 0
   for (const f of files) {
-    const t = checkContent(fs.readFileSync(f, 'utf-8'), f)
+    // Tes boleh memakai contoh isi berbahasa Indonesia; namanya tetap Inggris.
+    const isTest = /\.(test|spec)\.ts$/.test(f)
+    const t = checkContent(fs.readFileSync(f, 'utf-8'), f).filter(x => !isTest || x.kind === 'name')
+    const inPath = indonesianWords(path.relative(ROOT, f))
+    if (inPath.length)
+      t.push({ kind: 'path', text: path.basename(f), words: inPath })
     if (!t.length)
       continue
     total += t.length

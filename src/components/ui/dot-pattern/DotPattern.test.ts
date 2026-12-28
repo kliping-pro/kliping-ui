@@ -6,21 +6,21 @@ import DotPattern from './DotPattern.vue'
 // jsdom tidak punya ResizeObserver. Yang dipalsukan di sini bukan sekadar
 // kelasnya — callback-nya disimpan supaya uji bisa mengabarkan ukuran wadah
 // kapan pun ia mau, dan itulah yang membuat perilaku komponennya bisa diperiksa.
-let laporUkuran: ((entri: { contentRect: { width: number, height: number } }[]) => void) | undefined
-let putusDipanggil = 0
+let reportSize: ((entry: { contentRect: { width: number, height: number } }[]) => void) | undefined
+let disconnectCalled = 0
 
 beforeEach(() => {
-  laporUkuran = undefined
-  putusDipanggil = 0
+  reportSize = undefined
+  disconnectCalled = 0
 
   vi.stubGlobal('ResizeObserver', class {
-    constructor(cb: typeof laporUkuran) {
-      laporUkuran = cb
+    constructor(cb: typeof reportSize) {
+      reportSize = cb
     }
 
     observe() {}
     disconnect() {
-      putusDipanggil += 1
+      disconnectCalled += 1
     }
   })
 })
@@ -29,8 +29,8 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-function beriUkuran(width: number, height: number) {
-  laporUkuran?.([{ contentRect: { width, height } }])
+function giveSize(width: number, height: number) {
+  reportSize?.([{ contentRect: { width, height } }])
   return nextTick()
 }
 
@@ -42,7 +42,7 @@ describe('dotPattern', () => {
 
   it('mengisi wadahnya sesuai jarak antar titik', async () => {
     const wrapper = mount(DotPattern, { props: { width: 10, height: 10 } })
-    await beriUkuran(100, 50)
+    await giveSize(100, 50)
 
     // 100/10 kolom × 50/10 baris
     expect(wrapper.findAll('circle')).toHaveLength(50)
@@ -51,10 +51,10 @@ describe('dotPattern', () => {
   it('menyusun ulang saat wadahnya berubah ukuran', async () => {
     const wrapper = mount(DotPattern, { props: { width: 10, height: 10 } })
 
-    await beriUkuran(100, 50)
+    await giveSize(100, 50)
     expect(wrapper.findAll('circle')).toHaveLength(50)
 
-    await beriUkuran(200, 50)
+    await giveSize(200, 50)
     expect(wrapper.findAll('circle')).toHaveLength(100)
   })
 
@@ -62,12 +62,12 @@ describe('dotPattern', () => {
     const wrapper = mount(DotPattern, {
       props: { width: 10, height: 10, cx: 2, cy: 3 },
     })
-    await beriUkuran(20, 10)
+    await giveSize(20, 10)
 
-    const titik = wrapper.findAll('circle')
-    expect(titik[0].attributes('cx')).toBe('2')
-    expect(titik[0].attributes('cy')).toBe('3')
-    expect(titik[1].attributes('cx')).toBe('12')
+    const dot = wrapper.findAll('circle')
+    expect(dot[0].attributes('cx')).toBe('2')
+    expect(dot[0].attributes('cy')).toBe('3')
+    expect(dot[1].attributes('cx')).toBe('12')
   })
 
   // Denyutnya CSS, jadi yang perlu dibuktikan adalah komponennya memasang
@@ -76,27 +76,27 @@ describe('dotPattern', () => {
     const wrapper = mount(DotPattern, {
       props: { width: 10, height: 10, glow: true },
     })
-    await beriUkuran(10, 10)
+    await giveSize(10, 10)
 
-    const titik = wrapper.get('circle')
-    expect(titik.classes()).toContain('dot-glow-animate')
-    expect(titik.attributes('style')).toContain('--dot-delay')
-    expect(titik.attributes('style')).toContain('--dot-duration')
-    expect(titik.attributes('fill')).toContain('url(#')
+    const dot = wrapper.get('circle')
+    expect(dot.classes()).toContain('dot-glow-animate')
+    expect(dot.attributes('style')).toContain('--dot-delay')
+    expect(dot.attributes('style')).toContain('--dot-duration')
+    expect(dot.attributes('fill')).toContain('url(#')
   })
 
   it('tidak menganimasikan apa pun saat glow mati', async () => {
     const wrapper = mount(DotPattern, { props: { width: 10, height: 10 } })
-    await beriUkuran(10, 10)
+    await giveSize(10, 10)
 
-    const titik = wrapper.get('circle')
-    expect(titik.classes()).not.toContain('dot-glow-animate')
-    expect(titik.attributes('fill')).toBe('currentColor')
+    const dot = wrapper.get('circle')
+    expect(dot.classes()).not.toContain('dot-glow-animate')
+    expect(dot.attributes('fill')).toBe('currentColor')
   })
 
   it('melepas pengamatnya saat dilepas', () => {
     const wrapper = mount(DotPattern)
     wrapper.unmount()
-    expect(putusDipanggil).toBe(1)
+    expect(disconnectCalled).toBe(1)
   })
 })
