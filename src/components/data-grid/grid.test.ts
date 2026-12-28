@@ -60,10 +60,10 @@ describe('normalizeRange', () => {
   it('mengurutkan sudutnya apa pun urutan penunjukannya', () => {
     const a = { row: 3, column: 4 }
     const b = { row: 1, column: 2 }
-    const harapan = { startRow: 1, startColumn: 2, endRow: 3, endColumn: 4 }
+    const expected = { startRow: 1, startColumn: 2, endRow: 3, endColumn: 4 }
 
-    expect(normalizeRange(a, b)).toEqual(harapan)
-    expect(normalizeRange(b, a)).toEqual(harapan)
+    expect(normalizeRange(a, b)).toEqual(expected)
+    expect(normalizeRange(b, a)).toEqual(expected)
   })
 
   it('menerima rentang satu sel', () => {
