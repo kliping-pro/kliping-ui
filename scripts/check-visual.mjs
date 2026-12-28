@@ -47,6 +47,8 @@ const all = args.has('--all')
 const listOf = (flag, fallback) => argv.includes(flag) ? argv[argv.indexOf(flag) + 1].split(',') : fallback
 const modes = listOf('--modes', all ? ['light', 'dark'] : ['light'])
 const widths = listOf('--widths', all ? ['390', '1440'] : ['1280']).map(Number)
+// Waktu yang dilihat halaman saat dipotret.
+const START = new Date('2026-01-15T10:00:00Z').getTime()
 // Halaman dipotret beberapa sekaligus; tiap halaman punya tab sendiri.
 const CONCURRENCY = Number(process.env.VISUAL_CONCURRENCY ?? 6)
 
@@ -145,14 +147,11 @@ const browser = await chromium.launch({ executablePath: chromiumPath() })
 async function newContext(dark, width) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' })
   await context.route(url => !url.href.startsWith(base), route => route.abort())
+  // Jam palsu: Date, timer, dan requestAnimationFrame hanya maju lewat runFor()
+  // di capture(), jadi isi yang bergerak lewat timer berhenti di titik yang sama.
+  await context.clock.install({ time: START })
+  await context.clock.pauseAt(START + 1000)
   await context.addInitScript((isDark) => {
-    const fixed = new Date('2026-01-15T10:00:00Z').getTime()
-    const RealDate = Date
-    // eslint-disable-next-line no-global-assign
-    Date = class extends RealDate {
-      constructor(...a) { super(...(a.length ? a : [fixed])) }
-      static now() { return fixed }
-    }
     let seed = 42
     Math.random = () => {
       seed = (seed * 16807) % 2147483647
@@ -174,14 +173,15 @@ for (const dir of update ? (only ? [] : ['baseline']) : ['current', 'diff'])
 for (const dir of ['baseline', 'current', 'diff'])
   fs.mkdirSync(path.join(OUT, dir), { recursive: true })
 
-const contexts = {}
-for (const { mode, width } of selected)
-  contexts[`${mode}@${width}`] ??= await newContext(mode === 'dark', width)
 const report = []
 let done = 0
 
+// Satu konteks per potret, bukan satu untuk semua: situs mengingat halaman yang
+// pernah dibuka di localStorage (deretan tab), jadi konteks bersama membuat isi
+// potret bergantung pada urutan muat.
 async function capture(t) {
-  const page = await contexts[`${t.mode}@${t.width}`].newPage()
+  const context = await newContext(t.mode === 'dark', t.width)
+  const page = await context.newPage()
   const shot = name => path.join(OUT, update ? 'baseline' : 'current', `${name}.png`)
   const status = update ? 'baseline' : 'captured'
   try {
@@ -189,6 +189,9 @@ async function capture(t) {
     await page.addStyleTag({ content: FREEZE_CSS })
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(400)
+    await page.clock.runFor(1000)
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(100)
     if (!t.selector) {
       await page.screenshot({ path: shot(t.name), animations: 'disabled', caret: 'hide', fullPage: !!t.fullPage })
       report.push({ name: t.name, status })
@@ -207,7 +210,7 @@ async function capture(t) {
   catch (error) {
     report.push({ name: t.name, status: 'error', reason: String(error).split('\n')[0] })
   }
-  await page.close()
+  await context.close()
   if (++done % 100 === 0)
     console.log(`  ${done}/${selected.length}`)
 }
