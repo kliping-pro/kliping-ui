@@ -11,11 +11,11 @@ import {
 
 describe('moveCursor', () => {
   it('bergerak satu langkah ke tiap arah', () => {
-    const dari = { row: 2, column: 2 }
-    expect(moveCursor(dari, 'up', 5, 5)).toEqual({ row: 1, column: 2 })
-    expect(moveCursor(dari, 'down', 5, 5)).toEqual({ row: 3, column: 2 })
-    expect(moveCursor(dari, 'left', 5, 5)).toEqual({ row: 2, column: 1 })
-    expect(moveCursor(dari, 'right', 5, 5)).toEqual({ row: 2, column: 3 })
+    const from = { row: 2, column: 2 }
+    expect(moveCursor(from, 'up', 5, 5)).toEqual({ row: 1, column: 2 })
+    expect(moveCursor(from, 'down', 5, 5)).toEqual({ row: 3, column: 2 })
+    expect(moveCursor(from, 'left', 5, 5)).toEqual({ row: 2, column: 1 })
+    expect(moveCursor(from, 'right', 5, 5)).toEqual({ row: 2, column: 3 })
   })
 
   it('berhenti di tepi, tidak melingkar', () => {
@@ -60,10 +60,10 @@ describe('normalizeRange', () => {
   it('mengurutkan sudutnya apa pun urutan penunjukannya', () => {
     const a = { row: 3, column: 4 }
     const b = { row: 1, column: 2 }
-    const harapan = { startRow: 1, startColumn: 2, endRow: 3, endColumn: 4 }
+    const expected = { startRow: 1, startColumn: 2, endRow: 3, endColumn: 4 }
 
-    expect(normalizeRange(a, b)).toEqual(harapan)
-    expect(normalizeRange(b, a)).toEqual(harapan)
+    expect(normalizeRange(a, b)).toEqual(expected)
+    expect(normalizeRange(b, a)).toEqual(expected)
   })
 
   it('menerima rentang satu sel', () => {
@@ -73,17 +73,17 @@ describe('normalizeRange', () => {
 })
 
 describe('isInRange', () => {
-  const rentang = { startRow: 1, startColumn: 1, endRow: 3, endColumn: 3 }
+  const range = { startRow: 1, startColumn: 1, endRow: 3, endColumn: 3 }
 
   it('menerima sel di dalam dan di tepinya', () => {
-    expect(isInRange({ row: 2, column: 2 }, rentang)).toBe(true)
-    expect(isInRange({ row: 1, column: 1 }, rentang)).toBe(true)
-    expect(isInRange({ row: 3, column: 3 }, rentang)).toBe(true)
+    expect(isInRange({ row: 2, column: 2 }, range)).toBe(true)
+    expect(isInRange({ row: 1, column: 1 }, range)).toBe(true)
+    expect(isInRange({ row: 3, column: 3 }, range)).toBe(true)
   })
 
   it('menolak sel di luarnya', () => {
-    expect(isInRange({ row: 0, column: 2 }, rentang)).toBe(false)
-    expect(isInRange({ row: 2, column: 4 }, rentang)).toBe(false)
+    expect(isInRange({ row: 0, column: 2 }, range)).toBe(false)
+    expect(isInRange({ row: 2, column: 4 }, range)).toBe(false)
   })
 
   it('menolak apa pun kalau tidak ada rentangnya', () => {
@@ -147,8 +147,8 @@ describe('serializeClipboard', () => {
   })
 
   it('bolak-balik tanpa kehilangan apa pun', () => {
-    const asal = [['a\tb', 'kata "kunci"'], ['Jl. Merdeka\nJakarta', '']]
-    expect(parseClipboard(serializeClipboard(asal))).toEqual(asal)
+    const source = [['a\tb', 'kata "kunci"'], ['Jl. Merdeka\nJakarta', '']]
+    expect(parseClipboard(serializeClipboard(source))).toEqual(source)
   })
 })
 
@@ -161,13 +161,13 @@ describe('mapPasteToCells', () => {
   })
 
   it('membuang baris yang jatuh di luar petak', () => {
-    const hasil = mapPasteToCells({ row: 1, column: 0 }, [['a'], ['b'], ['c']], 2, 2)
-    expect(hasil).toEqual([{ row: 1, column: 0, value: 'a' }])
+    const result = mapPasteToCells({ row: 1, column: 0 }, [['a'], ['b'], ['c']], 2, 2)
+    expect(result).toEqual([{ row: 1, column: 0, value: 'a' }])
   })
 
   it('membuang kolom yang jatuh di luar petak', () => {
-    const hasil = mapPasteToCells({ row: 0, column: 1 }, [['a', 'b', 'c']], 2, 2)
-    expect(hasil).toEqual([{ row: 0, column: 1, value: 'a' }])
+    const result = mapPasteToCells({ row: 0, column: 1 }, [['a', 'b', 'c']], 2, 2)
+    expect(result).toEqual([{ row: 0, column: 1, value: 'a' }])
   })
 
   it('tidak melebarkan petak', () => {

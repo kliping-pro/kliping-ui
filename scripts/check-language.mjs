@@ -9,7 +9,8 @@
 //   3. teks yang dibaca manusia: string, teks template, label aksesibilitas,
 //      pesan galat
 //
-// Kata Indonesianya dari scripts/indonesian-words.json. Untuk string dan teks
+// Kata Indonesianya dari scripts/glossary.json, kamus yang sama dengan Fibidy
+// (sumbernya tools/naming/glossary.json di repo klien). Untuk string dan teks
 // template, satu kata belum cukup — nama orang, kota, dan kata yang kebetulan
 // sama di dua bahasa membuatnya terlalu bising. Dua kata Indonesia dalam satu
 // string baru dihitung.
@@ -23,7 +24,9 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..')
-const WORDS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/indonesian-words.json'), 'utf-8')))
+const { terms, otherWords, notNames } = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/glossary.json'), 'utf-8'))
+// Kata yang ejaannya sama di dua bahasa bukan masalah.
+const WORDS = new Set([...Object.keys(terms).filter(w => terms[w] !== w), ...otherWords].filter(w => !notNames.includes(w)))
 const DEFAULT_TARGETS = ['src/components', 'src/blocks', 'src/charts', 'src/variants', 'src/composables', 'src/lib']
 
 const wordsOf = s => (s.match(/[A-Z]?[a-z]+|[A-Z]+(?![a-z])/g) ?? []).map(w => w.toLowerCase())
@@ -114,10 +117,15 @@ function allFiles(p) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const targets = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_TARGETS
-  const files = targets.flatMap(allFiles).filter(f => /\.(vue|ts)$/.test(f) && !/\.(test|spec)\.ts$|\.d\.ts$/.test(f))
+  const files = targets.flatMap(allFiles).filter(f => /\.(vue|ts)$/.test(f) && !/\.d\.ts$/.test(f))
   let total = 0
   for (const f of files) {
-    const t = checkContent(fs.readFileSync(f, 'utf-8'), f)
+    // Tes boleh memakai contoh isi berbahasa Indonesia; namanya tetap Inggris.
+    const isTest = /\.(test|spec)\.ts$/.test(f)
+    const t = checkContent(fs.readFileSync(f, 'utf-8'), f).filter(x => !isTest || x.kind === 'name')
+    const inPath = indonesianWords(path.relative(ROOT, f))
+    if (inPath.length)
+      t.push({ kind: 'path', text: path.basename(f), words: inPath })
     if (!t.length)
       continue
     total += t.length

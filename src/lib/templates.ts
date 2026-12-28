@@ -42,7 +42,7 @@ export interface Template {
 /** Value of `license.type` for a source repo that names no license. */
 const LICENSE_UNSTATED = 'not stated'
 
-/** Template yang repo asalnya menyebutkan lisensinya. */
+// Template yang repo asalnya menyebutkan lisensinya.
 export function isLicensed(t: Template) {
   return t.license.type !== LICENSE_UNSTATED
 }

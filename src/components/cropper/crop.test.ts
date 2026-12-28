@@ -7,15 +7,15 @@ describe('rotatedSize', () => {
   })
 
   it('menukar sisi pada sembilan puluh derajat', () => {
-    const hasil = rotatedSize({ width: 100, height: 50 }, 90)
-    expect(hasil.width).toBeCloseTo(50)
-    expect(hasil.height).toBeCloseTo(100)
+    const result = rotatedSize({ width: 100, height: 50 }, 90)
+    expect(result.width).toBeCloseTo(50)
+    expect(result.height).toBeCloseTo(100)
   })
 
   it('melebar ke dua arah pada empat puluh lima derajat', () => {
-    const hasil = rotatedSize({ width: 100, height: 100 }, 45)
-    expect(hasil.width).toBeCloseTo(141.42, 1)
-    expect(hasil.height).toBeCloseTo(141.42, 1)
+    const result = rotatedSize({ width: 100, height: 100 }, 45)
+    expect(result.width).toBeCloseTo(141.42, 1)
+    expect(result.height).toBeCloseTo(141.42, 1)
   })
 
   it('memperlakukan putaran negatif sama dengan positif', () => {
@@ -72,66 +72,66 @@ describe('baseScale', () => {
 
 describe('clampOffset', () => {
   const media = { width: 1000, height: 1000 }
-  const bingkai = { width: 400, height: 400 }
+  const frame = { width: 400, height: 400 }
 
   it('membiarkan geseran yang masih di dalam batas', () => {
     // Skala 0.5 memberi gambar 500×500 di dalam bingkai 400×400 — sisa 50 tiap sisi.
-    expect(clampOffset({ x: 30, y: -20 }, media, bingkai, 0.5)).toEqual({ x: 30, y: -20 })
+    expect(clampOffset({ x: 30, y: -20 }, media, frame, 0.5)).toEqual({ x: 30, y: -20 })
   })
 
   it('menjepit geseran yang melewati batas', () => {
-    expect(clampOffset({ x: 200, y: -200 }, media, bingkai, 0.5)).toEqual({ x: 50, y: -50 })
+    expect(clampOffset({ x: 200, y: -200 }, media, frame, 0.5)).toEqual({ x: 50, y: -50 })
   })
 
   it('memaku ke nol saat medianya tidak lebih besar dari bingkainya', () => {
-    expect(clampOffset({ x: 80, y: 80 }, media, bingkai, 0.4)).toEqual({ x: 0, y: 0 })
+    expect(clampOffset({ x: 80, y: 80 }, media, frame, 0.4)).toEqual({ x: 0, y: 0 })
   })
 
   it('menjepit tiap sumbu sendiri-sendiri', () => {
     // Gambar 500×2000 di dalam bingkai 400×400: sumbu x sisa 50, sumbu y sisa 800.
-    const hasil = clampOffset({ x: 300, y: 300 }, { width: 1000, height: 4000 }, bingkai, 0.5)
-    expect(hasil).toEqual({ x: 50, y: 300 })
+    const result = clampOffset({ x: 300, y: 300 }, { width: 1000, height: 4000 }, frame, 0.5)
+    expect(result).toEqual({ x: 50, y: 300 })
   })
 })
 
 describe('pixelCrop', () => {
   const media = { width: 1000, height: 1000 }
-  const bingkai = { width: 400, height: 400 }
+  const frame = { width: 400, height: 400 }
 
   it('memberi seluruh gambar saat bingkainya pas menutupinya', () => {
-    expect(pixelCrop(media, bingkai, { x: 0, y: 0 }, 0.4))
+    expect(pixelCrop(media, frame, { x: 0, y: 0 }, 0.4))
       .toEqual({ x: 0, y: 0, width: 1000, height: 1000 })
   })
 
   it('memusat saat tidak digeser', () => {
-    expect(pixelCrop(media, bingkai, { x: 0, y: 0 }, 0.8))
+    expect(pixelCrop(media, frame, { x: 0, y: 0 }, 0.8))
       .toEqual({ x: 250, y: 250, width: 500, height: 500 })
   })
 
   it('bergeser berlawanan arah dengan geseran gambarnya', () => {
     // Menyeret gambar ke kanan berarti melihat bagian kirinya — kotak
     // potongnya bergerak ke kiri, bukan ke kanan.
-    const hasil = pixelCrop(media, bingkai, { x: 80, y: 0 }, 0.8)
-    expect(hasil.x).toBe(150)
-    expect(hasil.y).toBe(250)
+    const result = pixelCrop(media, frame, { x: 80, y: 0 }, 0.8)
+    expect(result.x).toBe(150)
+    expect(result.y).toBe(250)
   })
 
   it('mengecil saat dizum', () => {
-    const jauh = pixelCrop(media, bingkai, { x: 0, y: 0 }, 0.4)
-    const dekat = pixelCrop(media, bingkai, { x: 0, y: 0 }, 1.6)
-    expect(dekat.width).toBeLessThan(jauh.width)
-    expect(dekat.width).toBe(250)
+    const far = pixelCrop(media, frame, { x: 0, y: 0 }, 0.4)
+    const near = pixelCrop(media, frame, { x: 0, y: 0 }, 1.6)
+    expect(near.width).toBeLessThan(far.width)
+    expect(near.width).toBe(250)
   })
 
   it('memakai ukuran yang sudah diputar', () => {
-    const hasil = pixelCrop({ width: 800, height: 400 }, bingkai, { x: 0, y: 0 }, 0.5, 90)
-    expect(hasil.width).toBe(800)
-    expect(hasil.height).toBe(800)
+    const result = pixelCrop({ width: 800, height: 400 }, frame, { x: 0, y: 0 }, 0.5, 90)
+    expect(result.width).toBe(800)
+    expect(result.height).toBe(800)
     // Kerangkanya 400×800 setelah diputar, jadi kotak 800×800 menonjol ke
     // luar di sumbu x — dan memang begitu adanya kalau skalanya diatur
     // sendiri lebih kecil daripada skala dasarnya.
-    expect(hasil.x).toBeCloseTo(-200)
-    expect(hasil.y).toBeCloseTo(0)
+    expect(result.x).toBeCloseTo(-200)
+    expect(result.y).toBeCloseTo(0)
   })
 })
 
@@ -142,10 +142,10 @@ describe('percentCrop', () => {
   })
 
   it('memakai ukuran terputar sebagai acuannya', () => {
-    const hasil = percentCrop({ x: 100, y: 0, width: 200, height: 400 }, { width: 800, height: 400 }, 90)
-    expect(hasil.x).toBeCloseTo(25)
-    expect(hasil.width).toBeCloseTo(50)
-    expect(hasil.height).toBeCloseTo(50)
+    const result = percentCrop({ x: 100, y: 0, width: 200, height: 400 }, { width: 800, height: 400 }, 90)
+    expect(result.x).toBeCloseTo(25)
+    expect(result.width).toBeCloseTo(50)
+    expect(result.height).toBeCloseTo(50)
   })
 
   it('tidak membagi nol untuk media yang belum termuat', () => {

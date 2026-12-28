@@ -20,14 +20,14 @@ describe('marquee', () => {
       slots: { default: '<span>Kliping</span>' },
     })
 
-    const jalur = wrapper.findAll('[data-slot="marquee"] > div')
-    expect(jalur).toHaveLength(4)
-    expect(jalur[0].attributes('aria-hidden')).toBeUndefined()
-    expect(jalur[0].attributes('inert')).toBeUndefined()
-    for (const salinan of jalur.slice(1)) {
-      expect(salinan.attributes('aria-hidden')).toBe('true')
+    const track = wrapper.findAll('[data-slot="marquee"] > div')
+    expect(track).toHaveLength(4)
+    expect(track[0].attributes('aria-hidden')).toBeUndefined()
+    expect(track[0].attributes('inert')).toBeUndefined()
+    for (const copies of track.slice(1)) {
+      expect(copies.attributes('aria-hidden')).toBe('true')
       // Tautan di salinan tersembunyi tidak boleh bisa difokus.
-      expect(salinan.attributes('inert')).toBeDefined()
+      expect(copies.attributes('inert')).toBeDefined()
     }
   })
 

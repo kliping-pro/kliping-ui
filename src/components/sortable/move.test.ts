@@ -11,10 +11,10 @@ describe('moveItem', () => {
   })
 
   it('mengembalikan array baru, bukan yang lama', () => {
-    const asal = ['a', 'b']
-    const hasil = moveItem(asal, 0, 1)
-    expect(hasil).not.toBe(asal)
-    expect(asal).toEqual(['a', 'b'])
+    const source = ['a', 'b']
+    const result = moveItem(source, 0, 1)
+    expect(result).not.toBe(source)
+    expect(source).toEqual(['a', 'b'])
   })
 
   it('mengabaikan indeks yang di luar jangkauan', () => {
