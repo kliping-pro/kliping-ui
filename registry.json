@@ -14,7 +14,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -79,7 +79,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button"
@@ -165,7 +165,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -188,7 +188,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button"
@@ -349,7 +349,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -381,7 +381,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -441,7 +441,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -488,7 +488,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -523,7 +523,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -558,7 +558,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/separator"
@@ -594,7 +594,7 @@
         "@internationalized/date@^3.12.3",
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -760,7 +760,7 @@
       "dependencies": [
         "@unovis/vue@^1.6.7",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -800,7 +800,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -822,7 +822,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -854,7 +854,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -918,7 +918,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/dialog"
@@ -977,7 +977,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1057,7 +1057,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button"
@@ -1155,7 +1155,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1211,7 +1211,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1389,7 +1389,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3",
+        "reka-ui@^2.12.0",
         "vee-validate@^4.15.1"
       ],
       "registryDependencies": [
@@ -1440,7 +1440,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1541,7 +1541,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3",
+        "reka-ui@^2.12.0",
         "vue-input-otp@^0.4.0"
       ],
       "files": [
@@ -1577,7 +1577,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/separator"
@@ -1662,7 +1662,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1685,7 +1685,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1760,7 +1760,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1838,7 +1838,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -1984,7 +1984,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2017,7 +2017,7 @@
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2069,7 +2069,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2109,7 +2109,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button"
@@ -2183,7 +2183,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2218,7 +2218,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2253,7 +2253,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2276,7 +2276,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button"
@@ -2363,7 +2363,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2391,7 +2391,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button"
@@ -2462,7 +2462,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2493,7 +2493,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2521,7 +2521,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2584,7 +2584,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2608,7 +2608,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2665,7 +2665,7 @@
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -2811,7 +2811,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2879,7 +2879,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -2926,7 +2926,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3003,7 +3003,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3039,7 +3039,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3101,7 +3101,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3125,7 +3125,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/toggle"
@@ -3155,7 +3155,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3191,7 +3191,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -3246,7 +3246,7 @@
         "@assistant-ui/vue@^0.0.4",
         "@lucide/vue@^1.31.0",
         "markdown-it@^15.0.3",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3286,7 +3286,7 @@
       "dependencies": [
         "@assistant-ui/vue@^0.0.4",
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3309,7 +3309,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -3355,7 +3355,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3403,7 +3403,7 @@
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -3478,7 +3478,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/checkbox",
@@ -3526,7 +3526,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3559,7 +3559,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -3644,7 +3644,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -3718,7 +3718,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3741,7 +3741,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -3821,7 +3821,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -3868,7 +3868,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -3977,7 +3977,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "@tanstack/vue-table@^9.1.2"
+        "@tanstack/vue-table@^9.3.1"
       ],
       "registryDependencies": [
         "@kliping/badge",
@@ -4034,7 +4034,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -4056,7 +4056,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -4115,7 +4115,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -4218,7 +4218,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -4276,7 +4276,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -4300,7 +4300,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "dnd-kit-vue@^0.0.2",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -4378,7 +4378,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -4442,7 +4442,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -4477,7 +4477,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -4630,7 +4630,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -4755,7 +4755,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -4794,7 +4794,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -4887,7 +4887,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context",
@@ -4949,7 +4949,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -5016,7 +5016,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -5039,7 +5039,7 @@
       ],
       "dependencies": [
         "qrcode@^1.5.4",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "devDependencies": [
         "@types/qrcode@^1.5.6"
@@ -5096,7 +5096,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -5130,7 +5130,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/hover-card"
@@ -5225,7 +5225,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -5302,7 +5302,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context",
@@ -5403,7 +5403,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "dnd-kit-vue@^0.0.2",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -5451,7 +5451,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -5502,7 +5502,7 @@
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -5608,7 +5608,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -5655,7 +5655,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -5712,7 +5712,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -5750,7 +5750,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/label"
@@ -5797,7 +5797,7 @@
       "dependencies": [
         "@internationalized/date@^3.12.3",
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -5883,7 +5883,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/create-context"
@@ -5946,7 +5946,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -6016,7 +6016,7 @@
         "components"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -7971,7 +7971,7 @@
       "dependencies": [
         "@dnd-kit/abstract@^0.1.21",
         "@tabler/icons-vue@^3.46.0",
-        "@tanstack/vue-table@^9.1.2",
+        "@tanstack/vue-table@^9.3.1",
         "@unovis/vue@^1.6.7",
         "dnd-kit-vue@^0.0.2",
         "zod@^3.25.76"
@@ -8679,7 +8679,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/accordion"
@@ -8740,7 +8740,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/accordion"
@@ -8763,7 +8763,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/accordion"
@@ -9983,7 +9983,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/badge",
@@ -10146,7 +10146,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -11793,7 +11793,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -11830,7 +11830,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -11867,7 +11867,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -11912,7 +11912,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",
@@ -17195,7 +17195,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/accordion"
@@ -19988,7 +19988,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -20158,7 +20158,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -20182,7 +20182,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -20219,7 +20219,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -20307,7 +20307,7 @@
         "checkbox"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/label"
@@ -21658,7 +21658,7 @@
         "progress"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -21957,7 +21957,7 @@
         "radio-group"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -21977,7 +21977,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -22075,7 +22075,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/select"
@@ -22441,7 +22441,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -22466,7 +22466,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -22502,7 +22502,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -22556,7 +22556,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -22613,7 +22613,7 @@
         "slider"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/badge"
@@ -22635,7 +22635,7 @@
         "slider"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/badge"
@@ -22657,7 +22657,7 @@
         "slider"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/badge"
@@ -22681,7 +22681,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -22706,7 +22706,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -22731,7 +22731,7 @@
       "dependencies": [
         "@vueuse/core@^14.4.0",
         "class-variance-authority@^0.7.1",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -23129,7 +23129,7 @@
       ],
       "dependencies": [
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -23173,7 +23173,7 @@
       "dependencies": [
         "@lucide/vue@^1.31.0",
         "@vueuse/core@^14.4.0",
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "files": [
         {
@@ -23350,7 +23350,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "@tanstack/vue-table@^9.1.2",
+        "@tanstack/vue-table@^9.3.1",
         "@vueuse/core@^14.4.0"
       ],
       "registryDependencies": [
@@ -23382,7 +23382,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "@tanstack/vue-table@^9.1.2",
+        "@tanstack/vue-table@^9.3.1",
         "@vueuse/core@^14.4.0"
       ],
       "registryDependencies": [
@@ -23415,7 +23415,7 @@
       ],
       "dependencies": [
         "@lucide/vue@^1.31.0",
-        "@tanstack/vue-table@^9.1.2",
+        "@tanstack/vue-table@^9.3.1",
         "@vueuse/core@^14.4.0"
       ],
       "registryDependencies": [
@@ -24040,7 +24040,7 @@
         "tooltip"
       ],
       "dependencies": [
-        "reka-ui@^2.10.3"
+        "reka-ui@^2.12.0"
       ],
       "registryDependencies": [
         "@kliping/button",

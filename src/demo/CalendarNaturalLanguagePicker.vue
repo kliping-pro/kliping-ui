@@ -47,7 +47,6 @@ const open = ref(false)
         @update:model-value="(value) => {
           if (value) {
             inputValue = value.toString()
-            nativeDate = parseDate(value.toString())
           }
         }"
       />
@@ -64,10 +63,9 @@ const open = ref(false)
         </PopoverTrigger>
         <PopoverContent class="w-auto overflow-hidden p-0" align="end">
           <Calendar
-            :model-value="fromDate(nativeDate!, getLocalTimeZone())"
+            :model-value="nativeDate ? fromDate(nativeDate, getLocalTimeZone()) : undefined"
             @update:model-value="(value) => {
               if (value) {
-                nativeDate = value.toDate(getLocalTimeZone())
                 inputValue = formatDate(value.toDate(getLocalTimeZone()))
                 open = false
               }
@@ -78,7 +76,7 @@ const open = ref(false)
     </div>
     <div class="text-muted-foreground px-1 text-sm">
       Your post will be published on
-      <span class="font-medium">{{ formatDate(nativeDate!) }}</span>.
+      <span class="font-medium">{{ formatDate(nativeDate ?? undefined) }}</span>.
     </div>
   </div>
 </template>
