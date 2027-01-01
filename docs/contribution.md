@@ -13,7 +13,7 @@ penulisan dokumentasi ada di [CONTRIBUTING.md](https://github.com/kliping-pro/kl
 
 ## Single File Component
 
-Vue hanya mendukung satu komponen per file — itulah yang disebut Single File Component
+Vue hanya mendukung satu komponen per file: itulah yang disebut Single File Component
 (SFC).
 
 Karena itu, setiap bagian komponen dibuat sebagai file terpisah, lalu semuanya diekspor
@@ -100,7 +100,7 @@ Reka UI. Sementara `class`-nya sendiri dideklarasikan bertipe `HTMLAttributes['c
 digabung memakai `cn`.
 
 Pola ini hanya perlu dipakai kalau memang ada `cn`. Kalau tidak ada class Tailwind bawaan
-yang perlu digabung, pola ini tidak diperlukan — seperti pada `SelectValue.vue`:
+yang perlu digabung, pola ini tidak diperlukan, seperti pada `SelectValue.vue`:
 
 ```vue
 <script setup lang="ts">

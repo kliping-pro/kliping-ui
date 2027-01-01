@@ -32,7 +32,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-interval.ts]
 import { getCurrentScope, onScopeDispose, readonly, ref, toValue, watch } from 'vue'
@@ -108,7 +108,7 @@ export function useInterval(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser` |
 | Files | `composables/use-interval.ts` |
 
@@ -131,10 +131,10 @@ export function useInterval(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `fn` | `() => void` | — | Function called on every tick. |
+| `fn` | `() => void` | - | Function called on every tick. |
 | `delay?` | `MaybeRefOrGetter<number \| null>` | `1000` | Milliseconds between ticks; `null` or a negative number pauses. May be reactive. |
 | `options?` | `UseIntervalOptions` | `{}` | Interval settings. |
-| `options.immediate?` | `boolean` | — | Run once immediately, before the first delay elapses. |
+| `options.immediate?` | `boolean` | - | Run once immediately, before the first delay elapses. |
 
 ### Returns
 

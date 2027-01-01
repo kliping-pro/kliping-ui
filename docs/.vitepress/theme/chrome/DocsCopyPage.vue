@@ -44,7 +44,7 @@ const pageUrl = computed(() => (typeof window === 'undefined' ? '' : window.loca
 function promptUrl(baseUrl: string) {
   return `${baseUrl}?q=${encodeURIComponent(
     `Saya sedang membaca dokumentasi Kliping ini: ${pageUrl.value}\n`
-    + 'Bantu saya memahami cara memakainya — boleh menjelaskan konsepnya, memberi contoh, '
+    + 'Bantu saya memahami cara memakainya: boleh menjelaskan konsepnya, memberi contoh, '
     + 'atau membantu menelusuri masalah berdasarkan halaman itu. Jawab dalam Bahasa Indonesia.',
   )}`
 }
@@ -93,19 +93,22 @@ async function copyMarkdown() {
 
 <template>
   <DropdownMenu>
-    <DropdownMenuTrigger as-child>
-      <Button variant="secondary" size="sm" class="h-8 gap-1 px-2.5 shadow-none md:h-7">
+    <!-- Satu tombol belah: kiri menyalin, panah membuka pilihan lain. -->
+    <div role="group" aria-label="Copy page" class="bg-secondary flex h-8 items-center rounded-md md:h-7">
+      <Button variant="ghost" size="sm" class="h-full gap-1.5 rounded-r-none px-2.5 text-xs" @click="copyMarkdown">
         <CheckIcon v-if="copied" class="size-3.5" />
         <CopyIcon v-else class="size-3.5" />
-        <span class="text-xs">{{ failed ? 'Copy failed' : copied ? 'Copied' : 'Copy Page' }}</span>
-        <ChevronDownIcon class="size-3.5" />
+        {{ failed ? 'Copy failed' : copied ? 'Copied' : 'Copy Markdown' }}
       </Button>
-    </DropdownMenuTrigger>
+      <span class="bg-border h-4 w-px" aria-hidden="true" />
+      <DropdownMenuTrigger as-child>
+        <Button variant="ghost" size="icon" class="h-full w-7 rounded-l-none" aria-label="More copy options">
+          <ChevronDownIcon class="size-3.5" />
+        </Button>
+      </DropdownMenuTrigger>
+    </div>
 
     <DropdownMenuContent align="end" class="w-56">
-      <DropdownMenuItem @select="copyMarkdown">
-        <CopyIcon /> Copy as Markdown
-      </DropdownMenuItem>
       <DropdownMenuItem as-child>
         <a :href="rawPath" target="_blank" rel="noreferrer">
           <FileTextIcon /> View as Markdown

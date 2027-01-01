@@ -10,7 +10,7 @@
  * useInterval(muatUlang, () => (terlihat.value === 'visible' ? 5000 : null))
  * ```
  *
- * Nilainya `visible` saat dirender di server — bukan tebakan, melainkan satu-
+ * Nilainya `visible` saat dirender di server, bukan tebakan, melainkan satu-
  * satunya jawaban yang membuat HTML server dan gambaran pertama di peramban
  * cocok untuk tab yang memang sedang dibuka.
  */

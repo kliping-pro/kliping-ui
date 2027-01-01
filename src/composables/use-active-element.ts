@@ -5,7 +5,7 @@
  * gaya: keduanya tidak menggelembung, jadi pendengar biasa di `window` tidak
  * akan pernah mendengarnya sama sekali.
  *
- * `blur` diabaikan kalau `relatedTarget` terisi — artinya fokusnya cuma pindah
+ * `blur` diabaikan kalau `relatedTarget` terisi: artinya fokusnya cuma pindah
  * ke elemen lain, dan `focus` berikutnya sudah akan melaporkannya. Yang
  * ditangani di sini adalah fokus yang benar-benar keluar dari halaman.
  */

@@ -16,7 +16,7 @@
 // thumbnail — potret ulang dari mesin yang terhubung untuk memperbaikinya.
 //
 // Jalankan: npm run docs:build && npm run generate:thumbnails
-//   --kind blocks|variants|charts|templates  galeri yang dipotret (bawaan: blocks)
+//   --kind blocks|variants|charts|templates|hooks  galeri yang dipotret (bawaan: blocks)
 //   --only hero-01,hero-02        cuma isi ini
 //   --missing                     lewati isi yang thumbnail-nya sudah ada
 //   --origin http://localhost:5173  potret dari server yang sudah jalan (server
@@ -71,6 +71,8 @@ const GALLERY_KINDS = {
   blocks: { canvas: '', outDir: 'blocks', viewportSize: [WIDTH, HEIGHT], minFrame: WIDTH / 2, wait: 700 },
   variants: { canvas: 'variants', outDir: 'variants', viewportSize: [640, 400], scale: 2, component: true, wait: 700 },
   charts: { canvas: 'charts', outDir: 'charts', viewportSize: [WIDTH, HEIGHT], minFrame: WIDTH / 2, wait: 1800 },
+  // Demo composable, dibingkai seperti varian — kartu Hooks di Home.
+  hooks: { canvas: 'hooks', outDir: 'hooks', viewportSize: [640, 400], scale: 2, component: true, wait: 900 },
   templates: {
     outDir: 'templates',
     viewportSize: [WIDTH, HEIGHT],

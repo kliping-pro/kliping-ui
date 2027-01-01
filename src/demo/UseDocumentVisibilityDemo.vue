@@ -50,7 +50,7 @@ watch(visibility, (state) => {
       </div>
       <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
         <span class="text-muted-foreground text-xs">Last returned</span>
-        <span class="font-medium font-mono text-sm tabular-nums">{{ lastReturned || '—' }}</span>
+        <span class="font-medium font-mono text-sm tabular-nums">{{ lastReturned || '-' }}</span>
       </div>
     </div>
 

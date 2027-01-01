@@ -40,7 +40,7 @@ function validateKey(key: string) {
     </KeyValue>
 
     <p class="text-muted-foreground text-sm">
-      Copy several <code>NAME=value</code> lines and paste them into a key field —
+      Copy several <code>NAME=value</code> lines and paste them into a key field:
       each one becomes its own row.
     </p>
   </div>

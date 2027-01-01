@@ -6,7 +6,7 @@ description: "Menjalankan sesuatu sekali, setelah jeda."
 <ComponentPreview name="UseTimeoutDemo" code="none" />
 
 Timernya dipasang begitu composable-nya dipanggil, sama seperti sumbernya,
-dan ikut dibatalkan saat scope-nya mati. `start()` memasang ulang dari awal —
+dan ikut dibatalkan saat scope-nya mati. `start()` memasang ulang dari awal:
 berguna untuk pola "sembunyikan pesan tiga detik setelah kemunculan
 terakhirnya", di mana tiap kemunculan baru harus menyetel ulang hitungannya.
 
@@ -26,7 +26,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-timeout.ts]
 import { getCurrentScope, onScopeDispose, readonly, ref, toValue, watch } from 'vue'
@@ -83,7 +83,7 @@ export function useTimeout(fn: () => void, delay: MaybeRefOrGetter<number> = 0) 
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser` |
 | Files | `composables/use-timeout.ts` |
 
@@ -100,7 +100,7 @@ export function useTimeout(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `fn` | `() => void` | — | Function called once after the delay. |
+| `fn` | `() => void` | - | Function called once after the delay. |
 | `delay?` | `MaybeRefOrGetter<number>` | `0` | Milliseconds to wait; a negative value does nothing. May be reactive; changing it restarts the timer. |
 
 ### Returns

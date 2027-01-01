@@ -38,7 +38,7 @@ function reset() {
 
     <div class="flex items-center justify-between gap-4 rounded-lg border bg-muted/40 px-4 py-3">
       <span class="text-muted-foreground text-sm">Last target</span>
-      <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground text-xs">{{ lastTag ? `<${lastTag}>` : '—' }}</code>
+      <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground text-xs">{{ lastTag ? `<${lastTag}>` : '-' }}</code>
     </div>
 
     <Button variant="outline" class="w-full" @click="reset">

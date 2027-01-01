@@ -18,7 +18,7 @@ export function moveItem<T>(items: readonly T[], from: number, to: number): T[] 
   return result
 }
 
-/** Moves an item between two arrays — used by kanban when a card changes columns. */
+/** Moves an item between two arrays: used by kanban when a card changes columns. */
 export function moveBetween<T>(
   source: readonly T[],
   target: readonly T[],

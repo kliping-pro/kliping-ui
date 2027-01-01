@@ -1,6 +1,6 @@
 ---
 title: "faq-04"
-description: "Petak kartu berikon, bukan akordeon — semua jawaban terbuka."
+description: "Petak kartu berikon, bukan akordeon, semua jawaban terbuka."
 layout: false
 ---
 

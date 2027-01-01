@@ -53,7 +53,7 @@ watch(query, () => {
       </div>
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="shrink-0 text-muted-foreground text-sm">Searched for</span>
-        <span class="truncate font-mono text-sm">{{ searched ? `"${searched}"` : '—' }}</span>
+        <span class="truncate font-mono text-sm">{{ searched ? `"${searched}"` : '-' }}</span>
       </div>
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="text-muted-foreground text-sm">Keystrokes / searches</span>

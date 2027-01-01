@@ -53,7 +53,7 @@ const REGISTRY_DIR = path.join(ROOT, 'docs/public/r')
 function registryItem(name) {
   const p = path.join(REGISTRY_DIR, `${name}.json`)
   if (!fs.existsSync(p))
-    throw new Error(`docs/public/r/${name}.json does not exist yet — run \`npm run generate:registry\` first.`)
+    throw new Error(`docs/public/r/${name}.json does not exist yet: run \`npm run generate:registry\` first.`)
   return JSON.parse(fs.readFileSync(p, 'utf-8'))
 }
 /** Berkas sebuah item registry dalam bentuk di project pemakai: `[{ filePath, code }]`. */
@@ -318,4 +318,4 @@ if (fs.existsSync(hookGalleryFile)) {
 }
 
 console.log(`✔ ${count} sources highlighted to docs/public/code/ (${(bytes / 1048576).toFixed(1)} MB)`)
-console.log('  None of them enter the module graph — pages fetch them on demand.')
+console.log('  None of them enter the module graph: pages fetch them on demand.')

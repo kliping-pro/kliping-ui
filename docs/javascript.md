@@ -8,7 +8,7 @@ TypeScript juga di project Anda. Tipe yang jelas membuat props dan emit setiap k
 langsung terbaca oleh editor, tanpa perlu bolak-balik membuka dokumentasi.
 
 Meski begitu, versi JavaScript tetap tersedia. CLI bisa mengonversi komponen ke
-JavaScript saat menambahkannya ke project Anda — lihat halaman [CLI](/cli).
+JavaScript saat menambahkannya ke project Anda. Lihat halaman [CLI](/cli).
 
 Untuk keluar dari TypeScript, atur flag `typescript` di file `components.json`:
 

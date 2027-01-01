@@ -90,8 +90,8 @@
     ]
   },
   "banner": {
-    "note": "Ditulis dari kode Kliping: banner tidak menangani tombol sendiri — tombol di dalamnya (mis. `BannerClose`) memakai perilaku `<button>` bawaan.",
-    "noteEn": "Written from Kliping's code: the banner handles no keys itself — buttons inside it (e.g. `BannerClose`) use native `<button>` behaviour.",
+    "note": "Ditulis dari kode Kliping: banner tidak menangani tombol sendiri, tombol di dalamnya (mis. `BannerClose`) memakai perilaku `<button>` bawaan.",
+    "noteEn": "Written from Kliping's code: the banner handles no keys itself, buttons inside it (e.g. `BannerClose`) use native `<button>` behaviour.",
     "rows": [
       {
         "keys": [
@@ -304,8 +304,8 @@
     ]
   },
   "data-table-advanced": {
-    "note": "Ditulis dari kode Kliping: tidak ada pintasan khusus — menu filter dan urut memakai keyboard menu & popover Reka UI.",
-    "noteEn": "Written from Kliping's code: no custom shortcuts — the filter and sort menus use Reka UI menu & popover keys.",
+    "note": "Ditulis dari kode Kliping: tidak ada pintasan khusus, menu filter dan urut memakai keyboard menu & popover Reka UI.",
+    "noteEn": "Written from Kliping's code: no custom shortcuts, the filter and sort menus use Reka UI menu & popover keys.",
     "rows": []
   },
   "editable": {
@@ -688,8 +688,8 @@
     ]
   },
   "relative-time-card": {
-    "note": "Ditulis dari kode Kliping: pemicunya `<button>` di atas HoverCard Reka UI — kartu terbuka saat pemicu difokuskan, bukan lewat Enter.",
-    "noteEn": "Written from Kliping's code: the trigger is a `<button>` on Reka UI's HoverCard — the card opens when the trigger gets focus, not on Enter.",
+    "note": "Ditulis dari kode Kliping: pemicunya `<button>` di atas HoverCard Reka UI, kartu terbuka saat pemicu difokuskan, bukan lewat Enter.",
+    "noteEn": "Written from Kliping's code: the trigger is a `<button>` on Reka UI's HoverCard: the card opens when the trigger gets focus, not on Enter.",
     "rows": [
       {
         "keys": [

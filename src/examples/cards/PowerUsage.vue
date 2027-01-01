@@ -42,7 +42,7 @@ const maxUsage = computed(() => Math.max(...chartData.map(item => item.usage)))
           class="flex h-full flex-1 flex-col justify-end gap-1.5"
         >
           <div
-            class="min-h-2 rounded-t bg-chart-2"
+            class="min-h-2 rounded-t bg-chart-1"
             :style="{ height: `${(item.usage / maxUsage) * 100}%` }"
           />
           <span class="text-center text-xs text-muted-foreground">

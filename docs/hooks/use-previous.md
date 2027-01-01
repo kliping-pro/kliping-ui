@@ -7,7 +7,7 @@ description: "Nilai sebelumnya dari sesuatu yang berubah."
 
 `flush: 'sync'` bukan pilihan gaya. Nilai sebelumnya paling sering dibaca dari
 dalam `watch` lain yang memantau nilai yang sama, dan dengan flush bawaan
-urutannya tidak dijamin — pembacanya bisa mendapat nilai yang sudah ikut
+urutannya tidak dijamin: pembacanya bisa mendapat nilai yang sudah ikut
 bergeser. Sinkron membuat "sebelumnya" benar-benar berarti sebelumnya.
 
 Panggilan pertama mengembalikan `undefined`, sama seperti sumbernya: belum ada
@@ -21,7 +21,7 @@ yang mendahului nilai awal.
 
 <InstallCLI name="use-previous" />
 
-Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.
+Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.
 
 </TabItem>
 
@@ -67,7 +67,7 @@ export function usePrevious<T>(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Files | `composables/use-previous.ts` |
 
 ## API Reference
@@ -85,12 +85,12 @@ export function usePrevious<T>(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `value` | `MaybeRefOrGetter<T>` | — | Value to track. May be a ref or getter. |
+| `value` | `MaybeRefOrGetter<T>` | - | Value to track. May be a ref or getter. |
 | `shouldUpdate?` | `PreviousComparator<T>` | `defaultShouldUpdate` | Decides when the stored previous value moves; by default whenever the value changes (`Object.is`). |
 
 ### Returns
 
-`Ref<any, any> extends T \| undefined ? ShallowRef<undefined, undefined> \| (T extends T & Ref<any, any> ? IfAny<T, ShallowRef<T, T>, T> : ShallowRef<T, T>) : ShallowRef<T \| undefined, T \| undefined>` — Value before the latest change; `undefined` at first. Reactive.
+`Ref<any, any> extends T \| undefined ? ShallowRef<undefined, undefined> \| (T extends T & Ref<any, any> ? IfAny<T, ShallowRef<T, T>, T> : ShallowRef<T, T>) : ShallowRef<T \| undefined, T \| undefined>`: Value before the latest change; `undefined` at first. Reactive.
 
 ## Credits
 

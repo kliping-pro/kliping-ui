@@ -61,7 +61,7 @@ const Child = defineComponent({
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      Shared via <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">provide</code> — no props.
+      Shared via <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">provide</code>, no props.
     </p>
   </div>
 </template>

@@ -3,7 +3,7 @@ title: Introduction
 description: "Apa itu Charts di Kliping, dan bagaimana memakainya."
 ---
 
-Grafik siap pakai — area, bar, line, pie, dan tooltip — dibangun di atas komponen [Chart](/components/chart) dan [Unovis](https://unovis.dev). Warnanya diambil dari token tema Anda, jadi ikut berganti saat tema berganti, terang maupun gelap.
+Grafik siap pakai, area, bar, line, pie, dan tooltip, dibangun di atas komponen [Chart](/components/chart) dan [Unovis](https://unovis.dev). Warnanya diambil dari token tema Anda, jadi ikut berganti saat tema berganti, terang maupun gelap.
 
 ## Cara memakainya
 

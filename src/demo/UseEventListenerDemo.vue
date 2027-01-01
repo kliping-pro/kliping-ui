@@ -52,7 +52,7 @@ useEventListener('click', () => {
     <div class="flex flex-col divide-y rounded-lg border bg-muted/40">
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="text-muted-foreground text-sm">Position</span>
-        <span class="font-medium font-mono text-sm tabular-nums">{{ position ? `${position.x} × ${position.y}` : '—' }}</span>
+        <span class="font-medium font-mono text-sm tabular-nums">{{ position ? `${position.x} × ${position.y}` : '-' }}</span>
       </div>
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="text-muted-foreground text-sm">Clicks</span>
@@ -61,7 +61,7 @@ useEventListener('click', () => {
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      The target is a template ref — listeners attach once it mounts.
+      The target is a template ref: listeners attach once it mounts.
     </p>
   </div>
 </template>

@@ -5,7 +5,7 @@ links:
   doc: https://formisch.dev
 ---
 
-Panduan ini membahas cara membangun form memakai [Formisch](https://formisch.dev) — library form untuk Vue yang ringan, mengutamakan skema, dan sepenuhnya aman secara tipe. Kita akan menyusun form dengan komponen `Field`, memvalidasinya lewat skema Valibot, menangani error, dan menjaga aksesibilitasnya.
+Panduan ini membahas cara membangun form memakai [Formisch](https://formisch.dev): library form untuk Vue yang ringan, mengutamakan skema, dan sepenuhnya aman secara tipe. Kita akan menyusun form dengan komponen `Field`, memvalidasinya lewat skema Valibot, menangani error, dan menjaga aksesibilitasnya.
 
 ## Demo
 
@@ -49,7 +49,7 @@ reset(form, { initialInput: { email: '', password: '' } })
 move(form, { path: ['items'], from: 0, to: 3 })
 ```
 
-Rancangan ini membuat API-nya tetap luwes dan seragam di semua method. Bentuk `(form, config)` yang sama akan Anda temui sepanjang panduan ini — untuk membaca state (`getInput`, `getErrors`), menulis state (`setInput`, `setErrors`), mengendalikan form (`submit`, `validate`, `focus`), maupun mengolah array (`insert`, `remove`, `move`, `swap`, `replace`). Detailnya ada di [referensi lengkap method-nya](https://formisch.dev/vue/guides/form-methods).
+Rancangan ini membuat API-nya tetap luwes dan seragam di semua method. Bentuk `(form, config)` yang sama akan Anda temui sepanjang panduan ini: untuk membaca state (`getInput`, `getErrors`), menulis state (`setInput`, `setErrors`), mengendalikan form (`submit`, `validate`, `focus`), maupun mengolah array (`insert`, `remove`, `move`, `swap`, `replace`). Detailnya ada di [referensi lengkap method-nya](https://formisch.dev/vue/guides/form-methods).
 
 ## Anatomi
 
@@ -85,7 +85,7 @@ Berikut contoh dasar form yang memakai komponen `Field` dari Formisch, dipadukan
 ```
 
 ::: tip 
-**Catatan:** Formisch punya komponen `Field` sendiri. Supaya tidak bentrok dengan `Field` milik Kliping, contoh di bawah meng-import milik Formisch sebagai `FormischField`, sementara `Field` Kliping tetap memakai namanya sendiri. Di kode Anda sendiri, sisi mana pun boleh diberi alias — yang penting konsisten.
+**Catatan:** Formisch punya komponen `Field` sendiri. Supaya tidak bentrok dengan `Field` milik Kliping, contoh di bawah meng-import milik Formisch sebagai `FormischField`, sementara `Field` Kliping tetap memakai namanya sendiri. Di kode Anda sendiri, sisi mana pun boleh diberi alias, yang penting konsisten.
 :::
 
 ## Form
@@ -115,7 +115,7 @@ const FormSchema = v.object({
 
 ### Siapkan form-nya
 
-Berikutnya, kita pakai composable `useForm` dari Formisch untuk membuat instance form-nya. Skemanya diteruskan langsung ke `useForm` — tidak ada langkah resolver.
+Berikutnya, kita pakai composable `useForm` dari Formisch untuk membuat instance form-nya. Skemanya diteruskan langsung ke `useForm`: tidak ada langkah resolver.
 
 ```vue:line-numbers
 <script setup lang="ts">
@@ -167,7 +167,7 @@ Saat form dikirim, fungsi `handleSubmit` dipanggil dengan data yang sudah terval
 
 ### Validasi di Sisi Klien
 
-Formisch memvalidasi data form Anda memakai skema Valibot yang Anda teruskan ke `useForm`. Tidak ada resolver — skemanya jadi satu-satunya acuan, baik untuk validasi saat berjalan maupun untuk tipe statis.
+Formisch memvalidasi data form Anda memakai skema Valibot yang Anda teruskan ke `useForm`. Tidak ada resolver: skemanya jadi satu-satunya acuan, baik untuk validasi saat berjalan maupun untuk tipe statis.
 
 ```vue:line-numbers
 <script setup lang="ts">
@@ -245,8 +245,8 @@ Tampilkan pesan error di samping field memakai `FieldError`. Formisch mengembali
 
 Formisch menyediakan dua cara mengikat field ke sebuah elemen:
 
-- **Elemen HTML bawaan** (seperti `Input` dan `Textarea`) — pakai `v-model="field.input"` lalu sebarkan `field.props` lewat `v-bind`. Formisch yang akan menyambungkan `name`, `ref`, serta event focus dan blur-nya.
-- **Input dari library komponen** (seperti `Select`, `Checkbox`, `RadioGroup`, dan `Switch` yang berbasis reka-ui) — ikat `field.input` langsung lewat `v-model`, atau lewat `:model-value` dan `@update:model-value`.
+- **Elemen HTML bawaan** (seperti `Input` dan `Textarea`): pakai `v-model="field.input"` lalu sebarkan `field.props` lewat `v-bind`. Formisch yang akan menyambungkan `name`, `ref`, serta event focus dan blur-nya.
+- **Input dari library komponen** (seperti `Select`, `Checkbox`, `RadioGroup`, dan `Switch` yang berbasis reka-ui): ikat `field.input` langsung lewat `v-model`, atau lewat `:model-value` dan `@update:model-value`.
 
 ### Input
 
@@ -515,7 +515,7 @@ Formisch menyediakan komponen `FieldArray` beserta sekumpulan fungsi bantu untuk
 
 ### Memakai FieldArray
 
-`FieldArray` memakai pola slot yang sama dengan `Field`. Array `items`-nya memuat key yang stabil untuk tiap item — pakai key itu sebagai key `v-for` Anda.
+`FieldArray` memakai pola slot yang sama dengan `Field`. Array `items`-nya memuat key yang stabil untuk tiap item: pakai key itu sebagai key `v-for` Anda.
 
 ```vue:line-numbers{2,8-14}
 <script setup lang="ts">

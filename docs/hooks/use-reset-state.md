@@ -8,7 +8,7 @@ description: "State yang bisa dikembalikan ke nilai awalnya."
 **Pabrik nilai awalnya dipanggil ulang di tiap `reset`**, bukan sekali di awal.
 Itu bagian terpenting dari composable ini.
 
-Di Vue, `state.value.nama = '...'` adalah pemakaian yang wajar — objek state
+Di Vue, `state.value.nama = '...'` adalah pemakaian yang wajar: objek state
 memang biasa diutak-atik di tempat. Kalau pabriknya cuma dipanggil sekali,
 objek awalnya ikut termutasi, dan `reset` mengembalikan keadaan yang sudah
 kotor: persis kebalikan dari yang diminta namanya.
@@ -23,7 +23,7 @@ Nilai biasa yang bukan pabrik tetap disimpan apa adanya.
 
 <InstallCLI name="use-reset-state" />
 
-Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.
+Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.
 
 </TabItem>
 
@@ -64,7 +64,7 @@ export function useResetState<S>(initialState: S | (() => S)) {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Files | `composables/use-reset-state.ts` |
 
 ## API Reference
@@ -77,7 +77,7 @@ export function useResetState<S>(initialState: S | (() => S))
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `initialState` | `S \| (() => S)` | — | Initial value, or a function returning it; `reset` restores it. |
+| `initialState` | `S \| (() => S)` | - | Initial value, or a function returning it; `reset` restores it. |
 
 ### Returns
 

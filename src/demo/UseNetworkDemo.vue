@@ -29,28 +29,28 @@ const network = useNetwork()
     <div class="grid grid-cols-2 gap-2">
       <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
         <span class="text-muted-foreground text-xs">Effective type</span>
-        <span class="font-medium font-mono text-sm">{{ network.effectiveType ?? '—' }}</span>
+        <span class="font-medium font-mono text-sm">{{ network.effectiveType ?? '-' }}</span>
       </div>
       <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
         <span class="text-muted-foreground text-xs">Downlink</span>
         <span class="font-medium font-mono text-sm tabular-nums">
-          {{ network.downlink ?? '—' }}<span v-if="network.downlink != null" class="text-muted-foreground"> Mb/s</span>
+          {{ network.downlink ?? '-' }}<span v-if="network.downlink != null" class="text-muted-foreground"> Mb/s</span>
         </span>
       </div>
       <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
         <span class="text-muted-foreground text-xs">Round trip</span>
         <span class="font-medium font-mono text-sm tabular-nums">
-          {{ network.rtt ?? '—' }}<span v-if="network.rtt != null" class="text-muted-foreground"> ms</span>
+          {{ network.rtt ?? '-' }}<span v-if="network.rtt != null" class="text-muted-foreground"> ms</span>
         </span>
       </div>
       <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
         <span class="text-muted-foreground text-xs">Save data</span>
-        <span class="font-medium font-mono text-sm">{{ network.saveData ?? '—' }}</span>
+        <span class="font-medium font-mono text-sm">{{ network.saveData ?? '-' }}</span>
       </div>
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      “—” means no <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">navigator.connection</code>
+      “: ” means no <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">navigator.connection</code>
     </p>
   </div>
 </template>

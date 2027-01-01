@@ -13,8 +13,8 @@ satunya.
 
 `toValue()` sudah menyelesaikan ref dan getter sekaligus, jadi yang tersisa
 untuk ditangani di sini cuma satu: instance komponen, yang menyimpan elemen
-akarnya di `$el`. Menyerahkan `useTemplateRef()` yang menunjuk komponen — bukan
-elemen — adalah kesalahan paling sering terjadi, dan tanpa penanganan ini
+akarnya di `$el`. Menyerahkan `useTemplateRef()` yang menunjuk komponen, bukan
+elemen, adalah kesalahan paling sering terjadi, dan tanpa penanganan ini
 pendengarnya diam-diam terpasang di objek yang tidak punya `addEventListener`.
 
 ## Installation
@@ -25,7 +25,7 @@ pendengarnya diam-diam terpasang di objek yang tidak punya `addEventListener`.
 
 <InstallCLI name="target" />
 
-Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.
+Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.
 
 </TabItem>
 

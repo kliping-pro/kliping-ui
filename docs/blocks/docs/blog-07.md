@@ -9,10 +9,10 @@ description: "Grid enam card blog bergambar dengan badge, penulis, dan tombol Vi
 
 <PackageCommand command="npx kliping@latest add blog-07" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/blocks/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/blocks/docs/installation).
 
 <!--@include: ./_api/blog-07.md-->
 
 ## Full preview
 
-[Buka blog-07 selebar layar](/blocks/blog-07) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.
+[Buka blog-07 selebar layar](/blocks/blog-07): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.

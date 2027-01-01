@@ -3,7 +3,7 @@
  *
  * `flush: 'sync'` bukan pilihan gaya. Nilai sebelumnya paling sering dibaca dari
  * dalam `watch` lain yang memantau nilai yang sama, dan dengan flush bawaan
- * urutannya tidak dijamin — pembacanya bisa mendapat nilai yang sudah ikut
+ * urutannya tidak dijamin: pembacanya bisa mendapat nilai yang sudah ikut
  * bergeser. Sinkron membuat "sebelumnya" benar-benar berarti sebelumnya.
  *
  * Panggilan pertama mengembalikan `undefined`, sama seperti sumbernya: belum ada

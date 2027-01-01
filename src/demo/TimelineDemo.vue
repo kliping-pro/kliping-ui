@@ -16,7 +16,7 @@ const steps = [
   { title: 'Order placed', time: '09:12', description: 'Payment confirmed.' },
   { title: 'Packing', time: '10:40', description: 'Items are being prepared at the Denver warehouse.' },
   { title: 'In transit', time: '13:05', description: 'The courier is on the way to your address.' },
-  { title: 'Delivered', time: '—', description: 'Awaiting delivery.' },
+  { title: 'Delivered', time: '-', description: 'Awaiting delivery.' },
 ]
 </script>
 

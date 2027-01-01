@@ -290,7 +290,7 @@ const tabButton = 'flex h-8 shrink-0 items-center gap-2 rounded-md px-3 text-sm 
             </p>
             <template v-if="!command">
               <p class="rounded-lg border bg-muted/40 px-4 py-3 text-sm">
-                Tidak ada yang perlu dipasang — {{ label }} adalah padanan yang sudah disediakan Vue
+                Tidak ada yang perlu dipasang: {{ label }} adalah padanan yang sudah disediakan Vue
                 sendiri. Cara memakainya ada di
                 <a :href="withBase(catalog.docsPage(name))" class="underline underline-offset-4">dokumentasinya</a>.
               </p>
@@ -312,7 +312,7 @@ const tabButton = 'flex h-8 shrink-0 items-center gap-2 rounded-md px-3 text-sm 
               <a :href="withBase(catalog.docsPage(name))" class="underline underline-offset-4">dokumentasi {{ label }}</a>.
             </p>
             <p v-if="command" class="text-muted-foreground text-sm">
-              Belum ada project? Jalankan <code>npx kliping@latest init</code> dulu —
+              Belum ada project? Jalankan <code>npx kliping@latest init</code> dulu:
               <a :href="withBase('/installation')" class="underline underline-offset-4">lihat Installation</a>.
             </p>
           </div>

@@ -15,7 +15,7 @@ export interface MentionState {
 
 export interface MentionContext {
   state: ComputedRef<MentionState>
-  /** The full text — the root's `v-model`, shared so the input writes to it. */
+  /** The full text: the root's `v-model`, shared so the input writes to it. */
   text: Ref<string>
   input: Ref<HTMLInputElement | HTMLTextAreaElement | undefined>
   /** The value of each rendered item, in display order. */

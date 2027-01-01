@@ -60,7 +60,7 @@ describe('formatRemaining', () => {
 })
 
 describe('readTimeRanges', () => {
-  /** `TimeRanges` tiruan — antarmukanya cuma tiga anggota. */
+  /** `TimeRanges` tiruan: antarmukanya cuma tiga anggota. */
   function fakeRanges(segments: [number, number][]): TimeRanges {
     return {
       length: segments.length,

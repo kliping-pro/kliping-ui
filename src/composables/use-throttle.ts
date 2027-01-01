@@ -2,7 +2,7 @@
  * Salinan sebuah nilai yang diperbarui paling sering sekali per jeda.
  *
  * Pasangan `useDebounce`, untuk kasus sebaliknya: nilai yang berubah terus
- * menerus dan tidak akan pernah "berhenti" — posisi pointer, jarak scroll,
+ * menerus dan tidak akan pernah "berhenti": posisi pointer, jarak scroll,
  * ukuran jendela. Debounce di sana tidak pernah memicu apa pun sampai
  * gerakannya berhenti; throttle tetap memberi kabar sepanjang jalan.
  */

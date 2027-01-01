@@ -63,7 +63,7 @@ function handleClick() {
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      Each request takes <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">1.5s</code> — spam the button and compare the counts.
+      Each request takes <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">1.5s</code>: spam the button and compare the counts.
     </p>
   </div>
 </template>

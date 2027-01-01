@@ -823,7 +823,7 @@
   },
   {
     "name": "faq-04",
-    "description": "Petak kartu berikon, bukan akordeon — semua jawaban terbuka.",
+    "description": "Petak kartu berikon, bukan akordeon, semua jawaban terbuka.",
     "categories": [
       "faq"
     ]
@@ -2901,7 +2901,7 @@
   },
   {
     "name": "widget-04",
-    "description": "Daftar rutinitas pagi dan malam yang dicentang tiap hari — skincare, peregangan, atau jeda layar.",
+    "description": "Daftar rutinitas pagi dan malam yang dicentang tiap hari, skincare, peregangan, atau jeda layar.",
     "categories": [
       "widget"
     ]

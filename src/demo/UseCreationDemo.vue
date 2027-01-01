@@ -47,7 +47,7 @@ const squared = computed(() => renders.value ** 2)
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      The timestamp stays fixed — only <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">computed()</code> follows.
+      The timestamp stays fixed, only <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">computed()</code> follows.
     </p>
   </div>
 </template>

@@ -19,7 +19,7 @@
     "slug": "angle-slider",
     "name": "Angle Slider",
     "category": "masukan",
-    "description": "Penggeser melingkar untuk memilih sudut — satu nilai atau rentang — lengkap dengan gagang yang bisa ditarik dan dikemudikan papan ketik.",
+    "description": "Penggeser melingkar untuk memilih sudut, satu nilai atau rentang, lengkap dengan gagang yang bisa ditarik dan dikemudikan papan ketik.",
     "weight": "berat",
     "path": "src/components/angle-slider",
     "parts": [
@@ -228,7 +228,7 @@
     "slug": "editable",
     "name": "Editable",
     "category": "masukan",
-    "description": "Teks yang disunting di tempat — sekali klik berubah jadi masukan, sekali Escape kembali seperti semula.",
+    "description": "Teks yang disunting di tempat, sekali klik berubah jadi masukan, sekali Escape kembali seperti semula.",
     "weight": "berat",
     "path": "src/components/editable",
     "parts": [
@@ -278,7 +278,7 @@
     "slug": "gauge",
     "name": "Gauge",
     "category": "tampilan",
-    "description": "Penunjuk nilai berbentuk busur — lingkaran penuh atau sepotong — untuk dashboard dan metrik.",
+    "description": "Penunjuk nilai berbentuk busur, lingkaran penuh atau sepotong, untuk dashboard dan metrik.",
     "weight": "sedang",
     "path": "src/components/gauge",
     "parts": [
@@ -370,7 +370,7 @@
     "slug": "mask-input",
     "name": "Mask Input",
     "category": "masukan",
-    "description": "Masukan berpola yang merapikan ketikan mengikuti bentuk yang ditentukan — nomor telepon, tanggal, kartu.",
+    "description": "Masukan berpola yang merapikan ketikan mengikuti bentuk yang ditentukan, nomor telepon, tanggal, kartu.",
     "weight": "berat",
     "path": "src/components/mask-input",
     "parts": [
@@ -419,7 +419,7 @@
     "slug": "mention",
     "name": "Mention",
     "category": "masukan",
-    "description": "Masukan yang membuka daftar saran begitu aksara pemicu diketik — pola @sebut.",
+    "description": "Masukan yang membuka daftar saran begitu aksara pemicu diketik, pola @sebut.",
     "weight": "berat",
     "path": "src/components/mention",
     "parts": [
@@ -476,7 +476,7 @@
     "slug": "relative-time-card",
     "name": "Relative Time Card",
     "category": "tampilan",
-    "description": "Waktu relatif — “3 jam lalu” — yang saat di-hover membuka kartu berisi waktu persisnya di beberapa zona.",
+    "description": "Waktu relatif, “3 jam lalu”, yang saat di-hover membuka kartu berisi waktu persisnya di beberapa zona.",
     "weight": "sedang",
     "path": "src/components/relative-time-card",
     "parts": [
@@ -534,7 +534,7 @@
     "slug": "segmented-input",
     "name": "Segmented Input",
     "category": "masukan",
-    "description": "Beberapa kotak masukan yang tampak menyatu jadi satu — kode OTP, tanggal, nomor bersegmen.",
+    "description": "Beberapa kotak masukan yang tampak menyatu jadi satu, kode OTP, tanggal, nomor bersegmen.",
     "weight": "ringan",
     "path": "src/components/segmented-input",
     "parts": [
@@ -619,7 +619,7 @@
     "slug": "status",
     "name": "Status",
     "category": "tampilan",
-    "description": "Penanda keadaan bertitik berdenyut — online, error, menunggu — dengan ragam warna.",
+    "description": "Penanda keadaan bertitik berdenyut, online, error, menunggu, dengan ragam warna.",
     "weight": "ringan",
     "path": "src/components/status",
     "parts": [
@@ -819,7 +819,7 @@
     "slug": "direction-provider",
     "name": "Direction Provider",
     "category": "utilitas",
-    "description": "Menyediakan arah baca — kiri-ke-kanan atau kanan-ke-kiri — untuk seluruh pohon di bawahnya.",
+    "description": "Menyediakan arah baca, kiri-ke-kanan atau kanan-ke-kiri, untuk seluruh pohon di bawahnya.",
     "weight": "ringan",
     "path": "src/components/direction-provider",
     "parts": [

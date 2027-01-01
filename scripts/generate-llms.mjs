@@ -158,7 +158,7 @@ for (const it of items.filter(i => i.type === 'registry:ui')) {
     .replace(/<!-- #region changelog -->[\s\S]*?<!-- #endregion changelog -->\n?/, () => `${changeLines(it.name, 'en').join('\n')}\n`)
     .replace(/<!-- #(end)?region [\w-]+ -->\n?/g, '')
     .replace(/^Semua dipasang otomatis.*\n\n/m, '')
-    .replace('— disiapkan `kliping init`', '— set up by `kliping init`')
+    .replace(', disiapkan `kliping init`', ': set up by `kliping init`')
     // Prosa bagian otomatis (Indonesia untuk situs) → Inggris untuk agen.
     .replace(/^Susunan bagiannya seperti dipakai di contoh-contoh di atas\..*$/m, 'Typical structure, taken from the examples. Import every part from one place and nest them like this:')
     // Anatomy = fragmen template, bukan SFC utuh: ditandai `vue-html` (check-llms memeriksanya sebagai fragmen).
@@ -167,9 +167,9 @@ for (const it of items.filter(i => i.type === 'registry:ui')) {
     .replace(/^Berasal dari (\[[^\]]+\]\([^)]+\)) \(MIT, ([^)]+)\)\. Rantai lengkapnya di \[Credits\]\(\/credits\)\.$/m, 'Based on $1 (MIT, $2). Full chain: [Credits](https://kliping.pro/credits).')
     .replace(new RegExp(`^(?:${Object.values(componentKeyboard).map(o => o.note.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || '(?!)'})$`, 'm'), m => Object.values(componentKeyboard).find(o => o.note === m)?.noteEn ?? 'Written from Kliping\'s own code.')
     .replace(/^Perilaku keyboard-nya datang dari primitif Reka UI (\[[^\]]+\]\([^)]+\)).*$/m, 'Keyboard behaviour comes from the Reka UI primitive $1 (WAI-ARIA pattern).')
-    .replace(/^Token tema yang dibaca komponen ini — .*$/m, 'Theme tokens this component reads — change them in global CSS (`:root` and `.dark`):')
+    .replace(/^Token tema yang dibaca komponen ini, .*$/m, 'Theme tokens this component reads: change them in global CSS (`:root` and `.dark`):')
     .replace(/^\| `--([a-z0-9-]+)` \| (.*) \|$/gm, (row, token, note) => TOKEN_NOTES[token]?.note === note.replaceAll('\\|', '|') ? `| \`--${token}\` | ${TOKEN_NOTES[token].noteEn} |` : row)
-    .replace(/^Variabel khusus komponen ini — .*$/m, 'Component variables (override through `style` or your CSS):')
+    .replace(/^Variabel khusus komponen ini: .*$/m, 'Component variables (override through `style` or your CSS):')
     .replace(/dihitung saat runtime/g, 'computed at runtime')
     .replace(/^Ditambah atribut `<input>` bawaan, diteruskan ke elemen input: /gm, 'Plus native `<input>` attributes, passed to the input element: ')
     .replace(/^Tidak punya props, events, atau slot sendiri\.$/gm, 'No props, events or slots of its own.')
@@ -296,5 +296,5 @@ out.push(`## Composables (${hooks.length})\n\n${hooks.map(usageLine('hooks')).jo
 out.push(`## Lib (${lib.length})\n\n${lib.map(usageLine('hooks')).join('\n')}\n`)
 
 fs.writeFileSync(OUTPUT, `${out.join('\n').replace(/\n{3,}/g, '\n\n').trim()}\n`)
-console.log(`✔ agent component pages: ${exampleCount} examples (${skippedDemos} demos skipped — they import demo-only files)`)
-console.log(`✔ llms.txt — ${items.length} items (${(fs.statSync(OUTPUT).size / 1024).toFixed(0)} KB), ${componentDoc.size} component and ${usageDoc.size} block/variant/chart pages in llms/`)
+console.log(`✔ agent component pages: ${exampleCount} examples (${skippedDemos} demos skipped, they import demo-only files)`)
+console.log(`✔ llms.txt, ${items.length} items (${(fs.statSync(OUTPUT).size / 1024).toFixed(0)} KB), ${componentDoc.size} component and ${usageDoc.size} block/variant/chart pages in llms/`)

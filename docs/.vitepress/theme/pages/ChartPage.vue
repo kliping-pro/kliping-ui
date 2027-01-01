@@ -59,7 +59,7 @@ const searchItems = charts.map(c => ({
       </template>
     </PageHeader>
 
-    <div id="charts" class="section-soft flex-1 scroll-mt-24 md:py-12">
+    <div id="charts" class="flex-1 scroll-mt-24 md:py-12">
       <div class="container-wrapper">
         <div class="container flex flex-col gap-12 py-6 md:gap-20">
           <slot />

@@ -224,4 +224,4 @@ menuliskan registry Kliping di sini:
 CLI `kliping` sudah mengenal `@kliping` tanpa entri ini, dan nama polos seperti `button` juga
 diambil dari registry Kliping. Entrinya ditulis supaya CLI lain yang kompatibel dengan
 shadcn-vue bisa menemukan dependensi `@kliping/*`. Registry Anda sendiri ditambahkan dengan cara
-yang sama — lihat [Server MCP](/mcp#mengatur-registry) untuk contoh dengan autentikasi.
+yang sama. Lihat [Server MCP](/mcp#mengatur-registry) untuk contoh dengan autentikasi.

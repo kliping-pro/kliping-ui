@@ -350,7 +350,7 @@ for (const c of components) {
     out.push('## Requirements\n')
     out.push('Semua dipasang otomatis oleh `kliping add`; tabel ini untuk Anda yang memasang manual atau memeriksa project.\n')
     out.push('| Requirement | Value |\n|---|---|')
-    out.push('| Project | Vue 3.5+, Tailwind CSS v4, alias `@` — disiapkan `kliping init` |')
+    out.push('| Project | Vue 3.5+, Tailwind CSS v4, alias `@`, disiapkan `kliping init` |')
     if (item.dependencies?.length)
       out.push(`| npm packages | ${item.dependencies.map(code).join(', ')} |`)
     if (item.registryDependencies?.length)
@@ -380,7 +380,7 @@ for (const c of components) {
       out.push('| Prop | Type | Default | Description |\n|---|---|---|---|')
       for (const prop of p.props.filter(prop => !native.includes(prop))) {
         const desc = prop.description || COMMON[prop.name] || ''
-        out.push(`| ${code(prop.name + (prop.required ? '' : '?'))} | ${code(cleanType(prop.type, prop.required))} | ${prop.default === undefined ? '—' : code(prop.default)} | ${esc(desc)} |`)
+        out.push(`| ${code(prop.name + (prop.required ? '' : '?'))} | ${code(cleanType(prop.type, prop.required))} | ${prop.default === undefined ? '-' : code(prop.default)} | ${esc(desc)} |`)
       }
       out.push('')
       if (native.length)
@@ -395,7 +395,7 @@ for (const c of components) {
     if (p.slots.length) {
       out.push('| Slot | Props |\n|---|---|')
       for (const s of p.slots)
-        out.push(`| ${code(`#${s.name}`)} | ${s.type === '{}' || s.type === 'any' ? '—' : code(s.type)} |`)
+        out.push(`| ${code(`#${s.name}`)} | ${s.type === '{}' || s.type === 'any' ? '-' : code(s.type)} |`)
       out.push('')
     }
     const attrs = p.data.filter(a => a.name !== 'slot')
@@ -443,15 +443,15 @@ for (const c of components) {
     if (vars.tokens.length) {
       const missing = vars.tokens.filter(t => !TOKEN_NOTES[t])
       if (missing.length)
-        throw new Error(`${c.name}: no description for theme token(s) ${missing.join(', ')} — add them to src/registry/theme-tokens.json`)
-      out.push('Token tema yang dibaca komponen ini — ubah nilainya di CSS global (`:root` dan `.dark`, lihat [Theming](/theming)) untuk mengubah tampilannya tanpa menyentuh komponennya.\n')
+        throw new Error(`${c.name}: no description for theme token(s) ${missing.join(', ')}, add them to src/registry/theme-tokens.json`)
+      out.push('Token tema yang dibaca komponen ini, ubah nilainya di CSS global (`:root` dan `.dark`, lihat [Theming](/theming)) untuk mengubah tampilannya tanpa menyentuh komponennya.\n')
       out.push('| Token | Description |\n|---|---|')
       for (const t of vars.tokens)
         out.push(`| ${code(`--${t}`)} | ${esc(TOKEN_NOTES[t].note)} |`)
       out.push('')
     }
     if (vars.own.length) {
-      out.push('Variabel khusus komponen ini — bisa ditimpa lewat `style` atau CSS Anda:\n')
+      out.push('Variabel khusus komponen ini: bisa ditimpa lewat `style` atau CSS Anda:\n')
       out.push('| Variable | Value |\n|---|---|')
       for (const [name, source] of vars.own)
         out.push(`| ${code(`--${name}`)} | ${source} |`)
@@ -475,4 +475,4 @@ fs.mkdirSync(CACHE_DIR, { recursive: true })
 fs.writeFileSync(CACHE_FILE, JSON.stringify(nextCache))
 fs.writeFileSync(DATA_FILE, `${JSON.stringify(data, null, 1)}\n`)
 const total = components.reduce((n, c) => n + c.parts.length, 0)
-console.log(`✔ API reference — ${components.length} components, ${total} parts`)
+console.log(`✔ API reference: ${components.length} components, ${total} parts`)

@@ -7,13 +7,13 @@
  *
  * 1. **Target yang belum ada.** Elemen yang dipantau baru muncul setelah
  *    komponennya terpasang. Pendengar yang dipasang lebih dulu akan menganggap
- *    setiap klik jatuh "di luar" — termasuk klik yang membuka menunya sendiri.
+ *    setiap klik jatuh "di luar", termasuk klik yang membuka menunya sendiri.
  *    Di sini targetnya boleh berupa `ref` yang masih kosong, dan elemen yang
  *    belum ada dianggap belum siap, bukan dianggap di luar.
  * 2. **Shadow DOM.** `event.target` di dalam shadow root sudah diretarget saat
  *    peristiwanya sampai ke `document`, jadi `contains()` selalu bilang tidak.
  *    Kalau semua targetnya tinggal di dalam shadow root yang sama, pendengarnya
- *    dipasang di root itu, bukan di `document` — sama seperti sumbernya.
+ *    dipasang di root itu, bukan di `document`: sama seperti sumbernya.
  */
 import { getCurrentScope, onScopeDispose, watch } from 'vue'
 import { getTargetElement } from '@/lib/target'
@@ -22,7 +22,7 @@ import type { BasicTarget } from '@/lib/target'
 
 /**
  * @param onClickAway Called when the event happens outside every target.
- * @param target Element, ref, or getter — or a list of them — that count as inside.
+ * @param target Element, ref, or getter, or a list of them, that count as inside.
  * @param eventName Event or events to listen for. Default: `click`.
  * @returns Stops listening.
  */

@@ -9,10 +9,10 @@ description: "Label pemisahnya berbentuk lencana bulat."
 
 <PackageCommand command="npx kliping@latest add separator-03" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/variants/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/variants/docs/installation).
 
 <!--@include: ./_api/separator-03.md-->
 
 ## Full preview
 
-[Buka separator-03 selebar layar](/variants/separator-03) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke variant lain di Variants.
+[Buka separator-03 selebar layar](/variants/separator-03): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke variant lain di Variants.

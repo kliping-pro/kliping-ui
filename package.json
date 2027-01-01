@@ -51,11 +51,12 @@
     "check:lockfile": "node scripts/check-lockfile.mjs",
     "check:llms": "node scripts/generate-registry.mjs && node scripts/generate-api-reference.mjs && node scripts/generate-usage-docs.mjs && node scripts/generate-hook-docs.mjs && node scripts/generate-llms.mjs && node scripts/check-llms.mjs --compile",
     "check:style": "node scripts/check-style.mjs",
+    "check:dash": "node scripts/check-dash.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
     "check:visual": "node scripts/check-visual.mjs",
     "generate:api": "node scripts/generate-api-reference.mjs",
     "generate:usage-docs": "node scripts/generate-usage-docs.mjs",
-    "check": "npm run check:lockfile && npm run typecheck && npm run check:sfc && npm run check:registry && npm run check:strict && npm run check:language && npm run check:commands && npm run check:style -- --strict && npm run check:counts && npm run measure:bundle && npm run check:llms && npm run test && npm run cli:typecheck && npm run cli:test",
+    "check": "npm run check:lockfile && npm run typecheck && npm run check:sfc && npm run check:registry && npm run check:strict && npm run check:language && npm run check:commands && npm run check:style -- --strict && npm run check:dash && npm run check:counts && npm run measure:bundle && npm run check:llms && npm run test && npm run cli:typecheck && npm run cli:test",
     "prepare": "husky"
   },
   "dependencies": {

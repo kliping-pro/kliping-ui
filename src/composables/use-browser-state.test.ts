@@ -3,7 +3,7 @@
  *
  * Dikumpulkan dalam satu berkas karena semuanya menuntut hal yang sama:
  * mengganti sesuatu yang sebenarnya milik peramban, lalu mengembalikannya. Yang
- * dijaga sama di semuanya — nilainya terbaca setelah terpasang, ikut berubah
+ * dijaga sama di semuanya: nilainya terbaca setelah terpasang, ikut berubah
  * saat peristiwanya datang, dan berhenti mengikuti setelah scope-nya berhenti.
  */
 import { effectScope } from 'vue'

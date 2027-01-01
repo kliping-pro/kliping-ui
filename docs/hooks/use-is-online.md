@@ -29,7 +29,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/h
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-is-online.ts]
 import { readonly, ref } from 'vue'
@@ -59,7 +59,7 @@ export function useIsOnline() {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `try-on-mounted`, `use-event-listener` |
 | Files | `composables/use-is-online.ts` |
 
@@ -75,7 +75,7 @@ Tanpa parameter.
 
 ### Returns
 
-`Readonly<Ref<boolean, boolean>>` — Whether the browser is online. Reactive, read-only.
+`Readonly<Ref<boolean, boolean>>`: Whether the browser is online. Reactive, read-only.
 
 ## Credits
 

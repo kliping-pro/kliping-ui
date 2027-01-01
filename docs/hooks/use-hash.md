@@ -8,7 +8,7 @@ description: "Bagian # dari alamat halaman, yang bisa dibaca dan ditulis."
 Bagian `#` dari alamat halaman, yang bisa dibaca dan ditulis.
 
 Menulis ke sini mengubah alamatnya, dan itu memicu `hashchange` yang lalu
-membaca balik nilainya — jadi satu sumber kebenaran, bukan dua yang harus
+membaca balik nilainya, jadi satu sumber kebenaran, bukan dua yang harus
 dijaga tetap sama. Perubahan dari luar (tombol kembali, tautan `#bagian`,
 kode lain) ikut terbaca tanpa perlakuan khusus.
 
@@ -29,7 +29,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/h
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-hash.ts]
 import { customRef } from 'vue'
@@ -83,7 +83,7 @@ export function useHash() {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `try-on-mounted`, `use-event-listener` |
 | Files | `composables/use-hash.ts` |
 

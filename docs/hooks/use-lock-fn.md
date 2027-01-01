@@ -7,7 +7,7 @@ description: "Membungkus fungsi async supaya tidak bisa jalan dua kali bersamaan
 
 Gunanya satu dan konkret: tombol kirim yang ditekan dua kali tidak mengirim
 dua kali. Panggilan yang datang saat panggilan sebelumnya belum selesai
-diabaikan — bukan diantrikan, bukan ditunda.
+diabaikan, bukan diantrikan, bukan ditunda.
 
 Kuncinya dilepas di `finally`, jadi ikut terlepas juga saat fungsinya
 melempar. Tanpa itu satu kegagalan mengunci tombolnya selamanya, dan itu
@@ -21,7 +21,7 @@ jenis cacat yang cuma muncul di hari yang buruk.
 
 <InstallCLI name="use-lock-fn" />
 
-Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.
+Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.
 
 </TabItem>
 
@@ -54,7 +54,7 @@ export function useLockFn<P extends any[] = any[], V = any>(fn: (...args: P) => 
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Files | `composables/use-lock-fn.ts` |
 
 ## API Reference
@@ -69,11 +69,11 @@ export function useLockFn<P extends any[] = any[], V = any>(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `fn` | `(...args: P) => Promise<V>` | — | Async function to guard. |
+| `fn` | `(...args: P) => Promise<V>` | - | Async function to guard. |
 
 ### Returns
 
-`(...args: P) => Promise<V \| undefined>` — Wrapped function; calls made while a previous call is pending are ignored and resolve to `undefined`.
+`(...args: P) => Promise<V \| undefined>`: Wrapped function; calls made while a previous call is pending are ignored and resolve to `undefined`.
 
 ## Credits
 

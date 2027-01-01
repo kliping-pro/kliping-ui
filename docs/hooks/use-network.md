@@ -7,7 +7,7 @@ description: "Keadaan jaringan, selengkap yang mau diberitahu peramban."
 
 Lebih rinci dari `useIsOnline`: selain tersambung atau tidak, di peramban
 berbasis Chromium ada juga perkiraan jenis sambungan, kecepatan turun, dan
-waktu tempuh. Semuanya opsional — Safari dan Firefox tidak menyediakan
+waktu tempuh. Semuanya opsional: Safari dan Firefox tidak menyediakan
 `navigator.connection` sama sekali, dan di sana isian itu tetap `undefined`.
 
 Yang paling berguna dari semuanya justru `saveData`: kalau bernilai `true`,
@@ -28,7 +28,7 @@ Ikut terpasang sendiri: [`try-on-mounted`](/hooks/try-on-mounted), [`use-event-l
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-network.ts]
 import { readonly, ref } from 'vue'
@@ -99,7 +99,7 @@ export function useNetwork() {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `try-on-mounted`, `use-event-listener` |
 | Files | `composables/use-network.ts` |
 
@@ -126,7 +126,7 @@ Tanpa parameter.
 
 ### Returns
 
-`Readonly<Ref<{ online: boolean; since?: Date \| undefined; rtt?: number \| undefined; type?: string \| undefined; downlink?: number \| undefined; downlinkMax?: number \| undefined; saveData?: boolean \| undefined; effectiveType?: string \| undefined; }, NetworkState \| { online: boolean; since?: Date \| undefined; rtt?: number \| unde...>` — Network state: `online`, `since`, and Network Information API fields (`rtt`, `downlink`, `effectiveType`, …) when supported. Reactive, read-only.
+`Readonly<Ref<{ online: boolean; since?: Date \| undefined; rtt?: number \| undefined; type?: string \| undefined; downlink?: number \| undefined; downlinkMax?: number \| undefined; saveData?: boolean \| undefined; effectiveType?: string \| undefined; }, NetworkState \| { online: boolean; since?: Date \| undefined; rtt?: number \| unde...>`: Network state: `online`, `since`, and Network Information API fields (`rtt`, `downlink`, `effectiveType`, …) when supported. Reactive, read-only.
 
 ## Credits
 

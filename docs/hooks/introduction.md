@@ -4,8 +4,8 @@ description: "37 composable Vue siap pasang, nol dependensi, dipasang lewat CLI 
 ---
 
 Kliping Hooks adalah kumpulan composable Vue yang dipasang lewat CLI `kliping`
-yang sama dengan yang Anda pakai untuk komponen — `npx kliping@latest add use-boolean`. Berkasnya mendarat di
-`@/composables/` dan jadi milik Anda sepenuhnya — bukan paket yang harus
+yang sama dengan yang Anda pakai untuk komponen: `npx kliping@latest add use-boolean`. Berkasnya mendarat di
+`@/composables/` dan jadi milik Anda sepenuhnya, bukan paket yang harus
 di-`import`, bukan versi yang harus di-upgrade.
 
 Semuanya ditulis dengan Composition API: `ref`, `computed`, `watch`,
@@ -16,7 +16,7 @@ kompatibilitas apa pun di dalamnya.
 
 ### Nol dependensi
 
-Tidak ada satu pun composable di sini yang mengimpor paket luar — termasuk
+Tidak ada satu pun composable di sini yang mengimpor paket luar, termasuk
 VueUse. Kalau memasang `@kliping/use-mouse` memaksa Anda menambah satu paket,
 Anda akan memakai paketnya langsung, dan registry ini kehilangan alasan
 keberadaannya.
@@ -27,7 +27,7 @@ baris, bukan membungkus pustaka utilitas. Seluruh 37 composable bersama-sama
 
 ### Dibersihkan lewat scope, bukan lewat komponen
 
-Setiap pendengar peristiwa, pengamat, dan timer dilepas di `onScopeDispose()` —
+Setiap pendengar peristiwa, pengamat, dan timer dilepas di `onScopeDispose()`,
 bukan `onUnmounted()`. Bedanya terasa saat sebuah composable dipanggil dari
 composable lain, atau dari `effectScope()` lepas: di sana `onUnmounted` diam
 saja, dan yang tersisa adalah kebocoran yang tidak pernah terlihat sampai
@@ -41,7 +41,7 @@ melepasnya.
 `useDebounce(kata, 300)` bekerja apa adanya. Begitu juga `useDebounce(() =>
 props.kata, 300)` dan `useDebounce(refKata, 300)`. Semuanya dibaca lewat
 `toValue()`, jadi Anda tidak perlu mengingat bentuk mana yang diterima
-composable yang mana — ketiganya selalu diterima.
+composable yang mana: ketiganya selalu diterima.
 
 Hal yang sama berlaku untuk target elemen: `useEventListener` menerima elemen,
 `useTemplateRef()` ke elemen, `useTemplateRef()` ke komponen, atau getter yang
@@ -56,7 +56,7 @@ sekali dan closure Anda tidak pernah memegang nilai basi. `useMemoizedFn` tidak
 menyelesaikan apa pun, karena fungsi yang didefinisikan di `setup()` sudah stabil
 selamanya.
 
-Halamannya tetap ada — katalognya lengkap, satu pun tidak hilang — tapi isinya
+Halamannya tetap ada, katalognya lengkap, satu pun tidak hilang, tapi isinya
 menjelaskan padanan bawaannya, bukan perintah pemasangan. Yang mencari `useMount`
 akan menemukannya di Siklus Hidup, lalu membaca di sana kenapa `onMounted` sudah
 cukup.

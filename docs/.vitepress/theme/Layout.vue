@@ -62,7 +62,7 @@ onBeforeUnmount(() => window.removeEventListener('storage', onStorage))
       >
         <!-- Typeset dan Color: bilah alat yang sama dengan Builder (UI-11.5). -->
         <BuilderNav v-if="frontmatter.tool" :current="frontmatter.tool" class="bg-background sticky top-0 z-50" />
-        <SiteHeader v-else :workspace="!fullPage" />
+        <SiteHeader v-else />
 
         <main class="flex min-h-0 flex-1 flex-col">
           <Content v-if="fullPage" />

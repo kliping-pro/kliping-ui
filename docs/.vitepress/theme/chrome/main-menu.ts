@@ -63,16 +63,16 @@ export const DOCS: MenuLink[] = [
 
 /** Galeri katalog — isi panel Explore, dipakai juga oleh halaman detail block. */
 export const GALLERIES: MenuLink[] = [
-  { title: 'Blocks', href: '/blocks', icon: LayoutGridIcon, count: blocks.length, description: `${blocks.length} full sections and pages — heroes, pricing, dashboards` },
+  { title: 'Blocks', href: '/blocks', icon: LayoutGridIcon, count: blocks.length, description: `${blocks.length} full sections and pages, heroes, pricing, dashboards` },
   { title: 'Variants', href: '/variants', icon: ShapesIcon, count: allVariants.length, description: `${allVariants.length} copy-paste variations of every component` },
   { title: 'Templates', href: '/templates', icon: LayoutTemplateIcon, count: allTemplates.length, description: `${allTemplates.length} complete starter sites to clone and ship` },
   { title: 'Hooks', href: '/hooks', icon: BracesIcon, count: hookCounts.pages, description: `${hookCounts.pages} composables for state, lifecycle and the browser` },
-  { title: 'Charts', href: '/charts', icon: ChartAreaIcon, count: charts.length, description: `${charts.length} charts — area, bar, line, pie — wired to your theme` },
+  { title: 'Charts', href: '/charts', icon: ChartAreaIcon, count: charts.length, description: `${charts.length} charts, area, bar, line, pie, wired to your theme` },
 ]
 
 /** Alat menyusun — isi panel Builder, sekaligus bilah atas halaman Builder. */
 export const BUILDERS: MenuLink[] = [
-  { title: 'Template Builder', href: '/builder', icon: LayoutTemplateIcon, description: 'Landing pages from blocks, or a dashboard in a ready frame — one command.' },
+  { title: 'Template Builder', href: '/builder', icon: LayoutTemplateIcon, description: 'Landing pages from blocks, or a dashboard in a ready frame: one command.' },
   { title: 'Block Builder', href: '/builder/block', icon: LayoutDashboardIcon, description: 'Arrange charts, tables and cards on a 12-column grid.' },
   { title: 'Typeset', href: '/typeset', icon: TypeIcon, description: 'Pick fonts and a type scale, then copy the CSS.' },
   { title: 'Color', href: '/colors', icon: PaletteIcon, description: 'Every Tailwind color, and your own theme for every preview.' },

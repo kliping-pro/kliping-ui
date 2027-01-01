@@ -22,7 +22,7 @@ const theme = inject('theme')
 ## Aman tipe
 
 Pakai `InjectionKey` supaya tipenya ikut terbawa, dan salah ketik jadi error saat
-build — bukan `undefined` saat dijalankan.
+build, bukan `undefined` saat dijalankan.
 
 ```ts
 // keys.ts
@@ -38,7 +38,7 @@ export const themeKey = Symbol('theme') as InjectionKey<Theme>
 
 ```ts
 provide(themeKey, { dark, toggle })   // induk
-const theme = inject(themeKey)          // anak — tipenya sudah `Theme`
+const theme = inject(themeKey)          // anak: tipenya sudah `Theme`
 ```
 
 ## Kalau wajib ada

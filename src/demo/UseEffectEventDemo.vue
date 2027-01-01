@@ -6,7 +6,7 @@ import { useInterval } from '@/composables/use-interval'
 
 const delay = ref(1000)
 const message = ref('hello')
-const lastRead = ref('—')
+const lastRead = ref('-')
 const ticks = ref(0)
 
 // Membaca `pesan` terbaru tanpa memasang ulang intervalnya. Tidak ada daftar
@@ -35,7 +35,7 @@ useInterval(() => {
       </div>
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="text-muted-foreground text-sm">Last read by interval</span>
-        <span class="font-mono font-medium text-sm">{{ lastRead === '—' ? '—' : `"${lastRead}"` }}</span>
+        <span class="font-mono font-medium text-sm">{{ lastRead === '-' ? '-' : `"${lastRead}"` }}</span>
       </div>
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="text-muted-foreground text-sm">Ticks</span>
@@ -58,7 +58,7 @@ useInterval(() => {
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      Swapping text never restarts the interval — ticks keep counting.
+      Swapping text never restarts the interval: ticks keep counting.
     </p>
   </div>
 </template>

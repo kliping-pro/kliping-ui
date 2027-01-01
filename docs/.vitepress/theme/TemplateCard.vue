@@ -96,7 +96,7 @@ onBeforeUnmount(() => observer?.disconnect())
           rel="noreferrer"
           target="_blank"
         >{{ props.template.repo }}</a>
-        —
+        -
         <template v-if="isLicensed(props.template)">
           {{ props.template.license.type }}, {{ props.template.license.copyright }}.
         </template>

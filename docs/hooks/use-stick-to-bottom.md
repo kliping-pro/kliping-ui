@@ -6,12 +6,12 @@ description: "Menahan sebuah wadah gulung tetap menempel di dasarnya saat isinya
 <ComponentPreview name="UseStickToBottomDemo" code="none" />
 
 Ini yang membuat jendela obrolan terasa benar: pesan baru muncul dan
-pandangannya ikut turun — **kecuali** kalau orangnya sedang menggulung ke
+pandangannya ikut turun, **kecuali** kalau orangnya sedang menggulung ke
 atas membaca yang lama. Menariknya kembali ke bawah saat itu adalah salah
 satu hal paling menjengkelkan yang bisa dilakukan sebuah antarmuka.
 
 Tidak ada padanan Vue untuk paket `use-stick-to-bottom` yang dipakai
-sumbernya, jadi ini ditulis sendiri. Bahannya sudah ada di repo ini —
+sumbernya, jadi ini ditulis sendiri. Bahannya sudah ada di repo ini:
 `src/components/ui/message-scroller/` melakukan hal yang sama di dalam
 komponen; yang dikerjakan di sini adalah mengangkat logikanya keluar supaya
 bisa dipakai wadah gulung apa pun.
@@ -34,7 +34,7 @@ Ikut terpasang sendiri: [`target`](/hooks/target), [`use-event-listener`](/hooks
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`target`](/hooks/target), [`is-browser`](/hooks/is-browser), [`use-event-listener`](/hooks/use-event-listener) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`target`](/hooks/target), [`is-browser`](/hooks/is-browser), [`use-event-listener`](/hooks/use-event-listener), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-stick-to-bottom.ts]
 import { getCurrentScope, onScopeDispose, readonly, ref, watch } from 'vue'
@@ -158,7 +158,7 @@ export function useStickToBottom(target: BasicTarget, options: UseStickToBottomO
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `target`, `use-event-listener` |
 | Files | `composables/use-stick-to-bottom.ts` |
 
@@ -182,10 +182,10 @@ export function useStickToBottom(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `target` | `BasicTarget` | — | Scrollable element to keep at the bottom. |
+| `target` | `BasicTarget` | - | Scrollable element to keep at the bottom. |
 | `options?` | `UseStickToBottomOptions` | `{}` | Follow settings. |
-| `options.threshold?` | `number` | — | Distance in pixels from the bottom that still counts as "at the bottom". Default: 24. |
-| `options.behavior?` | `ScrollBehavior` | — | Scroll behavior used when auto-sticking. Default: `'smooth'`. |
+| `options.threshold?` | `number` | - | Distance in pixels from the bottom that still counts as "at the bottom". Default: 24. |
+| `options.behavior?` | `ScrollBehavior` | - | Scroll behavior used when auto-sticking. Default: `'smooth'`. |
 
 ### Returns
 

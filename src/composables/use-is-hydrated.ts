@@ -5,8 +5,8 @@
  * Vue**, tidak seperti `useMount` atau `useUpdateEffect` yang cuma menamai ulang
  * sesuatu yang sudah bawaan. Sebabnya nyata: dokumentasi Kliping dirender di
  * server, dan HTML yang dihasilkan harus sama persis dengan gambaran pertama di
- * peramban. Menggambar sesuatu yang cuma bisa diketahui di peramban — lebar
- * layar, isi `localStorage`, waktu setempat — membuat keduanya berbeda, dan Vue
+ * peramban. Menggambar sesuatu yang cuma bisa diketahui di peramban, lebar
+ * layar, isi `localStorage`, waktu setempat, membuat keduanya berbeda, dan Vue
  * membuang lalu menggambar ulang bagiannya.
  *
  * Polanya:

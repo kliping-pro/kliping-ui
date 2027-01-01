@@ -7,8 +7,8 @@ description: "Menyalin ke papan klip, dengan penanda tersalin yang padam sendiri
 
 Menyalin ke papan klip, dengan penanda "tersalin" yang padam sendiri.
 
-Jalur lamanya — `document.execCommand('copy')` lewat `<textarea>`
-tersembunyi — sengaja dipertahankan di balik opsi `legacy`, dan bukan karena
+Jalur lamanya, `document.execCommand('copy')` lewat `<textarea>`
+tersembunyi: sengaja dipertahankan di balik opsi `legacy`, dan bukan karena
 peramban tua. `navigator.clipboard` **hanya ada di konteks aman**: HTTPS atau
 `localhost`. Tombol salin yang bekerja sempurna di mesin sendiri dan diam
 saja di jaringan kantor lewat HTTP adalah cacat yang membingungkan justru
@@ -31,7 +31,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`use-event-listener`
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-clipboard.ts]
 import { getCurrentScope, onScopeDispose, readonly, ref, toValue } from 'vue'
@@ -141,7 +141,7 @@ export function useClipboard(options: UseClipboardOptions = {}) {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `use-event-listener` |
 | Files | `composables/use-clipboard.ts` |
 
@@ -167,10 +167,10 @@ export function useClipboard(options: UseClipboardOptions = {})
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `options?` | `UseClipboardOptions` | `{}` | Read tracking, default source, copied-flag duration, and legacy fallback. |
-| `options.read?` | `boolean` | — | Track clipboard contents when the user copies elsewhere. Default: false. |
-| `options.source?` | `MaybeRefOrGetter<string \| undefined>` | — | Default text to copy when `copy()` is called without an argument. |
-| `options.copiedDuring?` | `number` | — | How long `copied` stays true, in milliseconds. Default: 1500. |
-| `options.legacy?` | `boolean` | — | Fall back to `execCommand` when the Clipboard API is unavailable. Default: false. |
+| `options.read?` | `boolean` | - | Track clipboard contents when the user copies elsewhere. Default: false. |
+| `options.source?` | `MaybeRefOrGetter<string \| undefined>` | - | Default text to copy when `copy()` is called without an argument. |
+| `options.copiedDuring?` | `number` | - | How long `copied` stays true, in milliseconds. Default: 1500. |
+| `options.legacy?` | `boolean` | - | Fall back to `execCommand` when the Clipboard API is unavailable. Default: false. |
 
 ### Returns
 

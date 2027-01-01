@@ -3,7 +3,7 @@
  *
  * Gunanya satu dan konkret: tombol kirim yang ditekan dua kali tidak mengirim
  * dua kali. Panggilan yang datang saat panggilan sebelumnya belum selesai
- * diabaikan — bukan diantrikan, bukan ditunda.
+ * diabaikan, bukan diantrikan, bukan ditunda.
  *
  * Kuncinya dilepas di `finally`, jadi ikut terlepas juga saat fungsinya
  * melempar. Tanpa itu satu kegagalan mengunci tombolnya selamanya, dan itu

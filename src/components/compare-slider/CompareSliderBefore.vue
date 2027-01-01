@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import CompareSliderLabel from './CompareSliderLabel.vue'
 import { injectCompareSliderContext } from './context'
 
-/** The "before" layer — visible on the far side of the divider. */
+/** The "before" layer: visible on the far side of the divider. */
 const props = defineProps<PrimitiveProps & {
   /** Text of a floating label on this layer, also its accessible name; the layer is aria-hidden without it. */
   label?: string

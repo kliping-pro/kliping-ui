@@ -6,7 +6,7 @@ description: "Membalik sebuah nilai bolak-balik antara dua kemungkinan."
 <ComponentPreview name="UseToggleDemo" code="none" />
 
 Isinya sengaja setipis mungkin: sebuah `ref` dan empat fungsi biasa. `setup()`
-berjalan sekali, jadi keduanya sudah stabil dengan sendirinya — tidak ada yang
+berjalan sekali, jadi keduanya sudah stabil dengan sendirinya: tidak ada yang
 perlu dibungkus atau dijaga identitasnya.
 
 Nilai kiri dan kanannya dikunci sekali saat composable ini dipanggil. Yang
@@ -20,7 +20,7 @@ bolak-balik adalah nilainya, bukan batas-batasnya.
 
 <InstallCLI name="use-toggle" />
 
-Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.
+Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.
 
 </TabItem>
 
@@ -72,7 +72,7 @@ export function useToggle<D = boolean, R = boolean>(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Files | `composables/use-toggle.ts` |
 
 ## API Reference
@@ -89,7 +89,7 @@ export function useToggle<D = boolean, R = boolean>(
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `defaultValue?` | `MaybeRefOrGetter<D>` | `false as D` | Initial value, and the left value. Default: `false`. |
-| `reverseValue?` | `MaybeRefOrGetter<R>` | — | The right value; defaults to the opposite of `defaultValue`. |
+| `reverseValue?` | `MaybeRefOrGetter<R>` | - | The right value; defaults to the opposite of `defaultValue`. |
 
 ### Returns
 

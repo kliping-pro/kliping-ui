@@ -131,7 +131,7 @@ Tumpuk komponen `Field` memakai `FieldGroup`. Tambahkan `FieldSeparator` untuk m
 
 Kalau Anda memakai Tailwind CSS v3, Anda perlu memasang [`@tailwindcss/container-queries`](https://github.com/tailwindlabs/tailwindcss-container-queries).
 
-- **Field tegak:** orientasi bawaan menumpuk label, kontrol, dan teks bantuan — cocok untuk tata letak yang mengutamakan mobile.
+- **Field tegak:** orientasi bawaan menumpuk label, kontrol, dan teks bantuan, cocok untuk tata letak yang mengutamakan mobile.
 - **Field mendatar:** isi `orientation="horizontal"` pada `Field` agar label dan kontrolnya bersebelahan. Padukan dengan `FieldContent` supaya keterangannya tetap sejajar.
 - **Field responsif:** isi `orientation="responsive"` agar susunan kolomnya menyesuaikan otomatis di dalam induk yang sadar ukuran container. Pakai class `@container/field-group` pada `FieldGroup` untuk berganti orientasi di breakpoint tertentu.
 
@@ -196,7 +196,7 @@ Notification Preferences
 </FieldLegend>
 ```
 
-`FieldLegend` punya dua varian: `legend` dan `label`. Varian `label` memakai ukuran dan perataan seperti label — berguna kalau `FieldSet` Anda bersarang.
+`FieldLegend` punya dua varian: `legend` dan `label`. Varian `label` memakai ukuran dan perataan seperti label, berguna kalau `FieldSet` Anda bersarang.
 
 ### FieldGroup
 
@@ -293,7 +293,7 @@ Or continue with
 
 ### FieldError
 
-Wadah pesan error yang mudah diakses. Bisa diisi langsung, atau menerima array `errors` — misalnya dari `vee-validate`.
+Wadah pesan error yang mudah diakses. Bisa diisi langsung, atau menerima array `errors`, misalnya dari `vee-validate`.
 
 <!--@include: ./_api/field.md#FieldError-->
 

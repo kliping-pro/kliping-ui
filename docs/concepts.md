@@ -1,10 +1,10 @@
 ---
 title: Concepts
-description: Peta Kliping dari akarnya — jenis item, bagaimana mereka tersusun dari component sampai template, ke mana berkasnya mendarat, dan cara membaca setiap bagian halaman dokumentasi.
+description: "Peta Kliping dari akarnya: jenis item, bagaimana mereka tersusun dari component sampai template, ke mana berkasnya mendarat, dan cara membaca setiap bagian halaman dokumentasi."
 ---
 
 Kliping bukan pustaka yang dipasang lalu dipanggil dari `node_modules`. Setiap item
-adalah **kode sumber** yang disalin `kliping add` ke project Anda — sesudah itu kodenya
+adalah **kode sumber** yang disalin `kliping add` ke project Anda: sesudah itu kodenya
 milik Anda, diubah di editor Anda sendiri. Halaman ini memetakan seluruh bagiannya,
 supaya Anda (dan agen AI yang Anda pakai) tahu harus mulai dari mana.
 
@@ -29,7 +29,7 @@ Di samping tangga itu ada tiga jenis pendukung:
 | **Lib** | helper yang dipakai item lain | `cn()` di `lib/utils`, `create-context` |
 
 Prinsipnya: **pakai tingkat tertinggi yang sudah ada, lalu ubah isinya.** Block yang
-mendekati kebutuhan lebih cepat daripada menyusun ulang dari component — dan tetap
+mendekati kebutuhan lebih cepat daripada menyusun ulang dari component, dan tetap
 konsisten dengan tema Anda.
 
 ## Ke mana berkasnya mendarat
@@ -52,14 +52,14 @@ lengkapnya ada di bagian **Requirements** tiap halaman.
 
 ## Dari kalimat sampai halaman
 
-Ada tiga jalan menuju halaman jadi, dengan hasil yang sama — berkas `.vue` di project
+Ada tiga jalan menuju halaman jadi, dengan hasil yang sama, berkas `.vue` di project
 Anda:
 
-1. **Manual** — `npx kliping@latest add navbar-01 hero-01 footer-01`, lalu impor
+1. **Manual**: `npx kliping@latest add navbar-01 hero-01 footer-01`, lalu impor
    ketiganya di halaman Anda.
-2. **[Template Builder](/builder)** — seret block ke kanvas, urutkan, lalu salin satu perintah
+2. **[Template Builder](/builder)**: seret block ke kanvas, urutkan, lalu salin satu perintah
    `add … --page src/LandingPage.vue` yang sekaligus menulis halamannya.
-3. **Agen AI** — sambungkan [server MCP](/mcp) Kliping ke editor Anda, lalu minta
+3. **Agen AI**: sambungkan [server MCP](/mcp) Kliping ke editor Anda, lalu minta
    "buatkan dashboard dari komponen Kliping". Agen mencari di katalog, membaca
    dokumentasinya, dan menjalankan perintah yang sama.
 
@@ -86,7 +86,7 @@ otomatis dari kode, jadi selalu sama dengan yang terpasang:
 |---|---|
 | `max?` | nama prop; `?` berarti **opsional**, tanpa `?` berarti **wajib** |
 | Type | tipe TypeScript-nya; `"start" \| "end"` berarti salah satu nilai itu |
-| Default | nilai bila prop tidak diisi; `—` berarti tidak ada nilai bawaan |
+| Default | nilai bila prop tidak diisi; `-` berarti tidak ada nilai bawaan |
 | Description | apa efeknya (dari komentar JSDoc di kode sumber, berbahasa Inggris) |
 | `@update:modelValue` | event; bagian Payload menunjukkan nilai yang dikirim |
 | `#default` | slot; bagian Props berisi nilai yang diteruskan ke slot itu |
@@ -100,8 +100,8 @@ elemen di slot bawaannya.
 
 Supaya agen tidak menebak dan tidak membakar token untuk membaca halaman HTML utuh:
 
-- [`/llms.txt`](https://kliping.pro/llms.txt) — katalog seluruh item dan cara memasangnya.
+- [`/llms.txt`](https://kliping.pro/llms.txt): katalog seluruh item dan cara memasangnya.
 - `/llms/components/<nama>.md`, `/llms/blocks/<nama>.md`, `/llms/variants/<nama>.md`,
-  `/llms/charts/<nama>.md` — ringkasan satu item (± 1–3 KB) untuk agen: pasang, impor,
+  `/llms/charts/<nama>.md`: ringkasan satu item (± 1–3 KB) untuk agen: pasang, impor,
   data contoh, Requirements, API.
-- [Server MCP](/mcp) — mencari, membaca, dan memasang item langsung dari editor.
+- [Server MCP](/mcp): mencari, membaca, dan memasang item langsung dari editor.

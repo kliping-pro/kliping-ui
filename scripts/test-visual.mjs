@@ -173,7 +173,7 @@ async function startServer() {
     if (response.ok) {
       throw new Error(
         `Port ${PORT} is already in use by another process. Stop the preview server `
-        + 'that is still running first — test results from it read a build that no longer exists.',
+        + 'that is still running first: test results from it read a build that no longer exists.',
       )
     }
   }
@@ -315,7 +315,7 @@ try {
         d.kind === kind && d.route.test(r) && (!d.condition || d.condition.test(condition.name)),
       )
       const record = (kind, message) => {
-        (isInherited(kind) ? inherited : findings).push(`${condition.name} ${r} — ${message}`)
+        (isInherited(kind) ? inherited : findings).push(`${condition.name} ${r}, ${message}`)
       }
 
       if (overflow)
@@ -324,13 +324,13 @@ try {
         record(/hydrat/i.test(g) ? 'hydration' : 'other', g.slice(0, 160))
       externalAssets.push(...external)
 
-      // Tombol "Copy Page" mengambil markdown mentahnya lewat fetch, jadi
+      // Tombol "Copy Markdown" mengambil markdown mentahnya lewat fetch, jadi
       // alamat yang salah tidak kelihatan sampai ada yang mengklik. Pernah
       // salah persis begitu: halaman indeks seperti /directory menebak
       // alamatnya dari URL, dan tebakannya beda tergantung ada tidaknya garis
       // miring di ujung. Diperiksa sekali saja, di kondisi pertama.
       if (condition === CONDITIONS[0]) {
-        const button = page.getByRole('button', { name: /Copy Page/ })
+        const button = page.getByRole('button', { name: 'More copy options' })
         if (await button.count()) {
           // Dibungkus try supaya kegagalannya jadi temuan yang menyebut
           // rutenya, bukan pengecualian yang menghentikan seluruh uji tanpa
@@ -341,11 +341,11 @@ try {
             const href = await link.getAttribute('href', { timeout: 5000 })
             const response = await page.request.get(BASE_URL + href)
             if (!response.ok())
-              findings.push(`${condition.name} ${r} — raw markdown ${href} → ${response.status()}`)
+              findings.push(`${condition.name} ${r}, raw markdown ${href} → ${response.status()}`)
             await page.keyboard.press('Escape')
           }
           catch (error) {
-            findings.push(`${condition.name} ${r} — "Copy Page" menu did not open: ${String(error.message).split('\n')[0]}`)
+            findings.push(`${condition.name} ${r}: "Copy Markdown" menu did not open: ${String(error.message).split('\n')[0]}`)
           }
         }
       }
@@ -386,7 +386,7 @@ if (externalAssets.length) {
 }
 
 if (inherited.length) {
-  console.log(`Inherited from upstream (${inherited.length}) — recorded, not regressions:`)
+  console.log(`Inherited from upstream (${inherited.length}): recorded, not regressions:`)
   for (const w of inherited)
     console.log(`  ${w}`)
   console.log(rule)

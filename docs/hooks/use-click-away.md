@@ -11,13 +11,13 @@ dadakan dengan `document.addEventListener('click', …)`:
 
 1. **Target yang belum ada.** Elemen yang dipantau baru muncul setelah
    komponennya terpasang. Pendengar yang dipasang lebih dulu akan menganggap
-   setiap klik jatuh "di luar" — termasuk klik yang membuka menunya sendiri.
+   setiap klik jatuh "di luar", termasuk klik yang membuka menunya sendiri.
    Di sini targetnya boleh berupa `ref` yang masih kosong, dan elemen yang
    belum ada dianggap belum siap, bukan dianggap di luar.
 2. **Shadow DOM.** `event.target` di dalam shadow root sudah diretarget saat
    peristiwanya sampai ke `document`, jadi `contains()` selalu bilang tidak.
    Kalau semua targetnya tinggal di dalam shadow root yang sama, pendengarnya
-   dipasang di root itu, bukan di `document` — sama seperti sumbernya.
+   dipasang di root itu, bukan di `document`: sama seperti sumbernya.
 
 ## Installation
 
@@ -33,7 +33,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`target`](/hooks/tar
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`target`](/hooks/target) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`target`](/hooks/target), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-click-away.ts]
 import { getCurrentScope, onScopeDispose, watch } from 'vue'
@@ -117,7 +117,7 @@ export function useClickAway<T extends Event = Event>(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `target` |
 | Files | `composables/use-click-away.ts` |
 
@@ -135,13 +135,13 @@ export function useClickAway<T extends Event = Event>(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `onClickAway` | `(event: T) => void` | — | Called when the event happens outside every target. |
-| `target` | `BasicTarget \| BasicTarget[]` | — | Element, ref, or getter — or a list of them — that count as inside. |
+| `onClickAway` | `(event: T) => void` | - | Called when the event happens outside every target. |
+| `target` | `BasicTarget \| BasicTarget[]` | - | Element, ref, or getter, or a list of them, that count as inside. |
 | `eventName?` | `string \| string[]` | `'click'` | Event or events to listen for. Default: `click`. |
 
 ### Returns
 
-`() => void` — Stops listening.
+`() => void`: Stops listening.
 
 ## Credits
 

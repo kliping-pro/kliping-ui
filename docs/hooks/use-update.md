@@ -8,7 +8,7 @@ description: "Memaksa gambar ulang. Di Vue hampir tidak pernah dibutuhkan."
 <NativeClassCallout equivalent="ubah ref-nya; triggerRef() untuk shallowRef" />
 
 Vue menggambar ulang karena datanya berubah, bukan karena disuruh. Kalau tampilan
-tidak ikut berubah, yang salah hampir selalu bukan ketiadaan pemicu — melainkan
+tidak ikut berubah, yang salah hampir selalu bukan ketiadaan pemicu: melainkan
 datanya memang tidak reaktif.
 
 ```ts
@@ -28,4 +28,4 @@ triggerRef(items)     // baru terlihat
 ```
 
 Kalau Anda sering memanggil `triggerRef`, biasanya `shallowRef`-nya yang salah
-pilih — `ref` biasa akan bekerja sendiri.
+pilih: `ref` biasa akan bekerja sendiri.

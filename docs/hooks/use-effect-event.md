@@ -7,7 +7,7 @@ description: "Membaca nilai terbaru dari dalam efek tanpa memasang ulang efeknya
 
 <NativeClassCallout equivalent="tidak perlu" />
 
-Masalah yang dipecahkan hook ini berasal dari daftar dependensi — dan Vue tidak
+Masalah yang dipecahkan hook ini berasal dari daftar dependensi, dan Vue tidak
 punya daftar dependensi.
 
 `watch` dan `watchEffect` melacak sendiri apa yang mereka baca, dan fungsi yang

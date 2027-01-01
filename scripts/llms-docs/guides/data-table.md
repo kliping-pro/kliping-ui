@@ -1,6 +1,6 @@
 # Data Table (TanStack Table v9)
 
-> A list page with sorting, filtering, pagination, row actions, row selection, and empty/loading states — built from the `table` component and TanStack Table. Every complete example below comes from a demo that is type-checked and built in the Kliping repo.
+> A list page with sorting, filtering, pagination, row actions, row selection, and empty/loading states: built from the `table` component and TanStack Table. Every complete example below comes from a demo that is type-checked and built in the Kliping repo.
 
 ## When to use what
 
@@ -15,7 +15,7 @@ npx kliping@latest add table button checkbox dropdown-menu input
 npm install @tanstack/vue-table@^9
 ```
 
-Kliping uses **TanStack Table v9**. The v8 API (`useVueTable`, `getCoreRowModel`, `getSortedRowModel`, …) does not exist in v9 — do not write it. In v9:
+Kliping uses **TanStack Table v9**. The v8 API (`useVueTable`, `getCoreRowModel`, `getSortedRowModel`, …) does not exist in v9: do not write it. In v9:
 
 - `tableFeatures({ … })` declares the features and row models the table uses; anything not registered is not available.
 - `createColumnHelper<typeof features, Row>()` and `columnHelper.columns([...])` define columns.

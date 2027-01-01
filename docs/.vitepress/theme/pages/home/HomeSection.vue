@@ -34,7 +34,7 @@ defineProps<{
       <div v-if="title" class="home-head">
         <div class="max-w-2xl">
           <h2 :id="`${id}-title`" class="home-title">
-            {{ title }} <span v-if="count !== undefined" class="text-muted-foreground tabular-nums">{{ count }}</span>
+            {{ title }} <span v-if="count !== undefined" class="text-muted-foreground">{{ count }}</span>
           </h2>
           <p v-if="lead || text" class="home-text">
             <span class="text-foreground">{{ lead }}</span> {{ text }}

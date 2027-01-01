@@ -1,6 +1,6 @@
 ---
 title: "Direction Provider"
-description: "Menyediakan arah baca — kiri-ke-kanan atau kanan-ke-kiri — untuk seluruh pohon di bawahnya."
+description: "Menyediakan arah baca, kiri-ke-kanan atau kanan-ke-kiri, untuk seluruh pohon di bawahnya."
 catalog: true
 ---
 

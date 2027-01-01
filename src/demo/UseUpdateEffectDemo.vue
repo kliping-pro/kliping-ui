@@ -38,7 +38,7 @@ watch(count, (next, prev) => {
         </div>
         <div class="flex min-h-11 flex-wrap items-center gap-1.5 px-4 py-3">
           <span v-if="!log.length" class="text-muted-foreground text-sm">
-            None yet — skipped on mount.
+            None yet: skipped on mount.
           </span>
           <span
             v-for="(c, i) in log.slice(0, 4)"

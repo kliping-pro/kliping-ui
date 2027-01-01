@@ -29,7 +29,7 @@ import { Button } from '@/components/ui/button'
     </h1>
     <p class="mt-3 max-w-sm text-muted-foreground">
       This page doesn't exist, but you found it anyway. Unfortunately,
-      there's nothing here — just empty space and broken dreams.
+      there's nothing here, just empty space and broken dreams.
     </p>
     <!-- Dua tombolnya ditumpuk di tengah bila tidak muat sebaris. -->
     <div class="mt-8 flex flex-wrap justify-center gap-3">

@@ -95,7 +95,7 @@ function retry() {
           </div>
           <div class="space-y-1.5">
             <CardTitle>
-              {{ state === 'paid' ? "Payment received — you're all set" : "Your payment didn't go through" }}
+              {{ state === 'paid' ? "Payment received: you're all set" : "Your payment didn't go through" }}
             </CardTitle>
             <CardDescription>
               <template v-if="state === 'paid'">

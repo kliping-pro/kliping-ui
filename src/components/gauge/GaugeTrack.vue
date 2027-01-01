@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { getArcPath } from './arc'
 import { injectGaugeContext } from './context'
 
-/** The full arc behind it — the available range. */
+/** The full arc behind it: the available range. */
 const props = defineProps<{ class?: HTMLAttributes['class'] }>()
 
 const context = injectGaugeContext('GaugeTrack')

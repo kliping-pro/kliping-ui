@@ -9,13 +9,13 @@ Sistem operasi yang sedang dipakai, ditebak dari `navigator`.
 
 Dipakai untuk hal-hal kecil yang memang berbeda per sistem: menampilkan ⌘K
 atau Ctrl+K, memilih kata "Bagikan" atau "Kirim". **Jangan** dipakai untuk
-memutuskan kemampuan — untuk itu periksa kemampuannya langsung, karena
+memutuskan kemampuan: untuk itu periksa kemampuannya langsung, karena
 `userAgent` bisa dipalsukan dan sering memang dipalsukan.
 
 Bernilai `undetermined` saat dirender di server dan pada gambaran pertama di
 peramban, lalu terisi setelah terpasang. Mengisinya lebih awal akan membuat
 HTML server berbeda dari gambaran pertama, dan Vue menggambar ulang bagian
-itu — persis masalah yang membuat sumbernya menunda pembacaan ini juga.
+itu: persis masalah yang membuat sumbernya menunda pembacaan ini juga.
 
 ## Installation
 
@@ -31,7 +31,7 @@ Ikut terpasang sendiri: [`try-on-mounted`](/hooks/try-on-mounted).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-os.ts]
 import { readonly, ref } from 'vue'
@@ -84,7 +84,7 @@ export function useOs() {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `try-on-mounted` |
 | Files | `composables/use-os.ts` |
 
@@ -113,7 +113,7 @@ Tanpa parameter.
 
 #### Returns
 
-`OperatingSystem` — Operating system detected from the user agent, read once; `undetermined` outside the browser.
+`OperatingSystem`: Operating system detected from the user agent, read once; `undetermined` outside the browser.
 
 ### useOs
 
@@ -123,7 +123,7 @@ Tanpa parameter.
 
 #### Returns
 
-`Readonly<Ref<OperatingSystem, OperatingSystem>>` — Detected operating system, `undetermined` until mounted. Reactive, read-only.
+`Readonly<Ref<OperatingSystem, OperatingSystem>>`: Detected operating system, `undetermined` until mounted. Reactive, read-only.
 
 ## Credits
 

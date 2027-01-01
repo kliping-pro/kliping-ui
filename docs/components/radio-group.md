@@ -1,6 +1,6 @@
 ---
 title: Radio Group
-description: Sekumpulan tombol pilihan — dikenal sebagai radio button — yang hanya boleh terpilih satu dalam satu waktu.
+description: Sekumpulan tombol pilihan, dikenal sebagai radio button, yang hanya boleh terpilih satu dalam satu waktu.
 component: true
 links:
   doc: https://reka-ui.com/docs/components/radio-group

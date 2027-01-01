@@ -2,7 +2,7 @@
  * Bagian `#` dari alamat halaman, yang bisa dibaca dan ditulis.
  *
  * Menulis ke sini mengubah alamatnya, dan itu memicu `hashchange` yang lalu
- * membaca balik nilainya — jadi satu sumber kebenaran, bukan dua yang harus
+ * membaca balik nilainya, jadi satu sumber kebenaran, bukan dua yang harus
  * dijaga tetap sama. Perubahan dari luar (tombol kembali, tautan `#bagian`,
  * kode lain) ikut terbaca tanpa perlakuan khusus.
  *

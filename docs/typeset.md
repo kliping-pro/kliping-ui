@@ -1,6 +1,6 @@
 ---
 title: Typeset
-description: Sistem penataan untuk HTML dan markdown hasil render — dari tulisan blog sampai chat yang mengalir. Satu berkas CSS yang jadi milik Anda.
+description: Sistem penataan untuk HTML dan markdown hasil render, dari tulisan blog sampai chat yang mengalir. Satu berkas CSS yang jadi milik Anda.
 layout: page
 tool: typeset
 head:
@@ -19,7 +19,7 @@ head:
 -->
 <div id="docs" class="vp-doc mx-auto max-w-3xl scroll-mt-(--header-height) px-6 pt-12 pb-16">
 
-Anda me-render markdown, lalu yang keluar HTML polos tanpa style: heading, paragraf, list, tabel. Jadi Anda menata elemennya satu per satu — ukuran font, tinggi baris, jarak antar elemen.
+Anda me-render markdown, lalu yang keluar HTML polos tanpa style: heading, paragraf, list, tabel. Jadi Anda menata elemennya satu per satu: ukuran font, tinggi baris, jarak antar elemen.
 
 Anda kerjakan itu untuk blog Anda. Lalu diulang lagi untuk dokumentasi. Lalu diulang lagi untuk aplikasi chat. Setiap kali, yang Anda lawan sama saja: ukuran dan jarak.
 
@@ -44,9 +44,9 @@ Sebuah typeset pada dasarnya cuma class preset kecil. Anda boleh punya beberapa 
 
 ## Prinsipnya
 
-Ada banyak sekali hal soal tipografi: rasio skala, tracking, kerning, optical sizing, measure, leading, sampai jarak di atas dan bawah tiap elemen. Membuka semuanya untuk diatur ternyata berlebihan — tidak ada yang mau mengisi selusin variabel hanya supaya markdown-nya enak dilihat.
+Ada banyak sekali hal soal tipografi: rasio skala, tracking, kerning, optical sizing, measure, leading, sampai jarak di atas dan bawah tiap elemen. Membuka semuanya untuk diatur ternyata berlebihan: tidak ada yang mau mengisi selusin variabel hanya supaya markdown-nya enak dilihat.
 
-Karena itu semuanya diringkas jadi tiga kendali saja: size, leading, dan flow. Sisanya — ukuran heading, indentasi list, jarak di bawah heading, ruang di sekitar garis pemisah — semuanya diturunkan dari ketiganya. Tiga kendali. Namanya rhythm.
+Karena itu semuanya diringkas jadi tiga kendali saja: size, leading, dan flow. Sisanya, ukuran heading, indentasi list, jarak di bawah heading, ruang di sekitar garis pemisah, semuanya diturunkan dari ketiganya. Tiga kendali. Namanya rhythm.
 
 ---
 
@@ -108,7 +108,7 @@ Berkasnya sudah memuat nilai bawaan, jadi `typeset` bisa dipakai sendirian. Seba
 
 Variabel font memberi tahu Typeset keluarga font mana yang dipakai. Biarkan apa adanya, dan ia akan mengikuti aplikasi Anda. Warna dan radius juga diambil dari tema Anda.
 
-Typeset tidak menetapkan lebar maksimum — itu urusan tata letak Anda. Kendali Measure di builder menambahkan `max-width` pada pembungkusnya, bukan menyembunyikannya di dalam stylesheet.
+Typeset tidak menetapkan lebar maksimum: itu urusan tata letak Anda. Kendali Measure di builder menambahkan `max-width` pada pembungkusnya, bukan menyembunyikannya di dalam stylesheet.
 
 Anda boleh menyimpan lebih dari satu preset dalam satu aplikasi. Berikut satu preset yang lebih rapat untuk chat, dan satu yang lebih lapang untuk dokumentasi:
 

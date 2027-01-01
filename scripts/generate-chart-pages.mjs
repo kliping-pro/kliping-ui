@@ -82,7 +82,7 @@ for (const g of gallery) {
 
 write('charts.md', `${frontmatter({
   title: 'Beautiful Charts',
-  description: 'Kumpulan komponen grafik siap pakai, dibangun di atas Unovis. Dari grafik dasar sampai tampilan data yang kaya — salin dan tempel ke aplikasi Anda.',
+  description: 'Kumpulan komponen grafik siap pakai, dibangun di atas Unovis. Dari grafik dasar sampai tampilan data yang kaya: salin dan tempel ke aplikasi Anda.',
   layout: 'page',
 })}<ChartPage>\n\n<AllBlocks kind="chart" />\n\n</ChartPage>\n`)
 

@@ -4,7 +4,7 @@
  * **Pabrik nilai awalnya dipanggil ulang di tiap `reset`**, bukan sekali di awal.
  * Itu bagian terpenting dari composable ini.
  *
- * Di Vue, `state.value.nama = '...'` adalah pemakaian yang wajar — objek state
+ * Di Vue, `state.value.nama = '...'` adalah pemakaian yang wajar: objek state
  * memang biasa diutak-atik di tempat. Kalau pabriknya cuma dipanggil sekali,
  * objek awalnya ikut termutasi, dan `reset` mengembalikan keadaan yang sudah
  * kotor: persis kebalikan dari yang diminta namanya.

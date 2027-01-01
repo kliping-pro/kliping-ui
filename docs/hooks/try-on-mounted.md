@@ -5,12 +5,12 @@ description: "Jalankan sesuatu setelah komponennya terpasang, atau sekarang juga
 
 <ComponentPreview name="TryOnMountedDemo" code="none" />
 
-Jalankan sesuatu setelah komponennya terpasang — atau sekarang juga, kalau
+Jalankan sesuatu setelah komponennya terpasang, atau sekarang juga, kalau
 memang tidak ada komponennya.
 
 `onMounted` di luar `setup()` tidak melakukan apa-apa dan mencetak peringatan.
 Itu jadi soal karena composable dipanggil dari dua tempat: dari komponen, dan
-dari `effectScope()` lepas — termasuk di dalam uji, di mana peringatan itu
+dari `effectScope()` lepas, termasuk di dalam uji, di mana peringatan itu
 membanjiri keluaran tanpa menandakan kesalahan apa pun.
 
 Yang dijaga tetap sama di kedua jalur: pekerjaannya tidak pernah berjalan di
@@ -31,7 +31,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [lib/try-on-mounted.ts]
 import { getCurrentInstance, onMounted } from 'vue'

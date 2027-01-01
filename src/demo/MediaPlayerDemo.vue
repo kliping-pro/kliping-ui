@@ -54,7 +54,7 @@ const lastEvent = ref<string>()
     <p class="text-muted-foreground text-sm">
       Space plays and pauses, the left and right arrows seek, the up and down
       arrows change the volume, and <code>m</code> mutes. Focus the player
-      first — shortcuts bound to the whole document would pause the video for
+      first: shortcuts bound to the whole document would pause the video for
       someone who is just scrolling the page.
       <span v-if="lastEvent"> Last event: <code>{{ lastEvent }}</code>.</span>
     </p>
@@ -63,7 +63,7 @@ const lastEvent = ref<string>()
       For video, swap <code>MediaPlayerAudio</code> for
       <code>MediaPlayerVideo</code> and add
       <code>MediaPlayerOverlay</code>, <code>MediaPlayerCaptions</code>,
-      <code>MediaPlayerPip</code>, and <code>MediaPlayerFullscreen</code> —
+      <code>MediaPlayerPip</code>, and <code>MediaPlayerFullscreen</code>:
       all four hide themselves when the media isn't a video or the
       browser doesn't support them.
     </p>

@@ -1,6 +1,6 @@
 ---
 title: "Editable"
-description: "Teks yang disunting di tempat — sekali klik berubah jadi masukan, sekali Escape kembali seperti semula."
+description: "Teks yang disunting di tempat, sekali klik berubah jadi masukan, sekali Escape kembali seperti semula."
 catalog: true
 ---
 

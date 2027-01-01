@@ -52,7 +52,7 @@ onMounted(() => {
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      Re-render all you like — the log stays at one line.
+      Re-render all you like: the log stays at one line.
     </p>
   </div>
 </template>

@@ -17,7 +17,7 @@ const features = [
     icon: Settings2,
     title: "Customizable Layouts",
     description:
-      "Design your space with drag-and-drop simplicity—create grids, lists, or galleries in seconds.",
+      "Design your space with drag-and-drop simplicity: create grids, lists, or galleries in seconds.",
   },
   {
     icon: Blocks,

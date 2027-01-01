@@ -13,7 +13,7 @@ const props = defineProps<{ class?: HTMLAttributes['class'] }>()
 </script>
 
 <template>
-  <Button :class="cn('border-0 bg-linear-to-r from-info to-chart-4 text-background hover:to-info', props.class)">
+  <Button :class="cn('border-0 bg-linear-to-r from-info to-primary text-background hover:to-info', props.class)">
     <slot />
   </Button>
 </template>

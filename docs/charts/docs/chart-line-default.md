@@ -9,10 +9,10 @@ description: "Grafik garis dasar."
 
 <PackageCommand command="npx kliping@latest add chart-line-default" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/charts/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/charts/docs/installation).
 
 <!--@include: ./_api/chart-line-default.md-->
 
 ## Full preview
 
-[Buka chart-line-default selebar layar](/charts/chart-line-default) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke chart lain di Charts.
+[Buka chart-line-default selebar layar](/charts/chart-line-default): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke chart lain di Charts.

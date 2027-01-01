@@ -32,7 +32,7 @@ export function useWorkspaceShortcuts() {
         break
       case 'close':
         if (tab?.pinned)
-          toast(`Pinned tabs stay open — unpin with ${formatShortcut('pin', isMac())}`)
+          toast(`Pinned tabs stay open: unpin with ${formatShortcut('pin', isMac())}`)
         else if (tab)
           ws.change(closeTab(s, tab.id))
         break

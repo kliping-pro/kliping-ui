@@ -18,10 +18,10 @@ const phone = ref('+14155552671')
       <PhoneInputField />
     </PhoneInput>
     <p class="text-muted-foreground text-sm">
-      Stored value: <code>{{ phone || '—' }}</code>
+      Stored value: <code>{{ phone || '-' }}</code>
     </p>
     <p class="text-muted-foreground text-sm">
-      Paste a full number from another country — the flag switches on its own.
+      Paste a full number from another country: the flag switches on its own.
     </p>
   </div>
 </template>

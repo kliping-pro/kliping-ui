@@ -35,7 +35,7 @@ export function changeLines(name, lang = 'id') {
     return []
   return [
     '## Changelog\n',
-    ...mine.map(e => `- **${formatDate(e.date, lang)}** · ${TYPE[lang][e.type]} — ${lang === 'en' ? e.noteEn : e.note}`),
+    ...mine.map(e => `- **${formatDate(e.date, lang)}** · ${TYPE[lang][e.type]}: ${lang === 'en' ? e.noteEn : e.note}`),
     '',
   ]
 }

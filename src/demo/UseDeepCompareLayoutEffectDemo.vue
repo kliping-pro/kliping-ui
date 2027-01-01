@@ -47,7 +47,7 @@ const phases = ['sync', 'pre', 'post'] as const
         >
           <span class="font-mono text-muted-foreground text-xs">{{ phase }}</span>
           <span class="font-mono font-semibold text-2xl tabular-nums" :class="!order.includes(phase) && 'text-muted-foreground'">
-            {{ order.includes(phase) ? `#${order.indexOf(phase) + 1}` : '—' }}
+            {{ order.includes(phase) ? `#${order.indexOf(phase) + 1}` : '-' }}
           </span>
         </div>
       </div>

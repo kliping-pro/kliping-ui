@@ -70,7 +70,7 @@ import { Message, MessageAvatar, MessageContent } from "@/components/ui/message"
 </template>
 ```
 
-**Catatan:** `Message` yang mengurus tata letak barisnya — avatar, perataan, header, dan footer.
+**Catatan:** `Message` yang mengurus tata letak barisnya, avatar, perataan, header, dan footer.
 Badan pesan yang terlihat ditampilkan di dalamnya memakai
 [`Bubble`](/components/bubble).
 

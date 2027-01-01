@@ -1,6 +1,6 @@
 ---
 title: useSwr
-description: "Padanan Vue-nya: swrv — tapi pertimbangkan @tanstack/vue-query lebih dulu."
+description: "Padanan Vue-nya: swrv, tapi pertimbangkan @tanstack/vue-query lebih dulu."
 ---
 
 <NativeClassCallout equivalent="swrv" />
@@ -23,7 +23,7 @@ const { data, error, isValidating } = useSWRV(
 
 ## Pertimbangkan `@tanstack/vue-query` lebih dulu
 
-Keduanya menyelesaikan masalah yang sama — cache, revalidasi, dedupe — tapi
+Keduanya menyelesaikan masalah yang sama, cache, revalidasi, dedupe, tapi
 [`@tanstack/vue-query`](/hooks/use-query) jauh lebih aktif dirawat, dan
 dokumentasi Vue-nya jauh lebih lengkap.
 

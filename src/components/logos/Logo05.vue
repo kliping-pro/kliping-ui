@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** A decorative shape for this block. SVG attribute names are hyphenated, not camelCase — the DOM only recognizes that form. */
+/** A decorative shape for this block. SVG attribute names are hyphenated, not camelCase: the DOM only recognizes that form. */
 </script>
 
 <template>

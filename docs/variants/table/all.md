@@ -38,7 +38,7 @@ import Table11 from '@/variants/table/table-11.vue'
 
 <VariantItem name="table-09" description="Tabel data: pilih baris, saring, sembunyikan kolom, dan halamani."><Table09 /></VariantItem>
 
-<VariantItem name="table-10" description="Kerapatan barisnya bisa diatur — rapat, sedang, atau longgar."><Table10 /></VariantItem>
+<VariantItem name="table-10" description="Kerapatan barisnya bisa diatur, rapat, sedang, atau longgar."><Table10 /></VariantItem>
 
 <VariantItem name="table-11" description="Pemilih kolom dengan kotak pencarian dan tombol setel ulang."><Table11 /></VariantItem>
 

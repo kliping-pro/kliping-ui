@@ -46,7 +46,7 @@ onMounted(() => {
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      Look at your browser tab — the title changes as you type.
+      Look at your browser tab: the title changes as you type.
     </p>
   </div>
 </template>

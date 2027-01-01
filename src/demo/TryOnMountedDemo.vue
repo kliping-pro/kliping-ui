@@ -33,14 +33,14 @@ tryOnMounted(() => {
       </div>
       <div class="flex items-center justify-between px-4 py-3">
         <span class="text-muted-foreground text-sm">Ran at</span>
-        <span class="font-mono text-sm tabular-nums">{{ ranAt ?? '—' }}</span>
+        <span class="font-mono text-sm tabular-nums">{{ ranAt ?? '-' }}</span>
       </div>
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
       Here it uses <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">onMounted</code>.
       In a detached <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">effectScope()</code>
-      it runs at once, without warnings — and never on the server.
+      it runs at once, without warnings, and never on the server.
     </p>
   </div>
 </template>

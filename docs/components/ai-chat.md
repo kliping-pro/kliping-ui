@@ -1,6 +1,6 @@
 ---
 title: "AI Chat"
-description: "Antarmuka chat untuk aplikasi AI: percakapan, pesan berformat markdown, penalaran, pemanggilan alat, lampiran, dan saran — dibangun di atas primitif chat headless."
+description: "Antarmuka chat untuk aplikasi AI: percakapan, pesan berformat markdown, penalaran, pemanggilan alat, lampiran, dan saran, dibangun di atas primitif chat headless."
 new: true
 ---
 
@@ -47,7 +47,7 @@ const config = AuiConfig({ threads: AISDKChat() })
 ```
 
 `AISDKChat()` mengirim percakapan ke `/api/chat`. Rute itu cukup mengembalikan aliran
-dari `streamText` — misalnya di Nuxt:
+dari `streamText`, misalnya di Nuxt:
 
 ```ts
 // server/api/chat.post.ts

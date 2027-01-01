@@ -3,8 +3,8 @@ title: CLI
 description: Memakai CLI kliping untuk menyiapkan project dan menambahkan komponen, block, varian, grafik, serta hook.
 ---
 
-Selain gunting-tempel manual, semua item Kliping — komponen, block, varian, grafik, dan
-hook — bisa dipasang lewat CLI `kliping`. CLI ini di-fork dari CLI shadcn-vue 2.8.2, lalu
+Selain gunting-tempel manual, semua item Kliping, komponen, block, varian, grafik, dan
+hook, bisa dipasang lewat CLI `kliping`. CLI ini di-fork dari CLI shadcn-vue 2.8.2, lalu
 diarahkan ke registry Kliping di `https://kliping.pro/r`, sehingga nama polos seperti
 `button` atau `hero-01` langsung diambil dari Kliping.
 
@@ -32,7 +32,7 @@ npx kliping@latest init
 Yang dikerjakan `init`:
 
 - **Di project Vite (TypeScript maupun JavaScript) atau Nuxt 3/4 yang sudah ada**, `init`
-  menyiapkan sendiri Tailwind CSS v4 dan alias import `@` kalau keduanya belum ada — Anda
+  menyiapkan sendiri Tailwind CSS v4 dan alias import `@` kalau keduanya belum ada: Anda
   tidak perlu menyuntingnya dengan tangan. Hanya bagian yang belum ada yang disentuh.
 - Memasang dasar Kliping: helper `cn()` di `lib/utils`, `class-variance-authority`, `clsx`,
   `tailwind-merge`, dan `tw-animate-css`, beserta token tema untuk warna dasar pilihan Anda.
@@ -45,10 +45,10 @@ npx kliping@latest init --template nuxt --name my-app
 ```
 
 Project Tailwind v3 dibiarkan apa adanya. Untuk Astro, Laravel, atau struktur lain, siapkan
-Tailwind CSS v4 dan alias `@` sendiri dulu — lihat [Manual Installation](/installation/manual).
+Tailwind CSS v4 dan alias `@` sendiri dulu. Lihat [Manual Installation](/installation/manual).
 
 ::: warning npm 10 dan project Nuxt baru
-npm 10 (bawaan Node.js 22) crash dengan pesan `edgesOut` saat memasang project Nuxt 4 baru —
+npm 10 (bawaan Node.js 22) crash dengan pesan `edgesOut` saat memasang project Nuxt 4 baru:
   ini bug npm, `npm create nuxt` pun kena. Pakai pnpm atau perbarui npm:
 
   ```bash
@@ -104,7 +104,7 @@ Untuk project baru yang langsung berisi halaman dari block, pakai [`create`](#cr
 ## create
 
 Pakai perintah `create` untuk membuat project baru yang halaman pertamanya sudah berisi
-block pilihan Anda — dari nol sampai `npm run dev` dalam satu perintah. Tersedia mulai
+block pilihan Anda, dari nol sampai `npm run dev` dalam satu perintah. Tersedia mulai
 `kliping` 0.3.0.
 
 ```bash
@@ -132,7 +132,7 @@ npx kliping@latest create --from "https://kliping.pro/builder/block?n=Sales+over
 ```
 
 Tautan **mode Dashboard** [Template Builder](/builder/dashboard) juga diterima: block-nya ditulis
-seperti di atas, lalu halaman pertama project menjadi kerangka dashboard di sekelilingnya —
+seperti di atas, lalu halaman pertama project menjadi kerangka dashboard di sekelilingnya:
 *sidebar* + header (bisa dilipat jadi deret ikon, laci di HP), header saja, atau *sidebar* +
 panel samping. Kerangkanya setinggi layar dan hanya isi yang menggulir (mulai `kliping` 0.5.0):
 
@@ -179,7 +179,7 @@ Pakai perintah `add` untuk menambahkan item beserta dependensinya ke project And
 npx kliping@latest add [item]
 ```
 
-Beberapa item bisa dipasang sekaligus — komponen, block, varian, grafik, dan hook boleh dicampur:
+Beberapa item bisa dipasang sekaligus: komponen, block, varian, grafik, dan hook boleh dicampur:
 
 ```bash
 npx kliping@latest add button hero-01 button-01 chart-area-axes use-boolean
@@ -205,7 +205,7 @@ konfigurasi bawaan lebih dulu. Berkas yang sudah ada tidak ditimpa tanpa ditanya
 Anda memakai `--overwrite`.
 
 Dengan `--page`, CLI sekaligus menulis satu halaman yang merender block yang dipasang,
-sesuai urutan — halaman yang sama dengan yang Anda susun di [Template Builder](/builder):
+sesuai urutan: halaman yang sama dengan yang Anda susun di [Template Builder](/builder):
 
 ```bash
 npx kliping@latest add navbar-01 hero-03 footer-01 --page src/LandingPage.vue
@@ -216,7 +216,7 @@ Item tanpa satu berkas utama (hook, helper, komponen majemuk) dilewati dengan ca
 berkas yang sudah ada hanya ditimpa bila ditambah `--overwrite`. Tersedia mulai `kliping` 0.2.0.
 
 Dengan `--block`, CLI memasang item dari tautan [Block Builder](/builder/block) dan menulis
-berkas block-nya ke folder komponen — sama dengan langkah 2 di dialog **Setup**:
+berkas block-nya ke folder komponen: sama dengan langkah 2 di dialog **Setup**:
 
 ```bash
 npx kliping@latest add --block "https://kliping.pro/builder/block?n=KPIs&b=0s:card-07,3s:card-12"
@@ -360,7 +360,7 @@ npx kliping@latest search hero
 
 Yang muncul hanya item yang nama atau keterangannya memuat **semua** kata yang Anda
 ketik; nama yang paling cocok di atas. Salah ketik (`pricng`) tetap menemukan yang
-dimaksud lewat pencocokan longgar. Hasilnya tabel singkat — nama, jenis, keterangan —
+dimaksud lewat pencocokan longgar. Hasilnya tabel singkat, nama, jenis, keterangan,
 dan contoh perintah `add` di bawahnya.
 
 Registry lain ditulis dengan awalan `@` (atau URL, atau `owner/repo` GitHub):

@@ -9,10 +9,10 @@ description: "Footer bergaris atas dengan hak cipta, empat tautan, dan tombol Si
 
 <PackageCommand command="npx kliping@latest add footer-10" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/blocks/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/blocks/docs/installation).
 
 <!--@include: ./_api/footer-10.md-->
 
 ## Full preview
 
-[Buka footer-10 selebar layar](/blocks/footer-10) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.
+[Buka footer-10 selebar layar](/blocks/footer-10): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.

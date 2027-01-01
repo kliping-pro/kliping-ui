@@ -50,7 +50,7 @@ export const registries: RegistryEntry[] = [
   {
     name: "@ai-elements",
     title: "AI Elements Vue",
-    description: "Pre-built components — conversations, messages, and more — to build AI-native apps faster.",
+    description: "Pre-built components, conversations, messages, and more, to build AI-native apps faster.",
     url: "https://registry.ai-elements-vue.com/{name}.json",
     homepage: "https://ai-elements-vue.com",
     author: "vuepont",

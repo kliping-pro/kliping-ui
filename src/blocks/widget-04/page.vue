@@ -1,5 +1,5 @@
 <script lang="ts">
-export const description = "Daftar rutinitas pagi dan malam yang dicentang tiap hari — skincare, peregangan, atau jeda layar."
+export const description = "Daftar rutinitas pagi dan malam yang dicentang tiap hari: skincare, peregangan, atau jeda layar."
 </script>
 
 <script setup lang="ts">

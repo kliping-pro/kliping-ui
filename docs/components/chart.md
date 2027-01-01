@@ -7,7 +7,7 @@ component: true
 <ComponentPreview name="ChartBarInteractive" class="theme-blue [&_.preview]:h-auto [&_.preview]:p-0 [&_.preview]:lg:min-h-[404px] [&_.preview>div]:w-full [&_.preview>div]:border-none [&_.preview>div]:shadow-none" />
 
 
-Inilah **Charts** — sekumpulan komponen grafik yang bisa Anda salin dan tempel ke aplikasi Anda.
+Inilah **Charts**: sekumpulan komponen grafik yang bisa Anda salin dan tempel ke aplikasi Anda.
 
 Grafiknya dirancang agar langsung enak dilihat sejak awal, menyatu dengan komponen lain, dan sepenuhnya bisa disesuaikan dengan kebutuhan project Anda.
 
@@ -85,18 +85,18 @@ Tambahkan warna-warna berikut ke file CSS Anda
 @layer base {
   :root {
     --chart-1: #161615;
-    --chart-2: #2f74b8;
-    --chart-3: #c98316;
-    --chart-4: #8a5bb0;
-    --chart-5: #2e8f6a;
+    --chart-2: #706e68;
+    --chart-3: #363532;
+    --chart-4: #94928b;
+    --chart-5: #52504b;
   }
 
   .dark {
     --chart-1: #f3f1ea;
-    --chart-2: #5b9ad8;
-    --chart-3: #c98a2b;
-    --chart-4: #a27fd0;
-    --chart-5: #3f9e78;
+    --chart-2: #97948b;
+    --chart-3: #c9c6bc;
+    --chart-4: #74716a;
+    --chart-5: #b0ada3;
   }
 }
 ```
@@ -394,12 +394,12 @@ Definisikan warna Anda di file CSS
   @layer base {
     :root {
       --chart-1: #161615;
-      --chart-2: #2f74b8;
+      --chart-2: #706e68;
     }
 
     .dark {
       --chart-1: #f3f1ea;
-      --chart-2: #5b9ad8;
+      --chart-2: #97948b;
     }
   }
   ```

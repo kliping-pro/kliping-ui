@@ -1,13 +1,13 @@
 /**
  * Apakah sebuah kueri media sedang cocok.
  *
- * Kuerinya boleh reaktif — pendengarnya dipasang ulang kalau kuerinya berganti,
+ * Kuerinya boleh reaktif: pendengarnya dipasang ulang kalau kuerinya berganti,
  * dan yang lama dilepas lebih dulu.
  *
  * `false` saat dirender di server. Itu berarti tata letak yang bergantung pada
  * composable ini akan sempat menggambar keadaan "tidak cocok" sebelum
  * diperbaiki di peramban. Untuk hal yang tidak boleh berkedip seperti itu,
- * kueri media di CSS tetap jawaban yang lebih baik — composable ini untuk
+ * kueri media di CSS tetap jawaban yang lebih baik: composable ini untuk
  * keputusan yang tidak bisa diambil CSS, misalnya memilih komponen mana yang
  * dipasang.
  */

@@ -627,7 +627,7 @@
     "slug": "dashboard",
     "name": "Dashboard",
     "title": "Dashboard",
-    "description": "Dashboard lengkap dengan sidebar, kartu statistik, grafik interaktif, dan tabel data — titik awal panel admin.",
+    "description": "Dashboard lengkap dengan sidebar, kartu statistik, grafik interaktif, dan tabel data, titik awal panel admin.",
     "items": [
       "dashboard-01"
     ]
@@ -636,7 +636,7 @@
     "slug": "sidebar",
     "name": "Sidebar",
     "title": "Sidebar",
-    "description": "Tujuh belas ragam sidebar — dari yang paling sederhana sampai yang bisa dilipat, bersarang, dan berkolom dua.",
+    "description": "Tujuh belas ragam sidebar, dari yang paling sederhana sampai yang bisa dilipat, bersarang, dan berkolom dua.",
     "items": [
       "sidebar-01",
       "sidebar-02",

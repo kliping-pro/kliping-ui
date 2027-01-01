@@ -15,7 +15,7 @@ watch(query, (value, oldValue) => {
 })
 ```
 
-Ini bukan padanan yang mirip — ini perilaku bawaannya. Yang justru butuh
+Ini bukan padanan yang mirip: ini perilaku bawaannya. Yang justru butuh
 disebutkan adalah kebalikannya:
 
 ```ts

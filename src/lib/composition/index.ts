@@ -3,13 +3,13 @@
  *
  * Setengah dari utilitas ini tidak terbawa dari React, dan itu bukan
  * kelalaian. `useComposedRefs` ada di sana untuk menyatukan ref yang
- * diteruskan `forwardRef` dengan ref lokal sebuah komponen — dan Vue 3.5
+ * diteruskan `forwardRef` dengan ref lokal sebuah komponen, dan Vue 3.5
  * tidak punya `forwardRef` sama sekali: ref diteruskan sebagai prop biasa.
  *
  * Yang tetap punya guna dua hal. `composeEventHandlers` masih diperlukan
  * karena Vue pun tidak menggabungkan penangan bawaan komponen dengan
  * penangan pemakainya. Dan `composeRefs` masih diperlukan saat satu elemen
- * harus tercatat di beberapa tempat sekaligus — misalnya ref templat lokal
+ * harus tercatat di beberapa tempat sekaligus, misalnya ref templat lokal
  * sekaligus ref yang dibagikan lewat `provide`.
  */
 import type { ComponentPublicInstance, Ref } from 'vue'
@@ -19,7 +19,7 @@ import type { ComponentPublicInstance, Ref } from 'vue'
  *
  * Sengaja selebar tipe yang diterima `:ref` milik Vue, bukan `HTMLElement`.
  * `:ref` boleh menerima elemen DOM maupun instance komponen, dan fungsi yang
- * cuma menerima `HTMLElement` tidak sah dipasang di sana — TypeScript menolak
+ * cuma menerima `HTMLElement` tidak sah dipasang di sana: TypeScript menolak
  * fungsi yang parameternya lebih sempit dari yang dijanjikan pemanggilnya.
  */
 type RefTarget = Element | ComponentPublicInstance | null
@@ -60,7 +60,7 @@ function setRef<T extends RefTarget>(ref: PossibleRef<T>, value: T | null) {
  * ```
  *
  * Ungkapan di dalam templat sudah membuka bungkus ref-nya. Ditulis di sana,
- * yang diterima fungsi ini nilai elemennya — bukan wadahnya — dan tidak ada
+ * yang diterima fungsi ini nilai elemennya, bukan wadahnya, dan tidak ada
  * satu pun ref yang benar-benar terisi. Tidak ada galat yang muncul dari itu.
  */
 export function composeRefs<T extends RefTarget = RefTarget>(...refs: PossibleRef<T>[]) {
@@ -73,7 +73,7 @@ export function composeRefs<T extends RefTarget = RefTarget>(...refs: PossibleRe
  * Menggabungkan penangan peristiwa pemakai dengan penangan bawaan komponen.
  *
  * Penangan pemakainya jalan lebih dulu, dan yang bawaan dilewati kalau
- * peristiwanya sudah dicegah — itu yang membuat `@click.prevent` dari luar
+ * peristiwanya sudah dicegah: itu yang membuat `@click.prevent` dari luar
  * benar-benar membatalkan perilaku bawaan, bukan cuma menambah satu panggilan
  * di depannya.
  *

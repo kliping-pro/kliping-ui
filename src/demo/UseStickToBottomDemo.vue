@@ -83,7 +83,7 @@ function addMessage() {
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      Scroll up, then add a message — the view isn't yanked down.
+      Scroll up, then add a message: the view isn't yanked down.
     </p>
   </div>
 </template>

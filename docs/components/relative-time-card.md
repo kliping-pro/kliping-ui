@@ -1,6 +1,6 @@
 ---
 title: "Relative Time Card"
-description: "Waktu relatif — “3 jam lalu” — yang saat di-hover membuka kartu berisi waktu persisnya di beberapa zona."
+description: "Waktu relatif, “3 jam lalu”, yang saat di-hover membuka kartu berisi waktu persisnya di beberapa zona."
 catalog: true
 ---
 

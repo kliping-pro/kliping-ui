@@ -9,10 +9,10 @@ description: "Brand dan tautan di kiri, dua baris kutipan dan ikon sosial rata k
 
 <PackageCommand command="npx kliping@latest add footer-22" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/blocks/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/blocks/docs/installation).
 
 <!--@include: ./_api/footer-22.md-->
 
 ## Full preview
 
-[Buka footer-22 selebar layar](/blocks/footer-22) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.
+[Buka footer-22 selebar layar](/blocks/footer-22): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.

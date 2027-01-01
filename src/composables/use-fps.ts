@@ -8,7 +8,7 @@
  * `cancelAnimationFrame` di pembersihan bukan kelengkapan. Tanpa itu, satu
  * komponen yang dibuka dan ditutup berulang kali meninggalkan gelung
  * `requestAnimationFrame` untuk tiap kemunculannya, dan semuanya terus berjalan
- * selamanya di latar — jenis kebocoran yang tidak pernah terlihat sampai
+ * selamanya di latar: jenis kebocoran yang tidak pernah terlihat sampai
  * halamannya melambat tanpa sebab yang jelas.
  */
 import { getCurrentScope, onScopeDispose, readonly, ref } from 'vue'

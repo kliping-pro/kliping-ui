@@ -12,7 +12,7 @@ terbaca. Bawaannya 10, sama seperti sumbernya.
 `cancelAnimationFrame` di pembersihan bukan kelengkapan. Tanpa itu, satu
 komponen yang dibuka dan ditutup berulang kali meninggalkan gelung
 `requestAnimationFrame` untuk tiap kemunculannya, dan semuanya terus berjalan
-selamanya di latar — jenis kebocoran yang tidak pernah terlihat sampai
+selamanya di latar: jenis kebocoran yang tidak pernah terlihat sampai
 halamannya melambat tanpa sebab yang jelas.
 
 ## Installation
@@ -29,7 +29,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/h
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-fps.ts]
 import { getCurrentScope, onScopeDispose, readonly, ref } from 'vue'
@@ -97,7 +97,7 @@ export function useFps(options: UseFpsOptions = {}) {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `try-on-mounted` |
 | Files | `composables/use-fps.ts` |
 
@@ -117,11 +117,11 @@ export function useFps(options: UseFpsOptions = {})
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `options?` | `UseFpsOptions` | `{}` | How often to recalculate. |
-| `options.every?` | `number` | — | Recalculate every this many frames. Default: 10. |
+| `options.every?` | `number` | - | Recalculate every this many frames. Default: 10. |
 
 ### Returns
 
-`Readonly<Ref<number, number>>` — Reactive, read-only frames per second.
+`Readonly<Ref<number, number>>`: Reactive, read-only frames per second.
 
 ## Credits
 

@@ -2,7 +2,7 @@
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Files | `lib/target.ts` |
 
 ## API Reference
@@ -25,8 +25,8 @@ export function getTargetElement(target?: BasicTarget): TargetType | undefined
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `target?` | `BasicTarget` | — | Element, component instance, ref, or getter. |
+| `target?` | `BasicTarget` | - | Element, component instance, ref, or getter. |
 
 ### Returns
 
-`TargetType \| undefined` — The DOM element (a component's root element), or `undefined`.
+`TargetType \| undefined`: The DOM element (a component's root element), or `undefined`.

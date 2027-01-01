@@ -10,13 +10,13 @@ yang masuk akal. Di Vue penyebabnya hampir selalu satu dari dua: sebuah prop
 berupa objek atau larik yang dibuat baru di induknya pada tiap render, atau
 sebuah fungsi inline yang identitasnya berganti terus.
 
-Hanya berbunyi saat `import.meta.env.DEV`. Itu bukan kehati-hatian berlebih —
+Hanya berbunyi saat `import.meta.env.DEV`. Itu bukan kehati-hatian berlebih:
 composable ini akan ikut tersalin ke project orang, dan `console.log` yang
 lolos ke produksi adalah kebocoran kecil yang menetap lama.
 
 Yang dikirim **harus reaktif**: objek `props` sebuah komponen, `reactive()`,
 atau getter yang membaca keduanya. Objek biasa tidak punya apa pun untuk
-dipantau, jadi composable ini akan diam selamanya — bukan karena tidak ada
+dipantau, jadi composable ini akan diam selamanya, bukan karena tidak ada
 yang berubah, melainkan karena perubahannya tidak bisa terlihat. Di dalam
 komponen hal ini tidak pernah jadi soal, karena `props` memang selalu reaktif.
 
@@ -28,7 +28,7 @@ komponen hal ini tidak pernah jadi soal, karena `props` memang selalu reaktif.
 
 <InstallCLI name="use-why-did-you-update" />
 
-Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.
+Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.
 
 </TabItem>
 
@@ -75,7 +75,7 @@ export function useWhyDidYouUpdate(componentName: string, props: MaybeRefOrGette
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Files | `composables/use-why-did-you-update.ts` |
 
 ## API Reference
@@ -93,12 +93,12 @@ export function useWhyDidYouUpdate(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `componentName` | `string` | — | Name shown in the console log. |
-| `props` | `MaybeRefOrGetter<WatchedProps>` | — | Props, or any object, to watch. May be a ref or getter. |
+| `componentName` | `string` | - | Name shown in the console log. |
+| `props` | `MaybeRefOrGetter<WatchedProps>` | - | Props, or any object, to watch. May be a ref or getter. |
 
 ### Returns
 
-`void` — Nothing; logs changed keys to the console in development only.
+`void`: Nothing; logs changed keys to the console in development only.
 
 ## Credits
 

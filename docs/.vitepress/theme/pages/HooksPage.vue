@@ -55,7 +55,7 @@ const slug = (href: string) => href.replace(/^\/hooks\/?/, '')
       </template>
     </PageHeader>
 
-    <div id="hooks" class="section-soft flex-1 scroll-mt-24 md:py-12">
+    <div id="hooks" class="flex-1 scroll-mt-24 md:py-12">
       <div class="container-wrapper">
         <div class="container flex flex-col gap-12 py-6 md:gap-16">
           <slot />

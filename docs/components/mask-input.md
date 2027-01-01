@@ -1,6 +1,6 @@
 ---
 title: "Mask Input"
-description: "Masukan berpola yang merapikan ketikan mengikuti bentuk yang ditentukan — nomor telepon, tanggal, kartu."
+description: "Masukan berpola yang merapikan ketikan mengikuti bentuk yang ditentukan, nomor telepon, tanggal, kartu."
 catalog: true
 ---
 

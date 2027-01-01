@@ -24,7 +24,7 @@ Ikut terpasang sendiri: [`use-toggle`](/hooks/use-toggle).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`use-toggle`](/hooks/use-toggle) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`use-toggle`](/hooks/use-toggle), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-boolean.ts]
 import { useToggle } from '@/composables/use-toggle'
@@ -55,7 +55,7 @@ export function useBoolean(defaultValue = false) {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `use-toggle` |
 | Files | `composables/use-boolean.ts` |
 

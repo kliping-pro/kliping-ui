@@ -30,10 +30,10 @@ import {
 import { Textarea } from '@/components/ui/textarea'
 
 const CURRENCIES = [
-  { label: 'USD — US Dollar', value: 'usd' },
-  { label: 'EUR — Euro', value: 'eur' },
-  { label: 'GBP — British Pound', value: 'gbp' },
-  { label: 'JPY — Japanese Yen', value: 'jpy' },
+  { label: 'USD, US Dollar', value: 'usd' },
+  { label: 'EUR, Euro', value: 'eur' },
+  { label: 'GBP, British Pound', value: 'gbp' },
+  { label: 'JPY, Japanese Yen', value: 'jpy' },
 ]
 </script>
 

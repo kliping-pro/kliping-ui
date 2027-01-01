@@ -46,4 +46,4 @@ const { code } = optimize(compiler.build(candidates), { minify: true })
 
 fs.mkdirSync(path.dirname(OUTPUT), { recursive: true })
 fs.writeFileSync(OUTPUT, code)
-console.log(`✔ Tailwind CSS — ${candidates.length} candidates, ${(code.length / 1024).toFixed(0)} KB in ${((Date.now() - started) / 1000).toFixed(1)}s`)
+console.log(`✔ Tailwind CSS: ${candidates.length} candidates, ${(code.length / 1024).toFixed(0)} KB in ${((Date.now() - started) / 1000).toFixed(1)}s`)

@@ -14,7 +14,7 @@ import { onMounted, ref } from 'vue'
  * mengembalikan `null` selama potret servernya belum berganti potret klien.
  */
 const props = withDefaults(defineProps<{
-  /** The target container — a CSS selector or an element. Defaults to `body`. */
+  /** The target container: a CSS selector or an element. Defaults to `body`. */
   to?: string | HTMLElement
   /** Renders in place, without moving. */
   disabled?: boolean

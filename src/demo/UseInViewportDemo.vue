@@ -39,7 +39,7 @@ const percent = computed(() => Math.round((ratio.value ?? 0) * 100))
       <div class="flex flex-col gap-2.5 px-4 py-3">
         <div class="flex items-center justify-between">
           <span class="text-muted-foreground text-sm">Ratio</span>
-          <span class="font-medium font-mono text-sm tabular-nums">{{ ratio?.toFixed(2) ?? '—' }}</span>
+          <span class="font-medium font-mono text-sm tabular-nums">{{ ratio?.toFixed(2) ?? '-' }}</span>
         </div>
         <Progress :model-value="percent" class="h-1.5" />
       </div>

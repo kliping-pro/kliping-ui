@@ -9,10 +9,10 @@ description: "Petak fitur berikon dengan sel yang tidak seragam ukurannya."
 
 <PackageCommand command="npx kliping@latest add features-12" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/blocks/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/blocks/docs/installation).
 
 <!--@include: ./_api/features-12.md-->
 
 ## Full preview
 
-[Buka features-12 selebar layar](/blocks/features-12) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.
+[Buka features-12 selebar layar](/blocks/features-12): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.

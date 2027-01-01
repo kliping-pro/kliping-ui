@@ -119,7 +119,7 @@ function focusGrid() {
   nextTick(() => grid.value?.focus())
 }
 
-/** The selected range — or the cursor cell — as spreadsheet text. */
+/** The selected range, or the cursor cell, as spreadsheet text. */
 function copyText(): string {
   const r = range.value ?? {
     startRow: cursor.value.row,

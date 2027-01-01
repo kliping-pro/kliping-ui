@@ -2,14 +2,14 @@
  * Memasang pendengar peristiwa yang ikut hidup dan mati bersama scope-nya.
  *
  * Ini fondasi. Sembilan composable lain dibangun di atasnya, jadi kesalahan di
- * sini menyebar ke semuanya — dan kesalahan yang paling mahal bukan salah
+ * sini menyebar ke semuanya, dan kesalahan yang paling mahal bukan salah
  * pasang, melainkan lupa melepas.
  *
  * Tiga hal yang membedakannya dari `addEventListener` biasa:
  *
  * 1. **Targetnya boleh reaktif.** `useTemplateRef()` masih `null` saat `setup()`
  *    berjalan dan baru terisi setelah komponennya terpasang. Karena itu
- *    pemasangannya dijalankan lewat `watch`, bukan sekali di `onMounted` —
+ *    pemasangannya dijalankan lewat `watch`, bukan sekali di `onMounted`:
  *    target yang berganti di tengah jalan ikut terlayani, pendengar lamanya
  *    dilepas lebih dulu.
  * 2. **Dilepas lewat scope, bukan lewat komponen.** `onScopeDispose` bekerja di
@@ -20,7 +20,7 @@
  *    menemukan apa pun untuk dipasangi. Tidak ada yang meledak.
  *
  * Handler-nya dipanggil langsung, tanpa penampung apa pun. `setup()` berjalan
- * sekali, jadi fungsi yang diterima di sini memang sudah yang terbaru selamanya —
+ * sekali, jadi fungsi yang diterima di sini memang sudah yang terbaru selamanya:
  * tidak ada nilai basi yang perlu disegarkan.
  */
 import { getCurrentScope, onScopeDispose, toValue, watch } from 'vue'

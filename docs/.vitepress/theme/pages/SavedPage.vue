@@ -103,13 +103,13 @@ const value = (event: Event) => (event.target as HTMLInputElement).value
 
       <p v-if="!saved.count.value" class="text-muted-foreground kliping-card rounded-lg border p-6 text-center">
         Belum ada yang disimpan. Tekan <strong>Save</strong> di halaman komponen, block, varian, grafik,
-        atau hook — bagian yang sedang Anda baca ikut tersimpan.
+        atau hook: bagian yang sedang Anda baca ikut tersimpan.
       </p>
 
       <section
         v-for="group in groups"
         :id="groupId(group.project)"
-        :key="group.project || '—'"
+        :key="group.project || '-'"
         class="kliping-card flex scroll-mt-24 flex-col gap-3 rounded-lg border p-4"
         :aria-label="group.project || 'Ungrouped'"
       >
@@ -179,7 +179,7 @@ const value = (event: Event) => (event.target as HTMLInputElement).value
       </div>
 
       <p class="text-muted-foreground text-xs">
-        Belum ada project? Jalankan <code>npx kliping@latest init</code> dulu —
+        Belum ada project? Jalankan <code>npx kliping@latest init</code> dulu:
         <a :href="withBase('/installation')" class="underline underline-offset-4">lihat Installation</a>.
       </p>
     </div>

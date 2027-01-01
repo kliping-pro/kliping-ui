@@ -6,7 +6,7 @@ import { getBrowserLocale } from './time'
 const props = defineProps<{
   /** The moment to format in this row's time zone. */
   date: Date
-  /** An IANA zone name — `Asia/Jakarta`. Empty means this device's zone. */
+  /** An IANA zone name: `Asia/Jakarta`. Empty means this device's zone. */
   timezone?: string
 }>()
 

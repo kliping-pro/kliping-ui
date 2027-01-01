@@ -15,10 +15,10 @@ watch(box, updatePosition, { deep: true, flush: 'sync' })
 
 | `flush` | Kapan |
 |---|---|
-| `'pre'` | sebelum komponennya digambar ulang — bawaan |
-| `'post'` | sesudah DOM-nya diperbarui — untuk mengukur |
+| `'pre'` | sebelum komponennya digambar ulang: bawaan |
+| `'post'` | sesudah DOM-nya diperbarui: untuk mengukur |
 | `'sync'` | seketika saat sumbernya berubah |
 
 Pakai `'sync'` hanya kalau memang perlu. Pekerjaan sinkron di jalur ini menahan
 pembaruan berikutnya, dan untuk sebagian besar penyesuaian tata letak, `'post'`
-justru yang benar — di sana DOM-nya sudah ada dan bisa diukur.
+justru yang benar, di sana DOM-nya sudah ada dan bisa diukur.

@@ -104,5 +104,5 @@
       }
     }
   ],
-  "licenseNote": "Hanya `homeguardian` yang menyertakan berkas LICENSE (MIT). Tiga repo lainnya tidak menyebutkan lisensi sama sekali — tidak di berkas LICENSE, tidak di `package.json`, tidak di README. Keempatnya tetap diterbitkan atas keputusan pemilik repo ini, dengan asalnya disebut penuh di kartunya masing-masing dan di halaman /credits, dan dengan janji terbuka: kalau penulisnya keberatan, ketiganya dicabut atas permintaan. Status ini dicatat apa adanya supaya keputusannya bisa ditinjau ulang kapan saja, bukan supaya dilupakan."
+  "licenseNote": "Hanya `homeguardian` yang menyertakan berkas LICENSE (MIT). Tiga repo lainnya tidak menyebutkan lisensi sama sekali: tidak di berkas LICENSE, tidak di `package.json`, tidak di README. Keempatnya tetap diterbitkan atas keputusan pemilik repo ini, dengan asalnya disebut penuh di kartunya masing-masing dan di halaman /credits, dan dengan janji terbuka: kalau penulisnya keberatan, ketiganya dicabut atas permintaan. Status ini dicatat apa adanya supaya keputusannya bisa ditinjau ulang kapan saja, bukan supaya dilupakan."
 }

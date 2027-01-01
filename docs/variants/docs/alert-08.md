@@ -9,10 +9,10 @@ description: "Latar berwarna beserta garis tepi senadanya."
 
 <PackageCommand command="npx kliping@latest add alert-08" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/variants/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/variants/docs/installation).
 
 <!--@include: ./_api/alert-08.md-->
 
 ## Full preview
 
-[Buka alert-08 selebar layar](/variants/alert-08) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke variant lain di Variants.
+[Buka alert-08 selebar layar](/variants/alert-08): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke variant lain di Variants.

@@ -8,7 +8,7 @@ Ingin merancang tema secara visual? Buka halaman Buat untuk melihat pratinjau
 warna, radius, font, dan ikon, lalu hasilkan preset untuk project Anda.
 :::
 
-Kami memakai — dan menyarankan — CSS variable untuk theming.
+Kami memakai, dan menyarankan, CSS variable untuk theming.
 
 Pendekatan ini memberi Anda token tema yang bermakna seperti `background`, `foreground`, dan
 `primary`, yang sudah dipakai komponen secara bawaan. Cukup timpa token tersebut di CSS Anda
@@ -222,10 +222,10 @@ Berikut kerangka lengkap tema `paper` bawaan. Salin ke file CSS global Anda, lal
   --input: #85837b;
   --ring: #161615;
   --chart-1: #161615;
-  --chart-2: #2f74b8;
-  --chart-3: #c98316;
-  --chart-4: #8a5bb0;
-  --chart-5: #2e8f6a;
+  --chart-2: #706e68;
+  --chart-3: #363532;
+  --chart-4: #94928b;
+  --chart-5: #52504b;
   --radius: 0.75rem;
   --sidebar: #f5f4ee;
   --sidebar-foreground: #161615;
@@ -257,10 +257,10 @@ Berikut kerangka lengkap tema `paper` bawaan. Salin ke file CSS global Anda, lal
   --input: #858278;
   --ring: #f3f1ea;
   --chart-1: #f3f1ea;
-  --chart-2: #5b9ad8;
-  --chart-3: #c98a2b;
-  --chart-4: #a27fd0;
-  --chart-5: #3f9e78;
+  --chart-2: #97948b;
+  --chart-3: #c9c6bc;
+  --chart-4: #74716a;
+  --chart-5: #b0ada3;
   --sidebar: #151412;
   --sidebar-foreground: #f3f1ea;
   --sidebar-primary: #f3f1ea;

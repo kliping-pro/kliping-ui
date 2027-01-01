@@ -14,7 +14,7 @@ npx kliping@latest add particles
 
 ## Usage
 
-Digambar di `<canvas>`, ukurannya mengikuti wadah. `color` berupa hex — untuk mode gelap, ganti nilainya dari state tema Anda. Makin besar `staticity`, makin sedikit partikel bereaksi pada kursor.
+Digambar di `<canvas>`, ukurannya mengikuti wadah. `color` berupa hex: untuk mode gelap, ganti nilainya dari state tema Anda. Makin besar `staticity`, makin sedikit partikel bereaksi pada kursor.
 
 ```vue
 <script setup lang="ts">

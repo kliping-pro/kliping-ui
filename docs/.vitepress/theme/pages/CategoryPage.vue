@@ -74,7 +74,7 @@ const iconButton = 'flex size-8 shrink-0 items-center justify-center rounded-md 
     <div class="sticky top-(--header-height) hidden shrink-0 p-(--frame-gap) pt-1 lg:block">
       <aside
         id="kliping-sidebar-category"
-        class="flex h-[calc(100svh-var(--header-height)-var(--frame-gap)-0.25rem)] flex-col overflow-hidden rounded-lg border bg-sidebar text-sidebar-foreground transition-[width] duration-200 ease-out"
+        class="flex h-[calc(100svh-var(--header-height)-var(--frame-gap)-0.25rem)] flex-col overflow-hidden rounded-lg border bg-background text-sidebar-foreground transition-[width] duration-200 ease-out"
         :class="collapsed ? 'w-14' : 'w-64'"
         :data-state="collapsed ? 'collapsed' : 'expanded'"
       >
@@ -130,7 +130,7 @@ const iconButton = 'flex size-8 shrink-0 items-center justify-center rounded-md 
               {{ title }} categories
             </button>
           </SheetTrigger>
-          <SheetContent side="left" class="w-72 gap-0 bg-sidebar p-0">
+          <SheetContent side="left" class="w-72 gap-0 bg-background p-0">
             <SheetHeader class="flex-row items-center gap-2 border-b p-2 pr-12">
               <SheetTitle as-child>
                 <a :href="withBase(props.homeHref)" class="flex min-w-0 flex-1 items-center gap-2.5 rounded-md px-2 py-1.5 font-semibold text-sm no-underline">

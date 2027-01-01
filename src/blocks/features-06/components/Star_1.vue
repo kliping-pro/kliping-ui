@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Decorative shape for this block. SVG attribute names stay kebab-case, not camelCase — the DOM only recognizes that form. */
+/** Decorative shape for this block. SVG attribute names stay kebab-case, not camelCase: the DOM only recognizes that form. */
 </script>
 
 <template>

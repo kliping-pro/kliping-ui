@@ -25,7 +25,7 @@ export const allBlocks = blockList as Block[]
 
 const CHART_CATEGORIES = new Set(['chart', 'chart-area', 'chart-bar', 'chart-line', 'chart-pie', 'chart-tooltip'])
 
-// Block halaman utuh — yang bukan chart.
+// Block halaman utuh, yang bukan chart.
 export const blocks = allBlocks.filter(b => !(b.categories ?? []).some(c => CHART_CATEGORIES.has(c)))
 
 // Chart, dikelompokkan terpisah karena halamannya sendiri.
@@ -39,7 +39,7 @@ export function findBlock(name: string) {
  * Galeri block: tiap kategori, judul halamannya, dan urutan isinya.
  *
  * Satu sumber untuk nav, halaman grid, halaman "all", pencarian, dan
- * Previous/Next di halaman detail — supaya angka di kartu, isi grid, dan
+ * Previous/Next di halaman detail, supaya angka di kartu, isi grid, dan
  * posisi "3 of 18" selalu sama. Setiap block tinggal di tepat satu kategori
  * (Featured dibubarkan di UI-9.4).
  */
@@ -87,7 +87,7 @@ export function blockCount(href: string) {
  * `src/registry/chart-gallery.json`, dibaca juga oleh
  * `scripts/generate-chart-pages.mjs`.
  *
- * `/charts` sendiri sekarang halaman All — satu kartu per jenis — sama seperti
+ * `/charts` sendiri sekarang halaman All, satu kartu per jenis, sama seperti
  * `/blocks`. Area, yang dulu menempatinya, pindah ke `/charts/area`.
  */
 export const chartGalleries: Gallery[] = chartGalleryData
@@ -107,7 +107,7 @@ export function chartGalleryOf(name: string) {
 }
 
 /**
- * Nama grafik di URL dan di layar — `ChartBarDefault` jadi `chart-bar-default`,
+ * Nama grafik di URL dan di layar: `ChartBarDefault` jadi `chart-bar-default`,
  * nama yang sama dengan yang dipakai hulu untuk grafik yang sama. Nama
  * berkasnya tetap PascalCase karena itu nama komponennya.
  */

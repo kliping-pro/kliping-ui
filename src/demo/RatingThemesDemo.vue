@@ -6,7 +6,7 @@ import { Rating, RatingItem } from '@/components/rating'
 const themes = [
   { label: 'Default', description: 'Classic star rating', value: 4, icon: Star, class: 'text-primary' },
   { label: 'Gold', description: 'Premium gold stars', value: 5, icon: Star, class: 'text-warning' },
-  { label: 'Heart', description: 'Love & favorites', value: 5, icon: Heart, class: 'text-chart-4' },
+  { label: 'Heart', description: 'Love & favorites', value: 5, icon: Heart, class: 'text-destructive' },
   { label: 'Energy', description: 'Performance rating', value: 4, icon: Zap, class: 'text-warning' },
 ]
 </script>

@@ -11,7 +11,7 @@ description: Utility untuk memberi efek kilat berjalan pada teks.
 `npx kliping@latest init` tidak memasang `shimmer` ke project Anda. Komponen Kliping yang
 memakainya membawa potongan utility yang dibutuhkannya sendiri saat dipasang dengan
 `npx kliping@latest add`. Untuk memakai `shimmer` secara lengkap di mana
-saja, pasang paket `kliping` — selain CLI, paket ini juga berisi utility CSS bersama:
+saja, pasang paket `kliping`: selain CLI, paket ini juga berisi utility CSS bersama:
 
 ```bash
 npm install -D kliping
@@ -71,7 +71,7 @@ Pakai `shimmer-duration-<angka>` untuk menentukan lama satu sapuan dalam milidet
 
 ## Lebar Kilat
 
-Pakai `shimmer-spread-<angka>` untuk menentukan lebar pita kilatnya memakai skala spacing. Bawaannya `calc(3ch + 40px)` — nilai dasar tetap ditambah bagian `3ch` yang ikut membesar bersama ukuran font.
+Pakai `shimmer-spread-<angka>` untuk menentukan lebar pita kilatnya memakai skala spacing. Bawaannya `calc(3ch + 40px)`: nilai dasar tetap ditambah bagian `3ch` yang ikut membesar bersama ukuran font.
 
 <ComponentPreview name="ShimmerSpreadDemo" />
 
@@ -97,7 +97,7 @@ Pakai `shimmer-reverse` untuk menyapukan kilatnya ke arah sebaliknya. Pada tata 
 
 ## Sekali Jalan
 
-Pakai `shimmer-once` supaya kilatnya menyapu sekali saja, bukan berulang — berguna sebagai penanda saat proses streaming selesai. Padukan dengan `shimmer-duration-<angka>` untuk mengatur lama sapuannya.
+Pakai `shimmer-once` supaya kilatnya menyapu sekali saja, bukan berulang, berguna sebagai penanda saat proses streaming selesai. Padukan dengan `shimmer-duration-<angka>` untuk mengatur lama sapuannya.
 
 <ComponentPreview name="ShimmerPlayOnceDemo" />
 
@@ -111,7 +111,7 @@ Pakai `shimmer-none` untuk mematikan efeknya dan menampilkan teks seperti biasa.
 
 ## Kalau Browser Belum Mendukung
 
-Efek shimmer dibangun di atas fitur warna modern — [relative color syntax](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors) dan `color-mix()` — yang sudah tersedia di semua browser terkini. Di browser lama yang belum mendukungnya, gradasi kilatnya dilepas dan teksnya bisa tampil transparan. Kalau Anda menyasar browser lama, pasang `shimmer` secara bersyarat lewat varian `supports-*`:
+Efek shimmer dibangun di atas fitur warna modern, [relative color syntax](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors) dan `color-mix()`, yang sudah tersedia di semua browser terkini. Di browser lama yang belum mendukungnya, gradasi kilatnya dilepas dan teksnya bisa tampil transparan. Kalau Anda menyasar browser lama, pasang `shimmer` secara bersyarat lewat varian `supports-*`:
 
 ```vue
 <p class="supports-[color:oklch(from_white_l_c_h)]:shimmer">
@@ -127,6 +127,6 @@ Kalau pengguna memilih membatasi animasi, efeknya otomatis dimatikan dan teksnya
 
 ## RTL
 
-Sapuannya mengikuti arah baca — kiri ke kanan pada LTR, kanan ke kiri pada RTL — tanpa class tambahan. Pakai `shimmer-reverse` kalau ingin membalik arahnya secara manual.
+Sapuannya mengikuti arah baca, kiri ke kanan pada LTR, kanan ke kiri pada RTL, tanpa class tambahan. Pakai `shimmer-reverse` kalau ingin membalik arahnya secara manual.
 
 <ComponentPreview name="ShimmerRTLDemo" />

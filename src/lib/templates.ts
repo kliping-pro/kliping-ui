@@ -2,7 +2,7 @@
  * Katalog template.
  *
  * `src/registry/templates.json` disusun sekali oleh alat impor sekali pakai
- * (`skrip/angkut-template.mjs`, dihapus di 7a4be01 — ada di riwayat git) dari
+ * (`skrip/angkut-template.mjs`, dihapus di 7a4be01: ada di riwayat git) dari
  * `scripts/template-sources.json`. Sejak itu keduanya disunting tangan: menambah
  * atau mengubah template berarti menyunting `templates.json` (dan entri yang
  * sama di `template-sources.json`), bukan di sini dan bukan di tiap `page.vue`.

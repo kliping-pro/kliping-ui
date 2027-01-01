@@ -7,17 +7,10 @@ import MobileNav from './MobileNav.vue'
 import ModeSwitcher from './ModeSwitcher.vue'
 import SearchBox from './SearchBox.vue'
 import SavedButton from './SavedButton.vue'
-
-/**
- * `workspace` (7.10): halaman docs = mode Workspace — tanpa deretan nav situs (fokus
- * seperti Explore); nav penuh hanya di beranda dan halaman katalog, dibuka lewat tab
- * Home di bilah tab. Menu HP (☰) tetap: di HP tidak ada bilah tab.
- */
-defineProps<{ workspace?: boolean }>()
 </script>
 
 <template>
-  <header data-pane-hide class="bg-background sticky top-0 z-50 w-full">
+  <header data-pane-hide class="bg-background sticky top-0 z-50 w-full border-b">
     <!-- Latar header selebar layar, isinya di dalam kontainer situs — sama
          dengan panel mega menu di bawahnya. -->
     <div class="container">
@@ -38,7 +31,7 @@ defineProps<{ workspace?: boolean }>()
           <span class="font-semibold text-[1.0625rem] tracking-tight">kliping.pro</span>
         </a>
 
-        <MainNav v-if="!workspace" class="ml-4 hidden lg:flex" />
+        <MainNav class="ml-4 hidden lg:flex" />
 
         <!-- Deret nav tidak bisa menyusut. Kalau ruangnya kurang — lg di
              sekitar 1024px, atau fon sistem yang lebih lebar — kotak cari yang

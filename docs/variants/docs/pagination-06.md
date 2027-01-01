@@ -9,10 +9,10 @@ description: "Empat arah sekaligus: ke awal, mundur, maju, dan ke akhir."
 
 <PackageCommand command="npx kliping@latest add pagination-06" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/variants/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/variants/docs/installation).
 
 <!--@include: ./_api/pagination-06.md-->
 
 ## Full preview
 
-[Buka pagination-06 selebar layar](/variants/pagination-06) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke variant lain di Variants.
+[Buka pagination-06 selebar layar](/variants/pagination-06): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke variant lain di Variants.

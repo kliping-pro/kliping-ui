@@ -1,5 +1,5 @@
 {
-  "note": "Cuplikan pemakaian tiap composable, untuk thumbnail kode di kartu halaman kategori Hooks. Satu sampai tiga baris yang menunjukkan bentuk pemanggilannya — bukan contoh lengkap; itu tugas demo di halamannya. Halaman tanpa berkas (padanan Vue, paket luar) menampilkan cara yang dianjurkan halamannya. Disorot saat build oleh scripts/generate-hook-snippets.mjs.",
+  "note": "Cuplikan pemakaian tiap composable, untuk thumbnail kode di kartu halaman kategori Hooks. Satu sampai tiga baris yang menunjukkan bentuk pemanggilannya, bukan contoh lengkap; itu tugas demo di halamannya. Halaman tanpa berkas (padanan Vue, paket luar) menampilkan cara yang dianjurkan halamannya. Disorot saat build oleh scripts/generate-hook-snippets.mjs.",
   "snippets": {
     "use-boolean": "const { value, setTrue, setFalse, toggle } = useBoolean(false)",
     "use-controllable-value": "const { state, setState } = useControllableValue(props, {\n  defaultValue: '',\n})",

@@ -25,7 +25,7 @@ const { data, isPending, error } = useQuery({
 Yang dikembalikan sudah berupa `ref`, jadi langsung bisa dipakai di template
 tanpa pembungkus apa pun.
 
-`queryKey` juga boleh berisi `ref` — begitu nilainya berubah, permintaannya
+`queryKey` juga boleh berisi `ref`: begitu nilainya berubah, permintaannya
 dijalankan ulang sendiri:
 
 ```ts
@@ -38,5 +38,5 @@ const { data } = useQuery({
 ```
 
 Menyalin ulang pembungkusnya ke sini cuma menambah satu lapisan yang harus
-dijaga tetap sejalan dengan paket aslinya — dan yang akan tertinggal versi tiap
+dijaga tetap sejalan dengan paket aslinya, dan yang akan tertinggal versi tiap
 kali paketnya naik.

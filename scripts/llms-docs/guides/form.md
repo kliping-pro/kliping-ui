@@ -13,10 +13,10 @@ Tested with `vee-validate` 4, `@vee-validate/zod` 4 and `zod` 3. `textarea`, `di
 
 ## Steps
 
-1. **Schema** — describe the fields with Zod and wrap it: `const formSchema = toTypedSchema(z.object({ … }))`. Put the error message in each rule.
-2. **Form** — `const form = useForm({ validationSchema: formSchema })`, and `const onSubmit = form.handleSubmit(values => { … })`. Values reach the handler only when they are valid.
-3. **Fields** — one `<FormField v-slot="{ componentField }" name="…">` per field; inside it `FormItem` > `FormLabel` + `FormControl` (wrapping the input, with `v-bind="componentField"`) + `FormDescription` (optional) + `FormMessage` (shows the error).
-4. **Submit** — `<form @submit="onSubmit">` and a `<Button type="submit">`.
+1. **Schema**: describe the fields with Zod and wrap it: `const formSchema = toTypedSchema(z.object({ … }))`. Put the error message in each rule.
+2. **Form**: `const form = useForm({ validationSchema: formSchema })`, and `const onSubmit = form.handleSubmit(values => { … })`. Values reach the handler only when they are valid.
+3. **Fields**: one `<FormField v-slot="{ componentField }" name="…">` per field; inside it `FormItem` > `FormLabel` + `FormControl` (wrapping the input, with `v-bind="componentField"`) + `FormDescription` (optional) + `FormMessage` (shows the error).
+4. **Submit**: `<form @submit="onSubmit">` and a `<Button type="submit">`.
 
 ## Minimal form
 

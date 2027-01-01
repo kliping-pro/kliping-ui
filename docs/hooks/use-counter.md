@@ -5,7 +5,7 @@ description: "Pencacah dengan aksi yang menyebut maksudnya."
 
 <ComponentPreview name="UseCounterDemo" code="none" />
 
-Sebuah `ref` dan empat fungsi biasa — tidak lebih.
+Sebuah `ref` dan empat fungsi biasa: tidak lebih.
 
 Sengaja tanpa `min`/`max`. Pembatasan yang dibutuhkan hampir selalu punya
 aturannya sendiri: ada yang menjepit, ada yang berputar, ada yang menolak. Satu
@@ -20,7 +20,7 @@ pemakaian jauh lebih jelas daripada menebak-nebak di sini.
 
 <InstallCLI name="use-counter" />
 
-Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.
+Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.
 
 </TabItem>
 
@@ -69,7 +69,7 @@ export function useCounter(initialValue: MaybeRefOrGetter<number> = 0) {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Files | `composables/use-counter.ts` |
 
 ## API Reference

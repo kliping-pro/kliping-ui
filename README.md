@@ -4,9 +4,9 @@
 
 Vite + Vue 3 + TypeScript + Tailwind v4. Tanpa Nuxt, tanpa server, tanpa database.
 
-Kliping berdiri di atas karya sumber terbuka — terutama
+Kliping berdiri di atas karya sumber terbuka, terutama
 [shadcn-vue](https://github.com/unovue/shadcn-vue) (turunan
-[shadcn/ui](https://ui.shadcn.com)) — dan menambahkan registry yang lebih luas,
+[shadcn/ui](https://ui.shadcn.com)), dan menambahkan registry yang lebih luas,
 dokumentasi Bahasa Indonesia, CLI dengan `create`, Builder, dan server MCP untuk agen
 AI. Asal setiap bagian dicatat di [Asal-usul & kredit](#asal-usul--kredit) dan di
 halaman [/credits](https://kliping.pro/credits).
@@ -21,7 +21,7 @@ npx kliping@latest create my-app hero-01 pricing-01   # project baru, halaman pe
 
 Panduan lengkap: [kliping.pro/cli](https://kliping.pro/cli).
 
-## Untuk agen AI — server MCP & `llms.txt`
+## Untuk agen AI: server MCP & `llms.txt`
 
 Server MCP ikut di dalam CLI. Gratis, tanpa akun dan tanpa kunci API: berjalan di
 komputer Anda dan hanya membaca berkas statis di `https://kliping.pro/r`.
@@ -43,7 +43,7 @@ tertanam.
 ## Isinya
 
 Tabel di bawah dihitung dari isi folder yang sesungguhnya oleh
-`npm run generate:counts`. Jangan disunting tangan — `npm run check:counts`
+`npm run generate:counts`. Jangan disunting tangan: `npm run check:counts`
 membandingkannya dengan isi repo dan berhenti kalau berbeda.
 
 <!-- angka:mulai -->
@@ -107,7 +107,7 @@ npx wrangler pages deploy
 Kalau reponya disambungkan lewat Git, isian di dashboard cuma dua: perintah
 build `npm run docs:build` dan versi Node 22 (`.node-version` sudah menyebutnya).
 
-`docs/public/_headers` mengatur cache — aset ber-hash disimpan selamanya, HTML
+`docs/public/_headers` mengatur cache: aset ber-hash disimpan selamanya, HTML
 selalu ditanya ulang. `docs/public/_redirects` mengantar tautan berpola lama
 `/docs/*` ke halaman yang benar, karena repo asalnya menaruh dokumentasi di
 bawah `/docs` sementara Kliping menaruhnya di akar.
@@ -173,7 +173,7 @@ cukup.
 
 Tiap pratinjau punya tab **Kode**. Sumbernya disisipkan ke markdown saat build
 lewat aturan markdown-it di `docs/.vitepress/config.ts`, jadi disorot Shiki
-bawaan VitePress dan ikut masuk halaman statis — bukan dimuat ulang di peramban.
+bawaan VitePress dan ikut masuk halaman statis, bukan dimuat ulang di peramban.
 Konsekuensinya: kalau berkas contoh diubah saat `docs:dev` berjalan, halamannya
 perlu di-refresh manual supaya kodenya ikut baru.
 
@@ -185,13 +185,13 @@ dalam kolom dokumentasi yang sempit, semuanya patah.
 HomePage di `/` menyusun ulang halaman muka repo asal: hero, lalu petak kartu
 yang isinya komponen yang sungguh berjalan, bukan tangkapan layar.
 
-Pencarian memakai indeks lokal VitePress — dibangun ikut situsnya, tidak
+Pencarian memakai indeks lokal VitePress, dibangun ikut situsnya, tidak
 menghubungi layanan luar.
 
 Satu hal yang perlu diketahui kalau menyentuh `src/assets/main.css`: utility
 Tailwind sengaja dikeluarkan dari cascade layer. CSS bawaan VitePress tidak
 berada di layer mana pun, dan aturan tanpa layer selalu menang atas aturan di
-dalam layer berapa pun spesifisitasnya — selama utility ada di layer `utilities`,
+dalam layer berapa pun spesifisitasnya, selama utility ada di layer `utilities`,
 reset VitePress untuk `h1`..`h6` menimpanya dan judul beranda keluar seukuran
 teks biasa.
 
@@ -202,8 +202,8 @@ Mencantumkan turunan itu bagian dari kualitas, bukan aib. Ringkasnya:
 | Bagian | Asal | Lisensi |
 |---|---|---|
 | Komponen primitif, sebagian block, chart, demo | diangkut dari [shadcn-vue](https://github.com/unovue/shadcn-vue) v2.8.2 (turunan [shadcn/ui](https://ui.shadcn.com)) | MIT |
-| CLI `kliping` dan server MCP-nya | fork CLI shadcn-vue — lihat [`packages/cli/LICENSE`](./packages/cli/LICENSE) | MIT |
-| Block & varian lain, komponen berperilaku, efek animasi, AI chat, composable, template | Shadcn UI Blocks, Creative Tim, Dice UI, Magic UI, assistant-ui, shadcn-hooks, dan lainnya — tabel lengkap di [/credits](https://kliping.pro/credits) | MIT (template tanpa lisensi ditandai) |
+| CLI `kliping` dan server MCP-nya | fork CLI shadcn-vue. Lihat [`packages/cli/LICENSE`](./packages/cli/LICENSE) | MIT |
+| Block & varian lain, komponen berperilaku, efek animasi, AI chat, composable, template | Shadcn UI Blocks, Creative Tim, Dice UI, Magic UI, assistant-ui, shadcn-hooks, dan lainnya: tabel lengkap di [/credits](https://kliping.pro/credits) | MIT (template tanpa lisensi ditandai) |
 | Gambar contoh (avatar, foto, produk, logo) | dibuat Kliping (SVG, `npm run generate:samples`) | MIT |
 
 Yang dibangun Kliping sendiri di atasnya: dokumentasi Bahasa Indonesia (dengan
@@ -212,7 +212,7 @@ disusun dari kode), Builder, Typeset, Colors, perintah `kliping create`, registr
 `@kliping` yang tertanam di CLI, `llms.txt`, serta pagar mutu (uji, aksesibilitas,
 regresi visual, uji lintas OS).
 
-Sejak diangkut, sebagian item sudah diubah — perbaikan bug, aksesibilitas, impor
+Sejak diangkut, sebagian item sudah diubah: perbaikan bug, aksesibilitas, impor
 eksplisit pengganti auto-import Nuxt, dan gambar contoh milik sendiri pengganti host
 luar. Setiap perubahan per item dicatat di `src/registry/changes.json` dan tampil di
 bagian **Changelog** halaman item; asal langsung setiap item tampil di bagian

@@ -36,8 +36,9 @@ sendiri. Tiga bentuk saja: teks atau ikon (`text-success`), latar lembut (`bg-su
 
 **Bintang penilaian** memakai tinta (`fill-foreground`), yang kosong `fill-muted`. Bintang bukan status.
 
-**Grafik.** Satu deret memakai tinta (`--chart-1`). Deret berikutnya biru, kuning tua, ungu, hijau (`--chart-2` sampai
-`--chart-5`), selalu dengan urutan itu. Empat warna ini lolos uji buta warna dan kontras 3:1 di kedua mode.
+**Grafik.** Satu warna saja: tinta (`--chart-1`), lalu abu-abu hangat (`--chart-2` sampai `--chart-5`), selalu dengan
+urutan itu. Gelap dan terang berselang supaya deret yang bersebelahan terbedakan, semuanya minimal 3:1 di kedua mode.
+Grafik satu deret memakai `--chart-1` untuk semua batangnya. Bedakan deret juga lewat legenda atau label.
 
 ## Bentuk
 
@@ -68,4 +69,9 @@ Plus Jakarta Sans (lisensi OFL, berkasnya di `docs/public/fonts`). Isi 13px (`te
 
 ## Situs dokumentasi
 
-Di laptop: latar luar krem, isi halaman di atas satu papan kertas. Di HP halaman selebar layar tanpa papan.
+Latar polos (`--background`) di semua halaman: tanpa krem, gradasi, atau pola. Pemisah cukup garis `--border`.
+
+## Teks
+
+Tanpa tanda pisah panjang (em dash) di teks situs, dokumentasi, dan kode registry. Pakai titik, koma, atau titik dua;
+nilai kosong ditulis `-`. Dijaga `npm run check:dash`.

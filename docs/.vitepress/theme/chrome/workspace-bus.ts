@@ -77,7 +77,7 @@ export function loadSplit() {
  */
 export function notifyDropped(dropped: { url: string, title: string } | null, reopen: () => void) {
   if (dropped)
-    toast(`Closed “${dropped.title}” — ${GROUP_TABS} tabs per group`, { action: { label: 'Reopen', onClick: reopen } })
+    toast(`Closed “${dropped.title}”: ${GROUP_TABS} tabs per group`, { action: { label: 'Reopen', onClick: reopen } })
 }
 
 /** Open to the Side / Split Right: halaman ini jadi tab baru grup kanan. */

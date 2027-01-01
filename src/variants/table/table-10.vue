@@ -1,5 +1,5 @@
 <script lang="ts">
-export const description = "Kerapatan barisnya bisa diatur — rapat, sedang, atau longgar."
+export const description = "Kerapatan barisnya bisa diatur: rapat, sedang, atau longgar."
 </script>
 
 <script setup lang="ts">

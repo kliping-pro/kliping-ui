@@ -5,7 +5,7 @@
 ## Components
 
 1. Use Kliping components for UI (`npx kliping@latest add <name>`); do not add another UI library (Element Plus, Vuetify, PrimeVue, Naive UI, Quasar, …).
-2. Read the component's agent page before using it: `https://kliping.pro/llms/components/<name>.md`. Use only the props, events and slots listed in its API Reference — do not guess.
+2. Read the component's agent page before using it: `https://kliping.pro/llms/components/<name>.md`. Use only the props, events and slots listed in its API Reference: do not guess.
 3. Import UI from `@/components/ui/<name>` (blocks from `@/components/blocks/<name>`); never from a component's internal file.
 4. Before writing a new section or page, look for a block or variant that already does it (`https://kliping.pro/llms.txt`) and adapt its text and sample data.
 5. For a list page follow `https://kliping.pro/llms/recipes/crud-page.md`; for tables `…/llms/guides/data-table.md`; for forms `…/llms/guides/form.md`.

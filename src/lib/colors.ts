@@ -4,7 +4,7 @@ import { colors } from './colors-data'
  * Palet warna Tailwind, dirapikan jadi bentuk yang siap ditampilkan.
  *
  * Sumbernya berkas data yang diangkut apa adanya dari repo fork. Di sana
- * bentuknya divalidasi Zod sebelum dipakai; di sini tidak — datanya berkas
+ * bentuknya divalidasi Zod sebelum dipakai; di sini tidak: datanya berkas
  * statis di repo ini sendiri, bukan masukan dari luar, jadi yang divalidasi
  * hanyalah tulisan kita sendiri, dan itu sudah dijaga TypeScript.
  */
@@ -29,7 +29,7 @@ export interface ColorPalette {
 /**
  * Warna teks yang terbaca di atas sebuah warna latar.
  *
- * Luminansinya dihitung setelah kanal dikembalikan ke ruang linear — mata
+ * Luminansinya dihitung setelah kanal dikembalikan ke ruang linear: mata
  * tidak menanggapi terang secara linear, dan rata-rata mentah dari nilai sRGB
  * memilih warna teks yang salah pada hijau dan kuning.
  */

@@ -30,7 +30,7 @@ Ikut terpasang sendiri: [`target`](/hooks/target).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`target`](/hooks/target) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`target`](/hooks/target), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-element-size.ts]
 import { getCurrentScope, onScopeDispose, ref, watch } from 'vue'
@@ -159,7 +159,7 @@ export function useElementSize(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `target` |
 | Files | `composables/use-element-size.ts` |
 
@@ -187,10 +187,10 @@ export function useElementSize(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `target` | `BasicTarget` | — | Element, ref, or getter to measure. |
+| `target` | `BasicTarget` | - | Element, ref, or getter to measure. |
 | `initialSize?` | `ElementSize` | `{ width: 0, height: 0 }` | Size reported before the first measurement. Default: 0 × 0. |
 | `options?` | `UseElementSizeOptions` | `{}` | Which box to measure. |
-| `options.box?` | `ResizeObserverBoxOptions` | — | Which box to measure. Default: `content-box`. |
+| `options.box?` | `ResizeObserverBoxOptions` | - | Which box to measure. Default: `content-box`. |
 
 ### Returns
 

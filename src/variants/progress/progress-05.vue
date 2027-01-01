@@ -20,7 +20,7 @@ onMounted(() => {
 
 <template>
   <Progress
-    class="w-[60%] [&>div]:rounded-l-full [&>div]:bg-linear-to-r [&>div]:from-info [&>div]:to-chart-4"
+    class="w-[60%] [&>div]:rounded-l-full [&>div]:bg-linear-to-r [&>div]:from-info [&>div]:to-primary"
     :value="progress"
   />
 </template>

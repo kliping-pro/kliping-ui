@@ -10,7 +10,7 @@ const percent = computed(() => Math.round(level.value * 100))
 
 function formatDuration(seconds: number) {
   if (!Number.isFinite(seconds) || seconds <= 0)
-    return '—'
+    return '-'
   const hours = Math.floor(seconds / 3600)
   const minutes = Math.round((seconds % 3600) / 60)
   return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`
@@ -59,11 +59,11 @@ function formatDuration(seconds: number) {
       <div class="grid grid-cols-2 gap-2">
         <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
           <span class="text-muted-foreground text-xs">Time to full</span>
-          <span class="font-medium font-mono text-sm tabular-nums">{{ charging ? formatDuration(chargingTime) : '—' }}</span>
+          <span class="font-medium font-mono text-sm tabular-nums">{{ charging ? formatDuration(chargingTime) : '-' }}</span>
         </div>
         <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
           <span class="text-muted-foreground text-xs">Time remaining</span>
-          <span class="font-medium font-mono text-sm tabular-nums">{{ charging ? '—' : formatDuration(dischargingTime) }}</span>
+          <span class="font-medium font-mono text-sm tabular-nums">{{ charging ? '-' : formatDuration(dischargingTime) }}</span>
         </div>
       </div>
     </template>

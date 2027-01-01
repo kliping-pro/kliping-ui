@@ -1,6 +1,6 @@
 ---
 title: "Mention"
-description: "Masukan yang membuka daftar saran begitu aksara pemicu diketik — pola @sebut."
+description: "Masukan yang membuka daftar saran begitu aksara pemicu diketik, pola @sebut."
 catalog: true
 ---
 

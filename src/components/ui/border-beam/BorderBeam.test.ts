@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import BorderBeam from './BorderBeam.vue'
 
-/** Elemen sinarnya — anak dari pembungkus bertopeng. */
+/** Elemen sinarnya: anak dari pembungkus bertopeng. */
 function beam(wrapper: ReturnType<typeof mount>) {
   return wrapper.get('[data-slot="border-beam"] > div')
 }

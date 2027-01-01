@@ -189,11 +189,11 @@ Tambahkan `AttachmentTrigger` supaya seluruh kartu bisa membuka tautan atau dial
 </template>
 ```
 
-Trigger-nya berada di belakang tombol aksi dalam urutan tumpukan, jadi `AttachmentAction` dan `AttachmentTrigger` tidak saling menghalangi — keduanya tetap bisa di-focus dan diklik secara terpisah.
+Trigger-nya berada di belakang tombol aksi dalam urutan tumpukan, jadi `AttachmentAction` dan `AttachmentTrigger` tidak saling menghalangi: keduanya tetap bisa di-focus dan diklik secara terpisah.
 
 ### Menggulir lewat keyboard
 
-`AttachmentGroup` bergulir mendatar. Kalau lampirannya interaktif — punya trigger atau tombol aksi — pengguna keyboard bisa menjangkau item di luar layar lewat tombol Tab. Untuk deretan lampiran yang hanya bersifat tampilan, buat grupnya sendiri bisa di-focus dan digulir dengan menambahkan `tabindex="0"`, `role="group"`, dan `aria-label`.
+`AttachmentGroup` bergulir mendatar. Kalau lampirannya interaktif, punya trigger atau tombol aksi, pengguna keyboard bisa menjangkau item di luar layar lewat tombol Tab. Untuk deretan lampiran yang hanya bersifat tampilan, buat grupnya sendiri bisa di-focus dan digulir dengan menambahkan `tabindex="0"`, `role="group"`, dan `aria-label`.
 
 ### Makna yang tidak bergantung warna
 

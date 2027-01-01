@@ -2,12 +2,12 @@
  * Menahan sebuah wadah gulung tetap menempel di dasarnya saat isinya bertambah.
  *
  * Ini yang membuat jendela obrolan terasa benar: pesan baru muncul dan
- * pandangannya ikut turun — **kecuali** kalau orangnya sedang menggulung ke
+ * pandangannya ikut turun, **kecuali** kalau orangnya sedang menggulung ke
  * atas membaca yang lama. Menariknya kembali ke bawah saat itu adalah salah
  * satu hal paling menjengkelkan yang bisa dilakukan sebuah antarmuka.
  *
  * Tidak ada padanan Vue untuk paket `use-stick-to-bottom` yang dipakai
- * sumbernya, jadi ini ditulis sendiri. Bahannya sudah ada di repo ini —
+ * sumbernya, jadi ini ditulis sendiri. Bahannya sudah ada di repo ini:
  * `src/components/ui/message-scroller/` melakukan hal yang sama di dalam
  * komponen; yang dikerjakan di sini adalah mengangkat logikanya keluar supaya
  * bisa dipakai wadah gulung apa pun.

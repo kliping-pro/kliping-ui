@@ -18,7 +18,7 @@ watch(
   () => getTargetElement(target),
   (element) => {
     if (!element) return
-    // pasang di sini — dan lepas yang lama lebih dulu
+    // pasang di sini, dan lepas yang lama lebih dulu
   },
   { immediate: true, flush: 'post' },
 )

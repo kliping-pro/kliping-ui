@@ -104,7 +104,7 @@ Menjaga tombol aksi tetap terlihat selagi kontennya digulir.
 
 ### Sisi
 
-Pakai prop `swipe-direction` untuk menentukan ke arah mana drawer digeser saat ditutup. Drawer menempel pada sisi yang jadi arah penutupannya — `up` membuka drawer di sisi atas, `down` di sisi bawah. Pilihannya: `up`, `right`, `down`, dan `left`.
+Pakai prop `swipe-direction` untuk menentukan ke arah mana drawer digeser saat ditutup. Drawer menempel pada sisi yang jadi arah penutupannya: `up` membuka drawer di sisi atas, `down` di sisi bawah. Pilihannya: `up`, `right`, `down`, dan `left`.
 
 <ComponentPreview name="DrawerSides" />
 

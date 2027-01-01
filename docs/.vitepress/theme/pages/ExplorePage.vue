@@ -608,7 +608,7 @@ const ACTION = 'size-11 shadow-none'
         <DialogHeader>
           <DialogTitle>{{ leave?.kind === 'docs' ? `Open the docs for ${leaveName}?` : 'Leave Explore?' }}</DialogTitle>
           <DialogDescription>
-            {{ leave?.kind === 'docs' ? 'You leave the feed for the docs page. Back to Discover brings you to this same screen.' : 'Your place in the feed stays in the link — come back any time.' }}
+            {{ leave?.kind === 'docs' ? 'You leave the feed for the docs page. Back to Discover brings you to this same screen.' : 'Your place in the feed stays in the link: come back any time.' }}
           </DialogDescription>
         </DialogHeader>
         <dl v-if="leave?.kind === 'docs'" class="bg-muted/50 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-lg border p-3 text-sm">
@@ -619,7 +619,7 @@ const ACTION = 'size-11 shadow-none'
           <dt class="text-muted-foreground">
             Category
           </dt>
-          <dd>{{ catalog.categoryOf(leaveName)?.name ?? '—' }}</dd>
+          <dd>{{ catalog.categoryOf(leaveName)?.name ?? '-' }}</dd>
           <dt class="text-muted-foreground">
             Position
           </dt>

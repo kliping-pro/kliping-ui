@@ -186,7 +186,7 @@ for (const file of pages) {
   }
 }
 
-// Tombol "Copy Page" mengambil markdown mentah lewat fetch, jadi tautannya
+// Tombol "Copy Markdown" mengambil markdown mentah lewat fetch, jadi tautannya
 // tidak pernah muncul sebagai href di HTML. Yang dibandingkan pohon sumbernya:
 // komponennya menyebut berkas lewat `page.filePath`, dan hook penyalin memakai
 // jalur relatif yang sama.

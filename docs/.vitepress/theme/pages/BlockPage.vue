@@ -40,7 +40,7 @@ const slug = (href: string) => href.replace(/^\/blocks\/?/, '')
     <PageHeader
       :title="frontmatter.title"
       :description="frontmatter.description"
-      announcement="New: Typeset, Questionnaire, and more"
+      announcement="New: warm paper, black ink"
     >
       <template #actions>
         <Button as-child size="sm">
@@ -52,7 +52,7 @@ const slug = (href: string) => href.replace(/^\/blocks\/?/, '')
       </template>
     </PageHeader>
 
-    <div id="blocks" class="section-soft flex-1 scroll-mt-24 md:py-12">
+    <div id="blocks" class="flex-1 scroll-mt-24 md:py-12">
       <div class="container-wrapper">
         <div class="container flex flex-col gap-12 py-6 md:gap-20">
           <slot />

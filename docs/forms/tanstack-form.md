@@ -130,7 +130,7 @@ function isInvalid(field) {
 </template>
 ```
 
-Di sini kita memakai `onSubmit` untuk memvalidasi data form. TanStack Form juga mendukung mode validasi lain — keterangannya ada di dokumentasi resminya.
+Di sini kita memakai `onSubmit` untuk memvalidasi data form. TanStack Form juga mendukung mode validasi lain: keterangannya ada di dokumentasi resminya.
 
 ### Susun form-nya
 

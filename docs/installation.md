@@ -5,7 +5,7 @@ description: Cara memasang dependensi dan menata struktur aplikasi Anda.
 
 ## Cara tercepat
 
-Di project Vite atau Nuxt — baru maupun yang sudah berjalan — cukup dua perintah:
+Di project Vite atau Nuxt, baru maupun yang sudah berjalan, cukup dua perintah:
 
 ```bash
 npx kliping@latest init

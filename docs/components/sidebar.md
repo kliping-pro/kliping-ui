@@ -90,12 +90,12 @@ Perintah di atas semestinya sudah memasang warnanya untuk Anda. Kalau belum, sal
 
 Komponen `Sidebar` tersusun dari bagian-bagian berikut:
 
-- `SidebarProvider` — mengurus state buka-tutup.
-- `Sidebar` — wadah sidebar-nya.
-- `SidebarHeader` dan `SidebarFooter` — menempel di bagian atas dan bawah sidebar.
-- `SidebarContent` — isi yang bisa digulir.
-- `SidebarGroup` — bagian di dalam `SidebarContent`.
-- `SidebarTrigger` — pemicu untuk membuka dan menutup sidebar.
+- `SidebarProvider`: mengurus state buka-tutup.
+- `Sidebar`: wadah sidebar-nya.
+- `SidebarHeader` dan `SidebarFooter`: menempel di bagian atas dan bawah sidebar.
+- `SidebarContent`: isi yang bisa digulir.
+- `SidebarGroup`: bagian di dalam `SidebarContent`.
+- `SidebarTrigger`: pemicu untuk membuka dan menutup sidebar.
 
 <img
   src="/images/sidebar-structure.png"
@@ -333,7 +333,7 @@ Sidebar pertama Anda
 </Steps>
 ## Components
 
-Komponen di berkas `Sidebar*.vue` dirancang agar bisa dikomposisikan — Anda menyusun sidebar dengan merangkai komponen yang tersedia. Semuanya juga menyatu baik dengan komponen lain seperti `DropdownMenu`, `Collapsible`, `Dialog`, dan sebagainya.
+Komponen di berkas `Sidebar*.vue` dirancang agar bisa dikomposisikan: Anda menyusun sidebar dengan merangkai komponen yang tersedia. Semuanya juga menyatu baik dengan komponen lain seperti `DropdownMenu`, `Collapsible`, `Dialog`, dan sebagainya.
 
 **Kalau Anda perlu mengubah kode di berkas `Sidebar*.vue`, silakan saja. Kodenya milik Anda. Pakai komponen yang tersedia sebagai titik awal untuk membangun versi Anda sendiri.**
 

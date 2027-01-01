@@ -1,7 +1,7 @@
 /**
  * Satu nilai yang bisa dikendalikan dari luar, atau mengurus dirinya sendiri.
  *
- * Untuk `v-model` biasa, **jangan pakai ini** — `defineModel()` bawaan Vue 3.4+
+ * Untuk `v-model` biasa, **jangan pakai ini**: `defineModel()` bawaan Vue 3.4+
  * sudah menyelesaikannya dengan lebih sedikit kode. Composable ini untuk pola
  * yang tidak tercakup `defineModel`: pasangan prop seperti
  * `open` / `defaultOpen` / `onUpdate:open`, yaitu komponen yang harus bekerja
@@ -9,7 +9,7 @@
  *
  * Penanda "terkendali" di sini adalah `!== undefined`, **bukan** memeriksa ada
  * tidaknya kunci. Objek `props` Vue selalu memuat semua kunci yang dideklarasikan,
- * dan yang tidak dikirim bernilai `undefined` — memeriksa keberadaan kuncinya akan
+ * dan yang tidak dikirim bernilai `undefined`: memeriksa keberadaan kuncinya akan
  * membuat setiap komponen dikira terkendali, dan tidak ada satu pun yang bisa
  * mengurus nilainya sendiri.
  *

@@ -25,7 +25,7 @@ function send() {
 
     <p class="text-muted-foreground text-sm">
       While pending, the button stays keyboard-focusable and is still
-      announced by screen readers — only the events that activate it are
+      announced by screen readers, only the events that activate it are
       intercepted.
     </p>
   </div>

@@ -17,11 +17,11 @@ Sudah punya project Nuxt 3 atau Nuxt 4? Lewati langkah ini.
 
 ::: tip Mulai dari folder kosong
 `npx kliping@latest init --template nuxt` di folder kosong membuat project Nuxt 4 baru
-  sendiri, dari template yang ada di dalam CLI — langkah ini dan langkah berikutnya jadi satu.
+  sendiri, dari template yang ada di dalam CLI: langkah ini dan langkah berikutnya jadi satu.
 :::
 
 ::: warning npm 10 dan project Nuxt baru
-npm 10 (bawaan Node.js 22) crash dengan pesan `edgesOut` saat memasang project Nuxt 4 baru —
+npm 10 (bawaan Node.js 22) crash dengan pesan `edgesOut` saat memasang project Nuxt 4 baru:
   ini bug npm, `npm create nuxt` pun kena. Pakai pnpm, atau perbarui npm:
 
   ```bash
@@ -124,7 +124,7 @@ bawaan tidak Anda ubah):
 
 ## Menyiapkan sendiri
 
-Lebih suka mengatur Tailwind CSS sendiri — misalnya lewat module `@nuxtjs/tailwindcss` —
+Lebih suka mengatur Tailwind CSS sendiri, misalnya lewat module `@nuxtjs/tailwindcss`,
 atau `nuxt.config` Anda tidak bisa disunting otomatis? Siapkan Tailwind CSS v4, pasang
 `shadcn-nuxt` (`npx nuxi@latest module add shadcn-nuxt`), lalu jalankan
 `npx kliping@latest init`. `init` hanya menyentuh bagian yang belum ada. Langkah manual

@@ -14,7 +14,7 @@ dibuat sebagai nilai biasa:
 const pengurai = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' })
 ```
 
-Dibuat sekali, dipakai selamanya — tanpa pembungkus, tanpa daftar dependensi.
+Dibuat sekali, dipakai selamanya, tanpa pembungkus, tanpa daftar dependensi.
 
 Yang butuh perhitungan ulang saat sumbernya berubah adalah hal berbeda, dan itu
 `computed()`:

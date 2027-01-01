@@ -9,10 +9,10 @@ description: "Tautan dan hak cipta di kiri, ikon pengaturan dan Select negara be
 
 <PackageCommand command="npx kliping@latest add footer-14" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/blocks/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/blocks/docs/installation).
 
 <!--@include: ./_api/footer-14.md-->
 
 ## Full preview
 
-[Buka footer-14 selebar layar](/blocks/footer-14) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.
+[Buka footer-14 selebar layar](/blocks/footer-14): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.

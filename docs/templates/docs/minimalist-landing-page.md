@@ -9,7 +9,7 @@ description: "Halaman pendarat paling polos di antara keempatnya: hero berdampin
 
 <PackageCommand command="npx kliping@latest add button" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/templates/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/templates/docs/installation).
 
 ## Components
 
@@ -17,8 +17,8 @@ Template ini disusun dari [Button](/components/button). Semuanya ikut terpasang 
 
 ## Full preview
 
-[Buka Minimalist Landing Page selebar layar](/templates/minimalist-landing-page/preview) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke template lain di Templates.
+[Buka Minimalist Landing Page selebar layar](/templates/minimalist-landing-page/preview): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke template lain di Templates.
 
 ## Credits
 
-Berasal dari [`akash3444/shadcn-ui-landing-page`](https://github.com/akash3444/shadcn-ui-landing-page) — repo asalnya belum menyatakan lisensi; untuk proyek komersial, tanyakan ke penulisnya. Rantai lengkapnya di [Credits](/credits#template).
+Berasal dari [`akash3444/shadcn-ui-landing-page`](https://github.com/akash3444/shadcn-ui-landing-page): repo asalnya belum menyatakan lisensi; untuk proyek komersial, tanyakan ke penulisnya. Rantai lengkapnya di [Credits](/credits#template).

@@ -14,7 +14,7 @@ npx kliping@latest add logos
 
 ## Usage
 
-Delapan logo SVG fiktif yang dipakai bersama block logo-cloud, team, dan testimonials — ganti dengan logo Anda sendiri. Warnanya `currentColor`, jadi ikut warna teks induknya; semuanya `aria-hidden`, jadi beri nama perusahaan sebagai teks di dekatnya bila logonya bermakna.
+Delapan logo SVG fiktif yang dipakai bersama block logo-cloud, team, dan testimonials: ganti dengan logo Anda sendiri. Warnanya `currentColor`, jadi ikut warna teks induknya; semuanya `aria-hidden`, jadi beri nama perusahaan sebagai teks di dekatnya bila logonya bermakna.
 
 ```vue
 <script setup lang="ts">

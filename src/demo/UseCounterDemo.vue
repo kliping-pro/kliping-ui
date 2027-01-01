@@ -38,7 +38,7 @@ const { count, inc, dec, set, reset } = useCounter(10)
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      Starts at <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">10</code> — reset returns there.
+      Starts at <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">10</code>: reset returns there.
     </p>
   </div>
 </template>

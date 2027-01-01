@@ -21,7 +21,7 @@ onMounted(measure)
         Window Width
       </h3>
       <p class="text-muted-foreground text-sm">
-        Measured after mount — never on the server.
+        Measured after mount: never on the server.
       </p>
     </div>
 
@@ -49,7 +49,7 @@ onMounted(measure)
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      Server HTML shows <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">not measured</code> — the honest answer.
+      Server HTML shows <code class="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-foreground">not measured</code>: the honest answer.
     </p>
   </div>
 </template>

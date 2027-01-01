@@ -1,6 +1,6 @@
 ---
 title: "Segmented Input"
-description: "Beberapa kotak masukan yang tampak menyatu jadi satu — kode OTP, tanggal, nomor bersegmen."
+description: "Beberapa kotak masukan yang tampak menyatu jadi satu, kode OTP, tanggal, nomor bersegmen."
 catalog: true
 ---
 

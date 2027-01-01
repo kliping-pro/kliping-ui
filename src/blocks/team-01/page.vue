@@ -65,7 +65,7 @@ const teamMembers = [
         Meet Our Team
       </h2>
       <p class="mt-4 text-base text-muted-foreground -tracking-[0.01em] sm:text-xl">
-        Our philosophy is simple — hire a team of passionate people and foster
+        Our philosophy is simple: hire a team of passionate people and foster
         a culture that empowers you to do you best work.
       </p>
     </div>

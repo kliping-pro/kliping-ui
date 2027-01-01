@@ -25,7 +25,7 @@ const features = [
   {
     title: "Fully Customizable",
     description:
-      "Tailor every component to match your brand or workflow — with built-in support for themes, layouts, and configurations.",
+      "Tailor every component to match your brand or workflow, with built-in support for themes, layouts, and configurations.",
     icon: SquareDashedMousePointer,
   },
   {
@@ -37,7 +37,7 @@ const features = [
   {
     title: "Responsive by Default",
     description:
-      "Every component is designed to look great on all screen sizes — no extra work needed to make things mobile-friendly.",
+      "Every component is designed to look great on all screen sizes, no extra work needed to make things mobile-friendly.",
     icon: MonitorSmartphone,
   },
   {
@@ -49,7 +49,7 @@ const features = [
   {
     title: "Seamless Integration",
     description:
-      "Easily connect with your favorite tools, APIs, and services — whether it's authentication, databases, or third-party libraries.",
+      "Easily connect with your favorite tools, APIs, and services, whether it's authentication, databases, or third-party libraries.",
     icon: Cable,
   },
 ]

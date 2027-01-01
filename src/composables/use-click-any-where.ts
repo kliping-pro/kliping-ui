@@ -3,7 +3,7 @@
  *
  * Setipis di sumbernya: satu pemanggilan `useEventListener` ke `window`. Tetap
  * dikirim sebagai item tersendiri karena namanya menyebut maksudnya, dan yang
- * membacanya di tempat pemakaian langsung tahu cakupannya seluruh halaman —
+ * membacanya di tempat pemakaian langsung tahu cakupannya seluruh halaman:
  * bukan sebuah elemen yang kebetulan tidak disebutkan.
  */
 import { useEventListener } from '@/composables/use-event-listener'

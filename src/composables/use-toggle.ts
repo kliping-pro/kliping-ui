@@ -2,7 +2,7 @@
  * Membalik sebuah nilai bolak-balik antara dua kemungkinan.
  *
  * Isinya sengaja setipis mungkin: sebuah `ref` dan empat fungsi biasa. `setup()`
- * berjalan sekali, jadi keduanya sudah stabil dengan sendirinya — tidak ada yang
+ * berjalan sekali, jadi keduanya sudah stabil dengan sendirinya: tidak ada yang
  * perlu dibungkus atau dijaga identitasnya.
  *
  * Nilai kiri dan kanannya dikunci sekali saat composable ini dipanggil. Yang

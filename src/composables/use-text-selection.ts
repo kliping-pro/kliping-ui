@@ -2,11 +2,11 @@
  * Teks yang sedang disorot, beserta letaknya di layar.
  *
  * Letaknya yang membuat composable ini berguna: dari situ sebuah bilah alat
- * kecil — kutip, salin, sorot — bisa muncul tepat di atas teks yang dipilih.
+ * kecil, kutip, salin, sorot, bisa muncul tepat di atas teks yang dipilih.
  *
  * `mousedown` mengosongkan pilihan sebelumnya dan mencatat apakah tekanannya
  * bermula di dalam target. Tanpa catatan itu, menyeret dari luar lalu berakhir
- * di dalam akan terbaca sebagai pilihan milik target — padahal bukan. Klik
+ * di dalam akan terbaca sebagai pilihan milik target, padahal bukan. Klik
  * kanan dilewati karena menu konteks tidak menghapus pilihan yang ada.
  */
 import { getCurrentScope, onScopeDispose, ref, watch } from 'vue'

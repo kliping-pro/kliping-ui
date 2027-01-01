@@ -704,7 +704,7 @@ onBeforeUnmount(() => {
         <ThemeSetupStep :css="theme.css" :font-import="theme.fontImport" />
         <p class="text-muted-foreground text-xs">
           On Nuxt, use <code>app/pages/index.vue</code> instead of <code>src/{{ fileName }}</code>.
-          No project yet? Run <code>npx kliping@latest init</code> first —
+          No project yet? Run <code>npx kliping@latest init</code> first:
           <a :href="withBase('/installation')" class="underline underline-offset-4">see Installation</a>.
           The Builder link keeps this layout; share it to open it again.
         </p>

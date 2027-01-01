@@ -155,7 +155,7 @@ function onCloseDialog(value: boolean) {
               <SelectContent>
                 <SelectItem v-for="c in CURRENCIES" :key="c.code" :value="c.code">
                   <span class="text-muted-foreground w-7 font-mono text-xs">{{ c.symbol }}</span>
-                  {{ c.code }} — {{ c.name }}
+                  {{ c.code }}: {{ c.name }}
                 </SelectItem>
               </SelectContent>
             </Select>

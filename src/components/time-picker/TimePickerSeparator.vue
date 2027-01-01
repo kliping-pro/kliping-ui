@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'vue'
 import { cn } from '@/lib/utils'
 
-/** The separator between segments — usually a colon. */
+/** The separator between segments: usually a colon. */
 const props = defineProps<{ class?: HTMLAttributes['class'] }>()
 </script>
 

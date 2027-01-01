@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { WorkspaceTab } from './workspace-tabs'
-import { HouseIcon, KeyboardIcon, PinIcon, PlusIcon, XIcon } from '@lucide/vue'
+import { KeyboardIcon, PinIcon, PlusIcon, XIcon } from '@lucide/vue'
 import { withBase } from 'vitepress'
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import TabMenuItems from './TabMenuItems.vue'
 import { endPageDrag, isCopyDrop, pageDrag, startPageDrag } from './page-drag'
@@ -23,19 +23,21 @@ import { moveTab, togglePin } from './workspace-tabs'
  * - × atau klik tengah menutup tab; tab terakhir tidak bisa ditutup.
  * - Posisi gulir diingat per tab dan dipulihkan saat kembali ke tab itu.
  * - Seret untuk mengurutkan ulang.
- * - Disimpan di `localStorage`; render server hanya bilah kosong setinggi
- *   bilah sungguhan, tab digambar setelah terpasang (hidrasi tidak berselisih).
+ * - Disimpan di `localStorage`; render server tanpa bilah, tab digambar setelah terpasang (hidrasi tidak berselisih).
  * - Menu konteks (7.5, `TabMenuItems`). Tab yang dikunci berkumpul di kiri dan
  *   tidak tertutup oleh klik tengah / Close Others / Right.
  * - Split Right (7.6) membuka tab itu di panel kanan.
  * - Pintasan Alt (7.8, `shortcuts.ts`) dipasang di sini; tombol keyboard di ujung
  *   bilah membuka bantuannya. Ctrl+W/T/Tab tetap milik peramban.
- * - Mode Workspace (7.10): tab **Home** terkunci di paling kiri (beranda, satu-satunya
- *   tempat nav situs); bilah menerima seretan baris pohon (tab baru di posisi jatuh)
+ * - Bilah hanya tampil bila ada dua tab atau lebih (31 Des 2026, menyamakan kepala
+ *   halaman dengan shadcn.io); nav situs ada di header. Bilah menerima seretan baris pohon (tab baru di posisi jatuh)
  *   dan tab grup kanan (pindah; Alt = salin). Maks 8 tab.
  */
 const ws = useWorkspace()
 const { state, tabs, ready: mounted, show, close, newTab, change } = ws
+
+/** Satu halaman terbuka tidak butuh bilah; ia muncul begitu ada tab kedua, atau selama halaman diseret. */
+const barVisible = computed(() => mounted.value && (tabs.value.length > 1 || !!pageDrag.value))
 
 const bar = ref<HTMLElement>()
 function revealActive() {
@@ -123,25 +125,14 @@ function onMiddle(tab: WorkspaceTab) {
         ref="bar"
         data-pane-hide
         aria-label="Open pages"
-        class="bg-background sticky top-(--header-height) z-20 hidden h-10 items-end gap-px overflow-x-auto overflow-y-hidden border-b px-2 scrollbar-none lg:flex"
-        :class="pageDrag && pageDrag.source.group !== 'main' && 'bg-pill/40'"
+        class="bg-background sticky top-(--header-height) z-20 h-10 items-end gap-px overflow-x-auto overflow-y-hidden border-b px-2 scrollbar-none"
+        :class="[barVisible ? 'hidden lg:flex' : 'hidden', pageDrag && pageDrag.source.group !== 'main' && 'bg-pill/40']"
         @dragover="onBarOver"
         @dragleave="dropAt = null"
         @drop="onDrop"
         @contextmenu.capture="onMenu"
         @pointerdown.capture="onMenu"
       >
-        <!-- Home: terkunci, selalu paling kiri — beranda dengan nav situs (7.10). -->
-        <a
-          v-if="mounted"
-          :href="withBase('/')"
-          data-home-tab
-          aria-label="Home"
-          title="Home — site navigation"
-          class="text-muted-foreground hover:text-foreground hover:bg-pill mr-1 flex h-8 shrink-0 items-center rounded-t-md px-2.5 no-underline outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-        >
-          <HouseIcon class="size-4" />
-        </a>
         <div
           v-for="(tab, i) in tabs"
           :key="tab.id"
@@ -196,7 +187,7 @@ function onMiddle(tab: WorkspaceTab) {
           v-if="mounted"
           type="button"
           aria-label="New tab"
-          :title="`New tab — pick a page from search (${keys.newTab})`"
+          :title="`New tab, pick a page from search (${keys.newTab})`"
           class="text-muted-foreground hover:text-foreground hover:bg-pill mb-1.5 ml-1 flex size-7 shrink-0 items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
           @click="newTab"
         >

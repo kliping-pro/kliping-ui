@@ -9,10 +9,10 @@ description: "Pencatat air minum harian dengan target sendiri, grafik per jam, d
 
 <PackageCommand command="npx kliping@latest add widget-03" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/blocks/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/blocks/docs/installation).
 
 <!--@include: ./_api/widget-03.md-->
 
 ## Full preview
 
-[Buka widget-03 selebar layar](/blocks/widget-03) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.
+[Buka widget-03 selebar layar](/blocks/widget-03): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.

@@ -1,7 +1,7 @@
 /**
  * Judul halaman, yang bisa dibaca dan ditulis.
  *
- * `observe` menyalakan pengamatan terhadap perubahan dari luar — kode lain,
+ * `observe` menyalakan pengamatan terhadap perubahan dari luar: kode lain,
  * ekstensi, atau router yang menyetelnya sendiri. Mati secara bawaan, sama
  * seperti sumbernya: satu `MutationObserver` di `<head>` bukan biaya yang
  * pantas dibayar setiap halaman kalau tidak ada yang benar-benar

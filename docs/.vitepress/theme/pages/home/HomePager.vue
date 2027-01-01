@@ -21,7 +21,7 @@ const page = defineModel<number>('page', { required: true })
     <Button variant="outline" size="icon" class="home-pager-button" :disabled="page === 0" :aria-label="`Previous ${label} page`" @click="page--">
       <ChevronLeftIcon />
     </Button>
-    <p class="text-muted-foreground text-sm tabular-nums" aria-live="polite">
+    <p class="text-muted-foreground text-sm" aria-live="polite">
       Page <span class="text-foreground font-medium">{{ page + 1 }}</span> of {{ pages }}
     </p>
     <Button variant="outline" size="icon" class="home-pager-button" :disabled="page >= pages - 1" :aria-label="`Next ${label} page`" @click="page++">

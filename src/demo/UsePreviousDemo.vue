@@ -24,7 +24,7 @@ const colors = ['red', 'green', 'blue', 'yellow']
       <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
         <span class="text-muted-foreground text-xs">Previous</span>
         <span class="font-mono font-semibold text-lg" :class="previous === undefined && 'text-muted-foreground'">
-          {{ previous ?? '—' }}
+          {{ previous ?? '-' }}
         </span>
       </div>
       <ArrowRightIcon class="size-4 text-muted-foreground" />

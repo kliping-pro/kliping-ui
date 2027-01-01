@@ -1,8 +1,8 @@
 /**
  * Menyalin ke papan klip, dengan penanda "tersalin" yang padam sendiri.
  *
- * Jalur lamanya — `document.execCommand('copy')` lewat `<textarea>`
- * tersembunyi — sengaja dipertahankan di balik opsi `legacy`, dan bukan karena
+ * Jalur lamanya, `document.execCommand('copy')` lewat `<textarea>`
+ * tersembunyi: sengaja dipertahankan di balik opsi `legacy`, dan bukan karena
  * peramban tua. `navigator.clipboard` **hanya ada di konteks aman**: HTTPS atau
  * `localhost`. Tombol salin yang bekerja sempurna di mesin sendiri dan diam
  * saja di jaringan kantor lewat HTTP adalah cacat yang membingungkan justru

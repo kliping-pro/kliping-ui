@@ -3,7 +3,7 @@
  *
  * `ResizeObserver`, `IntersectionObserver`, dan `MutationObserver` tidak
  * seluruhnya ada di jsdom, jadi ketiganya ditiru di sini. Yang dibuktikan bukan
- * cara peramban mengukur — itu bukan urusan kita — melainkan bahwa pengamatnya
+ * cara peramban mengukur, itu bukan urusan kita, melainkan bahwa pengamatnya
  * dipasang ke elemen yang benar, hasilnya diteruskan apa adanya, dan yang
  * paling penting: **dilepas saat scope-nya berhenti**.
  */

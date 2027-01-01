@@ -30,7 +30,7 @@ import { Button } from '@/components/ui/button'
             <div class="flex items-start gap-3">
               <Settings2 class="shrink-0" />
               <p class="-mt-0.5">
-                Design your space with drag-and-drop simplicity—create grids,
+                Design your space with drag-and-drop simplicity: create grids,
                 lists, or galleries in seconds.
               </p>
             </div>
@@ -69,7 +69,7 @@ import { Button } from '@/components/ui/button'
             <div class="flex items-start gap-3">
               <Settings2 class="shrink-0" />
               <p class="-mt-0.5">
-                Design your space with drag-and-drop simplicity—create grids,
+                Design your space with drag-and-drop simplicity: create grids,
                 lists, or galleries in seconds.
               </p>
             </div>

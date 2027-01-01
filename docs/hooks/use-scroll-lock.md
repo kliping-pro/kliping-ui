@@ -5,7 +5,7 @@ description: "Mengunci gulungan halaman untuk dialog, drawer, dan menu layar pen
 
 <ComponentPreview name="UseScrollLockDemo" code="none" />
 
-Mengunci gulungan halaman — untuk dialog, drawer, dan menu layar penuh.
+Mengunci gulungan halaman: untuk dialog, drawer, dan menu layar penuh.
 
 Bagian yang paling sering dilupakan bukan penguncian, melainkan **lebar yang
 melompat**. Menyembunyikan bilah gulung membuat halaman melebar beberapa
@@ -31,7 +31,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/h
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-scroll-lock.ts]
 import { getCurrentScope, onScopeDispose, readonly, ref } from 'vue'
@@ -117,7 +117,7 @@ export function useScrollLock(options: UseScrollLockOptions = {}) {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `try-on-mounted` |
 | Files | `composables/use-scroll-lock.ts` |
 
@@ -141,9 +141,9 @@ export function useScrollLock(options: UseScrollLockOptions = {})
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `options?` | `UseScrollLockOptions` | `{}` | Lock settings. |
-| `options.autoLock?` | `boolean` | — | Lock as soon as the composable is called. Default: true. |
-| `options.lockTarget?` | `string \| HTMLElement` | — | Element to lock, or its CSS selector. Default: `document.body`. |
-| `options.widthReflow?` | `boolean` | — | Add the scrollbar width as padding so the content does not shift. Default: true. |
+| `options.autoLock?` | `boolean` | - | Lock as soon as the composable is called. Default: true. |
+| `options.lockTarget?` | `string \| HTMLElement` | - | Element to lock, or its CSS selector. Default: `document.body`. |
+| `options.widthReflow?` | `boolean` | - | Add the scrollbar width as padding so the content does not shift. Default: true. |
 
 ### Returns
 

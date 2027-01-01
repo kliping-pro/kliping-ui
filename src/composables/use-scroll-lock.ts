@@ -1,5 +1,5 @@
 /**
- * Mengunci gulungan halaman — untuk dialog, drawer, dan menu layar penuh.
+ * Mengunci gulungan halaman: untuk dialog, drawer, dan menu layar penuh.
  *
  * Bagian yang paling sering dilupakan bukan penguncian, melainkan **lebar yang
  * melompat**. Menyembunyikan bilah gulung membuat halaman melebar beberapa

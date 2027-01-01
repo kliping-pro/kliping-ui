@@ -3,10 +3,10 @@
  *
  * `type` menentukan sistem koordinat yang dipakai, dan pilihannya berpengaruh:
  *
- * - `page` — relatif terhadap dokumen, ikut bergeser saat halaman digulung
- * - `client` — relatif terhadap jendela, tidak terpengaruh gulungan
- * - `screen` — relatif terhadap layar fisik
- * - `movement` — selisih dari peristiwa sebelumnya, untuk pointer lock
+ * - `page`, relatif terhadap dokumen, ikut bergeser saat halaman digulung
+ * - `client`, relatif terhadap jendela, tidak terpengaruh gulungan
+ * - `screen`, relatif terhadap layar fisik
+ * - `movement`, selisih dari peristiwa sebelumnya, untuk pointer lock
  *
  * `sourceType` menyebut dari mana angkanya datang. Itu yang membedakan
  * "penunjuk di pojok kiri atas" dari "belum ada penunjuk sama sekali", yang

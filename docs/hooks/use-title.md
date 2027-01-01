@@ -5,7 +5,7 @@ description: "Judul halaman, yang bisa dibaca dan ditulis."
 
 <ComponentPreview name="UseTitleDemo" code="none" />
 
-`observe` menyalakan pengamatan terhadap perubahan dari luar — kode lain,
+`observe` menyalakan pengamatan terhadap perubahan dari luar: kode lain,
 ekstensi, atau router yang menyetelnya sendiri. Mati secara bawaan, sama
 seperti sumbernya: satu `MutationObserver` di `<head>` bukan biaya yang
 pantas dibayar setiap halaman kalau tidak ada yang benar-benar
@@ -28,7 +28,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/h
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-title.ts]
 import { getCurrentScope, onScopeDispose, ref, toValue, watch } from 'vue'
@@ -110,7 +110,7 @@ export function useTitle(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `try-on-mounted` |
 | Files | `composables/use-title.ts` |
 
@@ -134,14 +134,14 @@ export function useTitle(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `newTitle?` | `MaybeRefOrGetter<string \| null \| undefined>` | — | Title to set. May be a ref or getter. |
+| `newTitle?` | `MaybeRefOrGetter<string \| null \| undefined>` | - | Title to set. May be a ref or getter. |
 | `options?` | `UseTitleOptions` | `{}` | Observation and template settings. |
-| `options.observe?` | `boolean` | — | Track title changes made elsewhere. Default: false. |
-| `options.titleTemplate?` | `string \| ((title: string) => string)` | — | Template for the final title; `%s` is replaced with the title, or pass a function. |
+| `options.observe?` | `boolean` | - | Track title changes made elsewhere. Default: false. |
+| `options.titleTemplate?` | `string \| ((title: string) => string)` | - | Template for the final title; `%s` is replaced with the title, or pass a function. |
 
 ### Returns
 
-`Ref<string, string>` — Current document title; writing to it updates the page. Reactive.
+`Ref<string, string>`: Current document title; writing to it updates the page. Reactive.
 
 ## Credits
 

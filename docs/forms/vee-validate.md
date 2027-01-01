@@ -31,7 +31,7 @@ Form ini memanfaatkan VeeValidate agar penanganannya ringan dan luwes. Kita meny
 
 Berikut contoh dasar form yang memakai komponen `<Field />` VeeValidate dengan scoped slot, dipadukan komponen `<Field />` Kliping.
 
-Pakai `componentField` kalau kontrolnya berupa komponen Vue ber-`v-model`, misalnya `<Input />` milik Kliping. Pakai `field` kalau kontrolnya elemen HTML biasa. `field` mengikat `value`, yang justru diabaikan komponen ber-`v-model` — akibatnya `initialValues` tidak pernah tampil.
+Pakai `componentField` kalau kontrolnya berupa komponen Vue ber-`v-model`, misalnya `<Input />` milik Kliping. Pakai `field` kalau kontrolnya elemen HTML biasa. `field` mengikat `value`, yang justru diabaikan komponen ber-`v-model`: akibatnya `initialValues` tidak pernah tampil.
 
 <br />
 

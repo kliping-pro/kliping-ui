@@ -40,7 +40,7 @@ const time = shallowRef<Time | null>(new Time(9, 30))
     </TimePicker>
 
     <p class="text-muted-foreground text-sm">
-      Value: <code>{{ time ? time.toString() : '—' }}</code>
+      Value: <code>{{ time ? time.toString() : '-' }}</code>
     </p>
   </div>
 </template>

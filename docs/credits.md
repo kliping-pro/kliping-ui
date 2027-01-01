@@ -26,14 +26,14 @@ template juga mencantumkan sumber langsungnya di bagian **Credits**.
 
 | Template | Repo asal | Lisensi |
 |---|---|---|
-| HomeGuardian | [`akash3444/homeguardian-shadcn-landing-page`](https://github.com/akash3444/homeguardian-shadcn-landing-page) | MIT — Copyright (c) 2025 HomeGuardian |
+| HomeGuardian | [`akash3444/homeguardian-shadcn-landing-page`](https://github.com/akash3444/homeguardian-shadcn-landing-page) | MIT: Copyright (c) 2025 HomeGuardian |
 | Minimalist Landing Page | [`akash3444/shadcn-ui-landing-page`](https://github.com/akash3444/shadcn-ui-landing-page) | tidak disebutkan |
 | PureLanding | [`akash3444/pure-landing-shadcnui-template`](https://github.com/akash3444/pure-landing-shadcnui-template) | tidak disebutkan |
 | Minimal Portfolio | [`akash3444/portfolio-template`](https://github.com/akash3444/portfolio-template) | tidak disebutkan |
 
 Repo yang tidak menyebutkan lisensi tetap dipegang hak ciptanya oleh penulisnya.
 Untuk proyek komersial, tanyakan langsung ke penulisnya. Kalau penulisnya
-keberatan, template itu dicabut — cukup buka
+keberatan, template itu dicabut: cukup buka
 [issue](https://github.com/kliping-pro/kliping-ui/issues).
 
 ## Lisensi Kliping

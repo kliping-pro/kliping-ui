@@ -5,12 +5,12 @@ description: "Keadaan baterai perangkat."
 
 <ComponentPreview name="UseBatteryDemo" code="none" />
 
-Dukungan peramban untuk API ini menyusut, bukan bertambah — Firefox dan
+Dukungan peramban untuk API ini menyusut, bukan bertambah: Firefox dan
 Safari sudah mencabutnya karena bisa dipakai menyidik perangkat. Karena itu
 `isSupported` harus benar-benar diperiksa di tempat pemakaian, dan
 tampilannya harus tetap masuk akal saat nilainya tidak pernah datang.
 
-Nilai bawaannya sengaja optimistis — terisi penuh, tidak sedang mengisi —
+Nilai bawaannya sengaja optimistis, terisi penuh, tidak sedang mengisi,
 supaya tampilan yang memakainya tidak mengedipkan peringatan "baterai lemah"
 di peramban yang memang tidak akan pernah menjawab.
 
@@ -28,7 +28,7 @@ Ikut terpasang sendiri: [`try-on-mounted`](/hooks/try-on-mounted).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-battery.ts]
 import { getCurrentScope, onScopeDispose, ref } from 'vue'
@@ -119,7 +119,7 @@ export function useBattery() {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `try-on-mounted` |
 | Files | `composables/use-battery.ts` |
 

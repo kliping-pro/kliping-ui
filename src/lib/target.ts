@@ -7,8 +7,8 @@
  *
  * `toValue()` sudah menyelesaikan ref dan getter sekaligus, jadi yang tersisa
  * untuk ditangani di sini cuma satu: instance komponen, yang menyimpan elemen
- * akarnya di `$el`. Menyerahkan `useTemplateRef()` yang menunjuk komponen — bukan
- * elemen — adalah kesalahan paling sering terjadi, dan tanpa penanganan ini
+ * akarnya di `$el`. Menyerahkan `useTemplateRef()` yang menunjuk komponen, bukan
+ * elemen, adalah kesalahan paling sering terjadi, dan tanpa penanganan ini
  * pendengarnya diam-diam terpasang di objek yang tidak punya `addEventListener`.
  */
 import { toValue } from 'vue'

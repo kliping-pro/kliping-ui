@@ -44,7 +44,7 @@ import Button23 from '@/variants/button/button-23.vue'
 
 <VariantItem name="button-06" description="Sedang memuat: pemintal menggantikan ikonnya."><Button06 /></VariantItem>
 
-<VariantItem name="button-07" description="Tombol terbelah — aksi utamanya di kiri, menu turun di kanan."><Button07 /></VariantItem>
+<VariantItem name="button-07" description="Tombol terbelah, aksi utamanya di kiri, menu turun di kanan."><Button07 /></VariantItem>
 
 <VariantItem name="button-08" description="Tanpa latar dan tanpa garis, sampai kursor menyentuhnya."><Button08 /></VariantItem>
 

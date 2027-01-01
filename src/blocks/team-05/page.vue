@@ -80,7 +80,7 @@ const teamMembers = [
         A team of creators
       </h2>
       <p class="mt-4 text-pretty text-base text-muted-foreground sm:text-xl">
-        Our philosophy is simple — hire a team of diverse, passionate people
+        Our philosophy is simple: hire a team of diverse, passionate people
         and foster a culture that empowers you to do you best work.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row-reverse sm:justify-center">

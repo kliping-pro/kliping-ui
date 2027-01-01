@@ -48,7 +48,7 @@ watch(revealPending, (pending) => {
     </ol>
 
     <Sheet v-model:open="open">
-      <SheetContent side="left" class="bg-sidebar w-80 max-w-[85vw] gap-0 p-0">
+      <SheetContent side="left" class="bg-background w-80 max-w-[85vw] gap-0 p-0">
         <SheetTitle class="sr-only">
           Documentation tree
         </SheetTitle>

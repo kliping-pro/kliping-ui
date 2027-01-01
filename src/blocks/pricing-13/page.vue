@@ -181,7 +181,7 @@ const currency = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 
           </ul>
         </div>
         <p class="px-4 py-3 text-center text-muted-foreground text-xs">
-          Add or remove seats anytime — changes are prorated.
+          Add or remove seats anytime: changes are prorated.
         </p>
       </aside>
     </div>

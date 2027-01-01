@@ -42,7 +42,7 @@ Item registry berikut adalah style kustom yang memperluas dasar Kliping (helper 
 
 ### Style kustom dari nol
 
-Item registry berikut adalah style kustom yang tidak memperluas dasar Kliping — perhatikan field `extends: none`.
+Item registry berikut adalah style kustom yang tidak memperluas dasar Kliping: perhatikan field `extends: none`.
 
 Ia bisa dipakai membangun style baru dari nol: komponen sendiri, CSS variable sendiri, dependency sendiri, dan seterusnya.
 
@@ -52,7 +52,7 @@ Saat `npx kliping@latest init https://example.com/r/new-style.json` dijalankan, 
 - Menambahkan komponen `button`, `input`, `label`, dan `select` dari registry jarak jauh.
 - Memasang CSS variable baru: `main`, `bg`, `border`, `text`, `ring`.
 
-Karena dasar Kliping dilewati, helper `cn()` di `lib/utils` juga perlu disediakan registry Anda sendiri — di contoh ini lewat `https://example.com/r/utils.json`.
+Karena dasar Kliping dilewati, helper `cn()` di `lib/utils` juga perlu disediakan registry Anda sendiri, di contoh ini lewat `https://example.com/r/utils.json`.
 
 ```json:line-numbers [example-style.json]
 {

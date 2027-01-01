@@ -6,7 +6,7 @@ description: "Salinan sebuah nilai yang diperbarui paling sering sekali per jeda
 <ComponentPreview name="UseThrottleDemo" code="none" />
 
 Pasangan `useDebounce`, untuk kasus sebaliknya: nilai yang berubah terus
-menerus dan tidak akan pernah "berhenti" — posisi pointer, jarak scroll,
+menerus dan tidak akan pernah "berhenti": posisi pointer, jarak scroll,
 ukuran jendela. Debounce di sana tidak pernah memicu apa pun sampai
 gerakannya berhenti; throttle tetap memberi kabar sepanjang jalan.
 
@@ -24,7 +24,7 @@ Ikut terpasang sendiri: [`use-throttle-fn`](/hooks/use-throttle-fn).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`use-throttle-fn`](/hooks/use-throttle-fn) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`use-throttle-fn`](/hooks/use-throttle-fn), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-throttle.ts]
 import { getCurrentScope, onScopeDispose, ref, toValue, watch } from 'vue'
@@ -66,7 +66,7 @@ export function useThrottle<T>(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `use-throttle-fn` |
 | Files | `composables/use-throttle.ts` |
 
@@ -84,15 +84,15 @@ export function useThrottle<T>(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `value` | `MaybeRefOrGetter<T>` | — | Value to follow. May be a ref or getter. |
+| `value` | `MaybeRefOrGetter<T>` | - | Value to follow. May be a ref or getter. |
 | `wait?` | `MaybeRefOrGetter<number>` | `1000` | Minimum milliseconds between updates. May be reactive. |
-| `options?` | `UseThrottleFnOptions` | — | Leading and trailing edge settings. |
-| `options.leading?` | `boolean` | — | Invoke the first call immediately. Default: true. |
-| `options.trailing?` | `boolean` | — | Invoke the last call after the wait elapses. Default: true. |
+| `options?` | `UseThrottleFnOptions` | - | Leading and trailing edge settings. |
+| `options.leading?` | `boolean` | - | Invoke the first call immediately. Default: true. |
+| `options.trailing?` | `boolean` | - | Invoke the last call after the wait elapses. Default: true. |
 
 ### Returns
 
-`Ref<T, T>` — Copy of `value` updated at most once per `wait`. Reactive.
+`Ref<T, T>`: Copy of `value` updated at most once per `wait`. Reactive.
 
 ## Credits
 

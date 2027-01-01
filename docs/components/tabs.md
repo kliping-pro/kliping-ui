@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: Sekumpulan bagian konten bertumpuk — dikenal sebagai tab panel — yang ditampilkan satu per satu.
+description: Sekumpulan bagian konten bertumpuk, dikenal sebagai tab panel, yang ditampilkan satu per satu.
 component: true
 links:
   doc: https://reka-ui.com/docs/components/tabs

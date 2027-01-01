@@ -64,7 +64,7 @@ for (const file of fs.readdirSync(DOCS).filter(f => f.endsWith('.md')).sort()) {
     continue
   const category = categoryOf.get(slug)
   if (!category)
-    throw new Error(`docs/components/${file}: no Explore category — add "${slug}" to PRIMITIVES in scripts/generate-component-views.mjs`)
+    throw new Error(`docs/components/${file}: no Explore category, add "${slug}" to PRIMITIVES in scripts/generate-component-views.mjs`)
   items.push({ slug, demo, category, title: frontmatter(text, 'title') ?? slug, description: frontmatter(text, 'description') ?? '' })
 }
 

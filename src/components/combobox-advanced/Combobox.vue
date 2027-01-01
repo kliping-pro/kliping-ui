@@ -29,7 +29,7 @@ const props = defineProps<PrimitiveProps & {
   openOnFocus?: boolean
   /** Opens the list when the input is clicked. */
   openOnClick?: boolean
-  /** Disables built-in filtering — use it when filtering happens on the server. */
+  /** Disables built-in filtering: use it when filtering happens on the server. */
   ignoreFilter?: boolean
   /** Clears the typed search text when the input loses focus. */
   resetSearchTermOnBlur?: boolean

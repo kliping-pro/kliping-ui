@@ -141,7 +141,7 @@ function templateCredits(slug) {
   const status = t.license.type === 'not stated'
     ? 'repo asalnya belum menyatakan lisensi; untuk proyek komersial, tanyakan ke penulisnya.'
     : `${t.license.type}, ${t.license.copyright}.`
-  return `\n## Credits\n\nBerasal dari ${link} — ${status} Rantai lengkapnya di [Credits](/credits#template).\n`
+  return `\n## Credits\n\nBerasal dari ${link}: ${status} Rantai lengkapnya di [Credits](/credits#template).\n`
 }
 
 const sidebar = {}
@@ -165,11 +165,11 @@ for (const m of MODULES) {
 
 <PackageCommand command="${m.install(n, used)}" />
 
-Belum ada project? Jalankan \`npx kliping@latest init\` dulu — lihat [Installation](${m.base}/docs/installation).
+Belum ada project? Jalankan \`npx kliping@latest init\` dulu. Lihat [Installation](${m.base}/docs/installation).
 ${usageDocs ? `\n<!--@include: ./_api/${slug}.md-->\n` : ''}${componentsSection}
 ## Full preview
 
-[Buka ${label} selebar layar](${m.detail(n)}) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke ${m.unit} lain di ${m.title}.
+[Buka ${label} selebar layar](${m.detail(n)}): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke ${m.unit} lain di ${m.title}.
 ${m.kind === 'template' ? templateCredits(n) : ''}`)
       pages.push(n)
     }

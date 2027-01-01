@@ -4,12 +4,12 @@
  * Ada dua cara memakai Shiki, dan bedanya besar sekali.
  *
  * `import { codeToHtml } from 'shiki'` menarik **seluruh** bahasa, **seluruh**
- * tema, dan mesin regex Oniguruma dalam bentuk WebAssembly — untuk menyorot satu
+ * tema, dan mesin regex Oniguruma dalam bentuk WebAssembly: untuk menyorot satu
  * potong kode. Itu bukan mahal sedikit; itu megabyte.
  *
  * Yang dipakai di sini bundel halusnya: inti Shiki saja, satu bahasa, dua tema,
  * dan mesin regex JavaScript yang membuang WASM sepenuhnya. Lalu seluruhnya
- * dimuat lewat `import()` di dalam fungsi ini — jadi **nol byte** sampai ada
+ * dimuat lewat `import()` di dalam fungsi ini, jadi **nol byte** sampai ada
  * yang benar-benar memanggilnya.
  *
  * Penyorotnya dibuat sekali lalu disimpan. Tiga block memakai fungsi ini, dan

@@ -567,7 +567,7 @@ export default defineConfig({
          *
          * Pencarian lokal memecah halaman per heading, dan tiap hasilnya hanya
          * membawa rantai heading di atasnya. Halaman Kliping tidak menulis
-         * `# Judul` di markdown — judulnya digambar kerangka dari frontmatter —
+         * `# Judul` di markdown, judulnya digambar kerangka dari frontmatter,
          * jadi rantainya putus di h2, dan hasilnya cuma "Usage" atau
          * "Tambahkan komponen" tanpa tahu milik halaman mana. Dengan h1 dari
          * frontmatter, tiap hasil dibuka dengan nama halamannya.

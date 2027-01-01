@@ -25,7 +25,7 @@ const width = ref<number | null>(null)   // null di server, null di gambar perta
 ```
 
 Untuk keperluan yang benar-benar harus berjalan **sebelum** peramban menggambar,
-ada `flush: 'sync'` — tapi jarang benar-benar dibutuhkan:
+ada `flush: 'sync'`, tapi jarang benar-benar dibutuhkan:
 
 ```ts
 watch(source, updatePosition, { flush: 'sync' })

@@ -9,10 +9,10 @@ description: "Tabel anggota dengan tombol kelola di tiap baris."
 
 <PackageCommand command="npx kliping@latest add members-02" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/blocks/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/blocks/docs/installation).
 
 <!--@include: ./_api/members-02.md-->
 
 ## Full preview
 
-[Buka members-02 selebar layar](/blocks/members-02) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.
+[Buka members-02 selebar layar](/blocks/members-02): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.

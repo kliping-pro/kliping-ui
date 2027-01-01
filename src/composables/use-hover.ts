@@ -1,7 +1,7 @@
 /**
  * Apakah penunjuk sedang berada di atas sebuah elemen.
  *
- * `mouseenter` dan `mouseleave`, bukan `mouseover` dan `mouseout` — dua yang
+ * `mouseenter` dan `mouseleave`, bukan `mouseover` dan `mouseout`: dua yang
  * terakhir ikut menyala saat penunjuk berpindah antar anak di dalam elemen yang
  * sama, dan hasilnya berkedip. Sama seperti sumbernya.
  */

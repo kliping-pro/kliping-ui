@@ -9,7 +9,7 @@ description: "Halaman pendarat berlatar petak beranimasi, dengan testimoni yang 
 
 <PackageCommand command="npx kliping@latest add animated-grid-pattern button marquee" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/templates/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/templates/docs/installation).
 
 ## Components
 
@@ -17,8 +17,8 @@ Template ini disusun dari [Animated Grid Pattern](/components/animated-grid-patt
 
 ## Full preview
 
-[Buka PureLanding selebar layar](/templates/pure-landing/preview) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke template lain di Templates.
+[Buka PureLanding selebar layar](/templates/pure-landing/preview): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke template lain di Templates.
 
 ## Credits
 
-Berasal dari [`akash3444/pure-landing-shadcnui-template`](https://github.com/akash3444/pure-landing-shadcnui-template) — repo asalnya belum menyatakan lisensi; untuk proyek komersial, tanyakan ke penulisnya. Rantai lengkapnya di [Credits](/credits#template).
+Berasal dari [`akash3444/pure-landing-shadcnui-template`](https://github.com/akash3444/pure-landing-shadcnui-template): repo asalnya belum menyatakan lisensi; untuk proyek komersial, tanyakan ke penulisnya. Rantai lengkapnya di [Credits](/credits#template).

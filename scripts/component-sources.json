@@ -54,7 +54,7 @@
       "name": "Angle Slider",
       "category": "masukan",
       "weight": "berat",
-      "description": "Penggeser melingkar untuk memilih sudut — satu nilai atau rentang — lengkap dengan gagang yang bisa ditarik dan dikemudikan papan ketik."
+      "description": "Penggeser melingkar untuk memilih sudut, satu nilai atau rentang, lengkap dengan gagang yang bisa ditarik dan dikemudikan papan ketik."
     },
     {
       "slug": "avatar-group",
@@ -149,7 +149,7 @@
       "name": "Editable",
       "category": "masukan",
       "weight": "berat",
-      "description": "Teks yang disunting di tempat — sekali klik berubah jadi masukan, sekali Escape kembali seperti semula."
+      "description": "Teks yang disunting di tempat, sekali klik berubah jadi masukan, sekali Escape kembali seperti semula."
     },
     {
       "slug": "file-upload",
@@ -170,7 +170,7 @@
       "name": "Gauge",
       "category": "tampilan",
       "weight": "sedang",
-      "description": "Penunjuk nilai berbentuk busur — lingkaran penuh atau sepotong — untuk dashboard dan metrik."
+      "description": "Penunjuk nilai berbentuk busur, lingkaran penuh atau sepotong, untuk dashboard dan metrik."
     },
     {
       "slug": "kanban",
@@ -212,7 +212,7 @@
       "name": "Mask Input",
       "category": "masukan",
       "weight": "berat",
-      "description": "Masukan berpola yang merapikan ketikan mengikuti bentuk yang ditentukan — nomor telepon, tanggal, kartu."
+      "description": "Masukan berpola yang merapikan ketikan mengikuti bentuk yang ditentukan, nomor telepon, tanggal, kartu."
     },
     {
       "slug": "masonry",
@@ -233,7 +233,7 @@
       "name": "Mention",
       "category": "masukan",
       "weight": "berat",
-      "description": "Masukan yang membuka daftar saran begitu aksara pemicu diketik — pola @sebut."
+      "description": "Masukan yang membuka daftar saran begitu aksara pemicu diketik, pola @sebut."
     },
     {
       "slug": "phone-input",
@@ -261,7 +261,7 @@
       "name": "Relative Time Card",
       "category": "tampilan",
       "weight": "sedang",
-      "description": "Waktu relatif — “3 jam lalu” — yang saat di-hover membuka kartu berisi waktu persisnya di beberapa zona."
+      "description": "Waktu relatif, “3 jam lalu”, yang saat di-hover membuka kartu berisi waktu persisnya di beberapa zona."
     },
     {
       "slug": "responsive-dialog",
@@ -289,7 +289,7 @@
       "name": "Segmented Input",
       "category": "masukan",
       "weight": "ringan",
-      "description": "Beberapa kotak masukan yang tampak menyatu jadi satu — kode OTP, tanggal, nomor bersegmen."
+      "description": "Beberapa kotak masukan yang tampak menyatu jadi satu, kode OTP, tanggal, nomor bersegmen."
     },
     {
       "slug": "selection-toolbar",
@@ -331,7 +331,7 @@
       "name": "Status",
       "category": "tampilan",
       "weight": "ringan",
-      "description": "Penanda keadaan bertitik berdenyut — online, error, menunggu — dengan ragam warna."
+      "description": "Penanda keadaan bertitik berdenyut, online, error, menunggu, dengan ragam warna."
     },
     {
       "slug": "stepper-advanced",
@@ -458,7 +458,7 @@
       "name": "Direction Provider",
       "category": "utilitas",
       "weight": "ringan",
-      "description": "Menyediakan arah baca — kiri-ke-kanan atau kanan-ke-kiri — untuk seluruh pohon di bawahnya."
+      "description": "Menyediakan arah baca, kiri-ke-kanan atau kanan-ke-kiri, untuk seluruh pohon di bawahnya."
     },
     {
       "slug": "hitbox",

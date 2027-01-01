@@ -246,7 +246,7 @@ const choiceClass = (option: string) => {
         <span v-if="!storageOk" class="text-xs text-muted-foreground">This browser is not saving progress (private mode?). You can still practise.</span>
       </div>
       <div v-if="nothingDue" class="kliping-card flex flex-col gap-2 p-4 text-sm" role="status">
-        <div>Nothing is due in this mode today, and you have seen every item. Come back tomorrow, or practise anyway — extra rounds still count.</div>
+        <div>Nothing is due in this mode today, and you have seen every item. Come back tomorrow, or practise anyway: extra rounds still count.</div>
         <button type="button" class="h-8 self-start rounded-md border px-3 hover:bg-accent" @click="start(true)">
           Practise anyway
         </button>
@@ -441,7 +441,7 @@ const choiceClass = (option: string) => {
         <!-- Umpan balik -->
         <div v-if="answered && mode !== 'recall'" class="flex flex-col gap-2 border-t pt-3" role="status" aria-live="polite">
           <div class="font-medium">
-            {{ correct ? '✓ Correct' : '✗ Not this time — it comes back at the end of this round and again tomorrow.' }}
+            {{ correct ? '✓ Correct' : '✗ Not this time: it comes back at the end of this round and again tomorrow.' }}
           </div>
           <template v-if="mode === 'predict' && predict">
             <div>{{ predict.why }}</div>

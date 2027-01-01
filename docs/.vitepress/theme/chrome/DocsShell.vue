@@ -235,7 +235,21 @@ const titleParts = computed(() => {
 
                 <div class="text-foreground mx-auto flex w-full max-w-(--reading-width) min-w-0 flex-1 flex-col gap-6 px-4 py-6 md:px-0 lg:py-8">
                   <div class="flex flex-col gap-2">
-                    <DocsBreadcrumb />
+                    <!-- Pola kepala halaman shadcn.io: jejak dan tombol sebaris, judul di baris sendiri. -->
+                    <div class="flex items-center justify-between gap-3">
+                      <DocsBreadcrumb />
+                      <div class="docs-nav ml-auto flex shrink-0 items-center gap-2">
+                        <SaveButton v-if="registryItem" :name="registryItem" with-anchor />
+                        <ReadingMenu />
+                        <div class="hidden sm:block">
+                          <DocsCopyPage />
+                        </div>
+                        <!-- Di HP kartu sebelum/berikutnya di kaki halaman sudah cukup. -->
+                        <div class="hidden items-center gap-2 sm:flex">
+                          <DocsPager variant="icon" />
+                        </div>
+                      </div>
+                    </div>
                     <a
                       v-if="back"
                       :href="withBase(back.href)"
@@ -244,29 +258,11 @@ const titleParts = computed(() => {
                       <ArrowLeftIcon class="size-4" />
                       {{ back.label }}
                     </a>
-                    <!-- Di bawah `sm` hanya ada dua tombol ikon. Judul yang tidak
-                         muat bersanding dengannya mengambil satu baris penuh, dan
-                         tombolnya turun ke baris berikutnya — rata kanan, tempat
-                         yang sama seperti saat sebaris. Dari `sm` ke atas
-                         barisnya tetap satu dan judulnya yang patah; jarak
-                         minimumnya dilepas di sana supaya judul yang dulu pas
-                         sebaris (`useDeepCompareLayoutEffect` di desktop) tetap
-                         sebaris. -->
-                    <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:flex-nowrap sm:gap-x-0 md:items-start">
-                      <!-- `page-title`: hasil pencarian untuk judul halaman menautkan ke sini
-                           (`_render` pencarian di config.ts). -->
-                      <h1 id="page-title" class="min-w-0 scroll-m-24 text-3xl font-semibold tracking-tight wrap-break-word">
-                        <template v-for="(part, i) in titleParts" :key="i"><wbr v-if="i">{{ part }}</template>
-                      </h1>
-                      <div class="docs-nav ml-auto flex shrink-0 items-center gap-2">
-                        <SaveButton v-if="registryItem" :name="registryItem" with-anchor />
-                        <ReadingMenu />
-                        <div class="hidden sm:block">
-                          <DocsCopyPage />
-                        </div>
-                        <DocsPager variant="icon" />
-                      </div>
-                    </div>
+                    <!-- `page-title`: hasil pencarian untuk judul halaman menautkan ke sini
+                         (`_render` pencarian di config.ts). -->
+                    <h1 id="page-title" class="mt-2 min-w-0 scroll-m-24 text-3xl font-semibold tracking-tight wrap-break-word sm:text-4xl">
+                      <template v-for="(part, i) in titleParts" :key="i"><wbr v-if="i">{{ part }}</template>
+                    </h1>
                     <p
                       v-if="frontmatter.description"
                       class="text-muted-foreground text-[1.05rem] sm:text-base sm:text-balance md:max-w-[80%]"

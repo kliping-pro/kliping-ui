@@ -7,20 +7,23 @@ import { toast } from 'vue-sonner'
 import { Button } from '@/components/ui/button'
 import { allTemplates, TEMPLATE_CATEGORY_TITLES } from '@/lib/templates'
 import { CATALOG, installCommand } from '../gallery'
-import AsciiBackdrop from './home/AsciiBackdrop.vue'
 import HomeArt from './home/HomeArt.vue'
+import HomeBento from './home/HomeBento.vue'
 import HomeCard from './home/HomeCard.vue'
+import HomeFaq from './home/HomeFaq.vue'
+import HomeFrameworks from './home/HomeFrameworks.vue'
 import HomeGrid from './home/HomeGrid.vue'
+import HomeHooks from './home/HomeHooks.vue'
 import HomeSection from './home/HomeSection.vue'
-import HomeFeatures from './HomeFeatures.vue'
 import HomeGallery from './HomeGallery.vue'
 
 /**
  * Home — bentuk shadcn.io (keputusan pemilik 29 Okt 2026: "samakan persis
  * dulu, baru improvisasi"). Satu kolom 1104px berpagar garis dari hero sampai
  * ajakan penutup; tiap seksi dipisah garis selebar layar bertanda + di
- * pagarnya. Urutan isi tetap keputusan UI-9.2: aplikasi jadi lebih dulu,
- * lalu fitur, satu seksi per galeri, dan ajakan menyusun sendiri.
+ * pagarnya. Urutan seksi mengikuti shadcn.io (30 Okt): hero, bento, Blocks,
+ * Templates, aplikasi jadi ("Built with"), framework, Variants,
+ * Hooks, Charts, FAQ, ajakan penutup.
  *
  * Ukuran-ukurannya diukur dari tangkapan layar shadcn.io 1920px yang
  * dikirim pemilik — rinciannya di bagian "Home bergaya shadcn.io" kliping.css.
@@ -30,13 +33,12 @@ import HomeGallery from './HomeGallery.vue'
 const GALLERY_SECTIONS = [
   { kind: 'block', lead: 'Full sections and pages:', text: 'heroes, pricing, dashboards, sign-in, billing and more.' },
   { kind: 'variant', lead: 'Styled variations of every component,', text: 'ready to copy.' },
-  { kind: 'hook', lead: 'Composables for state, lifecycle and the browser,', text: 'each with a live demo.' },
   { kind: 'chart', lead: 'Area, bar, line, pie and radar charts', text: 'wired to your theme.' },
 ] as const
 
 /** Aplikasi jadi — kurasi tangan (bukan seluruh katalog); kalimatnya jadi tooltip kartu. */
 const EXAMPLES = [
-  { name: 'dashboard-01', title: 'Dashboard', text: 'Sidebar, stat cards, an interactive chart and a data table — a full admin panel.' },
+  { name: 'dashboard-01', title: 'Dashboard', text: 'Sidebar, stat cards, an interactive chart and a data table: a full admin panel.' },
   { name: 'products-01', title: 'Products', text: 'A product list with filters, row actions and bulk actions: the shape of most CRUD apps.' },
   { name: 'sidebar-07', title: 'App shell', text: 'A sidebar that collapses to icons, with teams, projects and a user menu.' },
   { name: 'login-03', title: 'Sign in', text: 'A sign-in page with social providers on a muted background.' },
@@ -45,21 +47,6 @@ const EXAMPLES = [
   { name: 'account-01', title: 'Security', text: 'Two-factor methods with status badges, setup actions and recovery codes.' },
   { name: 'billing-01', title: 'Billing details', text: 'Saved billing contacts with edit and delete actions.' },
 ] as const
-
-/** Pola latar hero: padat di kanan atas, tipis di kiri dan kanan bawah, bersih di belakang judul. */
-const HERO_BLOBS = [
-  { x: 1, y: 0.14, rx: 0.24, ry: 0.22, weight: 1 },
-  { x: 0.62, y: 0.06, rx: 0.5, ry: 0.12, weight: 0.34 },
-  { x: 0, y: 0.78, rx: 0.18, ry: 0.3, weight: 0.5 },
-  { x: 0.86, y: 0.76, rx: 0.26, ry: 0.2, weight: 0.42 },
-  { x: 0.5, y: 0.5, rx: 0.32, ry: 0.45, weight: -0.9 },
-]
-/** Pola latar ajakan penutup: kanan dan kiri bawah, bersih di tengah. */
-const CLOSING_BLOBS = [
-  { x: 0.96, y: 0.3, rx: 0.22, ry: 0.32, weight: 0.85 },
-  { x: 0.02, y: 0.85, rx: 0.2, ry: 0.28, weight: 0.5 },
-  { x: 0.5, y: 0.45, rx: 0.3, ry: 0.5, weight: -0.9 },
-]
 
 const blocks = CATALOG.block
 const { copy } = useClipboard()
@@ -82,10 +69,9 @@ const templateShot = (slug: string) => [{ light: `/thumbs/templates/${slug}.webp
   <div class="home-page">
     <section class="home-row home-hero" aria-labelledby="page-title">
       <div class="home-col">
-        <AsciiBackdrop :blobs="HERO_BLOBS" :rows="50" />
         <div class="home-hero-body">
           <p class="text-muted-foreground text-xs">
-            New: <a :href="withBase('/changelog')" class="text-foreground underline underline-offset-2">Typeset, Questionnaire, and more</a>
+            New: <a :href="withBase('/changelog')" class="text-foreground underline underline-offset-2">warm paper, black ink</a>
           </p>
           <!-- `page-title`: sasaran hasil pencarian untuk judul halaman (config.ts › _render). -->
           <!-- Dua baris seperti judul hero rujukannya; di HP judul membungkus sendiri. -->
@@ -93,8 +79,8 @@ const templateShot = (slug: string) => [{ light: `/thumbs/templates/${slug}.webp
             The Vue UI library <br class="hidden sm:inline">you own
           </h1>
           <p class="home-hero-text">
-            <span class="text-foreground">Komponen, block, varian, template, hook, dan grafik Vue</span>
-            — disalin ke project Anda lewat satu perintah, lalu jadi milik Anda sepenuhnya.
+            <span class="text-foreground">Komponen, block, varian, template, hook, dan grafik Vue.</span>
+            Disalin ke project Anda lewat satu perintah, lalu jadi milik Anda sepenuhnya.
           </p>
           <div class="flex flex-wrap items-center justify-center gap-2.5">
             <Button as-child class="home-pill">
@@ -109,6 +95,33 @@ const templateShot = (slug: string) => [{ light: `/thumbs/templates/${slug}.webp
         <span class="home-cross" data-side="right" aria-hidden="true" />
       </div>
     </section>
+
+    <HomeBento />
+
+    <HomeGallery :kind="GALLERY_SECTIONS[0].kind" :lead="GALLERY_SECTIONS[0].lead" :text="GALLERY_SECTIONS[0].text" />
+
+    <!-- Templates: empat template sebagai kartu potret, seperti "Premium templates" shadcn.io. -->
+    <HomeSection
+      id="home-templates"
+      data-home-gallery="template"
+      title="Templates"
+      :count="allTemplates.length"
+      lead="Complete starter sites"
+      text="to clone and ship."
+      :cta="{ label: 'Browse all templates', href: CATALOG.template.root }"
+    >
+      <HomeGrid :count="allTemplates.length">
+        <HomeCard
+          v-for="t in allTemplates"
+          :key="t.slug"
+          :title="t.name"
+          :subtitle="TEMPLATE_CATEGORY_TITLES[t.category] ?? t.category"
+          :href="CATALOG.template.detailPage(t.slug)"
+        >
+          <HomeArt kind="shot" :shots="templateShot(t.slug)" />
+        </HomeCard>
+      </HomeGrid>
+    </HomeSection>
 
     <HomeSection
       id="home-apps"
@@ -138,39 +151,19 @@ const templateShot = (slug: string) => [{ light: `/thumbs/templates/${slug}.webp
       </HomeGrid>
     </HomeSection>
 
-    <HomeFeatures />
+    <HomeFrameworks />
 
-    <HomeGallery v-for="g in GALLERY_SECTIONS.slice(0, 2)" :key="g.kind" :kind="g.kind" :lead="g.lead" :text="g.text" />
+    <HomeGallery :kind="GALLERY_SECTIONS[1].kind" :lead="GALLERY_SECTIONS[1].lead" :text="GALLERY_SECTIONS[1].text" />
 
-    <!-- Templates: empat template sebagai kartu potret, seperti "Premium templates" shadcn.io. -->
-    <HomeSection
-      id="home-templates"
-      data-home-gallery="template"
-      title="Templates"
-      :count="allTemplates.length"
-      lead="Complete starter sites"
-      text="to clone and ship."
-      :cta="{ label: 'Browse all templates', href: CATALOG.template.root }"
-    >
-      <HomeGrid :count="allTemplates.length">
-        <HomeCard
-          v-for="t in allTemplates"
-          :key="t.slug"
-          :title="t.name"
-          :subtitle="TEMPLATE_CATEGORY_TITLES[t.category] ?? t.category"
-          :href="CATALOG.template.detailPage(t.slug)"
-        >
-          <HomeArt kind="shot" :shots="templateShot(t.slug)" />
-        </HomeCard>
-      </HomeGrid>
-    </HomeSection>
+    <HomeHooks />
 
-    <HomeGallery v-for="g in GALLERY_SECTIONS.slice(2)" :key="g.kind" :kind="g.kind" :lead="g.lead" :text="g.text" />
+    <HomeGallery :kind="GALLERY_SECTIONS[2].kind" :lead="GALLERY_SECTIONS[2].lead" :text="GALLERY_SECTIONS[2].text" />
+
+    <HomeFaq />
 
     <!-- Ajakan penutup, seperti "Ship a polished product, faster" di shadcn.io. -->
     <section class="home-row home-closing" aria-labelledby="home-build">
       <div class="home-col">
-        <AsciiBackdrop :blobs="CLOSING_BLOBS" :rows="46" :seed="11" />
         <div class="home-closing-body">
           <p class="text-muted-foreground text-xs tabular-nums">
             {{ CATALOG.block.count }} blocks, {{ CATALOG.variant.count }} variants, {{ CATALOG.hook.count }} hooks, {{ CATALOG.chart.count }} charts and {{ allTemplates.length }} templates
@@ -179,8 +172,8 @@ const templateShot = (slug: string) => [{ light: `/thumbs/templates/${slug}.webp
             Build your own
           </h2>
           <p class="home-hero-text">
-            <span class="text-foreground">Stack blocks into a landing page, or arrange charts and cards into a dashboard</span>
-            — then install it in one command.
+            <span class="text-foreground">Stack blocks into a landing page, or arrange charts and cards into a dashboard,</span>
+            then install it in one command.
           </p>
           <div class="flex flex-wrap items-center justify-center gap-2.5">
             <Button as-child class="home-pill">

@@ -9,10 +9,10 @@ description: "Tabel pemakaian terperinci per hari dan per proyek dengan pengelom
 
 <PackageCommand command="npx kliping@latest add usage-05" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/blocks/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/blocks/docs/installation).
 
 <!--@include: ./_api/usage-05.md-->
 
 ## Full preview
 
-[Buka usage-05 selebar layar](/blocks/usage-05) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.
+[Buka usage-05 selebar layar](/blocks/usage-05): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.

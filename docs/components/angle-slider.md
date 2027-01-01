@@ -1,6 +1,6 @@
 ---
 title: "Angle Slider"
-description: "Penggeser melingkar untuk memilih sudut — satu nilai atau rentang — lengkap dengan gagang yang bisa ditarik dan dikemudikan papan ketik."
+description: "Penggeser melingkar untuk memilih sudut, satu nilai atau rentang, lengkap dengan gagang yang bisa ditarik dan dikemudikan papan ketik."
 catalog: true
 ---
 

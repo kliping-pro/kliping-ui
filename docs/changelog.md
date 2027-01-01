@@ -3,7 +3,7 @@ title: Changelog
 description: Pembaruan dan pengumuman terbaru dari Kliping.
 ---
 
-## 27 Desember 2026 — Gaya baru: kertas hangat dan tinta hitam
+## 27 Desember 2026: Gaya baru: kertas hangat dan tinta hitam
 
 Semua komponen, block, varian, grafik, template, dan halaman situs kini memakai satu gaya.
 
@@ -12,7 +12,7 @@ Semua komponen, block, varian, grafik, template, dan halaman situs kini memakai 
 - **Bentuk.** Tombol dan isian bersudut 8px, kartu dan menu 12px, dialog 16px. Tinggi kontrol 32px,
   dan 44px di layar sentuh. Bayangannya tipis, tanpa gradien hias.
 - **Huruf.** Plus Jakarta Sans.
-- **CLI.** Mulai versi berikutnya, `init` dan `create` memasang tema `paper` dan Plus Jakarta Sans
+- **CLI.** Mulai `kliping` 0.6.0, `init` dan `create` memasang tema `paper` dan Plus Jakarta Sans
   di project baru. Project yang sudah ada tidak berubah.
 
 Item yang sudah terpasang di project Anda tetap seperti semula. Untuk mengambil gaya baru, pasang
@@ -22,10 +22,10 @@ ulang itemnya dengan `npx kliping@latest add <nama> --overwrite`. Lihat dulu bed
 **Lebih suka tampilan lama?** Buka [Colors](/colors), lalu di kartu My theme pilih aksen `emerald`
 dan radius **Large**. Pilihan itu berlaku untuk semua pratinjau, dan CSS-nya bisa disalin ke project Anda.
 
-## 18 Oktober 2026 — CLI kliping 0.1.0 terbit
+## 18 Oktober 2026: CLI kliping 0.1.0 terbit
 
 Kliping kini punya CLI sendiri, terbit di npm sebagai [`kliping`](https://www.npmjs.com/package/kliping).
-Semua item Kliping — komponen, block, varian, grafik, dan hook — dipasang dengan satu CLI yang
+Semua item Kliping, komponen, block, varian, grafik, dan hook, dipasang dengan satu CLI yang
 sama:
 
 ```bash
@@ -40,10 +40,10 @@ Yang baru:
 
 - **`init` menyiapkan project sendiri.** Di project Vite (TypeScript maupun JavaScript) atau
   Nuxt 3/4 yang sudah ada, `init` memasang Tailwind CSS v4 dan alias import `@` kalau belum
-  ada — tidak ada lagi langkah manual. Lalu ia memasang dasar Kliping (helper `cn()` beserta
+  ada: tidak ada lagi langkah manual. Lalu ia memasang dasar Kliping (helper `cn()` beserta
   dependensinya dan token tema) dan menulis `components.json`.
 - **Project baru dari folder kosong.** Jalankan `init` di folder kosong, dan CLI membuat project
-  Vite + TypeScript atau Nuxt 4 dari template yang ada di dalamnya — tanpa mengunduh dari
+  Vite + TypeScript atau Nuxt 4 dari template yang ada di dalamnya, tanpa mengunduh dari
   repository pihak ketiga.
 - **Nama polos langsung ke registry Kliping.** `add button`, `add hero-01`, `add button-01`,
   `add chart-area-axes`, `add use-boolean`; bentuk `@kliping/<nama>` dan URL juga jalan.
@@ -54,7 +54,7 @@ Yang baru:
 CLI-nya butuh Node.js 22.12 atau lebih baru. Panduan lengkapnya ada di halaman [CLI](/cli),
 langkah per framework di [Installation](/installation).
 
-## Agustus 2026 — Kliping lahir
+## Agustus 2026 · Kliping lahir
 
 Kliping resmi berdiri sebagai fork dari [shadcn-vue](https://github.com/unovue/shadcn-vue) v2.8.2
 (commit `3f048df`).
@@ -63,13 +63,13 @@ Yang berubah di rilis pertama ini:
 
 - **Identitas project.** Nama, lisensi, README, konfigurasi deploy, dan seluruh branding
   situs berpindah ke Kliping. Atribusi ke shadcn-vue dan shadcn/ui tetap tercantum.
-- **Dokumentasi Bahasa Indonesia.** Halaman-halaman inti ditulis ulang dari nol — bukan
+- **Dokumentasi Bahasa Indonesia.** Halaman-halaman inti ditulis ulang dari nol, bukan
   hasil terjemahan mesin. Dokumentasi per komponen menyusul bertahap.
 
 Yang **belum** berubah, dan sengaja begitu:
 
 - **Komponen primitif.** Semua komponen masih identik dengan shadcn-vue v2.8.2. Kliping
-  tidak mengubah primitif tanpa alasan kuat — itu bagian dari janji stabilitas.
+  tidak mengubah primitif tanpa alasan kuat: itu bagian dari janji stabilitas.
 - **CLI.** Kliping masih memakai CLI `shadcn-vue`, termasuk registry bawaannya. Belum ada
   paket npm terpisah bernama Kliping.
 
@@ -85,8 +85,8 @@ Semua yang tercatat di bawah ini adalah pekerjaan tim [shadcn-vue](https://githu
 ### Typeset
 
 Satu file CSS yang menata seluruh hasil render markdown. Bungkus keluarannya dalam container
-`typeset`, dan semua yang di dalamnya — heading, paragraf, list, tabel, kode, blockquote,
-rumus matematika — ikut tertata. Yang di luar container tidak tersentuh.
+`typeset`, dan semua yang di dalamnya, heading, paragraf, list, tabel, kode, blockquote,
+rumus matematika, ikut tertata. Yang di luar container tidak tersentuh.
 
 Ritmenya diatur lewat tiga kendali saja: **size**, **leading**, dan **flow**. Ukuran heading,
 indentasi list, jarak di bawah heading, semuanya diturunkan dari ketiganya.

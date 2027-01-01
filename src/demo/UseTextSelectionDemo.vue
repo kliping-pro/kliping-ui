@@ -7,7 +7,7 @@ const container = useTemplateRef<HTMLParagraphElement>('container')
 const { text, rect } = useTextSelection(container)
 
 const wordCount = computed(() => text.value.trim().split(/\s+/).filter(Boolean).length)
-const formatNumber = (n: number) => (Number.isNaN(n) ? '—' : Math.round(n))
+const formatNumber = (n: number) => (Number.isNaN(n) ? '-' : Math.round(n))
 </script>
 
 <template>

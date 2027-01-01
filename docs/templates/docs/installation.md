@@ -3,7 +3,7 @@ title: Installation
 description: "Menyiapkan project sekali, lalu memasang template dengan satu perintah."
 ---
 
-Template dirakit dari komponen yang dipasang dengan CLI `kliping` — CLI yang sama untuk komponen, block, varian, grafik, dan hook. Tidak ada paket yang perlu di-install; perintahnya dijalankan lewat `npx`.
+Template dirakit dari komponen yang dipasang dengan CLI `kliping`: CLI yang sama untuk komponen, block, varian, grafik, dan hook. Tidak ada paket yang perlu di-install; perintahnya dijalankan lewat `npx`.
 
 ## Siapkan project
 
@@ -25,4 +25,4 @@ Komponen registry-nya mendarat di `components/ui/`. Halaman dan komponen khusus 
 
 ## Setelah itu
 
-Berkasnya milik Anda. Tidak ada versi yang perlu diikuti dan tidak ada pembaruan yang datang sendiri — ubah sesuka Anda.
+Berkasnya milik Anda. Tidak ada versi yang perlu diikuti dan tidak ada pembaruan yang datang sendiri: ubah sesuka Anda.

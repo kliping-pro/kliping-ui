@@ -28,7 +28,7 @@ Ikut terpasang sendiri: [`target`](/hooks/target).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`target`](/hooks/target) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`target`](/hooks/target), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-in-viewport.ts]
 import { getCurrentScope, onScopeDispose, ref, watch } from 'vue'
@@ -119,7 +119,7 @@ export function useInViewport(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `target` |
 | Files | `composables/use-in-viewport.ts` |
 
@@ -147,12 +147,12 @@ export function useInViewport(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `target` | `BasicTarget \| BasicTarget[]` | — | Element, or list of elements, to observe. |
+| `target` | `BasicTarget \| BasicTarget[]` | - | Element, or list of elements, to observe. |
 | `options?` | `UseInViewportOptions` | `{}` | Observer settings. |
-| `options.rootMargin?` | `string` | — | Margin around the root, as CSS (e.g. `"0px 0px -20% 0px"`); grows or shrinks the visible area. |
-| `options.threshold?` | `number \| number[]` | — | Visible fraction (0–1), or list of fractions, at which `ratio` updates. |
-| `options.root?` | `BasicTarget` | — | Element treated as the "screen". Leave empty for the viewport. |
-| `options.callback?` | `((entry: IntersectionObserverEntry) => void)` | — | Called with each IntersectionObserver entry. |
+| `options.rootMargin?` | `string` | - | Margin around the root, as CSS (e.g. `"0px 0px -20% 0px"`); grows or shrinks the visible area. |
+| `options.threshold?` | `number \| number[]` | - | Visible fraction (0–1), or list of fractions, at which `ratio` updates. |
+| `options.root?` | `BasicTarget` | - | Element treated as the "screen". Leave empty for the viewport. |
+| `options.callback?` | `((entry: IntersectionObserverEntry) => void)` | - | Called with each IntersectionObserver entry. |
 
 ### Returns
 

@@ -6,14 +6,14 @@ description: "Memasang pendengar peristiwa yang ikut hidup dan mati bersama scop
 <ComponentPreview name="UseEventListenerDemo" code="none" />
 
 Ini fondasi. Sembilan composable lain dibangun di atasnya, jadi kesalahan di
-sini menyebar ke semuanya — dan kesalahan yang paling mahal bukan salah
+sini menyebar ke semuanya, dan kesalahan yang paling mahal bukan salah
 pasang, melainkan lupa melepas.
 
 Tiga hal yang membedakannya dari `addEventListener` biasa:
 
 1. **Targetnya boleh reaktif.** `useTemplateRef()` masih `null` saat `setup()`
    berjalan dan baru terisi setelah komponennya terpasang. Karena itu
-   pemasangannya dijalankan lewat `watch`, bukan sekali di `onMounted` —
+   pemasangannya dijalankan lewat `watch`, bukan sekali di `onMounted`:
    target yang berganti di tengah jalan ikut terlayani, pendengar lamanya
    dilepas lebih dulu.
 2. **Dilepas lewat scope, bukan lewat komponen.** `onScopeDispose` bekerja di
@@ -24,7 +24,7 @@ Tiga hal yang membedakannya dari `addEventListener` biasa:
    menemukan apa pun untuk dipasangi. Tidak ada yang meledak.
 
 Handler-nya dipanggil langsung, tanpa penampung apa pun. `setup()` berjalan
-sekali, jadi fungsi yang diterima di sini memang sudah yang terbaru selamanya —
+sekali, jadi fungsi yang diterima di sini memang sudah yang terbaru selamanya:
 tidak ada nilai basi yang perlu disegarkan.
 
 ## Installation
@@ -41,7 +41,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`target`](/hooks/tar
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`target`](/hooks/target) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`target`](/hooks/target), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-event-listener.ts]
 import { getCurrentScope, onScopeDispose, toValue, watch } from 'vue'
@@ -126,7 +126,7 @@ export function useEventListener(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `target` |
 | Files | `composables/use-event-listener.ts` |
 
@@ -157,18 +157,18 @@ export function useEventListener(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `eventName` | `string \| string[]` | — | Event name, or several to share one handler. |
-| `handler` | `(event: any) => void` | — | Called with each event. |
+| `eventName` | `string \| string[]` | - | Event name, or several to share one handler. |
+| `handler` | `(event: any) => void` | - | Called with each event. |
 | `options?` | `UseEventListenerOptions` | `{}` | Target, listener flags, and an `enable` switch. |
-| `options.target?` | `BasicTarget` | — | Element to attach to. Leave empty for `window`. |
-| `options.capture?` | `boolean` | — | Listen in the capture phase. |
-| `options.once?` | `boolean` | — | Remove the listener after the first event. |
-| `options.passive?` | `boolean` | — | Promise not to call `preventDefault()`, so scrolling stays smooth. |
-| `options.enable?` | `MaybeRefOrGetter<boolean>` | — | Temporarily disable without removing the call. May be reactive. |
+| `options.target?` | `BasicTarget` | - | Element to attach to. Leave empty for `window`. |
+| `options.capture?` | `boolean` | - | Listen in the capture phase. |
+| `options.once?` | `boolean` | - | Remove the listener after the first event. |
+| `options.passive?` | `boolean` | - | Promise not to call `preventDefault()`, so scrolling stays smooth. |
+| `options.enable?` | `MaybeRefOrGetter<boolean>` | - | Temporarily disable without removing the call. May be reactive. |
 
 ### Returns
 
-`() => void` — Removes the listener.
+`() => void`: Removes the listener.
 
 ## Credits
 

@@ -14,7 +14,7 @@ const throttled = useThrottle(() => value.value[0], 500)
         Throttled Slider
       </h3>
       <p class="text-muted-foreground text-sm">
-        Drag fast — the copy updates once per 500 ms.
+        Drag fast: the copy updates once per 500 ms.
       </p>
     </div>
 

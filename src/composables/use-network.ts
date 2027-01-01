@@ -3,7 +3,7 @@
  *
  * Lebih rinci dari `useIsOnline`: selain tersambung atau tidak, di peramban
  * berbasis Chromium ada juga perkiraan jenis sambungan, kecepatan turun, dan
- * waktu tempuh. Semuanya opsional — Safari dan Firefox tidak menyediakan
+ * waktu tempuh. Semuanya opsional: Safari dan Firefox tidak menyediakan
  * `navigator.connection` sama sekali, dan di sana isian itu tetap `undefined`.
  *
  * Yang paling berguna dari semuanya justru `saveData`: kalau bernilai `true`,

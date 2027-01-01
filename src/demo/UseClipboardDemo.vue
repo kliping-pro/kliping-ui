@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useClipboard } from '@/composables/use-clipboard'
 
-const text = ref('Kliping — Vue components, ready to clip.')
+const text = ref('Kliping: Vue components, ready to clip.')
 const { copy, copied, isSupported } = useClipboard()
 const lastCopied = ref('')
 
@@ -45,7 +45,7 @@ async function handleCopy() {
       </div>
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="shrink-0 text-muted-foreground text-sm">Last copied</span>
-        <span class="truncate font-mono text-xs" :class="lastCopied ? 'text-foreground' : 'text-muted-foreground'">{{ lastCopied || '—' }}</span>
+        <span class="truncate font-mono text-xs" :class="lastCopied ? 'text-foreground' : 'text-muted-foreground'">{{ lastCopied || '-' }}</span>
       </div>
     </div>
 

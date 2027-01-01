@@ -28,11 +28,11 @@ const isWaiting = computed(() => query.value !== debouncedQuery.value)
     <div class="divide-y rounded-lg border bg-muted/40">
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="shrink-0 text-muted-foreground text-sm">Live</span>
-        <span class="truncate font-mono text-sm">{{ query || '—' }}</span>
+        <span class="truncate font-mono text-sm">{{ query || '-' }}</span>
       </div>
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="shrink-0 text-muted-foreground text-sm">Debounced</span>
-        <span class="truncate font-mono text-sm">{{ debouncedQuery || '—' }}</span>
+        <span class="truncate font-mono text-sm">{{ debouncedQuery || '-' }}</span>
       </div>
       <div class="flex items-center justify-between px-4 py-3">
         <span class="text-muted-foreground text-sm">Status</span>

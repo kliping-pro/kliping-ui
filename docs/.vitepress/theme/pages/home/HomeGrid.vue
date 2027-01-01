@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { fillerBreakpoints } from '../../home-gallery'
 
 /**
- * Kisi kartu Home: 4 kolom (lg), 2 (sm), 1 (HP), dipisah garis 1px — celah
+ * Kisi kartu Home: 4 kolom (lg), 2 di layar yang lebih sempit, dipisah garis 1px — celah
  * kisi yang memperlihatkan warna `--border` di belakangnya. Baris terakhir
  * yang tidak penuh digenapi sel berarsir, seperti shadcn.io; tanpa itu celah
  * kosongnya terbaca sebagai blok garis.
@@ -23,7 +23,7 @@ const fillers = computed(() => fillerBreakpoints(props.count))
       v-for="(breakpoint, i) in fillers"
       :key="i"
       class="home-filler"
-      :class="breakpoint === 'sm' ? 'hidden sm:block' : 'hidden lg:block'"
+      :class="breakpoint === 'lg' && 'hidden lg:block'"
       aria-hidden="true"
     />
   </div>

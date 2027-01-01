@@ -3,7 +3,7 @@
  *
  * Bedanya dengan debounce sering tertukar, jadi disebutkan di sini: debounce
  * menunggu sampai panggilannya berhenti, throttle tetap jalan sepanjang
- * panggilannya datang — cuma dijatah. Untuk pengetikan pakai debounce; untuk
+ * panggilannya datang: cuma dijatah. Untuk pengetikan pakai debounce; untuk
  * scroll, resize, dan pointermove pakai throttle.
  *
  * Ditulis sendiri dengan alasan yang sama seperti `useDebounceFn`: nol

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeftIcon, ArrowRightIcon } from '@lucide/vue'
+import { ArrowLeftIcon, ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from '@lucide/vue'
 import { useData, useRoute, withBase } from 'vitepress'
 import { computed } from 'vue'
 import { Button } from '@/components/ui/button'
@@ -25,10 +25,10 @@ const nextLabel = computed(() => theme.value.docFooter?.next || 'Next')
       as-child
       variant="secondary"
       size="icon"
-      class="ml-auto size-8 rounded-md shadow-none md:size-7"
+      class="size-8 rounded-md shadow-none md:size-7"
     >
       <a :href="withBase(neighbors.prev.link)">
-        <ArrowLeftIcon />
+        <ChevronLeftIcon />
         <span class="sr-only">{{ prevLabel }}</span>
       </a>
     </Button>
@@ -41,7 +41,7 @@ const nextLabel = computed(() => theme.value.docFooter?.next || 'Next')
     >
       <a :href="withBase(neighbors.next.link)">
         <span class="sr-only">{{ nextLabel }}</span>
-        <ArrowRightIcon />
+        <ChevronRightIcon />
       </a>
     </Button>
   </template>

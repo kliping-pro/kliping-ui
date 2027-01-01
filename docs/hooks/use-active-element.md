@@ -9,7 +9,7 @@ Dipantau lewat `focus` dan `blur` pada fase **capture**. Itu bukan detail
 gaya: keduanya tidak menggelembung, jadi pendengar biasa di `window` tidak
 akan pernah mendengarnya sama sekali.
 
-`blur` diabaikan kalau `relatedTarget` terisi — artinya fokusnya cuma pindah
+`blur` diabaikan kalau `relatedTarget` terisi: artinya fokusnya cuma pindah
 ke elemen lain, dan `focus` berikutnya sudah akan melaporkannya. Yang
 ditangani di sini adalah fokus yang benar-benar keluar dari halaman.
 
@@ -27,7 +27,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/h
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-active-element.ts]
 import { getCurrentScope, onScopeDispose, readonly, shallowRef } from 'vue'
@@ -97,7 +97,7 @@ export function useActiveElement(options: UseActiveElementOptions = {}) {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `try-on-mounted`, `use-event-listener` |
 | Files | `composables/use-active-element.ts` |
 
@@ -119,12 +119,12 @@ export function useActiveElement(options: UseActiveElementOptions = {})
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `options?` | `UseActiveElementOptions` | `{}` | Whether to look inside shadow roots and react to the focused element being removed. |
-| `options.deep?` | `boolean` | — | Descend into open shadow roots. Default: true. |
-| `options.triggerOnRemoval?` | `boolean` | — | Re-check when DOM nodes are removed. Default: false. |
+| `options.deep?` | `boolean` | - | Descend into open shadow roots. Default: true. |
+| `options.triggerOnRemoval?` | `boolean` | - | Re-check when DOM nodes are removed. Default: false. |
 
 ### Returns
 
-`Readonly<ShallowRef<Element \| null, Element \| null>>` — Reactive, read-only focused element; `null` when nothing is focused.
+`Readonly<ShallowRef<Element \| null, Element \| null>>`: Reactive, read-only focused element; `null` when nothing is focused.
 
 ## Credits
 

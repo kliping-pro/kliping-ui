@@ -9,8 +9,8 @@ Ini salah satu dari sedikit composable "lifecycle" yang **tetap perlu ada di
 Vue**, tidak seperti `useMount` atau `useUpdateEffect` yang cuma menamai ulang
 sesuatu yang sudah bawaan. Sebabnya nyata: dokumentasi Kliping dirender di
 server, dan HTML yang dihasilkan harus sama persis dengan gambaran pertama di
-peramban. Menggambar sesuatu yang cuma bisa diketahui di peramban — lebar
-layar, isi `localStorage`, waktu setempat — membuat keduanya berbeda, dan Vue
+peramban. Menggambar sesuatu yang cuma bisa diketahui di peramban, lebar
+layar, isi `localStorage`, waktu setempat, membuat keduanya berbeda, dan Vue
 membuang lalu menggambar ulang bagiannya.
 
 Polanya:
@@ -37,7 +37,7 @@ Ikut terpasang sendiri: [`try-on-mounted`](/hooks/try-on-mounted).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-is-hydrated.ts]
 import { readonly, ref } from 'vue'
@@ -62,7 +62,7 @@ export function useIsHydrated() {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `try-on-mounted` |
 | Files | `composables/use-is-hydrated.ts` |
 
@@ -78,7 +78,7 @@ Tanpa parameter.
 
 ### Returns
 
-`Readonly<Ref<boolean, boolean>>` — Whether the app has hydrated on the client (`false` during SSR). Reactive, read-only.
+`Readonly<Ref<boolean, boolean>>`: Whether the app has hydrated on the client (`false` during SSR). Reactive, read-only.
 
 ## Credits
 

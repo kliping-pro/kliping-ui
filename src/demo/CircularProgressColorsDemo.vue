@@ -15,10 +15,8 @@ const themes = [
   { name: 'Success', trackClass: 'text-success', rangeClass: 'text-success', textClass: 'text-success' },
   { name: 'Warning', trackClass: 'text-warning', rangeClass: 'text-warning', textClass: 'text-warning' },
   { name: 'Destructive', trackClass: 'text-destructive', rangeClass: 'text-destructive', textClass: 'text-destructive' },
-  { name: 'Purple', trackClass: 'text-chart-4', rangeClass: 'text-chart-4', textClass: 'text-chart-4' },
   { name: 'Orange', trackClass: 'text-warning', rangeClass: 'text-warning', textClass: 'text-warning' },
   { name: 'Blue', trackClass: 'text-info', rangeClass: 'text-info', textClass: 'text-info' },
-  { name: 'Pink', trackClass: 'text-chart-4', rangeClass: 'text-chart-4', textClass: 'text-chart-4' },
 ]
 
 // Tiap lingkaran naik 0 → 75 dengan easing, bergiliran 150 ms — tanpa pustaka

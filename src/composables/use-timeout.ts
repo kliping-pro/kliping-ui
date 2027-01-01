@@ -2,7 +2,7 @@
  * Menjalankan sesuatu sekali, setelah jeda.
  *
  * Timernya dipasang begitu composable-nya dipanggil, sama seperti sumbernya,
- * dan ikut dibatalkan saat scope-nya mati. `start()` memasang ulang dari awal —
+ * dan ikut dibatalkan saat scope-nya mati. `start()` memasang ulang dari awal:
  * berguna untuk pola "sembunyikan pesan tiga detik setelah kemunculan
  * terakhirnya", di mana tiap kemunculan baru harus menyetel ulang hitungannya.
  *

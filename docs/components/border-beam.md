@@ -14,7 +14,7 @@ npx kliping@latest add border-beam
 
 ## Usage
 
-Taruh sebagai anak terakhir elemen yang ingin dikelilingi. Induknya harus `relative`, `overflow-hidden`, dan punya `rounded-*` — sinarnya mewarisi radius itu. Animasinya murni CSS (`offset-path`), tanpa JavaScript per frame.
+Taruh sebagai anak terakhir elemen yang ingin dikelilingi. Induknya harus `relative`, `overflow-hidden`, dan punya `rounded-*`: sinarnya mewarisi radius itu. Animasinya murni CSS (`offset-path`), tanpa JavaScript per frame.
 
 ```vue
 <script setup lang="ts">

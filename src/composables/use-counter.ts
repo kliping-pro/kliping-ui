@@ -1,7 +1,7 @@
 /**
  * Pencacah dengan aksi yang menyebut maksudnya.
  *
- * Sebuah `ref` dan empat fungsi biasa — tidak lebih.
+ * Sebuah `ref` dan empat fungsi biasa: tidak lebih.
  *
  * Sengaja tanpa `min`/`max`. Pembatasan yang dibutuhkan hampir selalu punya
  * aturannya sendiri: ada yang menjepit, ada yang berputar, ada yang menolak. Satu

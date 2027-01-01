@@ -63,7 +63,7 @@ const priceLabel = (t: Tier, unit: string) => (t.price === 0 ? 'Included' : `${u
       <Badge variant="secondary">Pay as you grow</Badge>
       <h2 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Estimate your monthly bill</h2>
       <p class="text-muted-foreground mt-2 text-sm sm:text-base">
-        Usage is billed in graduated tiers — each unit is priced by the tier it falls into, so the
+        Usage is billed in graduated tiers: each unit is priced by the tier it falls into, so the
         more you use, the less you pay per unit.
       </p>
     </div>

@@ -23,8 +23,8 @@ defineProps<{ equivalent?: string }>()
         Tidak ada yang perlu dipasang.
       </p>
       <p class="text-muted-foreground">
-        Vue sudah menyediakan padanannya<template v-if="equivalent">
-          — <code>{{ equivalent }}</code></template>. Halaman ini menjelaskan
+        Vue sudah menyediakan padanannya<template v-if="equivalent">:
+          <code>{{ equivalent }}</code></template>. Halaman ini menjelaskan
         cara memakainya.
       </p>
     </div>

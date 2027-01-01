@@ -6,11 +6,11 @@ description: "Teks yang sedang disorot, beserta letaknya di layar."
 <ComponentPreview name="UseTextSelectionDemo" code="none" />
 
 Letaknya yang membuat composable ini berguna: dari situ sebuah bilah alat
-kecil — kutip, salin, sorot — bisa muncul tepat di atas teks yang dipilih.
+kecil, kutip, salin, sorot, bisa muncul tepat di atas teks yang dipilih.
 
 `mousedown` mengosongkan pilihan sebelumnya dan mencatat apakah tekanannya
 bermula di dalam target. Tanpa catatan itu, menyeret dari luar lalu berakhir
-di dalam akan terbaca sebagai pilihan milik target — padahal bukan. Klik
+di dalam akan terbaca sebagai pilihan milik target, padahal bukan. Klik
 kanan dilewati karena menu konteks tidak menghapus pilihan yang ada.
 
 ## Installation
@@ -27,7 +27,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`target`](/hooks/tar
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`target`](/hooks/target) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`target`](/hooks/target), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-text-selection.ts]
 import { getCurrentScope, onScopeDispose, ref, watch } from 'vue'
@@ -146,7 +146,7 @@ export function useTextSelection(target?: BasicTarget) {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `target` |
 | Files | `composables/use-text-selection.ts` |
 
@@ -169,7 +169,7 @@ export function useTextSelection(target?: BasicTarget)
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `target?` | `BasicTarget` | — | Element whose selection is tracked; leave empty for the whole document. |
+| `target?` | `BasicTarget` | - | Element whose selection is tracked; leave empty for the whole document. |
 
 ### Returns
 

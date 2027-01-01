@@ -3,13 +3,13 @@
  *
  * Dipakai untuk hal-hal kecil yang memang berbeda per sistem: menampilkan ⌘K
  * atau Ctrl+K, memilih kata "Bagikan" atau "Kirim". **Jangan** dipakai untuk
- * memutuskan kemampuan — untuk itu periksa kemampuannya langsung, karena
+ * memutuskan kemampuan: untuk itu periksa kemampuannya langsung, karena
  * `userAgent` bisa dipalsukan dan sering memang dipalsukan.
  *
  * Bernilai `undetermined` saat dirender di server dan pada gambaran pertama di
  * peramban, lalu terisi setelah terpasang. Mengisinya lebih awal akan membuat
  * HTML server berbeda dari gambaran pertama, dan Vue menggambar ulang bagian
- * itu — persis masalah yang membuat sumbernya menunda pembacaan ini juga.
+ * itu: persis masalah yang membuat sumbernya menunda pembacaan ini juga.
  */
 import { readonly, ref } from 'vue'
 import { tryOnMounted } from '@/lib/try-on-mounted'

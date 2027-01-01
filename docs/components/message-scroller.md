@@ -10,7 +10,7 @@ component: true
 
 Area gulir chat yang baik harus mengurus banyak hal sekaligus: menempel di ujung terbaru selagi balasan mengalir, tapi tidak melawan pembaca yang sedang menggulir ke atas; menambatkan tiap giliran bicara baru di dekat bagian atas dengan sedikit sisa percakapan sebelumnya; mempertahankan posisi saat riwayat lama dimuat di atasnya; serta menyediakan perintah untuk melompat ke mana pun di dalam utas. `MessageScroller` menangani bagian-bagian sulit itu, jadi daftar pesan Anda tidak perlu memikirkannya.
 
-Ia **tidak** mengurus pesan, state AI, transport, atau model Anda — ia sekadar wadah gulir headless yang Anda bungkuskan pada baris-baris buatan Anda sendiri.
+Ia **tidak** mengurus pesan, state AI, transport, atau model Anda: ia sekadar wadah gulir headless yang Anda bungkuskan pada baris-baris buatan Anda sendiri.
 
 ## Installation
 
@@ -101,7 +101,7 @@ MessageScrollerProvider
 
 ### Menambatkan Giliran Bicara
 
-Giliran bicara adalah bagian percakapan yang memulai pertukaran baru — biasanya pesan pengguna beserta balasan asisten sesudahnya. *Anchor* adalah baris yang dianggap sebagai awal giliran tersebut. Tandai baris itu dengan `scrollAnchor`. Saat anchor baru ditambahkan, area tampilan memindahkannya ke dekat bagian atas dan menyisakan sedikit item sebelumnya di atasnya, supaya giliran baru itu tidak terasa terputus dari konteksnya.
+Giliran bicara adalah bagian percakapan yang memulai pertukaran baru: biasanya pesan pengguna beserta balasan asisten sesudahnya. *Anchor* adalah baris yang dianggap sebagai awal giliran tersebut. Tandai baris itu dengan `scrollAnchor`. Saat anchor baru ditambahkan, area tampilan memindahkannya ke dekat bagian atas dan menyisakan sedikit item sebelumnya di atasnya, supaya giliran baru itu tidak terasa terputus dari konteksnya.
 
 ```vue
 <MessageScrollerItem
@@ -130,13 +130,13 @@ Saat giliran bicara baru dimulai, percakapannya harus tetap terasa menyambung. `
 
 ### Mengikuti Ujung Terbaru
 
-Saat pembaca berada di ujung terbaru, `autoScroll` menjaga balasan yang mengalir tetap terlihat selagi bertambah panjang. Begitu pembaca menggulir menjauh — lewat scroll mouse, sentuhan, keyboard, atau menyeret scrollbar — tampilannya dilepas, jadi potongan baru tetap datang tanpa menggeser posisi baca. `autoScroll` bekerja berdampingan dengan penambatan giliran: saat giliran baru tertambat di dekat atas, tampilannya diam sementara balasan mengalir ke ruang di bawahnya.
+Saat pembaca berada di ujung terbaru, `autoScroll` menjaga balasan yang mengalir tetap terlihat selagi bertambah panjang. Begitu pembaca menggulir menjauh, lewat scroll mouse, sentuhan, keyboard, atau menyeret scrollbar, tampilannya dilepas, jadi potongan baru tetap datang tanpa menggeser posisi baca. `autoScroll` bekerja berdampingan dengan penambatan giliran: saat giliran baru tertambat di dekat atas, tampilannya diam sementara balasan mengalir ke ruang di bawahnya.
 
 <ComponentPreview name="MessageScrollerStreamingDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Membuka Utas Tersimpan
 
-Membuka kembali utas tersimpan tepat di ujung paling akhir sering membuat pembaca kehilangan konteks. Nilai bawaan yang lebih baik adalah `"last-anchor"`: tampilkan giliran bicara bermakna yang terakhir — misalnya pesan terbaru pengguna — beserta balasannya di bawahnya.
+Membuka kembali utas tersimpan tepat di ujung paling akhir sering membuat pembaca kehilangan konteks. Nilai bawaan yang lebih baik adalah `"last-anchor"`: tampilkan giliran bicara bermakna yang terakhir, misalnya pesan terbaru pengguna, beserta balasannya di bawahnya.
 
 <ComponentPreview name="MessageScrollerOpeningPositionDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
@@ -148,13 +148,13 @@ Memuat pesan lama tidak boleh menggeser percakapan yang sedang dibaca. Saat bari
 
 ### Menganimasikan Pesan Baru
 
-Pola yang umum di aplikasi chat adalah menganimasikan pesan pengguna saat dikirim, lalu membiarkan balasan asisten mengalir ke baris biasa di bawahnya. Pertahankan `messageId` dan `scrollAnchor` pada item yang dianimasikan, dan pakai transform serta opacity untuk animasi masuknya — hindari menganimasikan height, margin, atau padding karena bisa berbenturan dengan penempatan posisi oleh scroller.
+Pola yang umum di aplikasi chat adalah menganimasikan pesan pengguna saat dikirim, lalu membiarkan balasan asisten mengalir ke baris biasa di bawahnya. Pertahankan `messageId` dan `scrollAnchor` pada item yang dianimasikan, dan pakai transform serta opacity untuk animasi masuknya: hindari menganimasikan height, margin, atau padding karena bisa berbenturan dengan penempatan posisi oleh scroller.
 
 <ComponentPreview name="MessageScrollerAnimationDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
 ### Melompat ke Pesan Tertentu
 
-Hasil pencarian, permalink, daftar isi, dan tombol toolbar sering perlu menggerakkan transkrip dari luar daftar pesan. Pakai `useMessageScroller` untuk kontrol semacam itu — composable-nya membaca dari `MessageScrollerProvider`, jadi bisa dipakai di komponen mana pun di dalam provider tersebut.
+Hasil pencarian, permalink, daftar isi, dan tombol toolbar sering perlu menggerakkan transkrip dari luar daftar pesan. Pakai `useMessageScroller` untuk kontrol semacam itu: composable-nya membaca dari `MessageScrollerProvider`, jadi bisa dipakai di komponen mana pun di dalam provider tersebut.
 
 ```vue
 <script setup lang="ts">
@@ -168,7 +168,7 @@ const { scrollToMessage, scrollToEnd, scrollToStart } = useMessageScroller()
 
 ### Melacak Posisi Baca Pengguna
 
-Pakai `useMessageScrollerVisibility` untuk melacak posisi baca pengguna — misalnya daftar isi atau menu lompat yang menyorot giliran bicara yang sedang tertambat. `currentAnchorId` menjawab "saya sedang di mana" dan nilainya bertahan meski anchor itu sudah tergulir ke atas layar; `visibleMessageIds` menjawab "apa yang sedang tampil", sesuai urutan dokumen.
+Pakai `useMessageScrollerVisibility` untuk melacak posisi baca pengguna, misalnya daftar isi atau menu lompat yang menyorot giliran bicara yang sedang tertambat. `currentAnchorId` menjawab "saya sedang di mana" dan nilainya bertahan meski anchor itu sudah tergulir ke atas layar; `visibleMessageIds` menjawab "apa yang sedang tampil", sesuai urutan dokumen.
 
 <ComponentPreview name="MessageScrollerVisibilityDemo" previewClass="h-auto bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16" />
 
@@ -214,8 +214,8 @@ Menyediakan `data-active` untuk keperluan style, dan menjadi `inert` dengan `tab
 const { scrollToMessage, scrollToEnd, scrollToStart } = useMessageScroller()
 ```
 
-- `scrollToMessage(id, options?)` — menggulir ke item dengan `messageId` yang cocok. Mengembalikan `true` kalau berhasil ditangani (diantre kalau itemnya belum ter-mount), dan `false` kalau id-nya tidak ditemukan setelah semua baris ter-mount.
-- `scrollToEnd(options?)` / `scrollToStart(options?)` — menggulir ke ujung terbaru atau ke bagian paling atas.
+- `scrollToMessage(id, options?)`: menggulir ke item dengan `messageId` yang cocok. Mengembalikan `true` kalau berhasil ditangani (diantre kalau itemnya belum ter-mount), dan `false` kalau id-nya tidak ditemukan setelah semua baris ter-mount.
+- `scrollToEnd(options?)` / `scrollToStart(options?)`: menggulir ke ujung terbaru atau ke bagian paling atas.
 
 #### useMessageScrollerVisibility()
 

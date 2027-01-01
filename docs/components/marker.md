@@ -159,7 +159,7 @@ Untuk marker yang sedang berjalan seperti "Sedang berpikir..." atau tool yang ak
 
 ### Pemisah Berlabel
 
-Pemisah yang memuat teks — misalnya tanggal atau label bagian — tidak butuh role. Garis pembatasnya hanya pseudo-element CSS yang dekoratif, dan teksnya dibacakan sebagai konten biasa.
+Pemisah yang memuat teks, misalnya tanggal atau label bagian, tidak butuh role. Garis pembatasnya hanya pseudo-element CSS yang dekoratif, dan teksnya dibacakan sebagai konten biasa.
 
 ```tsx:line-numbers
 <Marker variant="separator">
@@ -170,7 +170,7 @@ Pemisah yang memuat teks — misalnya tanggal atau label bagian — tidak butuh 
 ::: tip 
 **Catatan:** jangan menambahkan `role="separator"` pada pembatas berlabel. Sebuah separator
 mengambil nama aksesibelnya dari `aria-label`, bukan dari teksnya, dan isinya
-dianggap presentasional — sehingga label yang terlihat justru tidak akan
+dianggap presentasional, sehingga label yang terlihat justru tidak akan
 dibacakan. Simpan `role="separator"` untuk pembatas yang memang tanpa teks bermakna.
 :::
 

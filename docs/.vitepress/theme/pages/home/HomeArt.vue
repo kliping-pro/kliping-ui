@@ -3,23 +3,25 @@ import { withBase } from 'vitepress'
 import { computed } from 'vue'
 
 /**
- * Pratinjau berlapis di kanan bawah kartu Home, tiga bentuk dari shadcn.io:
+ * Pratinjau berlapis di kanan bawah kartu Home, bentuk-bentuk dari shadcn.io:
  *
  * - `shot`: satu potret (aplikasi jadi, template) dengan dua cincin di belakangnya.
  * - `fan`: tiga potret isi satu kategori, dua yang belakang miring ke kiri.
  * - `tile`: kotak ikon (fitur, kategori hook) dengan tiga cincin.
+ * - `orb`: logo dalam lingkaran dengan tiga cincin bulat (seksi framework).
+ * - `demo`: seperti `shot`, tapi bagian tengah potret yang tampil (demo hook).
  *
  * Cincin = garis tepi yang mengelilingi benda depan, tiap cincin 24px lebih
  * jauh dan makin pudar, memudar juga ke atas. Potret abu-abu sampai kartu
  * disorot. Seluruhnya hiasan: tautannya ada di kartu.
  */
 const props = defineProps<{
-  kind: 'shot' | 'fan' | 'tile'
-  /** Thumbnails, front first; `fan` uses up to three, `shot` the first. */
+  kind: 'shot' | 'fan' | 'tile' | 'orb' | 'demo'
+  /** Thumbnails, front first; `fan` uses up to three, the others the first. */
   shots?: { light: string, dark: string }[]
 }>()
 
-const rings = computed(() => (props.kind === 'shot' ? 2 : 3))
+const rings = computed(() => (['shot', 'demo'].includes(props.kind) ? 2 : 3))
 const layers = computed(() => (props.shots ?? []).slice(0, props.kind === 'fan' ? 3 : 1))
 
 /** Potret yang belum dipotret (item baru) tidak tampil sebagai ikon gambar rusak; bingkainya tetap. */
@@ -31,9 +33,9 @@ function hideBroken(event: Event) {
 <template>
   <div class="home-art" :data-kind="kind" aria-hidden="true">
     <span v-for="k in rings" :key="`ring-${k}`" class="home-ring" :style="{ '--k': k }" />
-    <template v-if="kind === 'tile'">
-      <div class="home-tile">
-        <div class="home-tile-inner">
+    <template v-if="kind === 'tile' || kind === 'orb'">
+      <div :class="`home-${kind}`">
+        <div :class="`home-${kind}-inner`">
           <slot />
         </div>
       </div>

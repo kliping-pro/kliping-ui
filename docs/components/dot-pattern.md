@@ -14,7 +14,7 @@ npx kliping@latest add dot-pattern
 
 ## Usage
 
-Mengisi wadahnya (`absolute inset-0`). Warna titik mengikuti `fill` — timpa dengan kelas `fill-*`. `glow` membuat titik berdenyut bergantian.
+Mengisi wadahnya (`absolute inset-0`). Warna titik mengikuti `fill`: timpa dengan kelas `fill-*`. `glow` membuat titik berdenyut bergantian.
 
 ```vue
 <script setup lang="ts">

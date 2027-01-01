@@ -161,7 +161,7 @@ import { Bubble, BubbleContent } from '@/components/ui/bubble'
 
 ### Reactions
 
-Pakai `BubbleReactions` untuk menampilkan reaksi pada bubble, atau tombol aksi cepat. Posisinya diatur lewat `side` dan `align` — `side="top"` menempelkannya di tepi atas. Karena reaksi menumpuk di tepi bubble, sisakan jarak vertikal antar baris; contoh di bawah memakai `gap` yang lebih besar untuk alasan itu.
+Pakai `BubbleReactions` untuk menampilkan reaksi pada bubble, atau tombol aksi cepat. Posisinya diatur lewat `side` dan `align`: `side="top"` menempelkannya di tepi atas. Karena reaksi menumpuk di tepi bubble, sisakan jarak vertikal antar baris; contoh di bawah memakai `gap` yang lebih besar untuk alasan itu.
 
 <ComponentPreview name="BubbleReactionsDemo" previewClass="h-auto theme-blue" />
 
@@ -211,7 +211,7 @@ Kalau reaksinya bisa diklik, tampilkan sebagai tombol, dan beri `aria-label` pad
 
 ### Bubble yang Interaktif
 
-Kalau bubble bisa diklik, teruskan elemen `<button>` atau `<a>` sungguhan lewat `BubbleContent` dengan `as-child`, supaya bisa di-focus dan punya role yang benar. `BubbleContent` sudah menyediakan cincin focus yang terlihat untuk elemen interaktif, dan nama aksesibelnya diambil dari teks bubble — tidak perlu label tambahan.
+Kalau bubble bisa diklik, teruskan elemen `<button>` atau `<a>` sungguhan lewat `BubbleContent` dengan `as-child`, supaya bisa di-focus dan punya role yang benar. `BubbleContent` sudah menyediakan cincin focus yang terlihat untuk elemen interaktif, dan nama aksesibelnya diambil dari teks bubble: tidak perlu label tambahan.
 
 ```vue:line-numbers
 <Bubble variant="muted" align="end">

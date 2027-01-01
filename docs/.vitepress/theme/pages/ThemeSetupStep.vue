@@ -24,7 +24,7 @@ const { copy, copied } = useClipboard()
   <div v-if="css" data-theme-setup class="flex min-w-0 flex-col gap-2 text-sm">
     <p>
       <span class="font-medium">Theme.</span>
-      Add your theme color to <code>src/style.css</code> — at the end of the file{{ fontImport ? ', and the font import as its first line' : '' }}:
+      Add your theme color to <code>src/style.css</code>: at the end of the file{{ fontImport ? ', and the font import as its first line' : '' }}:
     </p>
     <div class="relative">
       <pre class="max-h-56 overflow-auto rounded-lg bg-(--code) p-4 font-mono text-xs leading-relaxed text-(--code-foreground)"><code>{{ text }}</code></pre>

@@ -1,6 +1,6 @@
 ---
 title: "Gauge"
-description: "Penunjuk nilai berbentuk busur — lingkaran penuh atau sepotong — untuk dashboard dan metrik."
+description: "Penunjuk nilai berbentuk busur, lingkaran penuh atau sepotong, untuk dashboard dan metrik."
 catalog: true
 ---
 

@@ -11,7 +11,7 @@ description: Utility untuk memberi efek pudar di tepi area gulir.
 `npx kliping@latest init` tidak memasang `scroll-fade` ke project Anda. Komponen Kliping yang
 memakainya membawa potongan utility yang dibutuhkannya sendiri saat dipasang dengan
 `npx kliping@latest add`. Untuk memakai `scroll-fade` secara lengkap di mana
-saja, pasang paket `kliping` — selain CLI, paket ini juga berisi utility CSS bersama:
+saja, pasang paket `kliping`: selain CLI, paket ini juga berisi utility CSS bersama:
 
 ```bash
 npm install -D kliping
@@ -43,7 +43,7 @@ Lalu import utility bersamanya di file CSS global Anda:
 | `scroll-fade-{t,b,s,e}-[<value>]` | `--scroll-fade-{t,b,s,e}-size: <value>;`                                                                            |
 | `scroll-fade-none`                | `--scroll-fade-mask: none;`                                                                                         |
 
-Tambahkan `scroll-fade` atau `scroll-fade-y` pada wadah gulirnya — yaitu elemen yang punya `overflow-y-auto`.
+Tambahkan `scroll-fade` atau `scroll-fade-y` pada wadah gulirnya: yaitu elemen yang punya `overflow-y-auto`.
 
 ```vue
 <template>
@@ -59,7 +59,7 @@ Efek pudarnya mengikuti posisi gulir:
 - Saat digulir, tepi atas ikut memudar, dan di tengah gulir kedua tepinya sama-sama pudar.
 - Di ujung akhir, tepi bawah kembali tajam untuk menandakan Anda sudah sampai item terakhir.
 
-Efek pudarnya diterapkan lewat `mask-image`, jadi ia melarutkan kontennya sendiri, bukan menimpanya dengan warna. Mask-nya memakai gradasi linear dari transparan ke hitam, sehingga menyesuaikan latar apa pun tanpa perlu diatur. Kalau area gulir Anda berada di dalam sebuah card, taruh latar dan garis tepinya di elemen pembungkus, dan `scroll-fade` di area gulir bagian dalam — supaya yang larut adalah kontennya, bukan card-nya.
+Efek pudarnya diterapkan lewat `mask-image`, jadi ia melarutkan kontennya sendiri, bukan menimpanya dengan warna. Mask-nya memakai gradasi linear dari transparan ke hitam, sehingga menyesuaikan latar apa pun tanpa perlu diatur. Kalau area gulir Anda berada di dalam sebuah card, taruh latar dan garis tepinya di elemen pembungkus, dan `scroll-fade` di area gulir bagian dalam, supaya yang larut adalah kontennya, bukan card-nya.
 
 Komponen [`ScrollArea`](/components/scroll-area) dan [`MessageScroller`](/components/message-scroller) bisa memakai `scroll-fade` pada area gulirnya.
 
@@ -72,7 +72,7 @@ Kalau kontennya tidak melebihi wadah, efek pudarnya tidak muncul. Jadi `scroll-f
 
 ## Gulir Mendatar
 
-Pakai `scroll-fade-x` pada wadah yang bergulir mendatar — yaitu elemen yang punya `overflow-x-auto`.
+Pakai `scroll-fade-x` pada wadah yang bergulir mendatar: yaitu elemen yang punya `overflow-x-auto`.
 
 <ComponentPreview name="ScrollFadeHorizontalDemo" previewClass="h-64" />
 
@@ -168,12 +168,12 @@ Pakai `scroll-fade-none` untuk menghilangkan efek pudarnya. Urutan class-nya tid
 
 ## Kalau Browser Belum Mendukung
 
-Perilaku yang mengikuti gulir ini dibangun dengan [animasi CSS berbasis gulir](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations) — tanpa JavaScript dan tanpa scroll listener. Di browser yang belum mendukungnya, `scroll-fade` turun menjadi pudar statis di kedua tepi, dan utility per tepi menjadi pudar statis di tepi yang dipilih.
+Perilaku yang mengikuti gulir ini dibangun dengan [animasi CSS berbasis gulir](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations), tanpa JavaScript dan tanpa scroll listener. Di browser yang belum mendukungnya, `scroll-fade` turun menjadi pudar statis di kedua tepi, dan utility per tepi menjadi pudar statis di tepi yang dipilih.
 
-Karena mask-nya dipasang di wadah gulirnya sendiri, scrollbar yang terlihat ikut memudar bersama konten di tepinya. Padukan `scroll-fade` dengan `scrollbar-none` — tersedia di paket yang sama — kalau Anda ingin menyembunyikan scrollbar sepenuhnya.
+Karena mask-nya dipasang di wadah gulirnya sendiri, scrollbar yang terlihat ikut memudar bersama konten di tepinya. Padukan `scroll-fade` dengan `scrollbar-none`, tersedia di paket yang sama, kalau Anda ingin menyembunyikan scrollbar sepenuhnya.
 
 ## RTL
 
-`scroll-fade-x` mengikuti arah baca. Saat diam, tepi awal tajam dan tepi akhir memudar. Pada tata letak RTL itu berarti tepi kanan yang tajam dan tepi kiri yang memudar — kebalikan dari LTR.
+`scroll-fade-x` mengikuti arah baca. Saat diam, tepi awal tajam dan tepi akhir memudar. Pada tata letak RTL itu berarti tepi kanan yang tajam dan tepi kiri yang memudar: kebalikan dari LTR.
 
 <ComponentPreview name="ScrollFadeRTLDemo" previewClass="h-auto" />

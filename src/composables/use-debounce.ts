@@ -5,7 +5,7 @@
  * memperbarui `query` di tiap ketukan, sementara permintaan jaringannya
  * mengikuti `debouncedQuery` yang cuma berubah setelah pengetikan berhenti.
  *
- * Sumbernya boleh berupa nilai biasa, `ref`, atau getter — dibaca lewat
+ * Sumbernya boleh berupa nilai biasa, `ref`, atau getter, dibaca lewat
  * `toValue()`, jadi ketiganya bekerja tanpa pembungkus.
  */
 import { getCurrentScope, onScopeDispose, ref, toValue, watch } from 'vue'

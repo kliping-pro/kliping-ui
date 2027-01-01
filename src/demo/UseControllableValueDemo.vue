@@ -40,7 +40,7 @@ const { state, setState } = useControllableValue<string>(props)
       </div>
       <div class="flex items-center justify-between px-4 py-3">
         <span class="text-muted-foreground text-sm">Last onChange</span>
-        <span class="font-mono text-sm">{{ lastChange ? `"${lastChange}"` : '—' }}</span>
+        <span class="font-mono text-sm">{{ lastChange ? `"${lastChange}"` : '-' }}</span>
       </div>
     </div>
 

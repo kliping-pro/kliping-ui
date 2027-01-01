@@ -30,7 +30,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`target`](/hooks/tar
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`target`](/hooks/target), [`try-on-mounted`](/hooks/try-on-mounted), [`use-event-listener`](/hooks/use-event-listener) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`target`](/hooks/target), [`try-on-mounted`](/hooks/try-on-mounted), [`use-event-listener`](/hooks/use-event-listener), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-fullscreen.ts]
 import { getCurrentScope, onScopeDispose, readonly, ref } from 'vue'
@@ -208,7 +208,7 @@ export function useFullscreen(target?: BasicTarget, options: UseFullscreenOption
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `target`, `try-on-mounted`, `use-event-listener` |
 | Files | `composables/use-fullscreen.ts` |
 
@@ -230,9 +230,9 @@ export function useFullscreen(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `target?` | `BasicTarget` | — | Element, ref, or getter to show fullscreen. Default: the whole page. |
+| `target?` | `BasicTarget` | - | Element, ref, or getter to show fullscreen. Default: the whole page. |
 | `options?` | `UseFullscreenOptions` | `{}` | Exit when the scope is disposed. |
-| `options.autoExit?` | `boolean` | — | Exit fullscreen when the scope is disposed. Default: false. |
+| `options.autoExit?` | `boolean` | - | Exit fullscreen when the scope is disposed. Default: false. |
 
 ### Returns
 

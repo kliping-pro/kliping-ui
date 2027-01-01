@@ -78,7 +78,7 @@ const usedPercent = computed(() => {
 
 const endDate = computed(() => {
   if (endsAt.value === null)
-    return '—'
+    return '-'
   return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric' }).format(endsAt.value)
 })
 </script>

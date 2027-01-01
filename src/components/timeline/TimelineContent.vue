@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { timelineContentVariants } from '.'
 import { injectTimelineContext, injectTimelineItemContext } from './context'
 
-/** The content of an item — title, description, anything. */
+/** The content of an item: title, description, anything. */
 const props = defineProps<PrimitiveProps & {
   class?: HTMLAttributes['class']
 }>()

@@ -8,7 +8,7 @@ description: "Nilai terbaru di dalam closure. Di Vue tidak perlu apa pun \u2014 
 <NativeClassCallout equivalent="variabel biasa di setup()" />
 
 `setup()` berjalan **sekali**. Variabel yang dideklarasikan di dalamnya lahir sekali
-pula, dan fungsi apa pun yang menangkapnya akan selalu membaca nilai terbarunya —
+pula, dan fungsi apa pun yang menangkapnya akan selalu membaca nilai terbarunya:
 tidak ada salinan basi yang perlu disegarkan.
 
 ```ts

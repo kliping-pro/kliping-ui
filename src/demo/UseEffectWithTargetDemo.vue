@@ -7,7 +7,7 @@ import { getTargetElement } from '@/lib/target'
 const useFirstBox = ref(true)
 const boxOne = useTemplateRef<HTMLDivElement>('boxOne')
 const boxTwo = useTemplateRef<HTMLDivElement>('boxTwo')
-const resolvedName = ref('—')
+const resolvedName = ref('-')
 const attachCount = ref(0)
 
 // Target boleh berganti; `getTargetElement` menyelesaikan ref, getter, maupun
@@ -15,7 +15,7 @@ const attachCount = ref(0)
 watch(
   () => getTargetElement(useFirstBox.value ? boxOne : boxTwo),
   (el) => {
-    resolvedName.value = (el as HTMLElement | undefined)?.dataset.name ?? '—'
+    resolvedName.value = (el as HTMLElement | undefined)?.dataset.name ?? '-'
     if (el)
       attachCount.value += 1
   },

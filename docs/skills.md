@@ -12,7 +12,7 @@ Contohnya, Anda bisa meminta asisten AI Anda:
 - _"Bangun dashboard dengan sidebar, kartu statistik, dan data table."_
 - _"Ganti ke --preset [KODE]"_
 
-Skill ini membaca `components.json` di project Anda lalu memberi tahu asisten soal framework, alias, komponen yang sudah terpasang, library ikon, dan base library Anda — supaya kode yang dihasilkan benar sejak percobaan pertama.
+Skill ini membaca `components.json` di project Anda lalu memberi tahu asisten soal framework, alias, komponen yang sudah terpasang, library ikon, dan base library Anda, supaya kode yang dihasilkan benar sejak percobaan pertama.
 
 ---
 
@@ -31,7 +31,7 @@ Penjelasan lebih lanjut soal skill ada di [skills.sh](https://skills.sh).
 ::: warning Skill ini memanggil CLI shadcn-vue
 Skill shadcn-vue menjalankan perintah CLI `shadcn-vue`, yang tidak mengenal block, varian,
   grafik, dan hook Kliping. Minta asisten Anda memakai `npx kliping@latest add <nama>` untuk
-  memasang item, atau sambungkan [server MCP Kliping](/mcp) — server itu memang dibuat untuk
+  memasang item, atau sambungkan [server MCP Kliping](/mcp): server itu memang dibuat untuk
   registry Kliping.
 :::
 
@@ -47,11 +47,11 @@ Di tiap interaksi, skill menjalankan perintah `info --json` milik CLI shadcn-vue
 
 ### Perintah CLI
 
-Referensi perintah CLI shadcn-vue: `init`, `add`, `search`, `view`, `docs`, `diff`, `info`, dan `build`. CLI `kliping` punya perintah dengan nama yang sama — lihat [CLI](/cli) untuk perbedaannya.
+Referensi perintah CLI shadcn-vue: `init`, `add`, `search`, `view`, `docs`, `diff`, `info`, dan `build`. CLI `kliping` punya perintah dengan nama yang sama. Lihat [CLI](/cli) untuk perbedaannya.
 
 ### Tema dan Kustomisasi
 
-Cara kerja CSS variable, warna OKLCH, mode gelap, warna kustom, radius sudut, dan varian komponen — lengkap dengan panduan untuk Tailwind v3 maupun v4.
+Cara kerja CSS variable, warna OKLCH, mode gelap, warna kustom, radius sudut, dan varian komponen, lengkap dengan panduan untuk Tailwind v3 maupun v4.
 
 ### Membuat Registry
 
@@ -59,21 +59,21 @@ Cara membangun dan menerbitkan registry komponen sendiri: format `registry.json`
 
 ### Server MCP
 
-Cara menyiapkan server MCP shadcn-vue beserta tool-nya, yang memungkinkan asisten AI mencari, menelusuri, dan memasang komponen dari registry. Untuk item Kliping, pakai server MCP `kliping` — lihat [Server MCP](/mcp).
+Cara menyiapkan server MCP shadcn-vue beserta tool-nya, yang memungkinkan asisten AI mencari, menelusuri, dan memasang komponen dari registry. Untuk item Kliping, pakai server MCP `kliping`. Lihat [Server MCP](/mcp).
 
 ---
 
 ## Cara Kerjanya
 
-1. **Deteksi project** — skill aktif begitu menemukan berkas `components.json` di project Anda.
-2. **Penyuntikan konteks** — skill menjalankan `info --json` milik CLI shadcn-vue untuk membaca konfigurasi project Anda, lalu menyisipkan hasilnya ke konteks asisten.
-3. **Penegakan pola** — asisten mengikuti aturan komposisi yang berlaku: memakai `FieldGroup` untuk form, `ToggleGroup` untuk kumpulan pilihan, warna bermakna, dan API yang sesuai base-nya.
-4. **Penelusuran komponen** — asisten memakai perintah `docs` dan `search`, atau tool MCP, untuk menemukan komponen beserta dokumentasinya sebelum menulis kode. Untuk item Kliping, arahkan ke `npx kliping@latest search <kata>` atau server MCP Kliping.
+1. **Deteksi project**: skill aktif begitu menemukan berkas `components.json` di project Anda.
+2. **Penyuntikan konteks**: skill menjalankan `info --json` milik CLI shadcn-vue untuk membaca konfigurasi project Anda, lalu menyisipkan hasilnya ke konteks asisten.
+3. **Penegakan pola**: asisten mengikuti aturan komposisi yang berlaku: memakai `FieldGroup` untuk form, `ToggleGroup` untuk kumpulan pilihan, warna bermakna, dan API yang sesuai base-nya.
+4. **Penelusuran komponen**: asisten memakai perintah `docs` dan `search`, atau tool MCP, untuk menemukan komponen beserta dokumentasinya sebelum menulis kode. Untuk item Kliping, arahkan ke `npx kliping@latest search <kata>` atau server MCP Kliping.
 
 ## Bacaan Lanjutan
 
-- [CLI](/cli) — referensi lengkap perintah CLI `kliping`
-- [Server MCP](/mcp) — menyambungkan server MCP untuk mengakses registry
-- [Tema & Kustomisasi](/theming) — CSS variable dan penyesuaian tampilan
-- [Registry](/registry/) — membangun dan menerbitkan registry sendiri
-- [skills.sh](https://skills.sh) — mengenal skill untuk asisten AI
+- [CLI](/cli): referensi lengkap perintah CLI `kliping`
+- [Server MCP](/mcp): menyambungkan server MCP untuk mengakses registry
+- [Tema & Kustomisasi](/theming): CSS variable dan penyesuaian tampilan
+- [Registry](/registry/): membangun dan menerbitkan registry sendiri
+- [skills.sh](https://skills.sh): mengenal skill untuk asisten AI

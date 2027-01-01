@@ -13,7 +13,7 @@ Panduan ini mengasumsikan Anda sudah punya project berisi komponen dan ingin men
 
 Berkas `registry.json` hanya diperlukan kalau Anda memakai CLI `kliping` untuk membangun registry.
 
-Kalau Anda memakai sistem build lain, langkah ini boleh dilewati — asalkan sistem itu menghasilkan berkas JSON yang sah sesuai [spesifikasi skema registry-item](/registry/registry-item-json).
+Kalau Anda memakai sistem build lain, langkah ini boleh dilewati: asalkan sistem itu menghasilkan berkas JSON yang sah sesuai [spesifikasi skema registry-item](/registry/registry-item-json).
 
 <Steps>
 
@@ -185,7 +185,7 @@ Beberapa panduan yang sebaiknya Anda ikuti saat membangun komponen untuk sebuah 
 
 - Taruh item registry Anda di folder `registry/[STYLE]/[NAMA]`. Contoh di sini memakai `new-york`, tapi namanya bebas asalkan berada di dalam folder `registry`.
 - Properti yang wajib ada pada definisi block: `name`, `description`, `type`, dan `files`.
-- Daftarkan semua dependency registry di `registryDependencies`. Dependency registry berupa nama komponen di dalam registry — misalnya `input`, `button`, `card` — atau URL menuju sebuah item registry, misalnya `http://localhost:3000/r/editor.json`.
+- Daftarkan semua dependency registry di `registryDependencies`. Dependency registry berupa nama komponen di dalam registry, misalnya `input`, `button`, `card`, atau URL menuju sebuah item registry, misalnya `http://localhost:3000/r/editor.json`.
 - Daftarkan semua dependency di `dependencies`. Dependency berupa nama paket npm, misalnya `zod` atau `sonner`. Untuk mengunci versi, pakai format `nama@versi`, misalnya `zod@^3.20.0`.
 - **Import harus selalu memakai path `@/registry`.** Contohnya `import { HelloWorld } from "@/registry/new-york/hello-world/hello-world"`.
 - Sebaiknya berkas di dalam satu item registry ditaruh dalam folder `components`, `hooks`, atau `lib`.
@@ -235,19 +235,19 @@ npx kliping@latest search owner/repo
 ### Hanya pasang dari repository yang Anda percaya
 
 Menambahkan item registry berarti menjalankan kode pihak ketiga di mesin Anda. Ini berlaku untuk
-registry mana pun — yang di-hosting, lokal, maupun GitHub — tapi bentuk GitHub perlu
+registry mana pun, yang di-hosting, lokal, maupun GitHub, tapi bentuk GitHub perlu
 disorot karena tidak butuh konfigurasi sama sekali, sehingga satu perintah dari sebuah README sudah
 cukup untuk memasang dari repository yang belum pernah Anda periksa.
 
 Sebuah item registry bisa mencantumkan `dependencies` npm, yang dipasang CLI lewat
-package manager Anda — dan package manager itu menjalankan script instalasi paket tersebut. Ia juga bisa
+package manager Anda, dan package manager itu menjalankan script instalasi paket tersebut. Ia juga bisa
 menulis berkas ke dalam project Anda. Perlakukan `npx kliping@latest add owner/repo/item`
-dengan kehati-hatian yang sama seperti `npm install owner-repo` — periksa dulu registry-nya kalau Anda
+dengan kehati-hatian yang sama seperti `npm install owner-repo`: periksa dulu registry-nya kalau Anda
 tidak tahu siapa pemiliknya.
 
 CLI memang menolak nilai `path` dan `target` yang absolut atau memakai `..` untuk
 keluar dari project, baik pada item yang Anda minta maupun saat berkasnya benar-benar
-ditulis. Itu penjaga terhadap kekeliruan dan trik paling mudah dari item berniat jahat — tapi
+ditulis. Itu penjaga terhadap kekeliruan dan trik paling mudah dari item berniat jahat, tapi
 bukan sebuah sandbox.
 
 ### Catatan
@@ -257,17 +257,17 @@ bukan sebuah sandbox.
   nested `registry.json`.
 - **Repository-nya harus publik.** `raw.githubusercontent.com` tidak menyajikan
   repository privat. Untuk itu, pakai registry ter-hosting dengan [autentikasi](#menambahkan-autentikasi).
-- **Git wajib terpasang.** CLI memanggil `git ls-remote` untuk menemukan ref-nya —
+- **Git wajib terpasang.** CLI memanggil `git ls-remote` untuk menemukan ref-nya:
   itulah yang membuatnya bisa menemukan branch bawaan alih-alih menebak `main`.
 - **`registryDependencies` diselesaikan seperti biasa.** URL lengkap diambil
   apa adanya; nama polos seperti `button` dicari di registry Kliping
   bawaan, persis seperti item registry lainnya. Perlu dicatat, sebuah
-  dependency bisa menunjuk ke mana saja — jadi mempercayai sebuah repository berarti mempercayai juga
+  dependency bisa menunjuk ke mana saja, jadi mempercayai sebuah repository berarti mempercayai juga
   apa yang menjadi dependensinya.
 
 Kalau Anda enggan mengetik nama repository di tiap perintah, daftarkan sebuah
 namespace di `components.json` lalu pasang lewat namespace itu. Namespace menunjuk ke
-template URL registry ter-hosting — bukan ke repository GitHub — jadi ini
+template URL registry ter-hosting, bukan ke repository GitHub, jadi ini
 alternatif dari bentuk GitHub di atas, bukan penyingkatnya:
 
 ```json [components.json]

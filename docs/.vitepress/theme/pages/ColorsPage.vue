@@ -56,7 +56,7 @@ const LABEL: Record<ColorFormat, string> = {
     </template>
   </PageHeader>
 
-  <div id="colors" class="section-soft flex-1 scroll-mt-24">
+  <div id="colors" class="flex-1 scroll-mt-24">
     <div class="container-wrapper">
       <div class="container flex flex-col gap-8 py-8">
         <MyThemeCard />

@@ -205,7 +205,7 @@
     },
     "ai-chat": {
       "title": "AI Chat",
-      "description": "Antarmuka chat untuk aplikasi AI: percakapan, pesan berformat markdown, penalaran, pemanggilan alat, lampiran, dan saran — dibangun di atas primitif chat headless."
+      "description": "Antarmuka chat untuk aplikasi AI: percakapan, pesan berformat markdown, penalaran, pemanggilan alat, lampiran, dan saran, dibangun di atas primitif chat headless."
     },
     "ai-thread-list": {
       "title": "AI Thread List",
@@ -221,7 +221,7 @@
     },
     "angle-slider": {
       "title": "Angle Slider",
-      "description": "Penggeser melingkar untuk memilih sudut — satu nilai atau rentang — lengkap dengan gagang yang bisa ditarik dan dikemudikan papan ketik."
+      "description": "Penggeser melingkar untuk memilih sudut, satu nilai atau rentang, lengkap dengan gagang yang bisa ditarik dan dikemudikan papan ketik."
     },
     "animated-grid-pattern": {
       "title": "Animated Grid Pattern",
@@ -369,7 +369,7 @@
     },
     "direction-provider": {
       "title": "Direction Provider",
-      "description": "Menyediakan arah baca — kiri-ke-kanan atau kanan-ke-kiri — untuk seluruh pohon di bawahnya."
+      "description": "Menyediakan arah baca, kiri-ke-kanan atau kanan-ke-kiri, untuk seluruh pohon di bawahnya."
     },
     "dot-pattern": {
       "title": "Dot Pattern",
@@ -385,7 +385,7 @@
     },
     "editable": {
       "title": "Editable",
-      "description": "Teks yang disunting di tempat — sekali klik berubah jadi masukan, sekali Escape kembali seperti semula."
+      "description": "Teks yang disunting di tempat, sekali klik berubah jadi masukan, sekali Escape kembali seperti semula."
     },
     "empty": {
       "title": "Empty",
@@ -409,7 +409,7 @@
     },
     "gauge": {
       "title": "Gauge",
-      "description": "Penunjuk nilai berbentuk busur — lingkaran penuh atau sepotong — untuk dashboard dan metrik."
+      "description": "Penunjuk nilai berbentuk busur, lingkaran penuh atau sepotong, untuk dashboard dan metrik."
     },
     "hitbox": {
       "title": "Hitbox",
@@ -481,7 +481,7 @@
     },
     "mask-input": {
       "title": "Mask Input",
-      "description": "Masukan berpola yang merapikan ketikan mengikuti bentuk yang ditentukan — nomor telepon, tanggal, kartu."
+      "description": "Masukan berpola yang merapikan ketikan mengikuti bentuk yang ditentukan, nomor telepon, tanggal, kartu."
     },
     "masonry": {
       "title": "Masonry",
@@ -493,7 +493,7 @@
     },
     "mention": {
       "title": "Mention",
-      "description": "Masukan yang membuka daftar saran begitu aksara pemicu diketik — pola @sebut."
+      "description": "Masukan yang membuka daftar saran begitu aksara pemicu diketik, pola @sebut."
     },
     "menubar": {
       "title": "Menubar",
@@ -561,7 +561,7 @@
     },
     "radio-group": {
       "title": "Radio Group",
-      "description": "Sekumpulan tombol pilihan — dikenal sebagai radio button — yang hanya boleh terpilih satu dalam satu waktu."
+      "description": "Sekumpulan tombol pilihan, dikenal sebagai radio button, yang hanya boleh terpilih satu dalam satu waktu."
     },
     "range-calendar": {
       "title": "Range Calendar",
@@ -573,7 +573,7 @@
     },
     "relative-time-card": {
       "title": "Relative Time Card",
-      "description": "Waktu relatif — “3 jam lalu” — yang saat di-hover membuka kartu berisi waktu persisnya di beberapa zona."
+      "description": "Waktu relatif, “3 jam lalu”, yang saat di-hover membuka kartu berisi waktu persisnya di beberapa zona."
     },
     "resizable": {
       "title": "Resizable",
@@ -597,7 +597,7 @@
     },
     "segmented-input": {
       "title": "Segmented Input",
-      "description": "Beberapa kotak masukan yang tampak menyatu jadi satu — kode OTP, tanggal, nomor bersegmen."
+      "description": "Beberapa kotak masukan yang tampak menyatu jadi satu, kode OTP, tanggal, nomor bersegmen."
     },
     "select": {
       "title": "Select",
@@ -653,7 +653,7 @@
     },
     "status": {
       "title": "Status",
-      "description": "Penanda keadaan bertitik berdenyut — online, error, menunggu — dengan ragam warna."
+      "description": "Penanda keadaan bertitik berdenyut, online, error, menunggu, dengan ragam warna."
     },
     "stepper-advanced": {
       "title": "Stepper Advanced",
@@ -677,7 +677,7 @@
     },
     "tabs": {
       "title": "Tabs",
-      "description": "Sekumpulan bagian konten bertumpuk — dikenal sebagai tab panel — yang ditampilkan satu per satu."
+      "description": "Sekumpulan bagian konten bertumpuk, dikenal sebagai tab panel, yang ditampilkan satu per satu."
     },
     "tags-input-advanced": {
       "title": "Tags Input Advanced",

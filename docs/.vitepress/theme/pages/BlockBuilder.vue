@@ -229,7 +229,7 @@ function update(next: BlockState) {
     const limited = limitChartsPerRow(next)
     if (limited.moved) {
       next = limited.state
-      toast(`${MAX_CHARTS_PER_ROW} charts per row at most — the extra chart moved to a new row`)
+      toast(`${MAX_CHARTS_PER_ROW} charts per row at most: the extra chart moved to a new row`)
     }
   }
   if (next === state.value || (next.name === state.value.name && sameNodes(next, state.value)))
@@ -243,7 +243,7 @@ function startWithKpis() {
   if (update(addKpiRow(state.value)))
     toast('Four KPI cards added on top', { action: { label: 'Undo', onClick: () => step('undo') } })
   else
-    toast('No room for another row — remove one first')
+    toast('No room for another row: remove one first')
 }
 function step(dir: 'undo' | 'redo') {
   const result = (dir === 'undo' ? undo : redo)(history.value, state.value)
@@ -385,7 +385,7 @@ function place(name: string) {
   }
   const placed = autoPlace(state.value, catalog, name)
   if (!placed) {
-    toast(`This block is full — ${MAX_ROWS} rows at most`)
+    toast(`This block is full: ${MAX_ROWS} rows at most`)
     return
   }
   update(placed.state)
@@ -397,7 +397,7 @@ function place(name: string) {
 function quickLayout(preset: RowPreset) {
   const before = state.value
   if (!update(addLayout(state.value, preset))) {
-    toast(`This block is full — ${MAX_ROWS} rows at most`)
+    toast(`This block is full: ${MAX_ROWS} rows at most`)
     return
   }
   const added = state.value.nodes.filter(n => !nodeById(before, n.id))
@@ -617,7 +617,7 @@ function onCanvasDrop(event: DragEvent) {
   if (d.kind === 'library') {
     const added = addNode(state.value, catalog, { item: d.item, size: d.size }, at)
     if (!added) {
-      toast(`This block is full — ${MAX_ROWS} rows at most`)
+      toast(`This block is full: ${MAX_ROWS} rows at most`)
       return
     }
     update(added.state)
@@ -939,10 +939,10 @@ const nodeLabel = (n: BlockNode) =>
           </label>
           <p class="text-muted-foreground text-xs">
             <template v-if="selectedNode">
-              <span class="text-foreground font-medium">Fits {{ sizeLabel(selectedNode.size) }}</span> — click an item to put it in the selected node.
+              <span class="text-foreground font-medium">Fits {{ sizeLabel(selectedNode.size) }}</span>: click an item to put it in the selected node.
             </template>
             <template v-else>
-              Drag an item onto the canvas — it snaps to the 12-column grid. Or click to add it where it fits.
+              Drag an item onto the canvas: it snaps to the 12-column grid. Or click to add it where it fits.
             </template>
           </p>
         </div>
@@ -1004,7 +1004,7 @@ const nodeLabel = (n: BlockNode) =>
               Start from an example
             </h2>
             <p class="text-muted-foreground mb-4 text-sm">
-              Every example is real Kliping code — change anything, or drag items from the library onto the grid below.
+              Every example is real Kliping code: change anything, or drag items from the library onto the grid below.
             </p>
             <div class="grid gap-3 @3xl:grid-cols-3">
               <button
@@ -1304,7 +1304,7 @@ const nodeLabel = (n: BlockNode) =>
           <section aria-label="Quick layout" class="rounded-lg border border-dashed p-3">
             <p class="mb-2 text-sm font-medium">
               <PlusIcon class="inline size-4" /> Quick layout
-              <span class="text-muted-foreground font-normal">— {{ rows.length >= MAX_ROWS ? `${MAX_ROWS} rows at most` : 'adds a row of empty nodes to fill and move' }}</span>
+              <span class="text-muted-foreground font-normal">: {{ rows.length >= MAX_ROWS ? `${MAX_ROWS} rows at most` : 'adds a row of empty nodes to fill and move' }}</span>
             </p>
             <div class="grid grid-cols-2 gap-2 @xl:grid-cols-4">
               <button
@@ -1337,7 +1337,7 @@ const nodeLabel = (n: BlockNode) =>
           </div>
           <div class="scrollbar-none min-h-0 flex-1 overflow-y-auto px-2 pb-2">
             <p v-if="!outline.length" class="text-muted-foreground px-1 text-xs">
-              Empty — rows and nodes show up here.
+              Empty: rows and nodes show up here.
             </p>
             <!-- Panah: pindah baris pohon; Alt+↑/↓: memindah node/baris (sama dengan kanvas). -->
             <TreeRoot
@@ -1393,7 +1393,7 @@ const nodeLabel = (n: BlockNode) =>
               </p>
             </template>
             <p v-else class="text-muted-foreground mb-3 text-xs">
-              Empty — pick an item from the library.
+              Empty: pick an item from the library.
             </p>
             <p id="size-label" class="mb-1.5 text-xs font-medium">
               Size
@@ -1545,7 +1545,7 @@ const nodeLabel = (n: BlockNode) =>
       <DialogContent class="max-h-[90svh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Set up {{ state.name }}</DialogTitle>
-          <DialogDescription>One command does it all — or follow the steps below.</DialogDescription>
+          <DialogDescription>One command does it all, or follow the steps below.</DialogDescription>
         </DialogHeader>
         <section aria-labelledby="one-command-title" class="min-w-0 text-sm">
           <div class="mb-2 flex flex-wrap items-center gap-2">
@@ -1571,13 +1571,13 @@ const nodeLabel = (n: BlockNode) =>
           <p class="text-muted-foreground text-xs">
             <template v-if="dashboard">
               Creates a Vite project with the items installed, <code>src/components/{{ file }}</code>, and <code>src/App.vue</code> as the dashboard frame around it.
-              Needs <code>kliping</code> 0.5.0 or newer — with an older version, create a project with <code>npx kliping@latest create</code> and follow steps 1–3 below.
+              Needs <code>kliping</code> 0.5.0 or newer, with an older version, create a project with <code>npx kliping@latest create</code> and follow steps 1–3 below.
             </template>
             <template v-else-if="setupMode === 'new'">
               Creates a Vite project with the items installed, <code>src/components/{{ file }}</code>, and a first page that renders it.
             </template>
             <template v-else>
-              Installs the items and writes <code>src/components/{{ file }}</code> — render it anywhere.
+              Installs the items and writes <code>src/components/{{ file }}</code>: render it anywhere.
             </template>
           </p>
         </section>

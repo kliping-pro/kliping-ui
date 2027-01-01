@@ -412,7 +412,7 @@
   {
     "name": "button-07",
     "component": "button",
-    "description": "Tombol terbelah — aksi utamanya di kiri, menu turun di kanan."
+    "description": "Tombol terbelah, aksi utamanya di kiri, menu turun di kanan."
   },
   {
     "name": "button-08",
@@ -1392,7 +1392,7 @@
   {
     "name": "table-10",
     "component": "table",
-    "description": "Kerapatan barisnya bisa diatur — rapat, sedang, atau longgar."
+    "description": "Kerapatan barisnya bisa diatur, rapat, sedang, atau longgar."
   },
   {
     "name": "table-11",

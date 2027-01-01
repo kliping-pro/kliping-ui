@@ -1,6 +1,6 @@
 ---
 title: "Status"
-description: "Penanda keadaan bertitik berdenyut — online, error, menunggu — dengan ragam warna."
+description: "Penanda keadaan bertitik berdenyut, online, error, menunggu, dengan ragam warna."
 catalog: true
 ---
 

@@ -7,7 +7,7 @@ description: "Membatasi sebuah fungsi agar tidak jalan lebih sering dari sekali 
 
 Bedanya dengan debounce sering tertukar, jadi disebutkan di sini: debounce
 menunggu sampai panggilannya berhenti, throttle tetap jalan sepanjang
-panggilannya datang — cuma dijatah. Untuk pengetikan pakai debounce; untuk
+panggilannya datang: cuma dijatah. Untuk pengetikan pakai debounce; untuk
 scroll, resize, dan pointermove pakai throttle.
 
 Ditulis sendiri dengan alasan yang sama seperti `useDebounceFn`: nol
@@ -21,7 +21,7 @@ dependensi, dan timernya ikut mati bersama scope-nya.
 
 <InstallCLI name="use-throttle-fn" />
 
-Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.
+Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.
 
 </TabItem>
 
@@ -124,7 +124,7 @@ export function useThrottleFn<Fn extends (...args: any[]) => any>(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Files | `composables/use-throttle-fn.ts` |
 
 ## API Reference
@@ -148,11 +148,11 @@ export function useThrottleFn<Fn extends (...args: any[]) => any>(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `fn` | `Fn` | — | Function to throttle. |
+| `fn` | `Fn` | - | Function to throttle. |
 | `wait?` | `MaybeRefOrGetter<number>` | `1000` | Minimum milliseconds between calls. May be reactive. |
 | `options?` | `UseThrottleFnOptions` | `{}` | Leading and trailing edge settings. |
-| `options.leading?` | `boolean` | — | Invoke the first call immediately. Default: true. |
-| `options.trailing?` | `boolean` | — | Invoke the last call after the wait elapses. Default: true. |
+| `options.leading?` | `boolean` | - | Invoke the first call immediately. Default: true. |
+| `options.trailing?` | `boolean` | - | Invoke the last call after the wait elapses. Default: true. |
 
 ### Returns
 

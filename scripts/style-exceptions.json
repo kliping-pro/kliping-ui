@@ -634,6 +634,10 @@
       "codes": "K",
       "reason": "tanda langkah yang bulat"
     },
+    "docs/.vitepress/theme/pages/home/FrameworkLogo.vue": {
+      "codes": "H",
+      "reason": "warna asli logo framework, hanya tampak saat kursor di atasnya"
+    },
     "docs/.vitepress/theme/BlockViewer.vue": {
       "codes": "GT",
       "reason": "pola titik dari token"

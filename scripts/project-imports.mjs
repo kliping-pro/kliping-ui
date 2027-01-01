@@ -55,7 +55,7 @@ export function projectImportMap() {
   for (const it of items) {
     const published = path.join(ROOT, 'docs/public/r', `${it.name}.json`)
     if (!fs.existsSync(published))
-      throw new Error(`docs/public/r/${it.name}.json does not exist yet — run \`npm run generate:registry\` first.`)
+      throw new Error(`docs/public/r/${it.name}.json does not exist yet: run \`npm run generate:registry\` first.`)
     const files = JSON.parse(fs.readFileSync(published, 'utf-8')).files
     it.files.forEach((f, i) => {
       if (!f.path.startsWith('src/') || !files[i])

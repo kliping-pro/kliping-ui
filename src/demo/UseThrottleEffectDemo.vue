@@ -26,7 +26,7 @@ watch(value, () => {
         Throttled Slider
       </h3>
       <p class="text-muted-foreground text-sm">
-        Drag freely — the value is saved at most every 700ms.
+        Drag freely: the value is saved at most every 700ms.
       </p>
     </div>
 

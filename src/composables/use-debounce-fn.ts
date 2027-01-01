@@ -8,7 +8,7 @@
  *
  * Yang didapat sebagai gantinya bukan cuma nol dependensi: timernya ikut mati
  * bersama scope-nya. Debounce dari paket mana pun tidak tahu apa-apa soal siklus
- * hidup Vue, jadi pemanggilnya harus ingat membatalkannya sendiri — dan itu
+ * hidup Vue, jadi pemanggilnya harus ingat membatalkannya sendiri, dan itu
  * jenis hal yang selalu terlupa.
  *
  * `wait` boleh reaktif. Yang dibaca adalah nilainya saat `run()` dipanggil,

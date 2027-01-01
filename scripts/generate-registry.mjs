@@ -126,7 +126,7 @@ const CUSTOM_DESCRIPTIONS = {
   'border-beam': 'Sinar cahaya yang berjalan mengelilingi tepi sebuah elemen.',
   'dot-pattern': 'Latar pola titik, bisa dengan titik yang berdenyut.',
   'particles': 'Latar partikel yang melayang perlahan.',
-  'marquee-basic': 'Baris isi yang bergulir tanpa henti — versi satu komponen yang dipakai block.',
+  'marquee-basic': 'Baris isi yang bergulir tanpa henti: versi satu komponen yang dipakai block.',
   'logos': 'Kumpulan logo contoh untuk block dan pratinjau.',
 }
 
@@ -609,7 +609,7 @@ for (const [kind, names, dir, type] of [['hook', HOOK_NAMES, 'composables', 'reg
     const libTitles = { 'create-context': 'createContext', 'highlight-code': 'highlightCode' }
     const libDescriptions = {
       'create-context': 'Membuat sepasang penyedia dan pembaca context untuk satu komponen majemuk.',
-      'highlight-code': 'Menyorot kode dengan Shiki, dimuat malas — nol byte sampai dipakai.',
+      'highlight-code': 'Menyorot kode dengan Shiki, dimuat malas: nol byte sampai dipakai.',
     }
     add(
       { name, type, title: previous?.title ?? libTitles[name] ?? name, description: siteHookDescriptions.get(name) ?? libDescriptions[name] ?? previous?.description, categories: [kind === 'hook' ? 'hooks' : 'lib'] },
@@ -657,14 +657,14 @@ for (const it of items) {
   for (const f of it.files) {
     const m = f.content.match(EXTERNAL_IMAGE)
     if (m)
-      report(it.name, `${f.path}: external sample image ${m[0]}… — use /samples/… (npm run generate:samples)`)
+      report(it.name, `${f.path}: external sample image ${m[0]}…, use /samples/… (npm run generate:samples)`)
   }
 }
 
 for (const it of items) {
   for (const f of it.files) {
     for (const t of checkContent(f.content, f.path))
-      report(it.name, `${f.path}: Indonesian ${t.kind} — ${t.text} [${t.words.join(', ')}]`)
+      report(it.name, `${f.path}: Indonesian ${t.kind}, ${t.text} [${t.words.join(', ')}]`)
   }
 }
 
@@ -802,7 +802,7 @@ if (CHECK) {
   const hooksOnDisk = fs.existsSync(HOOKS_FILE) ? read(HOOKS_FILE) : ''
   const indexOnDisk = fs.existsSync(INDEX_FILE) ? read(INDEX_FILE) : ''
   if (onDisk !== manifestText || hooksOnDisk !== hooksText || indexOnDisk !== indexText) {
-    console.error('✘ registry.json, src/registry/registry-hooks.json or registry-index.json is stale — run `npm run generate:registry` and commit the result.')
+    console.error('✘ registry.json, src/registry/registry-hooks.json or registry-index.json is stale: run `npm run generate:registry` and commit the result.')
     console.error(`  ${describeDifference(onDisk, manifestText)}`)
     process.exit(1)
   }

@@ -2,9 +2,9 @@
  * Katalog varian komponen.
  *
  * `src/registry/variants.json` disusun sekali oleh alat impor sekali pakai
- * (`skrip/angkut-variasi.mjs`, dihapus di 7a4be01 — ada di riwayat git) dari
+ * (`skrip/angkut-variasi.mjs`, dihapus di 7a4be01: ada di riwayat git) dari
  * isi `src/variants/`. Sejak itu disunting tangan: menambah varian berarti
- * menambah entrinya di sana, dan keterangannya ditulis di sana juga — bukan di
+ * menambah entrinya di sana, dan keterangannya ditulis di sana juga, bukan di
  * sini, dan bukan di tiap SFC, supaya satu tempat saja yang harus disunting.
  * `scripts/generate-variant-pages.mjs` menyusun halamannya dari berkas itu.
  */
@@ -33,7 +33,7 @@ export function variantCount(component: string) {
 }
 
 /**
- * Judul yang tampil untuk sebuah komponen — `dropdown-menu` jadi
+ * Judul yang tampil untuk sebuah komponen: `dropdown-menu` jadi
  * `Dropdown Menu`. Ditulis di satu tempat karena dipakai indeks, judul
  * halaman, dan tautan silang dari halaman komponennya.
  */
@@ -49,10 +49,10 @@ export function componentTitle(component: string) {
 
 /**
  * Varian yang dikelompokkan per komponen, dalam bentuk yang sama dengan galeri
- * block — `slug`, `name`, `items` — supaya halaman grid, halaman detail, dan
+ * block, `slug`, `name`, `items`, supaya halaman grid, halaman detail, dan
  * Previous/Next-nya bisa memakai komponen yang sama dengan Blocks.
  *
- * Urutan isinya urutan nama berkas: `button-01`, `button-02`, … — urutan yang
+ * Urutan isinya urutan nama berkas: `button-01`, `button-02`, …, urutan yang
  * sama dengan halaman live-nya.
  */
 export const variantGalleries = variantComponents.map(c => ({

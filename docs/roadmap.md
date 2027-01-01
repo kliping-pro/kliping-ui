@@ -8,23 +8,23 @@ perubahan per item ada di bagian **Changelog** halaman item itu sendiri.
 
 ## Sudah tersedia
 
-- **Registry** — komponen, block, varian, grafik, dan composable Vue, semuanya bisa
+- **Registry**: komponen, block, varian, grafik, dan composable Vue, semuanya bisa
   dipasang dengan satu perintah. Jumlahnya ada di [Registry Directory](/directory/).
-- **CLI `kliping`** — `init`, `add`, `diff`, `search`, `view`, dan `create`
+- **CLI `kliping`**: `init`, `add`, `diff`, `search`, `view`, dan `create`
   (project baru yang halaman pertamanya sudah berisi block). Lihat [CLI](/cli).
-- **[Template Builder](/builder)** — susun halaman dari block di peramban, lalu bawa ke
+- **[Template Builder](/builder)**: susun halaman dari block di peramban, lalu bawa ke
   project Anda dengan satu perintah.
-- **Untuk agen AI** — [server MCP](/mcp) dan `llms.txt`, supaya asisten AI
+- **Untuk agen AI**: [server MCP](/mcp) dan `llms.txt`, supaya asisten AI
   memakai komponen yang benar.
-- **Dokumentasi per item** — Usage, API Reference, Keyboard Interactions,
+- **Dokumentasi per item**: Usage, API Reference, Keyboard Interactions,
   Requirements, contoh, dan Credits di setiap halaman.
 
 ## Sedang dikerjakan
 
-- **Mutu lintas sistem operasi** — uji CLI rutin di Windows dan macOS, selain Linux.
-- **Riwayat perubahan per item** — tiap komponen, block, dan varian mencatat
+- **Mutu lintas sistem operasi**: uji CLI rutin di Windows dan macOS, selain Linux.
+- **Riwayat perubahan per item**: tiap komponen, block, dan varian mencatat
   perbaikan dan perubahannya sendiri.
-- **Aksesibilitas** — pemeriksaan otomatis (WCAG 2.1 AA) atas seluruh halaman
+- **Aksesibilitas**: pemeriksaan otomatis (WCAG 2.1 AA) atas seluruh halaman
   dan pratinjau block.
 
 ## Berikutnya
@@ -35,8 +35,8 @@ perubahan per item ada di bagian **Changelog** halaman item itu sendiri.
 
 ## Direncanakan
 
-- **Akun Kliping** — masuk dengan Google atau GitHub.
-- **Item premium** — komponen dan block tambahan yang dibuat khusus, dipasang
+- **Akun Kliping**: masuk dengan Google atau GitHub.
+- **Item premium**: komponen dan block tambahan yang dibuat khusus, dipasang
   dengan CLI yang sama. Registry yang gratis tetap gratis dan tetap MIT.
 
 Belum ada tanggal untuk bagian ini. Punya usulan atau kebutuhan? Buka

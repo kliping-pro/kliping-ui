@@ -25,7 +25,7 @@ const now = new Date('2026-08-19T09:00:00Z')
       <div class="flex items-center gap-4">
         <RelativeTimeCard :date="now" class="text-info hover:text-info" />
         <RelativeTimeCard :date="now" class="font-semibold text-success hover:text-success" />
-        <RelativeTimeCard :date="now" class="italic text-chart-4 hover:text-chart-4" />
+        <RelativeTimeCard :date="now" class="italic text-info hover:text-info" />
       </div>
     </div>
 

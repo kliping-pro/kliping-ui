@@ -29,14 +29,14 @@ permintaan yang ambigu, atau data yang seharusnya ada tapi tidak muncul.
 | 8 | [Modifying Data & Transactions](/learn/sql/modifying-data) | INSERT, UPDATE, DELETE, transaksi, CREATE/ALTER TABLE, upsert |
 | 9 | [Indexes & EXPLAIN](/learn/sql/indexes-explain) | Cara database mencari data, EXPLAIN, index, diagnosis query lambat |
 | 10 | [Ready for Work](/learn/sql/ready-for-work) | Alur menangani permintaan, rekonsiliasi, pesan hasil, simulasi satu hari kerja |
-| — | [Cheat Sheet](/learn/sql/cheatsheet) | Seluruh seri dalam satu halaman, 19 jebakan, latihan dari ingatan, daftar sumber |
-| — | [Flashcards](/learn/sql/flashcards) | 146 kartu syntax dan 19 kartu jebakan untuk menghafal; contoh dan hasilnya dijalankan di PostgreSQL |
-| — | [SQL Drill](/learn/sql/drill) | Tujuh mode latihan dengan ulang berjarak: kartu, ketik ulang, isi yang kosong, pilih senjata, tebak hasil, cari kesalahan, tulis dari nol |
+| - | [Cheat Sheet](/learn/sql/cheatsheet) | Seluruh seri dalam satu halaman, 19 jebakan, latihan dari ingatan, daftar sumber |
+| - | [Flashcards](/learn/sql/flashcards) | 146 kartu syntax dan 19 kartu jebakan untuk menghafal; contoh dan hasilnya dijalankan di PostgreSQL |
+| - | [SQL Drill](/learn/sql/drill) | Tujuh mode latihan dengan ulang berjarak: kartu, ketik ulang, isi yang kosong, pilih senjata, tebak hasil, cari kesalahan, tulis dari nol |
 
 ## Tabel contoh
 
 Hampir semua contoh memakai dua tabel kecil: `employees` dan `departments`. Isinya
-sengaja memuat kasus yang sering muncul di data sungguhan — karyawan tanpa departemen, gaji
+sengaja memuat kasus yang sering muncul di data sungguhan: karyawan tanpa departemen, gaji
 NULL, dan dua gaji yang sama. Script untuk membuatnya di SQL Editor Supabase ada di
 [Section 1, Bab 5](/learn/sql/select#bab-5-data-latihan-kita).
 Section berikutnya menambah tabel sendiri (`orders`, `contacts`, dan seterusnya)

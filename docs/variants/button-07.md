@@ -1,6 +1,6 @@
 ---
 title: "button-07"
-description: "Tombol terbelah — aksi utamanya di kiri, menu turun di kanan."
+description: "Tombol terbelah, aksi utamanya di kiri, menu turun di kanan."
 layout: false
 ---
 

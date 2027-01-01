@@ -97,15 +97,15 @@ Mulai dengan membuat susunan berkas berikut:
 
 Contoh di sini memakai Nuxt, tapi caranya berlaku untuk framework Vue mana pun.
 
-- `columns.ts` — berisi definisi kolom.
-- `features.ts` — berisi objek `features` bersama yang memberi tahu TanStack Table perilaku mana saja yang diaktifkan.
-- `data-table.vue` — berisi komponen `<DataTable />`.
-- `data-table-dropdown.vue` — berisi komponen `<DropdownAction />`.
-- `app.vue` — tempat kita mengambil data dan menampilkan tabelnya.
+- `columns.ts`: berisi definisi kolom.
+- `features.ts`: berisi objek `features` bersama yang memberi tahu TanStack Table perilaku mana saja yang diaktifkan.
+- `data-table.vue`: berisi komponen `<DataTable />`.
+- `data-table-dropdown.vue`: berisi komponen `<DropdownAction />`.
+- `app.vue`: tempat kita mengambil data dan menampilkan tabelnya.
 
 ## Menyiapkan Fitur Tabel
 
-TanStack Table v9 berbasis fitur: perilaku yang Anda inginkan — pengurutan, penyaringan, navigasi halaman, dan seterusnya — dinyatakan lewat `tableFeatures()`. Apa pun yang tidak Anda daftarkan akan dibuang dari bundle. Termasuk fungsi filter dan sort bawaannya: daftarkan yang dipakai kolom Anda di bawah `filterFns` dan `sortFns`. Filter email di sini memakai `includesString`, sedangkan kolom teks diurutkan dengan `alphanumeric` / `text`.
+TanStack Table v9 berbasis fitur: perilaku yang Anda inginkan, pengurutan, penyaringan, navigasi halaman, dan seterusnya, dinyatakan lewat `tableFeatures()`. Apa pun yang tidak Anda daftarkan akan dibuang dari bundle. Termasuk fungsi filter dan sort bawaannya: daftarkan yang dipakai kolom Anda di bawah `filterFns` dan `sortFns`. Filter email di sini memakai `includesString`, sedangkan kolom teks diurutkan dengan `alphanumeric` / `text`.
 
 Objek `features` kita definisikan sekali di `features.ts`, lalu dipakai bersama oleh definisi kolom dan komponen `<DataTable />`.
 
@@ -128,7 +128,7 @@ import {
   tableFeatures,
 } from '@tanstack/vue-table'
 
-// New in v9: declare the features this table uses — anything you don't
+// New in v9: declare the features this table uses, anything you don't
 // register is tree-shaken out of the bundle.
 export const features = tableFeatures({
   columnFilteringFeature,
@@ -151,7 +151,7 @@ export type DataTableFeatures = typeof features
 ```
 
 ::: tip 
-**Catatan:** row model inti selalu disertakan, jadi Anda tidak perlu mendaftarkannya sendiri. Row model untuk fitur opsional dibuat lewat `create*RowModel()` dan didaftarkan pada objek features — opsi `get*RowModel` sudah tidak ada lagi.
+**Catatan:** row model inti selalu disertakan, jadi Anda tidak perlu mendaftarkannya sendiri. Row model untuk fitur opsional dibuat lewat `create*RowModel()` dan didaftarkan pada objek features: opsi `get*RowModel` sudah tidak ada lagi.
 :::
 
 ## Tabel Dasar
@@ -204,7 +204,7 @@ diformat, diurutkan, dan disaring.
 
 Berikutnya, kita buat komponen `<DataTable />` untuk menampilkan tabelnya.
 
-`useTable` harus dipanggil saat setup komponen supaya bisa menyatu dengan sistem reaktivitas Vue. Setelah itu tabelnya mengurus state-nya sendiri: pembacaan seperti `table.getRowModel()` di template bersifat reaktif, jadi markup Anda otomatis ikut diperbarui — tanpa perlu ref atau handler perubahan. `data` dan `columns` kita teruskan lewat getter supaya tabel selalu membaca nilai prop terkini.
+`useTable` harus dipanggil saat setup komponen supaya bisa menyatu dengan sistem reaktivitas Vue. Setelah itu tabelnya mengurus state-nya sendiri: pembacaan seperti `table.getRowModel()` di template bersifat reaktif, jadi markup Anda otomatis ikut diperbarui, tanpa perlu ref atau handler perubahan. `data` dan `columns` kita teruskan lewat getter supaya tabel selalu membaca nilai prop terkini.
 
 ```vue
 <script setup lang="ts" generic="TData">
@@ -267,7 +267,7 @@ const table = useTable({
 </template>
 ```
 
-`<FlexRender />` menerima instance `header` atau `cell` yang Anda berikan, lalu menampilkan apa pun yang disediakan definisi kolomnya — teks biasa, render function, atau sebuah komponen.
+`<FlexRender />` menerima instance `header` atau `cell` yang Anda berikan, lalu menampilkan apa pun yang disediakan definisi kolomnya: teks biasa, render function, atau sebuah komponen.
 
 ::: tip 
 **Tips:** kalau `<DataTable />` Anda pakai di beberapa tempat, komponen inilah yang sebaiknya dijadikan pakai-ulang dengan memindahkannya ke `components/ui/data-table.vue`.
@@ -276,7 +276,7 @@ const table = useTable({
 :::
 
 ::: tip 
-**State terkendali:** karena v9 memegang state tabel secara internal, hampir sepanjang panduan ini Anda tidak perlu menulis ref atau handler `on*Change`. Kalau ada bagian di luar tabel yang perlu memegang sepotong state — misalnya menyelaraskan filter dengan URL, atau navigasi halaman dari server — state terkendali tetap tersedia. Kita akan mengelola bagian pemilihan baris dari luar di bagian [Pemilihan baris](#pemilihan-baris). Detailnya ada di [panduan migrasi](https://tanstack.com/table/latest/docs/framework/vue/guide/migrating).
+**State terkendali:** karena v9 memegang state tabel secara internal, hampir sepanjang panduan ini Anda tidak perlu menulis ref atau handler `on*Change`. Kalau ada bagian di luar tabel yang perlu memegang sepotong state, misalnya menyelaraskan filter dengan URL, atau navigasi halaman dari server, state terkendali tetap tersedia. Kita akan mengelola bagian pemilihan baris dari luar di bagian [Pemilihan baris](#pemilihan-baris). Detailnya ada di [panduan migrasi](https://tanstack.com/table/latest/docs/framework/vue/guide/migrating).
 :::
 
 ### Tampilkan tabelnya
@@ -424,7 +424,7 @@ export const columns = columnHelper.columns([
 ])
 ```
 
-Data barisnya bisa Anda akses lewat `row.original` di dalam fungsi `cell`. Pakai itu untuk menangani aksi per baris — misalnya memakai `id` untuk memanggil DELETE ke API Anda.
+Data barisnya bisa Anda akses lewat `row.original` di dalam fungsi `cell`. Pakai itu untuk menangani aksi per baris, misalnya memakai `id` untuk memanggil DELETE ke API Anda.
 
 </Steps>
 
@@ -436,7 +436,7 @@ Berikutnya, kita tambahkan navigasi halaman ke tabel.
 
 ### Navigasi halaman sudah aktif
 
-Karena objek features kita sudah mendaftarkan `rowPaginationFeature` dan `createPaginatedRowModel()`, tabelnya otomatis membagi baris menjadi halaman berisi 10 baris — tidak ada yang perlu ditambahkan ke `useTable`. Keterangan soal mengubah jumlah baris per halaman dan navigasi halaman manual ada di [dokumentasi pagination](https://tanstack.com/table/latest/docs/framework/vue/guide/pagination).
+Karena objek features kita sudah mendaftarkan `rowPaginationFeature` dan `createPaginatedRowModel()`, tabelnya otomatis membagi baris menjadi halaman berisi 10 baris: tidak ada yang perlu ditambahkan ke `useTable`. Keterangan soal mengubah jumlah baris per halaman dan navigasi halaman manual ada di [dokumentasi pagination](https://tanstack.com/table/latest/docs/framework/vue/guide/pagination).
 
 ### Tambahkan tombol navigasinya
 
@@ -482,13 +482,13 @@ Lihat bagian [Komponen pakai-ulang](#komponen-pakai-ulang) untuk komponen naviga
 
 ### Mengubah jumlah baris per halaman
 
-Untuk mengubah jumlah baris per halaman, panggil `table.setPageSize()`. Untuk membaca state navigasi saat ini — misalnya untuk indikator halaman — baca `table.atoms.pagination.get()`.
+Untuk mengubah jumlah baris per halaman, panggil `table.setPageSize()`. Untuk membaca state navigasi saat ini, misalnya untuk indikator halaman, baca `table.atoms.pagination.get()`.
 
 ```vue
 <script setup lang="ts">
 import { computed } from 'vue'
 
-// Reactive read — updates whenever the user changes pages.
+// Reactive read: updates whenever the user changes pages.
 const pagination = computed(() => table.atoms.pagination.get())
 </script>
 
@@ -504,7 +504,7 @@ const pagination = computed(() => table.atoms.pagination.get())
 ```
 
 ::: tip 
-**Catatan:** pembacaan atom seperti `table.atoms.pagination.get()` bersifat reaktif di dalam lingkup pelacakan Vue — yaitu ekspresi template atau `computed`. Memanggil `.get()` langsung di tingkat teratas `<script setup>` hanya menghasilkan potret sesaat, jadi bungkus pembacaan di sisi script dengan `computed()`.
+**Catatan:** pembacaan atom seperti `table.atoms.pagination.get()` bersifat reaktif di dalam lingkup pelacakan Vue, yaitu ekspresi template atau `computed`. Memanggil `.get()` langsung di tingkat teratas `<script setup>` hanya menghasilkan potret sesaat, jadi bungkus pembacaan di sisi script dengan `computed()`.
 :::
 
 </Steps>
@@ -513,7 +513,7 @@ const pagination = computed(() => table.atoms.pagination.get())
 
 Mari buat kolom email bisa diurutkan.
 
-`rowSortingFeature` beserta row model terurutnya sudah terdaftar di objek features kita — begitu pula fungsi sort `alphanumeric` dan `text` yang dipakai kolom teks lewat pengaturan bawaan `auto` — jadi tidak ada yang perlu diubah di `<DataTable />`. Kita tinggal menambahkan tampilannya.
+`rowSortingFeature` beserta row model terurutnya sudah terdaftar di objek features kita, begitu pula fungsi sort `alphanumeric` dan `text` yang dipakai kolom teks lewat pengaturan bawaan `auto`, jadi tidak ada yang perlu diubah di `<DataTable />`. Kita tinggal menambahkan tampilannya.
 
 <Steps>
 
@@ -540,7 +540,7 @@ export const columns = columnHelper.columns([
 ])
 ```
 
-Tabel akan terurut otomatis, naik maupun turun, saat pengguna mengklik sel header itu. State pengurutannya dipegang tabel sendiri — tidak perlu Anda sambungkan.
+Tabel akan terurut otomatis, naik maupun turun, saat pengguna mengklik sel header itu. State pengurutannya dipegang tabel sendiri: tidak perlu Anda sambungkan.
 
 </Steps>
 
@@ -578,7 +578,7 @@ import { Input } from '@/components/ui/input'
 </template>
 ```
 
-Penyaringan kini aktif untuk kolom `email`. Kolom lain juga bisa diberi filter — hanya perlu diingat, rujukan filter berupa teks hanya bisa menemukan fungsi yang sudah Anda daftarkan. Jadi kalau kolom lain butuh filter bawaan yang berbeda, tambahkan dulu ke `filterFns` di `features.ts`. Keterangan lengkapnya ada di [dokumentasi filtering](https://tanstack.com/table/latest/docs/framework/vue/guide/column-filtering).
+Penyaringan kini aktif untuk kolom `email`. Kolom lain juga bisa diberi filter: hanya perlu diingat, rujukan filter berupa teks hanya bisa menemukan fungsi yang sudah Anda daftarkan. Jadi kalau kolom lain butuh filter bawaan yang berbeda, tambahkan dulu ke `filterFns` di `features.ts`. Keterangan lengkapnya ada di [dokumentasi filtering](https://tanstack.com/table/latest/docs/framework/vue/guide/column-filtering).
 
 </Steps>
 
@@ -646,7 +646,7 @@ Ini menambahkan menu dropdown untuk menyembunyikan dan memunculkan kolom.
 
 ## Pemilihan Baris
 
-Berikutnya kita tambahkan pemilihan baris. `rowSelectionFeature` sudah terdaftar di objek features kita, jadi tabelnya sudah melacak pilihan pengguna — kita tinggal menampilkan checkbox-nya.
+Berikutnya kita tambahkan pemilihan baris. `rowSelectionFeature` sudah terdaftar di objek features kita, jadi tabelnya sudah melacak pilihan pengguna: kita tinggal menampilkan checkbox-nya.
 
 <Steps>
 
@@ -679,12 +679,12 @@ export const columns = columnHelper.columns([
 Ini menambahkan checkbox di tiap baris, plus satu checkbox di header untuk memilih semua baris sekaligus.
 
 ::: tip 
-**Catatan:** di v9, `table.getIsSomePageRowsSelected()` mengembalikan `true` selama ada minimal satu baris terpilih di halaman itu — termasuk saat semuanya terpilih. Checkbox header tetap bekerja karena `table.getIsAllPageRowsSelected() || ...` sudah menghasilkan `true` lebih dulu saat semua terpilih, sebelum cabang `'indeterminate'` sempat dievaluasi.
+**Catatan:** di v9, `table.getIsSomePageRowsSelected()` mengembalikan `true` selama ada minimal satu baris terpilih di halaman itu, termasuk saat semuanya terpilih. Checkbox header tetap bekerja karena `table.getIsAllPageRowsSelected() || ...` sudah menghasilkan `true` lebih dulu saat semua terpilih, sebelum cabang `'indeterminate'` sempat dievaluasi.
 :::
 
 ### Mengelola state pemilihan dari luar
 
-Secara bawaan tabel melacak pilihan secara internal. Untuk menunjukkan bagaimana sepotong state bisa hidup di luar tabel — berguna kalau halaman Anda perlu membaca atau mengendalikan pilihan itu — kita akan memegang bagian ini saja lewat `ref` Vue, sementara sisanya tetap internal. Sediakan nilainya lewat getter `state`, lalu tangani pembaruannya di callback yang sesuai:
+Secara bawaan tabel melacak pilihan secara internal. Untuk menunjukkan bagaimana sepotong state bisa hidup di luar tabel, berguna kalau halaman Anda perlu membaca atau mengendalikan pilihan itu, kita akan memegang bagian ini saja lewat `ref` Vue, sementara sisanya tetap internal. Sediakan nilainya lewat getter `state`, lalu tangani pembaruannya di callback yang sesuai:
 
 ```ts:line-numbers{2-3,5-7,13-18}
 // components/payments/data-table.vue
@@ -737,7 +737,7 @@ Jumlah baris yang terpilih bisa Anda tampilkan lewat API `table.getFilteredSelec
 
 ## Baris yang Bisa Dibuka
 
-Mari buat barisnya bisa dibuka. `rowExpandingFeature` beserta row model-nya sudah terdaftar di objek features kita, jadi tabelnya sudah melacak baris mana yang terbuka — kita tinggal menambahkan tampilannya.
+Mari buat barisnya bisa dibuka. `rowExpandingFeature` beserta row model-nya sudah terdaftar di objek features kita, jadi tabelnya sudah melacak baris mana yang terbuka: kita tinggal menambahkan tampilannya.
 
 <Steps>
 
@@ -967,7 +967,7 @@ interface DataTablePaginationProps {
 }
 const props = defineProps<DataTablePaginationProps>()
 
-// Reactive atom read — a bare `.get()` in script setup is a one-time snapshot.
+// Reactive atom read: a bare `.get()` in script setup is a one-time snapshot.
 const pagination = computed(() => props.table.atoms.pagination.get())
 </script>
 

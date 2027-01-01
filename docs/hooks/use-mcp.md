@@ -15,7 +15,7 @@ mengirimnya.
 Bahan mentahnya ada dan netral: SDK resminya,
 [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk),
 tidak terikat framework mana pun. Yang belum ada adalah lapisan reaktif di
-atasnya — dan lapisan itu bukan pekerjaan kecil. Sesi MCP punya keadaan yang
+atasnya, dan lapisan itu bukan pekerjaan kecil. Sesi MCP punya keadaan yang
 harus dijaga hidup lintas komponen, sambungan yang bisa putus kapan saja, dan
 daftar tool yang berubah saat servernya mengabarkannya.
 
@@ -29,5 +29,5 @@ padanan Vue sama sekali. Ditaruh paling akhir karena dua alasan: pekerjaannya
 paling besar, dan peminatnya paling sedikit.
 
 Kalau Anda memang membutuhkannya,
-[bukalah issue](https://github.com/kliping-pro/kliping-ui/issues) — urutannya
+[bukalah issue](https://github.com/kliping-pro/kliping-ui/issues): urutannya
 bisa berubah kalau ada yang benar-benar memakainya.

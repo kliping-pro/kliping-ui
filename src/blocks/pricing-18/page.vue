@@ -22,7 +22,7 @@ const proFeatures = [
   'Sync across unlimited devices',
   'Markdown & code blocks',
   'Offline access',
-  'AI summaries — 500 / month',
+  'AI summaries: 500 / month',
   'Publish to the web with custom domains',
 ]
 
@@ -40,7 +40,7 @@ const testimonials = [
     initials: 'DR',
   },
   {
-    quote: 'The free plan is genuinely useful — Pro is simply the obvious next step once you are hooked.',
+    quote: 'The free plan is genuinely useful: Pro is simply the obvious next step once you are hooked.',
     name: 'Mei Tanaka',
     role: 'Product designer',
     initials: 'MT',

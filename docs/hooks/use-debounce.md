@@ -9,7 +9,7 @@ Dipakai untuk memisahkan yang cepat dari yang mahal: kotak pencarian
 memperbarui `query` di tiap ketukan, sementara permintaan jaringannya
 mengikuti `debouncedQuery` yang cuma berubah setelah pengetikan berhenti.
 
-Sumbernya boleh berupa nilai biasa, `ref`, atau getter — dibaca lewat
+Sumbernya boleh berupa nilai biasa, `ref`, atau getter, dibaca lewat
 `toValue()`, jadi ketiganya bekerja tanpa pembungkus.
 
 ## Installation
@@ -26,7 +26,7 @@ Ikut terpasang sendiri: [`use-debounce-fn`](/hooks/use-debounce-fn).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`use-debounce-fn`](/hooks/use-debounce-fn) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`use-debounce-fn`](/hooks/use-debounce-fn), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-debounce.ts]
 import { getCurrentScope, onScopeDispose, ref, toValue, watch } from 'vue'
@@ -68,7 +68,7 @@ export function useDebounce<T>(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `use-debounce-fn` |
 | Files | `composables/use-debounce.ts` |
 
@@ -86,15 +86,15 @@ export function useDebounce<T>(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `value` | `MaybeRefOrGetter<T>` | — | Value, ref, or getter to follow. |
+| `value` | `MaybeRefOrGetter<T>` | - | Value, ref, or getter to follow. |
 | `wait?` | `MaybeRefOrGetter<number>` | `1000` | Delay in milliseconds; may be reactive. Default: 1000. |
-| `options?` | `UseDebounceFnOptions` | — | Leading and trailing edge behaviour. |
-| `options.leading?` | `boolean` | — | Invoke once on the leading edge, before the wait starts. Default: false. |
-| `options.trailing?` | `boolean` | — | Invoke on the trailing edge of the wait. Default: true. |
+| `options?` | `UseDebounceFnOptions` | - | Leading and trailing edge behaviour. |
+| `options.leading?` | `boolean` | - | Invoke once on the leading edge, before the wait starts. Default: false. |
+| `options.trailing?` | `boolean` | - | Invoke on the trailing edge of the wait. Default: true. |
 
 ### Returns
 
-`Ref<T, T>` — Reactive copy of `value` that updates after `wait` ms of quiet.
+`Ref<T, T>`: Reactive copy of `value` that updates after `wait` ms of quiet.
 
 ## Credits
 

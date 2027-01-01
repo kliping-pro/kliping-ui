@@ -9,10 +9,10 @@ description: "Foto ruangan besar dengan hotspot produk dan card vas berpengatur 
 
 <PackageCommand command="npx kliping@latest add ecommerce-09" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/blocks/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/blocks/docs/installation).
 
 <!--@include: ./_api/ecommerce-09.md-->
 
 ## Full preview
 
-[Buka ecommerce-09 selebar layar](/blocks/ecommerce-09) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.
+[Buka ecommerce-09 selebar layar](/blocks/ecommerce-09): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.

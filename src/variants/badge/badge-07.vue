@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 </script>
 
 <template>
-  <div class="flex items-center justify-center rounded-full bg-linear-to-r from-info to-chart-4 p-0.5">
+  <div class="flex items-center justify-center rounded-full bg-linear-to-r from-info to-primary p-0.5">
     <Badge class="rounded-full border-none bg-background text-foreground">
       Gradient Outline
     </Badge>

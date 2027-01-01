@@ -22,7 +22,7 @@ npm install
 Sudah punya project Vite? Lewati langkah ini. Template JavaScript (`vue`) juga didukung.
 
 ::: tip Mulai dari folder kosong
-`npx kliping@latest init` di folder kosong membuat project Vite + TypeScript baru sendiri —
+`npx kliping@latest init` di folder kosong membuat project Vite + TypeScript baru sendiri:
   langkah ini dan langkah berikutnya jadi satu.
 :::
 

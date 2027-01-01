@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { TreeNode } from './docs-tree'
-import { ChevronRightIcon, FolderIcon, FolderOpenIcon } from '@lucide/vue'
+import { CheckIcon, ChevronRightIcon, ChevronsUpDownIcon, FolderIcon, FolderOpenIcon, ListFilterIcon } from '@lucide/vue'
 import { TreeItem, TreeRoot } from 'reka-ui'
 import { useData, useRoute, useRouter, withBase } from 'vitepress'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
@@ -11,10 +11,11 @@ import {
   ContextMenuSeparator,
   ContextMenuTrigger,
 } from '@/components/ui/context-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { hookIcon } from '../hook-icons'
 import { useSaved } from '../saved'
 import { activeFolder, branches, buildTree, expandedKeys, fileCount, filterTree, openStateFrom } from './docs-tree'
-import { DOCS_HEADER, folderIcon, sectionKind, sectionOf } from './docs-sections'
+import { DOCS_HEADER, folderIcon, SECTIONS, sectionKind, sectionOf } from './docs-sections'
 import { normalizePath, sidebarFor } from './navigation'
 import { useLongPressGuard } from './long-press'
 import { copyCommand, copyLink, copyMarkdown, copyPath, openInBrowser } from './page-actions'
@@ -249,22 +250,37 @@ const row = 'group/row relative flex h-8 cursor-pointer select-none items-center
 
 <template>
   <div ref="panel" class="flex h-full min-h-0 flex-col">
-    <div class="flex shrink-0 flex-col gap-2 border-b p-2">
-      <a
-        :href="withBase(header.href)"
-        class="flex min-w-0 items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-semibold no-underline outline-none hover:bg-pill focus-visible:ring-2 focus-visible:ring-ring"
-        @click="emit('navigate')"
-      >
-        <component :is="header.icon" class="size-4 shrink-0" />
-        <span class="truncate">{{ header.title }}</span>
-      </a>
-      <input
-        v-model="query"
-        type="search"
-        :placeholder="`Filter ${total} pages`"
-        aria-label="Filter pages"
-        class="bg-background placeholder:text-muted-foreground h-8 border-input w-full rounded-md border px-2.5 text-base md:text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
+    <!-- Kepala sidebar seperti shadcn.io: pemilih bagian dengan jumlah halaman, lalu saringan. -->
+    <div class="flex shrink-0 flex-col gap-2 p-2">
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          data-docs-section
+          class="bg-muted hover:bg-pill flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <component :is="header.icon" class="size-4 shrink-0" />
+          <span class="truncate">{{ header.title }}</span>
+          <span class="text-muted-foreground ml-auto text-xs font-normal">{{ total }}<span class="sr-only"> pages, switch section</span></span>
+          <ChevronsUpDownIcon class="text-muted-foreground size-3.5 shrink-0" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width)">
+          <DropdownMenuItem v-for="s in [DOCS_HEADER, ...SECTIONS]" :key="s.href" as-child>
+            <a :href="withBase(s.href)" @click="emit('navigate')">
+              <component :is="s.icon" /> {{ s.title }}
+              <CheckIcon v-if="s.title === header.title" class="ml-auto" />
+            </a>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <div class="relative">
+        <ListFilterIcon class="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" aria-hidden="true" />
+        <input
+          v-model="query"
+          type="search"
+          placeholder="Filter pages"
+          aria-label="Filter pages"
+          class="bg-muted placeholder:text-muted-foreground h-8 w-full rounded-md pr-2.5 pl-9 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+        >
+      </div>
     </div>
 
     <ContextMenu @update:open="longPress.onOpen">

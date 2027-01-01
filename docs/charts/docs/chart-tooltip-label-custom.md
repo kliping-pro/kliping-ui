@@ -9,10 +9,10 @@ description: "Tooltip grafik dengan label buatan sendiri."
 
 <PackageCommand command="npx kliping@latest add chart-tooltip-label-custom" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/charts/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/charts/docs/installation).
 
 <!--@include: ./_api/chart-tooltip-label-custom.md-->
 
 ## Full preview
 
-[Buka chart-tooltip-label-custom selebar layar](/charts/chart-tooltip-label-custom) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke chart lain di Charts.
+[Buka chart-tooltip-label-custom selebar layar](/charts/chart-tooltip-label-custom): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke chart lain di Charts.

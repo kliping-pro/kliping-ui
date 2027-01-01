@@ -32,7 +32,7 @@ const isCardValid = ref(true)
       <Label>Card number</Label>
       <MaskInput v-model="cardNumber" inputmode="numeric" mask="card" @validate="valid => isCardValid = valid" />
       <p class="text-muted-foreground text-xs">
-        {{ cardNumber.length === 16 ? (isCardValid ? 'The card number passes the Luhn check.' : 'The card number fails the Luhn check.') : 'Stored value, without separators: ' + (cardNumber || '—') }}
+        {{ cardNumber.length === 16 ? (isCardValid ? 'The card number passes the Luhn check.' : 'The card number fails the Luhn check.') : 'Stored value, without separators: ' + (cardNumber || '-') }}
       </p>
     </div>
   </div>

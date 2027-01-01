@@ -14,13 +14,13 @@ laravel new my-app --vue
 ```
 
 Starter kit Vue dari Laravel sudah berisi Tailwind CSS v4, alias `@` yang menunjuk
-`resources/js`, dan `components.json`. Karena itu `kliping init` tidak perlu dijalankan — CLI
+`resources/js`, dan `components.json`. Karena itu `kliping init` tidak perlu dijalankan: CLI
 `kliping` langsung bisa memasang item dari registry Kliping ke project ini.
 
 ::: tip `init` belum menyiapkan Laravel otomatis
 Kalau project Laravel Anda **tidak** dibuat dari starter kit di atas, `kliping init` tidak akan
   memasang Tailwind CSS dan alias `@` untuk Anda seperti di Vite atau Nuxt. Siapkan keduanya
-  sendiri dulu — lihat [Manual Installation](/installation/manual) — lalu jalankan
+  sendiri dulu, lihat [Manual Installation](/installation/manual), lalu jalankan
   `npx kliping@latest init`.
 :::
 

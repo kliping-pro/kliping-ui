@@ -131,7 +131,7 @@ const usd = { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maxi
                   {{ tier.rate === 0 ? 'Free' : `$${tier.rate.toFixed(2)}` }}
                 </TableCell>
                 <TableCell class="hidden text-right text-muted-foreground tabular-nums sm:table-cell">
-                  {{ tier.used ? compact.format(tier.used) : '—' }}
+                  {{ tier.used ? compact.format(tier.used) : '-' }}
                 </TableCell>
               </TableRow>
             </TableBody>

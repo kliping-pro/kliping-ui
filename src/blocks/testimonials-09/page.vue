@@ -42,7 +42,7 @@ const testimonials = [
     role: "Startup Founder",
     avatar: "/samples/avatars/avatar-01.svg",
     testimonial:
-      "I've used dozens of tools in the past year alone, and this is one of the few I'd actually recommend to other founders. It doesn't just work — it works smart. Everything feels thoughtfully designed and built with care.",
+      "I've used dozens of tools in the past year alone, and this is one of the few I'd actually recommend to other founders. It doesn't just work: it works smart. Everything feels thoughtfully designed and built with care.",
   },
 ]
 </script>

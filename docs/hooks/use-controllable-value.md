@@ -5,7 +5,7 @@ description: "Satu nilai yang bisa dikendalikan dari luar, atau mengurus dirinya
 
 <ComponentPreview name="UseControllableValueDemo" code="none" />
 
-Untuk `v-model` biasa, **jangan pakai ini** — `defineModel()` bawaan Vue 3.4+
+Untuk `v-model` biasa, **jangan pakai ini**: `defineModel()` bawaan Vue 3.4+
 sudah menyelesaikannya dengan lebih sedikit kode. Composable ini untuk pola
 yang tidak tercakup `defineModel`: pasangan prop seperti
 `open` / `defaultOpen` / `onUpdate:open`, yaitu komponen yang harus bekerja
@@ -13,7 +13,7 @@ baik saat induknya ikut mengatur maupun saat dibiarkan sendiri.
 
 Penanda "terkendali" di sini adalah `!== undefined`, **bukan** memeriksa ada
 tidaknya kunci. Objek `props` Vue selalu memuat semua kunci yang dideklarasikan,
-dan yang tidak dikirim bernilai `undefined` — memeriksa keberadaan kuncinya akan
+dan yang tidak dikirim bernilai `undefined`: memeriksa keberadaan kuncinya akan
 membuat setiap komponen dikira terkendali, dan tidak ada satu pun yang bisa
 mengurus nilainya sendiri.
 
@@ -28,7 +28,7 @@ terkendali di tengah jalan ikut terlayani.
 
 <InstallCLI name="use-controllable-value" />
 
-Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.
+Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.
 
 </TabItem>
 
@@ -102,7 +102,7 @@ export function useControllableValue<T = any>(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Files | `composables/use-controllable-value.ts` |
 
 ## API Reference
@@ -129,12 +129,12 @@ export function useControllableValue<T = any>(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `props` | `MaybeRefOrGetter<Record<string, any>>` | — | The component's props, or a getter for them. |
+| `props` | `MaybeRefOrGetter<Record<string, any>>` | - | The component's props, or a getter for them. |
 | `options?` | `UseControllableValueOptions<T>` | `{}` | Prop names to read and call, and the fallback value. |
-| `options.defaultValue?` | `T` | — | Used when neither the value prop nor the default-value prop is passed. |
-| `options.defaultValuePropName?` | `string` | — | Name of the default-value prop. Default: `defaultValue`. |
-| `options.valuePropName?` | `string` | — | Name of the controlled-value prop. Default: `value`. |
-| `options.trigger?` | `string` | — | Name of the change-notification prop. Default: `onChange`. |
+| `options.defaultValue?` | `T` | - | Used when neither the value prop nor the default-value prop is passed. |
+| `options.defaultValuePropName?` | `string` | - | Name of the default-value prop. Default: `defaultValue`. |
+| `options.valuePropName?` | `string` | - | Name of the controlled-value prop. Default: `value`. |
+| `options.trigger?` | `string` | - | Name of the change-notification prop. Default: `onChange`. |
 
 ### Returns
 

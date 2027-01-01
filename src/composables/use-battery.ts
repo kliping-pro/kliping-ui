@@ -1,12 +1,12 @@
 /**
  * Keadaan baterai perangkat.
  *
- * Dukungan peramban untuk API ini menyusut, bukan bertambah — Firefox dan
+ * Dukungan peramban untuk API ini menyusut, bukan bertambah: Firefox dan
  * Safari sudah mencabutnya karena bisa dipakai menyidik perangkat. Karena itu
  * `isSupported` harus benar-benar diperiksa di tempat pemakaian, dan
  * tampilannya harus tetap masuk akal saat nilainya tidak pernah datang.
  *
- * Nilai bawaannya sengaja optimistis — terisi penuh, tidak sedang mengisi —
+ * Nilai bawaannya sengaja optimistis, terisi penuh, tidak sedang mengisi,
  * supaya tampilan yang memakainya tidak mengedipkan peringatan "baterai lemah"
  * di peramban yang memang tidak akan pernah menjawab.
  */

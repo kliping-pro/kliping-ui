@@ -53,11 +53,11 @@ const status = computed(() => {
     <div class="grid grid-cols-2 gap-2">
       <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
         <span class="text-muted-foreground text-xs">Lowest</span>
-        <span class="font-medium font-mono text-sm tabular-nums">{{ lowest || '—' }}</span>
+        <span class="font-medium font-mono text-sm tabular-nums">{{ lowest || '-' }}</span>
       </div>
       <div class="flex flex-col gap-1 rounded-lg border bg-muted/40 p-3">
         <span class="text-muted-foreground text-xs">Highest</span>
-        <span class="font-medium font-mono text-sm tabular-nums">{{ highest || '—' }}</span>
+        <span class="font-medium font-mono text-sm tabular-nums">{{ highest || '-' }}</span>
       </div>
     </div>
 

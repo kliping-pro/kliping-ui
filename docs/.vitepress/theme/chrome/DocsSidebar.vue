@@ -13,7 +13,7 @@ import DocsTreeResizer from './DocsTreeResizer.vue'
 <template>
   <div data-pane-hide class="sticky top-(--header-height) z-30 hidden h-[calc(100svh-var(--header-height))] shrink-0 p-(--frame-gap) pt-1 pl-[calc(var(--frame-gap)-var(--wrapper-padding))] lg:block">
     <div class="relative h-full w-(--docs-tree-width,16rem)">
-      <nav aria-label="Documentation" class="bg-sidebar text-sidebar-foreground h-full w-full overflow-hidden overscroll-none">
+      <nav aria-label="Documentation" class="bg-background text-sidebar-foreground h-full w-full overflow-hidden overscroll-none">
         <DocsTreePanel />
       </nav>
       <DocsTreeResizer />

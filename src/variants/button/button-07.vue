@@ -1,5 +1,5 @@
 <script lang="ts">
-export const description = "Tombol terbelah — aksi utamanya di kiri, menu turun di kanan."
+export const description = "Tombol terbelah: aksi utamanya di kiri, menu turun di kanan."
 </script>
 
 <script setup lang="ts">

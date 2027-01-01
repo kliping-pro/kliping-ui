@@ -147,7 +147,7 @@ function apiTables(fns, lang) {
     if (fn.params.length) {
       out.push('| Parameter | Type | Default | Description |\n|---|---|---|---|')
       for (const p of fn.params)
-        out.push(`| ${code(p.name + (p.optional ? '?' : ''))} | ${code(cleanType(p.type, p.optional))} | ${p.default ? code(p.default) : '—'} | ${cell(p.description)} |`)
+        out.push(`| ${code(p.name + (p.optional ? '?' : ''))} | ${code(cleanType(p.type, p.optional))} | ${p.default ? code(p.default) : '-'} | ${cell(p.description)} |`)
       out.push('')
     }
     else {
@@ -163,7 +163,7 @@ function apiTables(fns, lang) {
       out.push('')
     }
     else {
-      out.push(`${code(fn.returns.type)}${fn.returns.description ? ` — ${cell(fn.returns.description)}` : ''}\n`)
+      out.push(`${code(fn.returns.type)}${fn.returns.description ? `: ${cell(fn.returns.description)}` : ''}\n`)
     }
   }
   return out.join('\n').trim()
@@ -172,7 +172,7 @@ function apiTables(fns, lang) {
 /** Tabel Requirements: paket npm, item Kliping yang ikut, berkas yang ditulis. */
 function requirements(entry, lang) {
   const rows = ['| Requirement | Value |', '|---|---|']
-  rows.push(lang === 'id' ? '| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |' : '| Project | Vue 3.5+, `@` alias — set up by `kliping init` |')
+  rows.push(lang === 'id' ? '| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |' : '| Project | Vue 3.5+, `@` alias: set up by `kliping init` |')
   if (entry.dependencies?.length)
     rows.push(`| npm packages | ${entry.dependencies.map(code).join(', ')} |`)
   const deps = (entry.registryDependencies ?? []).filter(d => d.startsWith('@kliping/')).map(d => d.replace('@kliping/', ''))
@@ -243,14 +243,14 @@ for (const name of publishedNames) {
       '',
       chainLinks.length
         ? `Ikut terpasang sendiri: ${chainLinks.join(', ')}.`
-        : 'Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.',
+        : 'Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.',
       '',
       '</TabItem>',
       '',
       '<TabItem value="manual" label="Manual">',
       '',
       orderedDeps.length
-        ? `Salin dulu ${orderedDeps.map(n => `[\`${n}\`](/hooks/${n})`).join(', ')} — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.`
+        ? `Salin dulu ${orderedDeps.map(n => `[\`${n}\`](/hooks/${n})`).join(', ')}, masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.`
         : 'Salin kode berikut ke project Anda.',
       '',
       manualFile,

@@ -9,10 +9,10 @@ description: "Sakelar bawaan."
 
 <PackageCommand command="npx kliping@latest add switch-01" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/variants/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/variants/docs/installation).
 
 <!--@include: ./_api/switch-01.md-->
 
 ## Full preview
 
-[Buka switch-01 selebar layar](/variants/switch-01) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke variant lain di Variants.
+[Buka switch-01 selebar layar](/variants/switch-01): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke variant lain di Variants.

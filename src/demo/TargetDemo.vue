@@ -34,7 +34,7 @@ onMounted(() => {
         Resolve Target
       </h3>
       <p class="text-muted-foreground text-sm">
-        A ref, a getter or an element — one DOM node.
+        A ref, a getter or an element: one DOM node.
       </p>
     </div>
 
@@ -49,11 +49,11 @@ onMounted(() => {
     <div class="divide-y rounded-lg border bg-muted/40">
       <div class="flex items-center justify-between px-4 py-3">
         <span class="text-muted-foreground text-sm">Input</span>
-        <span class="font-mono text-sm">{{ source ?? '—' }}</span>
+        <span class="font-mono text-sm">{{ source ?? '-' }}</span>
       </div>
       <div class="flex items-center justify-between px-4 py-3">
         <span class="text-muted-foreground text-sm">Resolved</span>
-        <span class="font-mono text-sm">{{ result ?? '—' }}</span>
+        <span class="font-mono text-sm">{{ result ?? '-' }}</span>
       </div>
     </div>
 

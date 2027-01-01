@@ -6,8 +6,8 @@ import { usePending } from './usePending'
 /**
  * Menahan interaksi sebuah elemen selama sesuatu masih berjalan.
  *
- * Bawaannya `as-child`: yang dibungkus tetap elemen aslinya — tombol, tautan,
- * atau apa pun — dan yang ditambahkan cuma atributnya. Alasan lengkapnya ada
+ * Bawaannya `as-child`: yang dibungkus tetap elemen aslinya, tombol, tautan,
+ * atau apa pun, dan yang ditambahkan cuma atributnya. Alasan lengkapnya ada
  * di `usePending.ts`.
  */
 const props = withDefaults(defineProps<PrimitiveProps & {

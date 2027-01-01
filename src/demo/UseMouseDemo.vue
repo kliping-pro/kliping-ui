@@ -11,7 +11,7 @@ const { x, y, sourceType } = useMouse({ type: 'client' })
         Mouse Position
       </h3>
       <p class="text-muted-foreground text-sm">
-        Live pointer coordinates — move or touch anywhere.
+        Live pointer coordinates: move or touch anywhere.
       </p>
     </div>
 

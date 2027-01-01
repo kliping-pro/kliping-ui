@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'vue'
 import { cn } from '@/lib/utils'
 import { injectCircularProgressContext } from './context'
 
-/** The full circle behind the arc — the unfilled part. */
+/** The full circle behind the arc: the unfilled part. */
 const props = defineProps<{ class?: HTMLAttributes['class'] }>()
 
 const context = injectCircularProgressContext('CircularProgressTrack')

@@ -5,13 +5,13 @@ description: "Apakah sebuah kueri media sedang cocok."
 
 <ComponentPreview name="UseIsMatchMediaDemo" code="none" />
 
-Kuerinya boleh reaktif — pendengarnya dipasang ulang kalau kuerinya berganti,
+Kuerinya boleh reaktif: pendengarnya dipasang ulang kalau kuerinya berganti,
 dan yang lama dilepas lebih dulu.
 
 `false` saat dirender di server. Itu berarti tata letak yang bergantung pada
 composable ini akan sempat menggambar keadaan "tidak cocok" sebelum
 diperbaiki di peramban. Untuk hal yang tidak boleh berkedip seperti itu,
-kueri media di CSS tetap jawaban yang lebih baik — composable ini untuk
+kueri media di CSS tetap jawaban yang lebih baik: composable ini untuk
 keputusan yang tidak bisa diambil CSS, misalnya memilih komponen mana yang
 dipasang.
 
@@ -29,7 +29,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser).
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-is-match-media.ts]
 import { getCurrentScope, onScopeDispose, readonly, ref, toValue, watch } from 'vue'
@@ -83,7 +83,7 @@ export function useIsMatchMedia(query: MaybeRefOrGetter<string>) {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser` |
 | Files | `composables/use-is-match-media.ts` |
 
@@ -97,11 +97,11 @@ export function useIsMatchMedia(query: MaybeRefOrGetter<string>)
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `query` | `MaybeRefOrGetter<string>` | — | CSS media query, e.g. `(min-width: 768px)`. May be reactive. |
+| `query` | `MaybeRefOrGetter<string>` | - | CSS media query, e.g. `(min-width: 768px)`. May be reactive. |
 
 ### Returns
 
-`Readonly<Ref<boolean, boolean>>` — Whether the query currently matches. Reactive, read-only.
+`Readonly<Ref<boolean, boolean>>`: Whether the query currently matches. Reactive, read-only.
 
 ## Credits
 

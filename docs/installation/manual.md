@@ -4,7 +4,7 @@ description: Menambahkan dependensi ke project Anda secara manual.
 ---
 
 Cara ini cocok kalau Anda ingin memahami setiap potongan yang dipasang, atau kalau struktur
-project Anda tidak cocok dengan asumsi CLI — misalnya Astro, Laravel, atau `vite.config` berbentuk
+project Anda tidak cocok dengan asumsi CLI, misalnya Astro, Laravel, atau `vite.config` berbentuk
 fungsi, yang belum disiapkan otomatis oleh `npx kliping@latest init`.
 
 <Steps>
@@ -220,13 +220,13 @@ berencana memakai CLI nantinya.
 }
 ```
 
-Entri `registries` tidak wajib untuk CLI `kliping` — nama polos seperti `button` sudah
+Entri `registries` tidak wajib untuk CLI `kliping`: nama polos seperti `button` sudah
 diambil dari registry Kliping. Entri ini membantu CLI lain yang kompatibel dengan shadcn-vue
 menemukan dependensi `@kliping/*`.
 
 ### Selesai
 
-Sekarang Anda bisa mulai menambahkan komponen ke project — baik dengan gunting-tempel manual
+Sekarang Anda bisa mulai menambahkan komponen ke project, baik dengan gunting-tempel manual
 dari [halaman komponen](/components), maupun lewat CLI:
 
 ```bash

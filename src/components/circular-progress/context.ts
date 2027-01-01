@@ -23,7 +23,7 @@ export interface CircularProgressContext {
 export const [provideCircularProgressContext, injectCircularProgressContext, injectCircularProgressContextOptional]
   = createContext<ComputedRef<CircularProgressContext>>('CircularProgress')
 
-/** A real finite number — `NaN` and `Infinity` are excluded. */
+/** A real finite number: `NaN` and `Infinity` are excluded. */
 export function isValidNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value)
 }

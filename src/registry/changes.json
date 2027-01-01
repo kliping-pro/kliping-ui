@@ -2,6 +2,20 @@
   "note": "Catatan perubahan per item registry, tulis tangan. Tambahkan entri (paling baru di atas) bila perilaku, API, atau tampilan sebuah item berubah. `type`: added | changed | fixed | removed. `note` Indonesia untuk situs, `noteEn` Inggris untuk agen. Nama item diperiksa `npm run check:registry`.",
   "entries": [
     {
+      "date": "2026-12-31",
+      "type": "changed",
+      "items": [
+        "chart",
+        "badge-06",
+        "badge-07",
+        "button-07",
+        "card-11",
+        "progress-05"
+      ],
+      "note": "Warna grafik tema `paper` kini satu warna: hitam dan abu-abu hangat. Varian bergradasi berakhir di warna utama, bukan ungu.",
+      "noteEn": "The `paper` theme now draws charts in one colour: ink and warm grays. Gradient variants end in the primary colour instead of purple."
+    },
+    {
       "date": "2026-12-27",
       "type": "fixed",
       "items": [
@@ -905,7 +919,7 @@
       "items": [
         "navigation-menu-03"
       ],
-      "note": "Logo kartu kini ikon Lucide, bukan `Logo01` dari koleksi `logos` — item ini tidak lagi menarik seluruh koleksi logo (18,6 → 3,3 KB gzip).",
+      "note": "Logo kartu kini ikon Lucide, bukan `Logo01` dari koleksi `logos`, item ini tidak lagi menarik seluruh koleksi logo (18,6 → 3,3 KB gzip).",
       "noteEn": "The card logo is now a Lucide icon instead of `Logo01` from the `logos` collection, so this item no longer pulls in the whole logo collection (18.6 → 3.3 KB gzip)."
     },
     {

@@ -28,7 +28,7 @@ export interface GaugeContext {
 
 export const [provideGaugeContext, injectGaugeContext, injectGaugeContextOptional] = createContext<ComputedRef<GaugeContext>>('Gauge')
 
-/** A percentage without the percent sign — the gauge renders its own unit. */
+/** A percentage without the percent sign: the gauge renders its own unit. */
 export function defaultGetValueText(value: number, min: number, max: number): string {
   const percent = max === min ? 100 : ((value - min) / (max - min)) * 100
   return Math.round(percent).toString()

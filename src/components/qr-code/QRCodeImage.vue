@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'vue'
 import { cn } from '@/lib/utils'
 import { injectQRCodeContext } from './context'
 
-/** The QR code as an `<img>` with a data URL — can be copied and dragged. */
+/** The QR code as an `<img>` with a data URL: can be copied and dragged. */
 const props = withDefaults(defineProps<{
   /** Alternative text for the QR code image. */
   alt?: string

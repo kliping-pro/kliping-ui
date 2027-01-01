@@ -14,7 +14,7 @@ const terlihat = useDocumentVisibility()
 useInterval(muatUlang, () => (terlihat.value === 'visible' ? 5000 : null))
 ```
 
-Nilainya `visible` saat dirender di server — bukan tebakan, melainkan satu-
+Nilainya `visible` saat dirender di server, bukan tebakan, melainkan satu-
 satunya jawaban yang membuat HTML server dan gambaran pertama di peramban
 cocok untuk tab yang memang sedang dibuka.
 
@@ -32,7 +32,7 @@ Ikut terpasang sendiri: [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/h
 
 <TabItem value="manual" label="Manual">
 
-Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener) — masing-masing memuat sumbernya di halamannya sendiri — lalu tempel berkas ini.
+Salin dulu [`is-browser`](/hooks/is-browser), [`try-on-mounted`](/hooks/try-on-mounted), [`target`](/hooks/target), [`use-event-listener`](/hooks/use-event-listener), masing-masing memuat sumbernya di halamannya sendiri, lalu tempel berkas ini.
 
 ```ts [composables/use-document-visibility.ts]
 import { readonly, ref } from 'vue'
@@ -65,7 +65,7 @@ export function useDocumentVisibility() {
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Kliping items | `is-browser`, `try-on-mounted`, `use-event-listener` |
 | Files | `composables/use-document-visibility.ts` |
 
@@ -81,7 +81,7 @@ Tanpa parameter.
 
 ### Returns
 
-`Readonly<Ref<DocumentVisibilityState, DocumentVisibilityState>>` — Reactive, read-only `document.visibilityState`: `visible` or `hidden`.
+`Readonly<Ref<DocumentVisibilityState, DocumentVisibilityState>>`: Reactive, read-only `document.visibilityState`: `visible` or `hidden`.
 
 ## Credits
 

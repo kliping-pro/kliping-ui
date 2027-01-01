@@ -9,7 +9,7 @@ description: "Halaman pendarat jasa keamanan rumah: perbandingan paket berbentuk
 
 <PackageCommand command="npx kliping@latest add button navigation-menu popover table" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/templates/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/templates/docs/installation).
 
 ## Components
 
@@ -17,8 +17,8 @@ Template ini disusun dari [Button](/components/button), [Navigation Menu](/compo
 
 ## Full preview
 
-[Buka HomeGuardian selebar layar](/templates/homeguardian/preview) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke template lain di Templates.
+[Buka HomeGuardian selebar layar](/templates/homeguardian/preview): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke template lain di Templates.
 
 ## Credits
 
-Berasal dari [`akash3444/homeguardian-shadcn-landing-page`](https://github.com/akash3444/homeguardian-shadcn-landing-page) — MIT, Copyright (c) 2025 HomeGuardian. Rantai lengkapnya di [Credits](/credits#template).
+Berasal dari [`akash3444/homeguardian-shadcn-landing-page`](https://github.com/akash3444/homeguardian-shadcn-landing-page): MIT, Copyright (c) 2025 HomeGuardian. Rantai lengkapnya di [Credits](/credits#template).

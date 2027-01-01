@@ -1,5 +1,5 @@
 <script lang="ts">
-export const description = "Petak kartu berikon, bukan akordeon — semua jawaban terbuka."
+export const description = "Petak kartu berikon, bukan akordeon: semua jawaban terbuka."
 </script>
 
 <script setup lang="ts">

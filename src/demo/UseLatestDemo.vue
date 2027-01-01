@@ -36,7 +36,7 @@ function readLater() {
     <div class="divide-y rounded-lg border bg-muted/40">
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="shrink-0 text-muted-foreground text-sm">Current</span>
-        <span class="truncate font-mono text-sm">{{ message ? `"${message}"` : '—' }}</span>
+        <span class="truncate font-mono text-sm">{{ message ? `"${message}"` : '-' }}</span>
       </div>
       <div class="flex items-center justify-between gap-4 px-4 py-3">
         <span class="shrink-0 text-muted-foreground text-sm">Read after 1.5 s</span>
@@ -44,7 +44,7 @@ function readLater() {
           <Spinner class="size-3.5" />
           Waiting…
         </span>
-        <span v-else class="truncate font-mono text-sm">{{ readValue !== undefined ? `"${readValue}"` : '—' }}</span>
+        <span v-else class="truncate font-mono text-sm">{{ readValue !== undefined ? `"${readValue}"` : '-' }}</span>
       </div>
     </div>
 
@@ -56,7 +56,7 @@ function readLater() {
     </div>
 
     <p class="text-center text-muted-foreground text-xs">
-      Edit the text while it waits — the read value is the newest one.
+      Edit the text while it waits: the read value is the newest one.
     </p>
   </div>
 </template>

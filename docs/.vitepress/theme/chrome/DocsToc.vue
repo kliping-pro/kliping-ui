@@ -117,15 +117,15 @@ watch(() => route.path, () => requestAnimationFrame(observe))
     </DropdownMenuContent>
   </DropdownMenu>
 
-  <div v-else-if="headings.length" :class="cn('flex flex-col gap-2 p-4 pt-0 text-sm', props.class)">
-    <p class="bg-background text-muted-foreground h-6 text-xs font-medium">
+  <div v-else-if="headings.length" :class="cn('flex flex-col gap-0.5 p-4 pt-0 text-sm', props.class)">
+    <p class="text-muted-foreground mb-1.5 px-2.5 text-xs font-medium">
       {{ label }}
     </p>
     <a
       v-for="h in headings"
       :key="h.slug"
       :href="`${route.path}#${h.slug}`"
-      class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[active=true]:font-medium data-[depth=3]:pl-4 data-[depth=4]:pl-6 data-[depth=5]:pl-8"
+      class="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground data-[active=true]:bg-muted rounded-md px-2.5 py-1 text-[0.8rem] no-underline transition-colors data-[active=true]:font-medium data-[depth=3]:pl-5 data-[depth=4]:pl-7 data-[depth=5]:pl-9"
       :data-active="h.slug === active"
       :data-depth="h.level"
     >

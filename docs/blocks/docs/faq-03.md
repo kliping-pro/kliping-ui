@@ -9,10 +9,10 @@ description: "Judul di kiri, akordeon bertanda tambah di kanan."
 
 <PackageCommand command="npx kliping@latest add faq-03" />
 
-Belum ada project? Jalankan `npx kliping@latest init` dulu — lihat [Installation](/blocks/docs/installation).
+Belum ada project? Jalankan `npx kliping@latest init` dulu. Lihat [Installation](/blocks/docs/installation).
 
 <!--@include: ./_api/faq-03.md-->
 
 ## Full preview
 
-[Buka faq-03 selebar layar](/blocks/faq-03) — tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.
+[Buka faq-03 selebar layar](/blocks/faq-03): tab Preview dengan ukuran Desktop, Tablet, dan Mobile, seluruh berkasnya di tab Code, dan Previous/Next ke block lain di Blocks.

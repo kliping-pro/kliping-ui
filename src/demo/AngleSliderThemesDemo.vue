@@ -15,10 +15,8 @@ const themes = [
   { name: 'Success', value: 120, trackClass: '[&>[data-slot=angle-slider-track-rail]]:stroke-success', rangeClass: 'stroke-success', thumbClass: 'border-success bg-success/10 ring-success/50', textClass: 'text-success' },
   { name: 'Warning', value: 180, trackClass: '[&>[data-slot=angle-slider-track-rail]]:stroke-foreground', rangeClass: 'stroke-foreground', thumbClass: 'border-warning bg-warning/10 ring-warning/50', textClass: 'text-warning' },
   { name: 'Destructive', value: 240, trackClass: '[&>[data-slot=angle-slider-track-rail]]:stroke-destructive', rangeClass: 'stroke-destructive', thumbClass: 'border-destructive bg-destructive/10 ring-destructive/50', textClass: 'text-destructive' },
-  { name: 'Purple', value: 300, trackClass: '[&>[data-slot=angle-slider-track-rail]]:stroke-chart-4', rangeClass: 'stroke-chart-4', thumbClass: 'border-chart-4 bg-chart-4/10 ring-chart-4/50', textClass: 'text-chart-4' },
   { name: 'Orange', value: 45, trackClass: '[&>[data-slot=angle-slider-track-rail]]:stroke-warning', rangeClass: 'stroke-warning', thumbClass: 'border-warning bg-warning/10 ring-warning/50', textClass: 'text-warning' },
   { name: 'Blue', value: 90, trackClass: '[&>[data-slot=angle-slider-track-rail]]:stroke-info', rangeClass: 'stroke-info', thumbClass: 'border-info bg-info/10 ring-info/50', textClass: 'text-info' },
-  { name: 'Pink', value: 270, trackClass: '[&>[data-slot=angle-slider-track-rail]]:stroke-chart-4', rangeClass: 'stroke-chart-4', thumbClass: 'border-chart-4 bg-chart-4/10 ring-chart-4/50', textClass: 'text-chart-4' },
 ]
 
 // Satu nilai per tema — AngleSlider hanya terkendali (v-model).

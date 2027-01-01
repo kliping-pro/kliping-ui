@@ -50,14 +50,14 @@ describe('useTitle', () => {
 
   it('a %s template wraps the title', async () => {
     const { result, scope } = runInScope(() =>
-      useTitle('Home', { titleTemplate: '%s — Kliping' }),
+      useTitle('Home', { titleTemplate: '%s · Kliping' }),
     )
 
-    expect(document.title).toBe('Home — Kliping')
+    expect(document.title).toBe('Home · Kliping')
 
     result.value = 'Blocks'
     await nextTick()
-    expect(document.title).toBe('Blocks — Kliping')
+    expect(document.title).toBe('Blocks · Kliping')
 
     // Yang disimpan tetap judul mentahnya, bukan hasil polanya. Kalau tertukar,
     // judulnya akan terbungkus dua kali pada perubahan berikutnya.

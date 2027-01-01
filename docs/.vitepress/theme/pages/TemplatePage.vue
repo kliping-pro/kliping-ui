@@ -67,7 +67,7 @@ const visibleCategories = computed(() => templateCategories.filter(k => !props.c
       </template>
     </PageHeader>
 
-    <div id="templates" class="section-soft flex-1 scroll-mt-24 md:py-12">
+    <div id="templates" class="flex-1 scroll-mt-24 md:py-12">
       <div class="container-wrapper">
         <div class="container flex flex-col gap-12 py-6 md:gap-16">
           <div v-if="!category" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

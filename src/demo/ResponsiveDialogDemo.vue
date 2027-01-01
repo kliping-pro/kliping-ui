@@ -45,7 +45,7 @@ const isOpen = ref(false)
 
     <p class="text-muted-foreground text-sm">
       Narrow the window below 48rem: the dialog turns into a drawer from the
-      bottom — not a restyled dialog, but a different component.
+      bottom, not a restyled dialog, but a different component.
     </p>
   </div>
 </template>

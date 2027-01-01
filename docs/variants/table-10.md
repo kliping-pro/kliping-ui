@@ -1,6 +1,6 @@
 ---
 title: "table-10"
-description: "Kerapatan barisnya bisa diatur — rapat, sedang, atau longgar."
+description: "Kerapatan barisnya bisa diatur, rapat, sedang, atau longgar."
 layout: false
 ---
 

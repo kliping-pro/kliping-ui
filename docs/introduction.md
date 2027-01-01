@@ -8,7 +8,7 @@ description: Kliping adalah kumpulan komponen Vue yang rapi, mudah diakses, dan 
 Anda mungkin sudah hafal cara kerja library komponen pada umumnya: pasang paketnya dari
 NPM, import komponennya, lalu pakai di aplikasi Anda.
 
-Cara itu aman-aman saja — sampai Anda perlu mengubah satu komponen agar cocok dengan
+Cara itu aman-aman saja: sampai Anda perlu mengubah satu komponen agar cocok dengan
 design system Anda, atau butuh komponen yang ternyata tidak ada di library tersebut.
 **Ujung-ujungnya Anda membungkus komponen library dengan komponen sendiri, menulis akal-akalan
 untuk menimpa style-nya, atau mencampur komponen dari beberapa library yang API-nya
@@ -49,7 +49,7 @@ atau membungkus komponennya. Dengan Kliping, Anda cukup membuka file tombolnya d
         menerima perbaikan lewat pembaruan dependency, misalnya Reka UI atau input-otp.
       </p>
       <p class="mt-4">
-        Lapisan paling atas — yang paling dekat dengan design system Anda — memang sengaja
+        Lapisan paling atas, yang paling dekat dengan design system Anda, memang sengaja
         tidak terikat pada implementasi library. Bagian itu tetap terbuka untuk Anda ubah.
       </p>
     </AccordionContent>
@@ -63,7 +63,7 @@ Setiap komponen di Kliping memakai antarmuka yang sama dan bisa disusun ulang.
 sesuaikan style-nya agar menyatu dengan sisa design system.**
 
 _Antarmuka yang seragam berarti perilakunya mudah ditebak, baik oleh tim Anda maupun oleh LLM.
-Anda tidak perlu menghafal API yang berbeda-beda untuk setiap komponen baru — termasuk untuk
+Anda tidak perlu menghafal API yang berbeda-beda untuk setiap komponen baru, termasuk untuk
 komponen dari pihak ketiga._
 
 ## Distribusi
@@ -97,7 +97,7 @@ membuat komponen baru yang menyatu dengan yang sudah ada._
 ## Hubungannya dengan shadcn-vue
 
 Kliping adalah fork dari [shadcn-vue](https://github.com/unovue/shadcn-vue) v2.8.2, yang
-sendirinya merupakan port Vue dari [shadcn/ui](https://ui.shadcn.com). Kami tidak menutup-nutupi itu —
+sendirinya merupakan port Vue dari [shadcn/ui](https://ui.shadcn.com). Kami tidak menutup-nutupi itu:
 lisensinya MIT dan atribusinya tercantum jelas.
 
 Yang membedakan Kliping:

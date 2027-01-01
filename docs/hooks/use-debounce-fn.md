@@ -12,7 +12,7 @@ akan memakai paketnya langsung dan registry ini kehilangan alasan keberadaannya.
 
 Yang didapat sebagai gantinya bukan cuma nol dependensi: timernya ikut mati
 bersama scope-nya. Debounce dari paket mana pun tidak tahu apa-apa soal siklus
-hidup Vue, jadi pemanggilnya harus ingat membatalkannya sendiri — dan itu
+hidup Vue, jadi pemanggilnya harus ingat membatalkannya sendiri, dan itu
 jenis hal yang selalu terlupa.
 
 `wait` boleh reaktif. Yang dibaca adalah nilainya saat `run()` dipanggil,
@@ -26,7 +26,7 @@ bukan saat composable-nya dibuat.
 
 <InstallCLI name="use-debounce-fn" />
 
-Tanpa dependensi — tidak ada berkas lain yang ikut terpasang.
+Tanpa dependensi: tidak ada berkas lain yang ikut terpasang.
 
 </TabItem>
 
@@ -118,7 +118,7 @@ export function useDebounceFn<Fn extends (...args: any[]) => any>(
 
 | Requirement | Value |
 |---|---|
-| Project | Vue 3.5+, alias `@` — disiapkan `kliping init` |
+| Project | Vue 3.5+, alias `@`, disiapkan `kliping init` |
 | Files | `composables/use-debounce-fn.ts` |
 
 ## API Reference
@@ -142,11 +142,11 @@ export function useDebounceFn<Fn extends (...args: any[]) => any>(
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `fn` | `Fn` | — | The function to debounce. |
+| `fn` | `Fn` | - | The function to debounce. |
 | `wait?` | `MaybeRefOrGetter<number>` | `1000` | Delay in milliseconds; may be reactive. Default: 1000. |
 | `options?` | `UseDebounceFnOptions` | `{}` | Leading and trailing edge behaviour. |
-| `options.leading?` | `boolean` | — | Invoke once on the leading edge, before the wait starts. Default: false. |
-| `options.trailing?` | `boolean` | — | Invoke on the trailing edge of the wait. Default: true. |
+| `options.leading?` | `boolean` | - | Invoke once on the leading edge, before the wait starts. Default: false. |
+| `options.trailing?` | `boolean` | - | Invoke on the trailing edge of the wait. Default: true. |
 
 ### Returns
 

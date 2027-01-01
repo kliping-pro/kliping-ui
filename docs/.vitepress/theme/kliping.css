@@ -283,12 +283,6 @@
   }
 }
 
-/* Latar halaman lepas: gradasi tipis yang memisahkannya dari kepala halaman
-   tanpa menarik perhatian. */
-.section-soft {
-  background-image: linear-gradient(to bottom, var(--background), color-mix(in oklab, var(--surface) 40%, transparent));
-}
-
 /*
  * Blok kode di dalam pratinjau block.
  *
@@ -1109,7 +1103,6 @@ html[data-reading-tone="warm"]:not(.dark) {
   /* Cincin dan bingkai potret: sedikit lebih tegas dari --border, seperti rujukannya. */
   --home-edge: color-mix(in oklab, var(--foreground) 12%, transparent);
   --home-shadow: 0 6px 16px -6px color-mix(in oklab, var(--foreground) 20%, transparent);
-  border-top: 1px solid var(--home-line);
 }
 
 .home-row {
@@ -1249,14 +1242,9 @@ html[data-reading-tone="warm"]:not(.dark) {
 .home-grid {
   display: grid;
   gap: 1px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--home-line);
   background: var(--home-line);
-}
-
-@media (min-width: 640px) {
-  .home-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 1024px) {
@@ -1442,6 +1430,73 @@ html[data-reading-tone="warm"]:not(.dark) {
   transform-origin: 50% 40%;
 }
 
+/* Lingkaran logo (seksi framework): cakram 112px berpusat 41px dari kanan, 120px dari atas;
+   cincin bulat sepusat tiap 24px. */
+.home-art[data-kind='orb'] .home-ring {
+  top: calc(64px - 24px * var(--k));
+  right: calc(-15px - 24px * var(--k));
+  bottom: auto;
+  left: auto;
+  width: calc(112px + 48px * var(--k));
+  height: calc(112px + 48px * var(--k));
+  border-radius: var(--radius-capsule);
+  mask-image: linear-gradient(to bottom, transparent, black 45%);
+}
+
+.home-orb {
+  position: absolute;
+  top: 64px;
+  right: -15px;
+  width: 112px;
+  height: 112px;
+  padding: 7px;
+  border: 1px solid var(--home-edge);
+  border-radius: var(--radius-capsule);
+  background: var(--background);
+  box-shadow: var(--home-shadow);
+  transition: transform 300ms ease;
+}
+
+.home-orb-inner {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent);
+  border-radius: var(--radius-capsule);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.home-orb-inner svg {
+  width: 48px;
+  height: 48px;
+  /* Satu tinta untuk semua logo, supaya logo gelap (Laravel, Vite) tetap terbaca di mode gelap. */
+  filter: brightness(0);
+  opacity: 0.62;
+  transition: filter 300ms ease, opacity 300ms ease;
+}
+
+.dark .home-orb-inner svg {
+  filter: brightness(0) invert(1);
+}
+
+.home-card:hover .home-orb {
+  transform: translateY(-4px);
+}
+
+.home-card:hover .home-orb-inner svg,
+.dark .home-card:hover .home-orb-inner svg {
+  filter: none;
+  opacity: 1;
+}
+
+/* Demo hook: bagian tengah potret, tempat demonya berada. */
+.home-art[data-kind='demo'] .home-shot img {
+  object-position: 50% 45%;
+  transform: scale(1.25);
+  transform-origin: 50% 45%;
+}
+
 .home-tile {
   top: 76px;
   right: -5px;
@@ -1458,7 +1513,7 @@ html[data-reading-tone="warm"]:not(.dark) {
   padding-top: 9px;
   border: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent);
   border-radius: var(--radius-lg);
-  background: linear-gradient(to bottom, color-mix(in oklab, var(--muted) 70%, var(--background)), var(--background));
+  background: var(--background);
 }
 
 /* 52px: ikon garis 24-unit punya tepi kosong; tampaknya jadi ±48px seperti ikon rujukannya. */
@@ -1480,8 +1535,60 @@ html[data-reading-tone="warm"]:not(.dark) {
 @media (prefers-reduced-motion: reduce) {
   .home-shot,
   .home-tile,
+  .home-orb,
+  .home-orb-inner svg,
   .home-shot img {
     transition: none;
+  }
+}
+
+/*
+ * HP: dua kolom juga, selebar ±195px. Keterangan boleh dua baris, jadi selnya
+ * 16px lebih tinggi dan pratinjaunya digeser ke bawah dan ke kiri.
+ */
+@media (max-width: 639px) {
+  .home-card {
+    height: 176px;
+  }
+
+  .home-card-link {
+    padding: 16px;
+  }
+
+  .home-card:has(.home-card-action) .home-card-link {
+    padding-right: 2.75rem;
+  }
+
+  .home-card-subtitle {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+
+  .home-card-action {
+    top: 10px;
+    right: 8px;
+  }
+
+  .home-art {
+    top: 16px;
+  }
+
+  .home-ring {
+    left: calc(64px - 24px * var(--k));
+  }
+
+  .home-shot {
+    left: 64px;
+  }
+
+  .home-shot[data-layer='1'] {
+    left: 26px;
+  }
+
+  .home-shot[data-layer='2'] {
+    left: -18px;
   }
 }
 
@@ -1502,35 +1609,7 @@ html[data-reading-tone="warm"]:not(.dark) {
   box-shadow: none;
 }
 
-/* Hero dan ajakan penutup: pola karakter di belakang, isi di tengah. */
-.home-ascii {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  user-select: none;
-}
-
-.home-ascii pre {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: calc(var(--cols) * (1ch + 1.6px));
-  margin: 0;
-  transform: translateX(-50%);
-  font: 700 9px/11px var(--vp-font-family-mono);
-  letter-spacing: 1.6px;
-  white-space: pre;
-}
-
-.home-ascii-marks {
-  color: color-mix(in oklab, var(--primary) 30%, transparent);
-}
-
-.home-ascii-letters {
-  color: color-mix(in oklab, var(--primary) 55%, transparent);
-}
-
+/* Hero dan ajakan penutup: latar polos, isi di tengah. */
 .home-hero-body,
 .home-closing-body {
   position: relative;
@@ -1599,25 +1678,146 @@ html[data-reading-tone="warm"]:not(.dark) {
   }
 }
 
-/*
- * Kerangka dokumentasi di laptop: latar luar krem, isi halaman di atas satu
- * papan kertas bersudut 16px. Di HP dan di panel split halamannya selebar layar, tanpa papan.
- */
+/* FAQ: kategori di kolom kiri (selebar satu sel kisi), pertanyaan di kanan. */
+.home-faq {
+  display: grid;
+  border-top: 1px solid var(--home-line);
+}
+
 @media (min-width: 1024px) {
-  html:not([data-pane]) .group\/body:has([data-docs-shell]),
-  html:not([data-pane]) .group\/body:has([data-docs-shell]) header[data-pane-hide] {
-    background: var(--sidebar);
+  .home-faq {
+    grid-template-columns: 25% 1fr;
   }
+}
 
-  /* Bilah tab menempel di tepi atas papan, jadi ikut lengkungnya. */
-  html:not([data-pane]) .docs-board nav[aria-label="Open pages"] {
-    border-top-left-radius: calc(var(--radius-xl) - 1px);
+.home-faq-categories {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--home-line);
+}
+
+@media (min-width: 1024px) {
+  .home-faq-categories {
+    border-right: 1px solid var(--home-line);
+    border-bottom: 0;
   }
+}
 
-  html:not([data-pane]) .docs-board {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xl);
-    background: var(--background);
-    box-shadow: 0 1px 2px rgb(20 20 19 / 0.04), 0 8px 28px rgb(20 20 19 / 0.05);
+.home-faq-category {
+  display: flex;
+  height: 48px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--home-line);
+  padding-inline: 1.25rem 1.75rem;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  text-align: left;
+  transition: background-color 150ms, color 150ms;
+}
+
+@media (min-width: 640px) {
+  .home-faq-category {
+    padding-left: 3rem;
+  }
+}
+
+.home-faq-category:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 1024px) {
+  .home-faq-category:last-child {
+    border-bottom: 1px solid var(--home-line);
+  }
+}
+
+.home-faq-category:hover,
+.home-faq-category[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--muted) 60%, var(--background));
+  color: var(--foreground);
+}
+
+.home-faq-count,
+.home-faq-number {
+  color: var(--muted-foreground);
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+}
+
+.home-faq-item {
+  border-bottom: 1px solid var(--home-line);
+}
+
+.home-faq-item:last-child {
+  border-bottom: 0;
+}
+
+.home-faq-question {
+  display: flex;
+  width: 100%;
+  min-height: 74px;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem 1rem 1.25rem;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .home-faq-question {
+    gap: 2rem;
+    padding-inline: 2rem 3.5rem;
+    font-size: 17px;
+  }
+}
+
+.home-faq-plus {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  transition: transform 200ms ease;
+}
+
+.home-faq-question[aria-expanded='true'] .home-faq-plus {
+  transform: rotate(45deg);
+}
+
+.home-faq-question:focus-visible,
+.home-faq-category:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.home-faq-code {
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  padding: 2px 6px;
+  color: var(--foreground);
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+}
+
+.home-faq-answer {
+  max-width: 44rem;
+  padding: 0 1.25rem 1.5rem 3.75rem;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+  .home-faq-answer {
+    padding: 0 3.5rem 1.5rem 4.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-faq-plus {
+    transition: none;
   }
 }
